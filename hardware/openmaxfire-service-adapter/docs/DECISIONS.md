@@ -2,9 +2,17 @@
 
 Status: Rev A preparation decisions, 2026-09-01
 
-## D-001 — build the service adapter before the permanent controller
+Priority update, 2026-09-09: D-001 is superseded for build order only. The
+[minimal J3 service/loader cable](../../openmaxfire-j3-service-cable/README.md)
+is the first prototype; this combined adapter remains Option 2. The remaining
+decisions still define this design if it is promoted.
 
-**Decision:** prioritize the small portable adapter as the first hardware proof platform.
+## D-001 — original build order before the permanent controller (superseded)
+
+**Historical decision:** prioritize the combined portable adapter as the first
+hardware proof platform. The 2026-09-09 priority update above now places the
+minimal J3 cable first while retaining this adapter ahead of the permanent
+controller.
 
 **Reason:** it isolates the two highest-value unknowns—target-safe J3 UART and in-circuit J5/PICkit operation—without combining them with permanent power, ESP32 firmware, thermostat transfer, expansion, or an appliance enclosure.
 

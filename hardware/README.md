@@ -1,35 +1,56 @@
 # OpenMaxFire hardware
 
-OpenMaxFire currently has two separate hardware tracks.
+OpenMaxFire intentionally preserves three hardware options. They solve
+different problems and should not be collapsed into one expanding board.
 
-## Active priority: portable service adapter
+## Option ladder
 
-The [portable service adapter](openmaxfire-service-adapter/README.md) is now the first hardware proof platform. It is intentionally small and low cost, using an external genuine FTDI cable for isolated J3 UART service and an external PICkit for direct main-board J5 ICSP.
+| Order | Hardware option | Scope | Current state |
+| ---: | --- | --- | --- |
+| 1 | [Minimal J3 service/loader cable](openmaxfire-j3-service-cable/README.md) | External FTDI, ADuM1201 isolated J3 TX/RX, optocoupler MCLR reset; no PICkit/ICSP | **Selected first prototype; documented, not built** |
+| 2 | [Combined J3/J5 portable service adapter](openmaxfire-service-adapter/README.md) | Protected isolated J3 plus direct external-PICkit J5 pass-through | Complete design-input package; no schematic or PCB |
+| 3 | [Full OpenMaxFire controller](openmaxfire-controller/CURRENT_STATUS.md) | ESP32, permanent power, thermostat fail-back, service interfaces, expansion | Paused reference design; not fabrication-ready |
 
-Its preparation package includes:
+## Active priority: minimal J3 cable
 
-- frozen Rev A scope and non-goals;
-- schematic-ready electrical connections;
-- J3, J5, FTDI, PICkit, and jumper pin maps;
-- harness and enclosure requirements;
-- preliminary BOM and cost target;
-- operating/safety boundaries; and
-- staged UART, reset, target-power, and ICSP validation.
+The first hardware proof is now the smallest cable that can answer the current
+loader-entry question:
 
-No PCB design or fabrication release exists yet.
+- the existing genuine FTDI `TTL-232R-5V-WE` remains external;
+- an `ADuM1201` carries one isolated TX channel and one isolated RX channel;
+- a `VOL618A-3X001T` optocoupler lets FTDI RTS# pull MCLR low without joining
+  host and target grounds;
+- main-board J5 contributes only target VDD and the MCLR tap; and
+- all service and future loader bytes still travel through J3.
 
-## Preserved reference: full controller
+This option deliberately omits PICkit/ICSP, target buffering/supervision,
+onboard USB, ESP32, thermostat, and permanent-installation functions. Its
+[current checkpoint](openmaxfire-j3-service-cable/CURRENT_STATUS.md) records the
+exact next bench session and the branch conditions that decide whether it can
+remain minimal.
 
-The [full OpenMaxFire controller](openmaxfire-controller/CURRENT_STATUS.md) remains a documented reference design for a future permanent supervisor with an ESP32, thermostat fail-back, permanent power, and expansion. Its existing Rev A routing is not fabrication-ready.
+## Why the combined adapter remains
 
-The portable adapter is a separate product, not a depopulated version of the full-controller PCB. Evidence from the adapter should be used to simplify and qualify the full controller's future J3/J5 section.
+The minimum cable accepts an important unresolved tradeoff: the ADuM1201 alone
+does not guarantee the target-off high-impedance behavior provided by the
+combined adapter's buffer and power-good supervisor. If partial-power tests
+show unacceptable back-power or UART glitches, development moves to the
+combined adapter rather than adding unplanned circuitry one part at a time.
+
+The combined adapter also remains the separate choice when direct in-circuit
+PICkit access through main-board J5 is required.
 
 ## Current sequence
 
-1. close the adapter's J5 mapping, connector-identification, and target-power measurements;
-2. independently review and capture its schematic;
-3. verify exact footprints and draw the small two-layer PCB;
-4. build controlled first articles and qualify UART read-only operation;
-5. qualify isolated reset and J5 read-only ICSP on expendable hardware;
-6. qualify recovery/write behavior only after repeated readback succeeds; and
-7. return to the permanent controller using the measured, proven service interface.
+1. identify and characterize the received ADuM1201 breakout;
+2. repeat main-board J5 power/reset continuity and measure target VDD;
+3. build the two-active-device P0 bench prototype;
+4. qualify partial-power behavior, J3 UART, and optocoupler MCLR reset;
+5. prove 100/100 `EA/EB -> ED/E4` zero-write loader entries;
+6. choose the minimal bare-chip PCB or promote the buffered combined adapter;
+7. consider physical program/write qualification only after that separate gate;
+   and
+8. return to the full controller only after the service boundary is proven.
+
+No hardware option in this directory is released for fabrication,
+installation, energized-stove connection, or physical firmware programming.

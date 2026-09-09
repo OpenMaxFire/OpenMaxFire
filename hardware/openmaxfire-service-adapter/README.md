@@ -4,6 +4,13 @@ Status: **PCB-design input package; not fabrication-ready or approved for use on
 
 Snapshot: 2026-09-01
 
+This is the larger protected UART plus direct-PICkit option. The selected first
+prototype is now the separate
+[minimal J3 service/loader cable](../openmaxfire-j3-service-cable/README.md),
+which uses an ADuM1201 and one reset optocoupler and deliberately omits ICSP.
+This package remains preserved as the next option if the minimum cable fails
+partial-power qualification or direct J5/PICkit service is required.
+
 The OpenMaxFire portable service adapter is a small, low-cost technician interface for the Bixby MaxFire main controller. It combines two independent service paths in one inline adapter:
 
 - isolated 5 V TTL UART access to the main-board J3 computer port using the existing FTDI `TTL-232R-5V-WE`; and
@@ -14,9 +21,9 @@ The external FTDI cable remains the USB-to-UART device. The external PICkit rema
 > [!DANGER]
 > A separate connector also called **J5** exists on the auxiliary igniter board and is associated with 120 VAC in the preserved factory-family drawing. This adapter is intended only for the five-contact **`9067-0604 MAIN-BOARD J5 ICSP`** beside the PIC16F877A. The PCB number, controller identity, contact count, pin 1, and continuity map must all be verified before connection.
 
-## Why this product comes first
+## Why this option remains
 
-The full OpenMaxFire controller remains a useful reference design, but it combines permanent power, an ESP32, thermostat transfer, safety logic, expansion, and two service interfaces. This adapter isolates the two service problems that must work first:
+The full OpenMaxFire controller remains a useful reference design, but it combines permanent power, an ESP32, thermostat transfer, safety logic, expansion, and two service interfaces. This adapter preserves a more robust way to solve two service problems if the minimum cable is insufficient:
 
 1. reliable, target-safe J3 serial communication; and
 2. repeatable PICkit identification, reading, backup, and recovery through main-board J5.

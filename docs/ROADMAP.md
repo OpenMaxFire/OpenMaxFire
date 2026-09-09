@@ -213,62 +213,63 @@ protocol or controller logic.
   [J3 flasher qualification plan](guides/j3-flasher-qualification.md).
 - [ ] Do not flash a production controller until recovery has been proven on spare hardware.
 
-## Phase 7 - permanent controller
+## Phase 7 - minimal J3 service/loader cable (active first prototype)
 
-- [x] Document the candidate Olimex ESP32-POE-ISO-IND plus consolidated
-  stove-interface daughterboard architecture.
-- [x] Split the product plan into a full controller and a later separate,
-  low-cost portable service cable; keep complete J3 and provisional main-board
-  J5/PICkit capability in the full controller.
-- [x] Implement the fresh four-layer Rev A in tscircuit with ESP32-S3, native
-  USB, FTDI service, isolated target interface, hardware watchdog/latch,
-  released-state thermostat fail-back, protected power, test points, and
-  powered-off-isolating expansion I/O.
-- [x] Add a verified Specctra export/session-import/KiCad handoff that checks
-  physical pad coordinates and net membership, preserves four-layer vias, and
-  enforces the 8 mm isolation keepout in both Freerouting and KiCad.
-- [x] Correct the expansion interface so its 1-Wire pull-up is connector-side
-  and signal OE requires firmware enable, delayed rail-good, and inactive
-  current-limit fault in hardware.
-- [x] Reconcile the engineering BOM to the corrected 250-reference source and
-  document every unresolved purchasing and footprint gate.
-- [ ] Complete J3-3 powered-voltage/source-limit, UART idle-level/noise-margin,
-  and thermostat-contact measurements required to select isolation,
-  protection, and relay ratings.
-- [ ] Prototype isolated read-only UART with the controller powered independently
-  from J3.
-- [ ] Prototype the non-latching thermostat transfer relay and verify that its
-  de-energized state reconnects the physical backup thermostat.
-- [x] Document a preliminary consolidated daughterboard circuit with integrated
-  isolated UART power, heartbeat-qualified relay driver, protection footprints,
-  connectors, signal allocation, parts list, and layout constraints.
-- [ ] Route the post-safety-fix Rev A input to zero airwires, import it through
-  the checked handoff, refill zones, and close native KiCad DRC with zero
-  unexplained violations before generating any fabrication archive.
-- [ ] Independently verify every exact footprint, polarity, pin-one convention,
-  connector orientation, relay pinout, mode-switch truth table, and provisional
-  main-board J5 mapping against drawings and received parts.
-- [ ] Design the enclosure, antenna mounting, cable strain relief, harnesses,
-  labels, passive thermostat bypass, and force-backup loop as controlled
-  manufacturing artifacts.
-- [ ] Build current-limited offline first articles and complete the full
-  validation/bring-up matrix before any installed-stove evaluation.
-- [ ] Limit the permanent controller to telemetry, faults, start/stop, heat level,
-  command verification, and local temperature control.
-- [ ] Preserve factory front-panel operation and transfer to the physical backup
-  thermostat whenever the ESP32 is booting, failed, unpowered, or stale.
-- [ ] Add optional heating-source coordination only after stove control and the
-  complete failure matrix are proven reliable.
+- [x] Keep this as a distinct minimum product rather than reducing or replacing
+  either larger hardware design.
+- [x] Select the external FTDI plus ADuM1201 isolated TX/RX and VOL618A isolated
+  MCLR pull-down architecture.
+- [x] Document exact channel direction, FTDI colors, J3 mapping, J5 power/reset
+  taps, minimum BOM, reset-arm disconnect, partial-power limitation, and staged
+  qualification.
+- [ ] Photograph and trace the received ADuM1201 breakout, including exact IC
+  suffix, module pinout, decoupling, and isolation layout.
+- [ ] Independently repeat main-board J5-1/J5-2/J5-3 continuity and measure J5-2
+  target voltage/current behavior on an unloaded spare controller.
+- [ ] Build the two-active-device P0 prototype and verify both signal directions
+  on isolated bench supplies before connecting J3.
+- [ ] Prove numeric host-only/target-only back-power and ramp limits; abandon the
+  minimum circuit for the buffered adapter if these fail.
+- [ ] Prove ordinary J3 identity traffic, isolated optocoupler MCLR reset, and
+  safe behavior during USB insertion and serial-port open/close.
+- [ ] Complete 100/100 `EA/EB -> ED/E4` zero-write loader cycles with zero `E3`
+  frames on expendable hardware.
+- [ ] Only after those gates, capture and review a bare-chip schematic and tiny
+  two-layer PCB using a frozen orderable ADuM1201 suffix.
 
-See [Candidate permanent-controller hardware](hardware/permanent-controller-candidate.md)
+See the [minimal J3 cable package](../hardware/openmaxfire-j3-service-cable/README.md).
 
-## Phase 8 - portable service cable
+## Phase 8 - combined J3/J5 portable adapter (preserved next option)
 
-- [ ] Begin only after the full controller's J3/J5 service interface and
-  partial-power behavior are electrically qualified.
-- [ ] Derive a separate small, low-cost board without the ESP32, permanent
-  supply, thermostat relay, or expansion circuitry.
-- [ ] Preserve the same target-safe J3 behavior, provisional main-board J5
-  identification boundary, FTDI support, keying, labeling, and serialized cable
-  continuity tests established by the full controller.
-and [Preliminary stove-interface daughterboard design](hardware/daughterboard-preliminary-design.md).
+- [x] Define the protected isolated-J3 and direct external-PICkit architecture,
+  mode separation, harnesses, preliminary BOM, and validation plan.
+- [ ] Promote this option if the minimal ADuM1201 cable fails partial-power
+  qualification or direct main-board J5 ICSP service is required.
+- [ ] Repeat the J5 pin map, identify exact mating connectors, and complete
+  target-power/current measurements.
+- [ ] Capture and independently review the schematic, exact parts, and
+  footprints before any PCB layout.
+- [ ] Build and qualify read-only UART, reset, and PICkit modes on expendable
+  hardware before considering recovery/write behavior.
+
+See the [combined service-adapter package](../hardware/openmaxfire-service-adapter/README.md).
+
+## Phase 9 - full replacement controller (paused reference track)
+
+- [x] Document the candidate Olimex ESP32-POE-ISO-IND and later four-layer
+  ESP32-S3 controller architectures.
+- [x] Implement the four-layer Rev A source with native USB, FTDI service,
+  isolated target interface, watchdog/latch, thermostat fail-back, protected
+  power, test points, and powered-off-isolating expansion I/O.
+- [x] Add the checked Specctra/KiCad handoff and isolation keepout.
+- [x] Preserve the corrected source and BOM as an engineering reference.
+- [ ] Resume only after one service-hardware option qualifies the shared J3/J5
+  electrical boundary and the project explicitly reopens this track.
+- [ ] Complete corrected routing, native KiCad checks, footprint/polarity review,
+  enclosure/harness artifacts, and current-limited first-article validation.
+- [ ] Preserve factory controls and fail back to the physical thermostat whenever
+  the permanent controller is booting, failed, unpowered, or stale.
+
+See the [full-controller checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md),
+[candidate permanent-controller hardware](hardware/permanent-controller-candidate.md),
+and [preliminary daughterboard design](hardware/daughterboard-preliminary-design.md).

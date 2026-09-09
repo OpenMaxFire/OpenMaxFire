@@ -10,8 +10,10 @@ files remain under `preservation/original/`; raw live evidence remains under
 | Document | Purpose |
 | --- | --- |
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
-| [Project roadmap](ROADMAP.md) | Preservation, bench validation, software, firmware, and permanent-controller work |
+| [Project roadmap](ROADMAP.md) | Preservation, software, minimal/combined service hardware, and paused full-controller work |
 | [Research log](RESEARCH_LOG.md) | Chronological record of findings and implementation milestones |
+| [Minimal J3 service/loader cable](../hardware/openmaxfire-j3-service-cable/README.md) | Selected first prototype: ADuM1201 UART isolation plus optocoupler MCLR reset |
+| [Combined service-adapter package](../hardware/openmaxfire-service-adapter/README.md) | Larger protected J3 plus direct J5/PICkit option |
 | [Full-controller hardware checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) | Rev A scope, corrected routing metrics, export safeguards, and remaining fabrication gates |
 | [Safety policy](../SAFETY.md) | Non-negotiable electrical, combustion, actuator, and firmware boundaries |
 | [Guarded J3 flashing](guides/safe-j3-firmware-flashing.md) | Offline authenticated planning, all-physical-loader lock, historical evidence, and future qualification gates |
@@ -63,6 +65,8 @@ layers. Controller semantics and safety rules belong in the API.
 
 | Topic | Entry point |
 | --- | --- |
+| Minimal J3 service cable | [Active first-prototype package](../hardware/openmaxfire-j3-service-cable/README.md) |
+| Combined J3/J5 service adapter | [Protected UART/PICkit option](../hardware/openmaxfire-service-adapter/README.md) |
 | Full OpenMaxFire controller | [Current Rev A checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) and [hardware source guide](../hardware/openmaxfire-controller/README.md) |
 | BixCheck generations | [BixCheck comparison](reverse-engineering/bixcheck-comparison.md) |
 | BixCheck workflows | [Runtime workflows](reverse-engineering/bixcheck-runtime-workflows.md) |

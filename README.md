@@ -310,6 +310,7 @@ python tools/pic14_emulator.py project --repo-root .
 - [`tools/`](tools/README.md) - deterministic static-analysis, emulation, integrity, and virtual-lab helpers
 - [`tests/`](tests/README.md) - portable API tests and deterministic analysis regression tests
 - [`examples/`](examples/read-only-register-plan.json) - presentation-neutral example plans
+- [`hardware/`](hardware/README.md) - minimal J3 cable, combined service adapter, and paused full-controller options
 - [`.github/workflows/`](.github/workflows/cross-platform-tests.yml) - cross-platform tests and archive-integrity verification
 
 Contribution and preservation rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -319,6 +320,7 @@ Start with [the fault-light guide](docs/guides/fault-lights.md),
 [the PICkit 3 read-only preservation guide](docs/guides/pickit3-firmware-preservation.md),
 [the guarded J3 firmware-flashing guide](docs/guides/safe-j3-firmware-flashing.md),
 [the J3 flasher qualification plan](docs/guides/j3-flasher-qualification.md),
+[the minimal J3 service/loader cable](hardware/openmaxfire-j3-service-cable/README.md),
 [the research status](docs/STATUS.md),
 [the Python API roadmap](docs/api/README.md),
 [the firmware-2.02/data-format-04 live report](docs/reverse-engineering/live-fw202-format04.md),

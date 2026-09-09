@@ -1,0 +1,13 @@
+item,quantity,reference,category,description,manufacturer,manufacturer_part_number,package,fit,notes
+1,1,U101,Digital isolator,One channel each direction 1 Mbps candidate,Analog Devices,ADuM1201ARZ,SOIC-8 narrow,PROTOTYPE,"Exact module/suffix and 5 V FTDI-to-ADuM VIH/VOH margin must be resolved before Rev A"
+2,1,U301,Optocoupler,Low-input-current phototransistor isolated MCLR sink,Vishay,VOL618A-3X001T,LSOP-4 option 1,YES,"Pins 1 A 2 K 3 E 4 C; verify option-1 package and CTR"
+3,1,C101,Capacitor,100 nF host-side ADuM bypass,TBD,TBD,0603,YES,"X7R preferred; place directly at U101 pins 1 and 4"
+4,1,C201,Capacitor,100 nF target-side ADuM bypass,TBD,TBD,0603,YES,"X7R preferred; place directly at U101 pins 8 and 5"
+5,1,R301,Resistor,1.5 kOhm optocoupler LED current,TBD,TBD,0603,YES,"Preliminary value; verify FTDI VOL and VOL618A LED/CTR margin"
+6,1,R302,Resistor,100 ohm MCLR pull-low series limit,TBD,TBD,0603,YES,"Microchip recommends 50-100 ohm for an external MCLR low pull"
+7,1,JP301,Jumper,RESET ARM two-pin header and removable shunt,TBD,TBD,2.54 mm THT,YES,"Normally store/use with shunt removed"
+8,1,D301,Diode,Optional anti-parallel optocoupler LED protection,Diodes Incorporated,1N4148W-7-F,SOD-123,DNP,"Cathode to LED anode; never connect to MCLR"
+9,1,J101,Connector,FTDI six-conductor harness input,TBD,TBD,TBD,YES,"Exact family pending; must preserve FTDI wire identity and strain relief"
+10,1,J201,Connector,Four-position J3 target harness,TBD,TBD,TBD,YES,"Populate pins 1 2 4 only; pin 3 absent or blocked"
+11,1,J202,Connector,Five-position main-board J5 power/reset tap,TBD,TBD,TBD,YES,"Populate pins 1 and 2 only; full keyed housing required"
+12,1,PCB1,PCB,Small two-layer inline board,TBD,TBD,Custom 2-layer,YES,"No host-target copper crossing except U101/U301; dimensions after connector identification"

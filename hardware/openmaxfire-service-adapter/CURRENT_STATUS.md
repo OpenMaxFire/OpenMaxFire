@@ -4,6 +4,12 @@ Snapshot: 2026-09-01
 Revision: Rev A preparation  
 Status: **requirements and electrical-design package prepared; no PCB design exists**
 
+Priority update, 2026-09-09: this combined UART/PICkit adapter is preserved as
+Option 2. The separate
+[minimal J3 service/loader cable](../openmaxfire-j3-service-cable/README.md) is
+the selected first prototype. Promote this combined design if that prototype
+fails partial-power qualification or direct J5/PICkit service is required.
+
 > [!WARNING]
 > This directory is an engineering input package, not a released schematic, PCB, cable, or service procedure. Do not order parts by description alone, fabricate a board, attach a PICkit through main-board J5, or connect this design to a stove until its open gates are closed and a distinct first-article release is issued.
 
@@ -93,6 +99,10 @@ The preliminary fitted electronics and adapter-side connectors are intended to r
 
 The placement target is no larger than 60 mm x 40 mm. The isolation corridor and through-hole edge connectors, rather than component count, will probably determine the final outline.
 
-## Immediate next engineering task
+## Next engineering task when promoted
 
-The next task is **schematic capture and independent electrical review**, followed by footprint verification. PCB placement and routing should not begin until the J5 mapping, connector identity, and target-power measurements are either closed or explicitly retained as first-article-only gates.
+If the minimum cable's result promotes this option, the next task is
+**schematic capture and independent electrical review**, followed by footprint
+verification. PCB placement and routing should not begin until the J5 mapping,
+connector identity, and target-power measurements are either closed or
+explicitly retained as first-article-only gates.

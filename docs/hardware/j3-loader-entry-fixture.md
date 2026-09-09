@@ -1,8 +1,8 @@
 # Deterministic J3 loader-entry fixture
 
 Status: design requirements only. No schematic is construction-ready, J3-3 is
-unresolved, and MCLR access on controller 9067-0604 has not been electrically
-mapped.
+unresolved, and main-board J5-1 MCLR access on controller 9067-0604 has only one
+documented continuity pass; independent confirmation remains required.
 
 ## Objective
 
@@ -73,6 +73,13 @@ installed controller before the interface safety classification and complete
 barrier construction are established. Its mere presence does not provide
 isolated secondary power, deterministic reset, or a mains-safe insulation
 system.
+
+The selected first implementation candidate is now documented separately as
+the [minimal J3 service/loader cable](../../hardware/openmaxfire-j3-service-cable/README.md).
+It combines a target-powered ADuM1201 UART path with a VOL618A optocoupler MCLR
+sink and deliberately omits PICkit/ICSP. That candidate remains subject to all
+requirements on this page; its small component count is not evidence that the
+partial-power, reset, or appliance-isolation gates have passed.
 
 ## Option B: shared-ground, partial-power-down fixture
 
