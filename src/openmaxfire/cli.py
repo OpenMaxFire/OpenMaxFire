@@ -5,13 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import signal
 import sys
 import time
 from pathlib import Path
-from typing import Mapping
 
-from .audit import AuditTrail
+from ._version import __version__
 from .backup import build_eeprom_backup, save_json_document
 from .client import (
     MaxFireClient,
@@ -19,46 +17,37 @@ from .client import (
     contains_loader_traffic,
     validate_generic_raw_payload,
 )
-from .errors import OpenMaxFireError, SafetyInterlockError, VerificationError
+from .compatibility import ControllerSupportStatus, require_supported_profile
+from .errors import OpenMaxFireError, SafetyInterlockError, UnsupportedControllerError
 from .firmware import FirmwareImage
 from .flashing import (
-    LOADER_BAUDRATE,
-    FlashJournal,
-    FlashSessionState,
-    FlashSessionStatus,
     FlashSafetyInterlocks,
-    LiveAttemptEvent,
     LiveLoaderPolicy,
     approve_live_firmware,
-    delegate_recovery_source,
-    execute_loader_rehearsal,
-    execute_live_loader_plan,
-    load_recovery_bundle,
-    prepare_live_flash,
-    prepare_recovery_flash,
-    preserve_recovery_bundle,
-    qualify_flash_preparation,
-    recover_live_loader_completion,
-    wait_for_application_ready,
-    verify_application_unchanged,
-    verify_post_flash,
     validate_live_transition,
 )
-from .loader import LoaderAttemptOutcome, build_loader_plan
-from .runtime_safety import DeferredTerminationSignals, SleepInhibitor
+from .loader import build_loader_plan
+from .manual_flash import (
+    ManualFlashSettings,
+    run_manual_reset_flash,
+    run_manual_reset_rehearsals,
+)
 from .monitor import (
     JsonlMonitorRecorder,
     MonitorState,
     format_monitor_summary,
     replay_capture,
 )
+from .profiles import PROFILES_BY_KEY
 from .protocol import (
     ProtocolError,
     RemoteButton,
+    decode_register_request,
     encode_read_register,
     encode_remote_button,
     encode_write_register,
 )
+from .transactions import TransactionPlan, execute_transaction, load_transaction_plan
 from .transport import (
     JsonlTrafficRecorder,
     RecordingTransport,
@@ -66,12 +55,6 @@ from .transport import (
     SerialTransport,
     list_serial_ports,
 )
-from .transactions import (
-    TransactionPlan,
-    execute_transaction,
-    load_transaction_plan,
-)
-from .profiles import PROFILES_BY_KEY
 
 
 LIVE_COMMANDS = frozenset(
@@ -79,10 +62,10 @@ LIVE_COMMANDS = frozenset(
 )
 MONITOR_REGISTERS = tuple(range(0x0F))
 _LIVE_E3_CLI_DISABLED_MESSAGE = (
-    "Refusing physical loader traffic: the manual AC/BREAK rehearsal, "
-    "programming, and recovery workflows are retired. Only flash --plan-only "
-    "is available; future zero-write or write execution requires a separately "
-    "implemented fixture-specific path on safely powered spare hardware."
+    "Refusing generic physical loader traffic: the bare-FTDI AC/BREAK path is "
+    "retired and flash remains planning-only. Use loader-rehearsal only with the "
+    "documented target-powered ADuM1201/manual-reset bench cable; bench-flash "
+    "additionally requires its intact 100-cycle qualification evidence."
 )
 
 
@@ -166,10 +149,6 @@ def _display_bytes(value: bytes) -> str:
     )
 
 
-def _is_loader_traffic(value: bytes) -> bool:
-    return contains_loader_traffic(value)
-
-
 def _connect(
     args: argparse.Namespace,
     *,
@@ -219,6 +198,19 @@ def _print_identity(identity: StoveIdentity, *, as_json: bool) -> None:
     for register, value in document["registers"].items():
         print(f"{register}={value}")
     print("Static pairing recognized: " + ("yes" if identity.recognized else "no"))
+    print(f"OpenMaxFire support: {identity.support.status.value}")
+
+
+def _require_supported_controller(
+    client: MaxFireClient,
+    *,
+    request_delay: float,
+) -> StoveIdentity:
+    """Read identity before a typed or state-changing workflow."""
+
+    identity = client.identify(request_delay=request_delay)
+    require_supported_profile(identity)
+    return identity
 
 
 def _run_ports(args: argparse.Namespace) -> int:
@@ -248,10 +240,7 @@ def _run_ports(args: argparse.Namespace) -> int:
 def _run_replay(args: argparse.Namespace) -> int:
     result = replay_capture(args.input, stale_after=args.stale_after)
     now_ns = result.last_monotonic_ns if result.last_monotonic_ns is not None else 0
-    snapshot = result.state.snapshot(
-        now_monotonic_ns=now_ns,
-        source="replay",
-    )
+    snapshot = result.state.snapshot(now_monotonic_ns=now_ns, source="replay")
     snapshot["replay"] = {
         "input": str(args.input),
         "session_metadata": dict(result.session_metadata),
@@ -278,7 +267,8 @@ def _run_replay(args: argparse.Namespace) -> int:
 
 
 def _run_monitor(client: MaxFireClient, args: argparse.Namespace) -> int:
-    state = MonitorState(stale_after=args.stale_after)
+    identity = _require_supported_controller(client, request_delay=args.request_delay)
+    state = MonitorState(stale_after=args.stale_after, profile=identity.profile)
     recorder = None
     if args.output is not None:
         recorder = JsonlMonitorRecorder(
@@ -287,6 +277,7 @@ def _run_monitor(client: MaxFireClient, args: argparse.Namespace) -> int:
                 "command": "monitor",
                 "port": args.port,
                 "baudrate": args.baud,
+                "controller_identity": identity.to_dict(),
                 "request_delay": args.request_delay,
                 "poll_registers": [f"CR{address:02X}" for address in MONITOR_REGISTERS],
                 "read_only": True,
@@ -294,8 +285,7 @@ def _run_monitor(client: MaxFireClient, args: argparse.Namespace) -> int:
             overwrite=args.overwrite,
         )
 
-    started = time.monotonic()
-    deadline = started + args.duration if args.duration else None
+    deadline = time.monotonic() + args.duration if args.duration else None
     cycles = 0
     total_timeouts = 0
     try:
@@ -338,93 +328,6 @@ def _run_monitor(client: MaxFireClient, args: argparse.Namespace) -> int:
     return 0
 
 
-def _flash_interlocks(args: argparse.Namespace) -> FlashSafetyInterlocks:
-    return FlashSafetyInterlocks(
-        stove_cold_and_off=args.confirm_stove_cold_and_off,
-        igniters_physically_unplugged=args.confirm_igniters_unplugged,
-        actuator_loads_physically_unplugged=(
-            args.confirm_actuator_loads_unplugged
-        ),
-        correct_5v_ttl_wiring=args.confirm_correct_5v_ttl_wiring,
-        j3_pin3_disconnected=args.confirm_j3_pin3_disconnected,
-        adapter_vcc_disconnected=args.confirm_adapter_vcc_disconnected,
-        pickit_recovery_tested_on_spare=args.confirm_pickit_recovery_tested_on_spare,
-        computer_power_stable=args.confirm_computer_power_stable,
-        stove_power_stable=args.confirm_stove_power_stable,
-        calibration_plan_ready=args.confirm_calibration_plan,
-        downgrade_stale_flash_accepted=False,
-        recovery_target_matches_backup=args.confirm_recovery_target_matches_backup,
-    )
-
-
-class _NullTrafficRecorder:
-    """Post-write fallback when diagnostics fail but verification must continue."""
-
-    def record(self, direction: str, data: bytes) -> None:
-        return None
-
-    def close(self) -> None:
-        return None
-
-
-def _remember_host_diagnostic(
-    errors: list[str], label: str, exc: BaseException
-) -> None:
-    message = f"{label}: {type(exc).__name__}: {exc}"
-    if message not in errors and len(errors) < 20:
-        errors.append(message)
-        _safe_console(message, error=True)
-
-
-def _open_recorded_client(
-    args: argparse.Namespace,
-    *,
-    transport,
-    baudrate: int,
-    traffic_path: Path,
-    phase: str,
-    diagnostic_errors: list[str] | None = None,
-) -> MaxFireClient:
-    transport.set_baudrate(baudrate)
-    transport.set_timeout(args.timeout)
-    try:
-        recorder = JsonlTrafficRecorder(
-            traffic_path,
-            metadata={
-                "command": "flash",
-                "phase": phase,
-                "port": args.port,
-                "baudrate": baudrate,
-                "timeout": args.timeout,
-                "serial_format": "8N1",
-                "flow_control": "none",
-                "single_exclusive_handle": (
-                    not getattr(args, "hold_tx_break_during_power_off", False)
-                ),
-            },
-            durable=True,
-        )
-    except (OSError, RuntimeError, ValueError) as exc:
-        if diagnostic_errors is None:
-            raise
-        _remember_host_diagnostic(
-            diagnostic_errors, f"{phase} traffic recorder unavailable", exc
-        )
-        recorder = _NullTrafficRecorder()
-    try:
-        return MaxFireClient(
-            RecordingTransport(
-                transport,
-                recorder,
-                close_transport=False,
-                diagnostic_errors=diagnostic_errors,
-            )
-        )
-    except BaseException:
-        recorder.close()
-        raise
-
-
 def _run_flash_plan(args: argparse.Namespace, image: FirmwareImage) -> int:
     if args.current_profile is None:
         print("flash --plan-only requires --current-profile", file=sys.stderr)
@@ -448,8 +351,9 @@ def _run_flash_plan(args: argparse.Namespace, image: FirmwareImage) -> int:
         "execution_mode": "offline_authenticated_plan",
         "physical_e3_enabled": False,
         "safety_boundary": (
-            "planning only; all physical loader traffic is hard-disabled pending a "
-            "separately implemented and electrically qualified loader-entry fixture"
+            "this generic command is planning only and authorizes no physical "
+            "traffic; only the separate P0 manual-reset commands can enter their "
+            "fixture-specific qualification path"
         ),
         "loader_plan": plan.to_dict(),
     }
@@ -457,1275 +361,169 @@ def _run_flash_plan(args: argparse.Namespace, image: FirmwareImage) -> int:
     return 0
 
 
-def _attempt_post_flash(
-    args: argparse.Namespace,
-    preparation,
-    *,
-    transport,
-    session_dir: Path,
-    attempt: int,
-    diagnostic_errors: list[str],
-):
-    client = _open_recorded_client(
-        args,
-        transport=transport,
-        baudrate=preparation.approved.application_baudrate,
-        traffic_path=session_dir / f"postflash-traffic-{attempt}.jsonl",
-        phase=f"postflash-{attempt}",
-        diagnostic_errors=diagnostic_errors,
-    )
-    try:
-        time.sleep(args.handoff_delay)
-        readiness = wait_for_application_ready(
-            client,
-            timeout=args.application_ready_timeout,
-        )
-        save_json_document(
-            readiness.to_dict(),
-            session_dir / f"postflash-readiness-{attempt}.json",
-        )
-        return verify_post_flash(
-            client,
-            preparation,
-            request_delay=args.request_delay,
-        )
-    finally:
-        client.close()
-
-
-def _save_flash_result(session_dir: Path, document: dict[str, object]) -> None:
-    path = session_dir / "result.json"
-    save_json_document(document, path, overwrite=path.exists())
-
-
-def _safe_console(message: str, *, error: bool = False) -> None:
-    try:
-        print(message, file=sys.stderr if error else sys.stdout, flush=True)
-    except OSError:
-        # Console/log-pipe failure must not interrupt a controller once the
-        # application image may be partial.
-        pass
-
-
-def _power_off_phrase(prompt: str, expected: str) -> bool:
-    try:
-        return input(prompt).strip() == expected
-    except EOFError:
-        return False
-
-
 def _run_flash(args: argparse.Namespace) -> int:
-    # The only physical loader entry currently implemented below crosses a
-    # manual AC power boundary, optionally while a USB-powered FTDI asserts
-    # BREAK. Reject every physical loader invocation before image access,
-    # session mutation, serial I/O, or an operator power-cycle prompt. The
-    # direct executor API remains available for simulator qualification.
+    """Authenticate an offline plan; reject physical execution before file I/O."""
+
     if not args.plan_only:
         print(_LIVE_E3_CLI_DISABLED_MESSAGE, file=sys.stderr)
         return 4
+    if args.traffic_log is not None:
+        print("--traffic-log is not used with --plan-only", file=sys.stderr)
+        return 2
+    image = FirmwareImage.load(args.image)
+    return _run_flash_plan(args, image)
 
-    journal: FlashJournal | None = None
-    session_state: FlashSessionState | None = None
-    serial_transport = None
-    session_dir: Path | None = args.session_dir
-    programming_armed = False
-    tx_break_active = False
-    final_written = False
-    preexisting_recovery = args.recover_from_session is not None
-    host_diagnostic_errors: list[str] = []
 
-    def change_tx_break(active: bool, *, phase: str, purpose: str) -> None:
-        nonlocal tx_break_active
-        if serial_transport is None:
-            raise SafetyInterlockError(
-                "UART BREAK control requires an open exclusive serial handle"
-            )
-        serial_transport.set_break(active)
-        tx_break_active = active
-        if journal is not None:
-            journal.record(
-                "tx_break_changed",
-                active=active,
-                phase=phase,
-                purpose=purpose,
-            )
+def _manual_flash_interlocks(args: argparse.Namespace) -> FlashSafetyInterlocks:
+    return FlashSafetyInterlocks(
+        cold_expendable_bench_target=args.confirm_cold_expendable_bench_target,
+        igniters_physically_unplugged=args.confirm_igniters_unplugged,
+        actuator_loads_physically_unplugged=args.confirm_actuator_loads_unplugged,
+        verified_isolated_j3_wiring=args.confirm_isolated_j3_wiring,
+        j3_pin3_voltage=args.j3_pin3_voltage,
+        ftdi_vcc_host_side_only=args.confirm_ftdi_vcc_host_side_only,
+        ftdi_control_wires_disconnected=(
+            args.confirm_ftdi_control_wires_disconnected
+        ),
+        host_target_grounds_isolated=args.confirm_host_target_grounds_isolated,
+        manual_reset_method_ready=args.confirm_manual_reset_ready,
+        pickit_disconnected=args.confirm_pickit_disconnected,
+        pickit_recovery_tested_on_spare=(
+            args.confirm_pickit_recovery_tested_on_spare
+        ),
+        computer_power_stable=args.confirm_computer_power_stable,
+        target_power_stable_during_write=(
+            args.confirm_target_power_stable_during_write
+        ),
+        calibration_plan_ready=args.confirm_calibration_plan,
+    )
 
-    def close_after_confirmed_usb_removal(*, phase: str) -> None:
-        nonlocal serial_transport, tx_break_active
-        if serial_transport is None:
-            raise SafetyInterlockError(
-                "USB power removal requires an open serial handle to close"
-            )
-        try:
-            serial_transport.close()
-        except OSError:
-            # Physical USB removal commonly invalidates the old handle before
-            # pySerial can close it. The operator phrase is the power-removal
-            # interlock; the stale handle must never be reused.
-            pass
-        serial_transport = None
-        tx_break_active = False
-        if journal is not None:
-            journal.record(
-                "tx_break_changed",
-                active=False,
-                phase=phase,
-                purpose="FTDI USB power physically removed; stale handle closed",
-            )
-            journal.record(
-                "serial_handle_closed_for_usb_power_removal",
-                phase=phase,
-            )
 
-    def reopen_serial_after_usb_reconnect(*, baudrate: int, phase: str) -> None:
-        nonlocal serial_transport
-        if serial_transport is not None:
-            raise SafetyInterlockError(
-                "refusing to reopen FTDI while an earlier serial handle remains"
-            )
-        last_error: OSError | None = None
-        for attempt in range(1, 21):
-            try:
-                serial_transport = SerialTransport(
-                    SerialSettings(
-                        args.port,
-                        baudrate,
-                        args.timeout,
-                        exclusive=True,
-                    )
-                )
-                if journal is not None:
-                    journal.record(
-                        "serial_handle_reopened_after_usb_power_removal",
-                        phase=phase,
-                        baudrate=baudrate,
-                        attempt=attempt,
-                    )
-                return
-            except OSError as exc:
-                last_error = exc
-                time.sleep(0.25)
-        raise OSError(
-            f"FTDI did not re-enumerate on {args.port} after USB reconnect: "
-            f"{last_error}"
+def _manual_flash_settings(args: argparse.Namespace) -> ManualFlashSettings:
+    if not args.port or args.baud is None:
+        raise ValueError("--port and --baud are required")
+    if args.traffic_log is not None:
+        raise ValueError(
+            "manual-reset workflows create their own session traffic logs; "
+            "do not pass --traffic-log"
         )
+    policy = LiveLoaderPolicy(
+        identify_attempts=args.loader_identify_attempts,
+        identify_retry_delay=args.loader_identify_retry_delay,
+        retry_delay=args.retry_delay,
+        probe_timeout=args.loader_probe_timeout,
+        post_identify_settle_delay=args.loader_settle_delay,
+        response_timeout=args.loader_response_timeout,
+    )
+    return ManualFlashSettings(
+        port=args.port,
+        current_baudrate=args.baud,
+        cable_id=args.cable_id,
+        session_dir=args.session_dir,
+        interlocks=_manual_flash_interlocks(args),
+        timeout=args.timeout,
+        request_delay=args.request_delay,
+        handoff_delay=args.handoff_delay,
+        application_ready_timeout=args.application_ready_timeout,
+        loader_policy=policy,
+    )
 
-    try:
-        if args.plan_only:
-            if args.image is None:
-                print("flash --plan-only requires an image", file=sys.stderr)
-                return 2
-            if args.session_dir is not None:
-                print("--session-dir is not used with --plan-only", file=sys.stderr)
-                return 2
-            if args.traffic_log is not None:
-                print("--traffic-log is not used with --plan-only", file=sys.stderr)
-                return 2
-            if args.recover_from_session is not None:
-                print("--recover-from-session is only valid for live flashing", file=sys.stderr)
-                return 2
-            if args.rehearsal_only:
-                print("--rehearsal-only cannot be combined with --plan-only", file=sys.stderr)
-                return 2
-            if args.hold_tx_break_during_power_off:
-                print(
-                    "--hold-tx-break-during-power-off requires a live flash run",
-                    file=sys.stderr,
-                )
-                return 2
-            image = FirmwareImage.load(args.image)
-            approve_live_firmware(image)
-            return _run_flash_plan(args, image)
 
-        if not args.port or args.baud is None:
-            print("--port and --baud are required for live flashing", file=sys.stderr)
-            return 2
-        if args.current_profile is not None:
-            print("--current-profile is only valid with --plan-only", file=sys.stderr)
-            return 2
-        if args.session_dir is None:
-            print("live flashing requires a new --session-dir", file=sys.stderr)
-            return 2
-        if args.rehearsal_only and args.recover_from_session is not None:
-            print(
-                "--rehearsal-only is unavailable with --recover-from-session",
-                file=sys.stderr,
-            )
-            return 2
-        if args.traffic_log is not None:
-            print(
-                "flash records its own session traffic; do not pass --traffic-log",
-                file=sys.stderr,
-            )
-            return 2
-        if args.recover_from_session is None and args.image is None:
-            print("live flashing requires an image", file=sys.stderr)
-            return 2
-
-        recovery_source = args.recover_from_session
-        source_preparation: Mapping[str, object] | None = None
-        source_backup: Mapping[str, object] | None = None
-        recovery_manifest: Mapping[str, object] | None = None
-        if recovery_source is None:
-            assert args.image is not None
-            image_source_path = args.image
-            image = FirmwareImage.load(image_source_path)
-            approve_live_firmware(image)
-        else:
-            image, source_preparation, source_backup, recovery_manifest = (
-                load_recovery_bundle(
-                    recovery_source,
-                    supplied_image=args.image,
-                )
-            )
-            image_source_path = (
-                recovery_source
-                / "rescue"
-                / str(recovery_manifest["firmware_filename"])
-            )
-
-        policy = LiveLoaderPolicy(
-            identify_attempts=args.loader_identify_attempts,
-            identify_retry_delay=args.loader_identify_retry_delay,
-            retry_delay=args.retry_delay,
-            probe_timeout=args.loader_probe_timeout,
-            post_identify_settle_delay=args.loader_settle_delay,
-            response_timeout=args.loader_response_timeout,
+def _run_manual_loader_command(args: argparse.Namespace) -> int:
+    settings = _manual_flash_settings(args)
+    if args.command == "loader-rehearsal":
+        outcome = run_manual_reset_rehearsals(
+            args.image,
+            settings,
+            cycles=args.cycles,
         )
-
-        session_dir = args.session_dir
-        interlocks = _flash_interlocks(args)
-        # Opening a serial device can transition DTR/RTS. Require every base
-        # physical prerequisite before even the read-only preflight opens it.
-        interlocks.validate(
-            # Every supported live transition changes firmware version. Require
-            # the calibration plan before opening a serial device at all.
-            calibration_required=True,
-            downgrade=False,
-            recovery_mode=preexisting_recovery,
+        print(outcome.message)
+        print(f"Session: {outcome.session_dir}")
+        print(f"Qualification: {outcome.session_dir / 'qualification.json'}")
+        return outcome.exit_code
+    if args.command == "bench-flash":
+        outcome = run_manual_reset_flash(
+            args.image,
+            args.qualification,
+            settings,
         )
-        session_dir.mkdir(parents=True, exist_ok=False)
-        session_state = FlashSessionState(
-            session_dir,
-            metadata={
-                "port": args.port,
-                "current_baudrate": args.baud,
-                "target_baudrate": approve_live_firmware(image).application_baudrate,
-                "image_sha256": image.sha256,
-                "recovery_source": str(recovery_source) if recovery_source else None,
-                "hold_tx_break_during_power_off": (
-                    args.hold_tx_break_during_power_off
-                ),
-            },
-        )
+        print(outcome.message)
+        print(f"Session: {outcome.session_dir}")
+        return outcome.exit_code
+    raise AssertionError(args.command)
 
-        if recovery_source is None:
-            serial_transport = SerialTransport(
-                SerialSettings(args.port, args.baud, args.timeout, exclusive=True)
-            )
-            preflight_client = _open_recorded_client(
-                args,
-                transport=serial_transport,
-                baudrate=args.baud,
-                traffic_path=session_dir / "preflight-traffic.jsonl",
-                phase="preflight",
-            )
-            try:
-                preparation = prepare_live_flash(
-                    preflight_client,
-                    image,
-                    port=args.port,
-                    current_baudrate=args.baud,
-                    interlocks=interlocks,
-                    request_delay=args.request_delay,
-                    backup_path=session_dir / "eeprom-before.json",
-                )
-            finally:
-                preflight_client.close()
-        else:
-            assert source_preparation is not None and source_backup is not None
-            source_plan = source_preparation.get("loader_plan")
-            if (
-                not isinstance(source_plan, dict)
-                or source_plan.get("image_sha256") != image.sha256
-            ):
-                raise VerificationError(
-                    "recovery session was prepared for a different firmware image"
-                )
-            preparation = prepare_recovery_flash(
-                image,
-                source_backup,
-                port=args.port,
-                current_baudrate=args.baud,
-                interlocks=interlocks,
-            )
-            rebuilt = preparation.to_dict()
-            if (
-                source_plan.get("profile_key") != preparation.current_profile.key
-                or source_preparation.get("eeprom_before_sha256")
-                != rebuilt["eeprom_before_sha256"]
-            ):
-                raise VerificationError(
-                    "recovery session preparation and EEPROM backup do not match"
-                )
 
-        if preparation.recovery_mode:
-            save_json_document(preparation.eeprom_backup, session_dir / "eeprom-before.json")
-        preparation_document = preparation.to_dict()
-        save_json_document(preparation_document, session_dir / "preparation.json")
-        offline_qualification = qualify_flash_preparation(preparation)
-        save_json_document(
-            offline_qualification.to_dict(),
-            session_dir / "offline-qualification.json",
-        )
-        recovery_bundle = preserve_recovery_bundle(
-            image_source_path,
-            image,
-            preparation_document,
-            session_dir=session_dir,
-        )
-        journal = FlashJournal(
-            session_dir / "journal.jsonl",
-            metadata={
-                "port": args.port,
-                "current_baudrate": args.baud,
-                "loader_baudrate": LOADER_BAUDRATE,
-                "target_baudrate": preparation.approved.application_baudrate,
-                "image_sha256": image.sha256,
-                "current_profile": preparation.current_profile.key,
-                "target_profile": preparation.approved.target_profile_key,
-                "interlocks": interlocks.to_dict(),
-                "recovery_mode": preparation.recovery_mode,
-                "recovery_source": str(recovery_source) if recovery_source else None,
-                "recovery_manifest": recovery_bundle,
-                "single_exclusive_serial_handle": (
-                    not args.hold_tx_break_during_power_off
-                ),
-                "usb_power_removal_before_application_verification": (
-                    args.hold_tx_break_during_power_off
-                ),
-                "hold_tx_break_during_power_off": (
-                    args.hold_tx_break_during_power_off
-                ),
-            },
-        )
-        session_state.transition(
-            FlashSessionStatus.PREPARED,
-            message=(
-                "recovery artifacts and exact replay plan authenticated"
-                if preparation.recovery_mode
-                else "stable identity, repeated EEPROM backup, and offline image simulation passed"
-            ),
-            recovery_required=preparation.recovery_mode,
-            current_profile=preparation.current_profile.key,
-            target_profile=preparation.approved.target_profile_key,
-        )
-        if recovery_source is not None:
-            delegation = delegate_recovery_source(
-                recovery_source,
-                session_dir,
-                image_sha256=image.sha256,
-            )
-            journal.record(
-                "recovery_source_delegated", delegation=dict(delegation)
-            )
-
-        if preparation.recovery_mode:
-            _safe_console("Recovery session and saved EEPROM backup authenticated.")
-        else:
-            _safe_console(
-                "Preflight passed: identity was stable, EEPROM A00-AFF matched twice, "
-                "and the exact image passed whole-plan simulation."
-            )
-
-        if not preparation.recovery_mode:
-            assert serial_transport is not None
-            session_state.transition(
-                FlashSessionStatus.REHEARSAL_ARMED,
-                message="waiting for the non-writing loader rehearsal power cycle",
-                recovery_required=False,
-            )
-            if args.hold_tx_break_during_power_off:
-                change_tx_break(
-                    True,
-                    phase="rehearsal_power_off",
-                    purpose="hold FTDI TX low while controller power is removed",
-                )
-                _safe_console(
-                    "NON-WRITING REHEARSAL: FTDI TX BREAK is active (orange TX held "
-                    "low). Disconnect stove AC now. Keep both igniters physically "
-                    "unplugged and hazardous actuator loads disconnected; do not "
-                    "restore AC until instructed."
-                )
-            else:
-                _safe_console(
-                    "NON-WRITING REHEARSAL: disconnect stove AC now. Keep both "
-                    "igniters physically unplugged and hazardous actuator loads "
-                    "disconnected."
-                )
-            if not _power_off_phrase(
-                "After AC is physically disconnected, type POWER OFF FOR REHEARSAL: ",
-                "POWER OFF FOR REHEARSAL",
-            ):
-                journal.record(
-                    "operator_abort",
-                    reason="rehearsal power-off phrase did not match",
-                )
-                session_state.transition(
-                    FlashSessionStatus.ABORTED_SAFE,
-                    message="operator aborted before non-writing loader traffic",
-                    recovery_required=False,
-                )
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": False,
-                    "programming_performed": False,
-                    "recovery_required": False,
-                    "message": "aborted before loader rehearsal; no E3 frame was sent",
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                _safe_console(final["message"], error=True)  # type: ignore[arg-type]
-                return 3
-
-            serial_transport.set_baudrate(LOADER_BAUDRATE)
-            if tx_break_active:
-                change_tx_break(
-                    False,
-                    phase="rehearsal_loader_probe",
-                    purpose="release FTDI TX immediately before loader probes",
-                )
-            rehearsal_audit = AuditTrail(
-                session_dir / "rehearsal-traffic.jsonl",
-                metadata={
-                    "command": "flash",
-                    "phase": "non-writing-loader-rehearsal",
-                    "port": args.port,
-                    "baudrate": LOADER_BAUDRATE,
-                    "image_sha256": image.sha256,
-                    "program_blocks_allowed": False,
-                    "identify_retry_delay": policy.identify_retry_delay,
-                    "probe_timeout": policy.probe_timeout,
-                    "tx_break_held_during_power_off": (
-                        args.hold_tx_break_during_power_off
-                    ),
-                    "buffered_identify_capture": True,
-                },
-                durable=True,
-                buffered=True,
-            )
-            try:
-                _safe_console(
-                    f"Rehearsal probe armed at {LOADER_BAUDRATE} baud. Restore stove "
-                    "AC now; no program block will be sent."
-                )
-                rehearsal = execute_loader_rehearsal(
-                    serial_transport,
-                    preparation,
-                    interlocks=interlocks,
-                    policy=policy,
-                    audit=rehearsal_audit,
-                    journal=journal,
-                )
-            finally:
-                rehearsal_audit.close()
-            save_json_document(
-                rehearsal.to_dict(), session_dir / "rehearsal-loader-result.json"
-            )
-            if not rehearsal.successful:
-                session_state.transition(
-                    FlashSessionStatus.REHEARSAL_FAILED,
-                    message=rehearsal.message,
-                    recovery_required=False,
-                )
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": False,
-                    "programming_performed": False,
-                    "recovery_required": False,
-                    "rehearsal": rehearsal.to_dict(),
-                    "message": rehearsal.message,
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                _safe_console(
-                    "Rehearsal failed; flashing is blocked and no E3 frame was sent.",
-                    error=True,
-                )
-                return 5
-
-            rehearsal_client = _open_recorded_client(
-                args,
-                transport=serial_transport,
-                baudrate=args.baud,
-                traffic_path=session_dir / "rehearsal-app-traffic.jsonl",
-                phase="rehearsal-application-return",
-            )
-            try:
-                time.sleep(args.handoff_delay)
-                readiness = wait_for_application_ready(
-                    rehearsal_client,
-                    timeout=args.application_ready_timeout,
-                )
-                save_json_document(
-                    readiness.to_dict(),
-                    session_dir / "rehearsal-application-readiness.json",
-                )
-                journal.record(
-                    "rehearsal_application_ready",
-                    **readiness.to_dict(),
-                )
-                unchanged, _, rehearsal_backup = verify_application_unchanged(
-                    rehearsal_client,
-                    preparation,
-                    port=args.port,
-                    baudrate=args.baud,
-                    request_delay=args.request_delay,
-                )
-            finally:
-                rehearsal_client.close()
-            save_json_document(
-                unchanged.to_dict(), session_dir / "rehearsal-verification.json"
-            )
-            save_json_document(
-                rehearsal_backup, session_dir / "rehearsal-eeprom.json"
-            )
-            session_state.transition(
-                FlashSessionStatus.REHEARSAL_COMPLETE,
-                message=(
-                    "EA/EB and ED/E4 completed with zero E3 frames; original identity "
-                    "and EEPROM were unchanged"
-                ),
-                recovery_required=False,
-            )
-            _safe_console(
-                "Rehearsal passed: loader entry/handoff worked, zero program blocks "
-                "were sent, and the original application plus EEPROM were unchanged."
-            )
-            if args.rehearsal_only:
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": True,
-                    "programming_performed": False,
-                    "recovery_required": False,
-                    "rehearsal": rehearsal.to_dict(),
-                    "application_unchanged": unchanged.to_dict(),
-                    "message": "non-writing loader rehearsal verified; firmware was not changed",
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                _safe_console(f"Complete rehearsal session: {session_dir}")
-                return 0
-
-        with SleepInhibitor() as sleep_inhibitor:
-            journal.record(
-                "sleep_inhibitor_acquired",
-                backend=sleep_inhibitor.backend,
-            )
-            if args.hold_tx_break_during_power_off:
-                if serial_transport is None:
-                    serial_transport = SerialTransport(
-                        SerialSettings(
-                            args.port,
-                            LOADER_BAUDRATE,
-                            args.timeout,
-                            exclusive=True,
-                        )
-                    )
-                change_tx_break(
-                    True,
-                    phase="flash_power_off",
-                    purpose="hold FTDI TX low while controller power is removed",
-                )
-                _safe_console(
-                    "FLASH POWER CYCLE: FTDI TX BREAK is active (orange TX held low). "
-                    "Disconnect stove AC now. The exact recovery image is already "
-                    "preserved in this session; do not restore AC until instructed."
-                )
-            else:
-                _safe_console(
-                    "FLASH POWER CYCLE: disconnect stove AC now. The exact recovery "
-                    "image is already preserved in this session."
-                )
-            if not _power_off_phrase(
-                "After AC is physically disconnected, type POWER OFF FOR FLASH: ",
-                "POWER OFF FOR FLASH",
-            ):
-                journal.record(
-                    "operator_abort", reason="flash power-off phrase did not match"
-                )
-                session_state.transition(
-                    FlashSessionStatus.ABORTED_SAFE,
-                    message="operator aborted before any E3 program frame",
-                    recovery_required=preparation.recovery_mode,
-                )
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": False,
-                    "programming_performed": False,
-                    "recovery_required": preparation.recovery_mode,
-                    "message": "aborted before this session sent any E3 frame",
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                return 6 if preparation.recovery_mode else 3
-
-            # The operator may spend an arbitrary time at the power-off prompt.
-            # Re-check the acquired assertion immediately before any possible E3.
-            sleep_inhibitor.ensure_active()
-
-            if serial_transport is None:
-                serial_transport = SerialTransport(
-                    SerialSettings(
-                        args.port,
-                        LOADER_BAUDRATE,
-                        args.timeout,
-                        exclusive=True,
-                    )
-                )
-            else:
-                serial_transport.set_baudrate(LOADER_BAUDRATE)
-                serial_transport.set_timeout(args.timeout)
-            if tx_break_active:
-                change_tx_break(
-                    False,
-                    phase="flash_loader_probe",
-                    purpose="release FTDI TX immediately before loader probes",
-                )
-
-            audit = AuditTrail(
-                session_dir / "loader-traffic.jsonl",
-                metadata={
-                    "command": "flash",
-                    "phase": "loader",
-                    "port": args.port,
-                    "baudrate": LOADER_BAUDRATE,
-                    "image_sha256": image.sha256,
-                    "sleep_inhibitor": sleep_inhibitor.backend,
-                    "identify_retry_delay": policy.identify_retry_delay,
-                    "probe_timeout": policy.probe_timeout,
-                    "single_exclusive_handle": (
-                        not args.hold_tx_break_during_power_off
-                    ),
-                    "usb_power_removal_before_verification": (
-                        args.hold_tx_break_during_power_off
-                    ),
-                    "tx_break_held_during_power_off": (
-                        args.hold_tx_break_during_power_off
-                    ),
-                    "buffered_identify_capture": True,
-                },
-                durable=True,
-                buffered=True,
-            )
-            session_state.transition(
-                FlashSessionStatus.PROGRAMMING,
-                message=(
-                    "programming is armed; exact-image replay from block zero is required "
-                    "until post-flash verification completes"
-                ),
-                recovery_required=True,
-                blocks_total=len(preparation.loader_plan.blocks),
-                blocks_completed=0,
-            )
-            programming_armed = True
-            _safe_console(
-                f"Loader probe armed at {LOADER_BAUDRATE} baud. Restore stove AC now; "
-                "do not disturb AC, USB, J3, or the computer. Cancellation is deferred."
-            )
-
-            def progress(current, total, receipt):
-                if current == 1 or current == total or current % 25 == 0:
-                    try:
-                        sleep_inhibitor.ensure_active()
-                    except OpenMaxFireError as exc:
-                        # Once a block may be written, finishing the exact image
-                        # is safer than intentionally aborting. Record the lost
-                        # assertion and continue under the stable-power gate.
-                        _remember_host_diagnostic(
-                            host_diagnostic_errors,
-                            "host sleep inhibitor lost during programming",
-                            exc,
-                        )
-                if (
-                    current == 1
-                    or current == total
-                    or current % 25 == 0
-                    or not receipt.acknowledged
-                ):
-                    _safe_console(
-                        f"Program blocks: {current}/{total} "
-                        f"address=0x{receipt.word_address:04X} attempts={receipt.attempts}"
-                    )
-
-            def attempt_notice(event: LiveAttemptEvent) -> None:
-                if event.receipt.outcome is LoaderAttemptOutcome.ACKNOWLEDGED:
-                    return
-                action = "RETRY" if event.will_retry else "ABORT"
-                _safe_console(
-                    f"Loader {event.receipt.outcome.value}: block "
-                    f"{event.block_number}/{event.blocks_total} "
-                    f"address=0x{event.word_address:04X} attempt={event.receipt.attempt} "
-                    f"action={action} — {event.decision}",
-                    error=True,
-                )
-
-            def cancellation_notice(signum: int) -> None:
-                name = signal.Signals(signum).name
-                _safe_console(
-                    f"{name} was received and deferred until the critical loader "
-                    "exchange reached a recoverable boundary.",
-                    error=True,
-                )
-                try:
-                    journal.record("cancellation_deferred", signal=name)
-                except Exception:
-                    pass
-
-            deferred = DeferredTerminationSignals(cancellation_notice)
-            try:
-                with deferred:
-                    loader_result = execute_live_loader_plan(
-                        serial_transport,
-                        preparation,
-                        interlocks=interlocks,
-                        policy=policy,
-                        audit=audit,
-                        journal=journal,
-                        progress=progress,
-                        attempt_callback=attempt_notice,
-                    )
-            finally:
-                try:
-                    audit.close()
-                except OSError as exc:
-                    _safe_console(f"Could not close loader audit cleanly: {exc}", error=True)
-
-            try:
-                save_json_document(
-                    loader_result.to_dict(), session_dir / "loader-result.json"
-                )
-            except (OSError, RuntimeError, ValueError) as exc:
-                _remember_host_diagnostic(
-                    host_diagnostic_errors,
-                    "loader result could not be persisted; verification will continue",
-                    exc,
-                )
-            if not loader_result.pic_side_blocks_verified:
-                journal.record("flash_failed", message=loader_result.message)
-                recovery_required = loader_result.recovery_required
-                session_state.transition(
-                    (
-                        FlashSessionStatus.RECOVERY_REQUIRED
-                        if recovery_required
-                        else FlashSessionStatus.FAILED_SAFE
-                    ),
-                    message=loader_result.message,
-                    recovery_required=recovery_required,
-                    blocks_total=loader_result.blocks_total,
-                    blocks_completed=loader_result.blocks_completed,
-                    failure_outcome=(
-                        loader_result.failure_outcome.value
-                        if loader_result.failure_outcome is not None
-                        else None
-                    ),
-                )
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": False,
-                    "ready_for_operation": False,
-                    "programming_performed": bool(loader_result.block_receipts),
-                    "recovery_required": recovery_required,
-                    "loader": loader_result.to_dict(),
-                    "cancellation_deferred": deferred.requested,
-                    "deferred_signals": list(deferred.signal_names),
-                    "message": loader_result.message,
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                programming_armed = recovery_required
-                _safe_console(
-                    (
-                        f"RECOVERY REQUIRED: {loader_result.message}"
-                        if recovery_required
-                        else f"Flashing did not begin: {loader_result.message}"
-                    ),
-                    error=True,
-                )
-                _safe_console(f"Session preserved at {session_dir}", error=True)
-                return 6 if recovery_required else 5
-
-            try:
-                session_state.transition(
-                    FlashSessionStatus.VERIFYING,
-                    message=(
-                        "all program blocks have PIC-side E4; target identity and EEPROM "
-                        "verification are still required"
-                    ),
-                    recovery_required=True,
-                    blocks_total=loader_result.blocks_total,
-                    blocks_completed=loader_result.blocks_completed,
-                )
-            except (OSError, RuntimeError, ValueError) as exc:
-                _remember_host_diagnostic(
-                    host_diagnostic_errors,
-                    "verification state update failed; recovery marker remains authoritative",
-                    exc,
-                )
-            post = None
-            post_eeprom = None
-            post_backup = None
-            post_error: BaseException | None = None
-            if (
-                not args.hold_tx_break_during_power_off
-                or not loader_result.completion_acknowledged
-            ):
-                time.sleep(args.handoff_delay)
-                try:
-                    post, post_eeprom, post_backup = _attempt_post_flash(
-                        args,
-                        preparation,
-                        transport=serial_transport,
-                        session_dir=session_dir,
-                        attempt=1,
-                        diagnostic_errors=host_diagnostic_errors,
-                    )
-                except VerificationError as exc:
-                    post_error = exc
-                except (OSError, ProtocolError, TimeoutError, ValueError) as exc:
-                    post_error = exc
-
-            completion_recovered = False
-            if post is None and not loader_result.completion_acknowledged:
-                serial_transport.set_baudrate(LOADER_BAUDRATE)
-                serial_transport.set_timeout(args.timeout)
-                recovery_audit = None
-                try:
-                    recovery_audit = AuditTrail(
-                        session_dir / "completion-recovery-traffic.jsonl",
-                        metadata={
-                            "command": "flash",
-                            "phase": "completion-recovery",
-                            "port": args.port,
-                            "baudrate": LOADER_BAUDRATE,
-                            "image_sha256": image.sha256,
-                        },
-                        durable=True,
-                    )
-                except (OSError, RuntimeError, ValueError) as exc:
-                    _remember_host_diagnostic(
-                        host_diagnostic_errors,
-                        "completion-recovery traffic recorder unavailable",
-                        exc,
-                    )
-                try:
-                    completion_recovered = recover_live_loader_completion(
-                        serial_transport,
-                        loader_result,
-                        audit=recovery_audit,
-                        journal=journal,
-                    )
-                finally:
-                    if recovery_audit is not None:
-                        try:
-                            recovery_audit.close()
-                        except OSError as exc:
-                            _remember_host_diagnostic(
-                                host_diagnostic_errors,
-                                "completion-recovery traffic recorder close failed",
-                                exc,
-                            )
-                if completion_recovered:
-                    try:
-                        post, post_eeprom, post_backup = _attempt_post_flash(
-                            args,
-                            preparation,
-                            transport=serial_transport,
-                            session_dir=session_dir,
-                            attempt=2,
-                            diagnostic_errors=host_diagnostic_errors,
-                        )
-                        post_error = None
-                    except (OSError, ProtocolError, TimeoutError, ValueError) as exc:
-                        post_error = exc
-
-            if args.hold_tx_break_during_power_off:
-                change_tx_break(
-                    True,
-                    phase="post_flash_cold_boot_power_off",
-                    purpose="force a cold target-application boot after programming",
-                )
-                _safe_console(
-                    "POST-FLASH COLD BOOT: all authenticated program blocks have PIC-side "
-                    "readback evidence. FTDI TX BREAK is active (orange TX held low). "
-                    "Disconnect stove AC, then physically unplug FTDI USB from the "
-                    "computer. Do not restore AC until instructed."
-                )
-                if not _power_off_phrase(
-                    "After AC is off and FTDI USB is unplugged, type AC OFF USB OUT "
-                    "AFTER FLASH: ",
-                    "AC OFF USB OUT AFTER FLASH",
-                ):
-                    message = (
-                        "target cold boot was aborted after programming; verification "
-                        "and exact-image recovery remain required"
-                    )
-                    journal.record("operator_abort", reason=message)
-                    session_state.transition(
-                        FlashSessionStatus.RECOVERY_REQUIRED,
-                        message=message,
-                        recovery_required=True,
-                        blocks_total=loader_result.blocks_total,
-                        blocks_completed=loader_result.blocks_completed,
-                    )
-                    final = {
-                        "schema": "openmaxfire.flash-result.v2",
-                        "successful": False,
-                        "ready_for_operation": False,
-                        "programming_performed": True,
-                        "recovery_required": True,
-                        "loader": loader_result.to_dict(),
-                        "cancellation_deferred": deferred.requested,
-                        "deferred_signals": list(deferred.signal_names),
-                        "message": message,
-                    }
-                    _save_flash_result(session_dir, final)
-                    final_written = True
-                    _safe_console(f"RECOVERY REQUIRED: {message}", error=True)
-                    return 6
-                close_after_confirmed_usb_removal(
-                    phase="post_flash_usb_power_removed",
-                )
-                _safe_console(
-                    "FTDI USB power removal confirmed and the stale serial handle is "
-                    "closed. Restore stove AC with USB still unplugged; wait for normal "
-                    "target-controller startup. Keep the igniters unplugged and "
-                    "hazardous actuator loads disconnected."
-                )
-                if not _power_off_phrase(
-                    "After the target application normally starts, type TARGET "
-                    "APPLICATION BOOTED: ",
-                    "TARGET APPLICATION BOOTED",
-                ):
-                    message = (
-                        "target cold boot was not confirmed after programming; "
-                        "verification and exact-image recovery remain required"
-                    )
-                    journal.record("operator_abort", reason=message)
-                    session_state.transition(
-                        FlashSessionStatus.RECOVERY_REQUIRED,
-                        message=message,
-                        recovery_required=True,
-                        blocks_total=loader_result.blocks_total,
-                        blocks_completed=loader_result.blocks_completed,
-                    )
-                    final = {
-                        "schema": "openmaxfire.flash-result.v2",
-                        "successful": False,
-                        "ready_for_operation": False,
-                        "programming_performed": True,
-                        "recovery_required": True,
-                        "loader": loader_result.to_dict(),
-                        "cancellation_deferred": deferred.requested,
-                        "deferred_signals": list(deferred.signal_names),
-                        "message": message,
-                    }
-                    _save_flash_result(session_dir, final)
-                    final_written = True
-                    _safe_console(f"RECOVERY REQUIRED: {message}", error=True)
-                    return 6
-                journal.record(
-                    "application_boot_confirmed",
-                    phase="post_flash_cold_boot",
-                    expected_profile=preparation.approved.target_profile_key,
-                )
-                _safe_console(
-                    "Leave stove AC on and reconnect FTDI USB to the computer now."
-                )
-                if not _power_off_phrase(
-                    "After FTDI re-enumerates, type USB CONNECTED AFTER FLASH: ",
-                    "USB CONNECTED AFTER FLASH",
-                ):
-                    message = (
-                        "FTDI reconnect was not confirmed after programming; target "
-                        "verification and exact-image recovery remain required"
-                    )
-                    journal.record("operator_abort", reason=message)
-                    session_state.transition(
-                        FlashSessionStatus.RECOVERY_REQUIRED,
-                        message=message,
-                        recovery_required=True,
-                        blocks_total=loader_result.blocks_total,
-                        blocks_completed=loader_result.blocks_completed,
-                    )
-                    final = {
-                        "schema": "openmaxfire.flash-result.v2",
-                        "successful": False,
-                        "ready_for_operation": False,
-                        "programming_performed": True,
-                        "recovery_required": True,
-                        "loader": loader_result.to_dict(),
-                        "cancellation_deferred": deferred.requested,
-                        "deferred_signals": list(deferred.signal_names),
-                        "message": message,
-                    }
-                    _save_flash_result(session_dir, final)
-                    final_written = True
-                    _safe_console(f"RECOVERY REQUIRED: {message}", error=True)
-                    return 6
-                reopen_serial_after_usb_reconnect(
-                    baudrate=preparation.approved.application_baudrate,
-                    phase="post_flash_usb_reconnected",
-                )
-                time.sleep(args.handoff_delay)
-                post = None
-                post_eeprom = None
-                post_backup = None
-                try:
-                    post, post_eeprom, post_backup = _attempt_post_flash(
-                        args,
-                        preparation,
-                        transport=serial_transport,
-                        session_dir=session_dir,
-                        attempt=3,
-                        diagnostic_errors=host_diagnostic_errors,
-                    )
-                    post_error = None
-                except (OSError, ProtocolError, TimeoutError, ValueError) as exc:
-                    post_error = exc
-
-            if post is None:
-                message = (
-                    "target application could not be verified after all blocks were accepted"
-                    + (f": {post_error}" if post_error is not None else "")
-                )
-                journal.record("postflash_failed", message=message)
-                session_state.transition(
-                    FlashSessionStatus.RECOVERY_REQUIRED,
-                    message=message,
-                    recovery_required=True,
-                    blocks_total=loader_result.blocks_total,
-                    blocks_completed=loader_result.blocks_completed,
-                )
-                final = {
-                    "schema": "openmaxfire.flash-result.v2",
-                    "successful": False,
-                    "ready_for_operation": False,
-                    "programming_performed": True,
-                    "recovery_required": True,
-                    "loader": loader_result.to_dict(),
-                    "host_diagnostic_errors": list(host_diagnostic_errors),
-                    "diagnostics_complete": not (
-                        loader_result.diagnostic_errors or host_diagnostic_errors
-                    ),
-                    "completion_recovered": completion_recovered,
-                    "cancellation_deferred": deferred.requested,
-                    "deferred_signals": list(deferred.signal_names),
-                    "message": message,
-                }
-                _save_flash_result(session_dir, final)
-                final_written = True
-                _safe_console(f"RECOVERY REQUIRED: {message}", error=True)
-                _safe_console(f"Session preserved at {session_dir}", error=True)
-                return 6
-
-            assert post_eeprom is not None and post_backup is not None
-            save_json_document(post_backup, session_dir / "eeprom-after.json")
-            hardware_inspection_required = loader_result.write_failure_events > 0
-            ready_for_operation = (
-                post.ready_for_operation and not hardware_inspection_required
-            )
-            if preparation.data_format_migration_required:
-                message = (
-                    "firmware and unchanged EEPROM verified; calibration/Format is required "
-                    "before reconnecting igniters or operating the stove"
-                )
-            elif post.calibration_required:
-                message = (
-                    "firmware and unchanged EEPROM verified; vendor Monitor calibration "
-                    "is required before reconnecting igniters or operating the stove"
-                )
-            else:
-                message = "firmware identity and unchanged EEPROM verified"
-            if hardware_inspection_required:
-                message += (
-                    "; a recovered E5 requires socket/VDD/controller inspection before operation"
-                )
-            final = {
-                "schema": "openmaxfire.flash-result.v2",
-                "successful": post.programming_verified,
-                "ready_for_operation": ready_for_operation,
-                "programming_performed": True,
-                "recovery_required": False,
-                "hardware_inspection_required": hardware_inspection_required,
-                "loader": loader_result.to_dict(),
-                "host_diagnostic_errors": list(host_diagnostic_errors),
-                "diagnostics_complete": not (
-                    loader_result.diagnostic_errors or host_diagnostic_errors
-                ),
-                "completion_evidence": (
-                    "loader_e4"
-                    if loader_result.completion_acknowledged
-                    else "target_application_identity"
-                ),
-                "completion_recovered": completion_recovered,
-                "post_flash": post.to_dict(),
-                "cancellation_deferred": deferred.requested,
-                "deferred_signals": list(deferred.signal_names),
-                "message": message,
-            }
-            _save_flash_result(session_dir, final)
-            session_state.transition(
-                (
-                    FlashSessionStatus.CALIBRATION_REQUIRED
-                    if post.calibration_required or hardware_inspection_required
-                    else FlashSessionStatus.COMPLETE
-                ),
-                message=message,
-                recovery_required=False,
-                programming_verified=post.programming_verified,
-                ready_for_operation=ready_for_operation,
-                hardware_inspection_required=hardware_inspection_required,
-            )
-            final_written = True
-            programming_armed = False
-            journal.record(
-                "flash_complete",
-                programming_verified=post.programming_verified,
-                ready_for_operation=ready_for_operation,
-                calibration_required=post.calibration_required,
-                hardware_inspection_required=hardware_inspection_required,
-                cancellation_deferred=deferred.requested,
-            )
-            _safe_console("Firmware identity and unchanged EEPROM verified.")
-            if post.calibration_required or hardware_inspection_required:
-                if preparation.data_format_migration_required:
-                    _safe_console(
-                        "DO NOT reconnect the igniters or operate the stove yet. In "
-                        "BixCheck Monitor, select the model, Individualize, Calculate "
-                        "Fuel A/B, then Format as required by the vendor procedure."
-                    )
-                elif post.calibration_required:
-                    _safe_console(
-                        "DO NOT reconnect the igniters or operate the stove yet. Complete "
-                        "the target version's vendor Monitor calibration procedure first."
-                    )
-                if hardware_inspection_required:
-                    _safe_console(
-                        "A transient E5 recovered, but operation remains blocked pending "
-                        "qualified socket/contact and controller-VDD inspection."
-                    )
-            if deferred.requested:
-                _safe_console(
-                    "A cancellation request was deferred; the verified update was allowed "
-                    "to reach its safe boundary."
-                )
-            _safe_console(f"Complete session: {session_dir}")
-            return 0
-    except FileExistsError as exc:
-        print(f"Refusing to replace existing path: {exc.filename}", file=sys.stderr)
-        return 6 if preexisting_recovery else 4
-    except KeyboardInterrupt:
-        message = "operator interrupted before the protected critical section"
-        recovery_required = programming_armed or preexisting_recovery
-        if session_state is not None:
-            try:
-                session_state.transition(
-                    (
-                        FlashSessionStatus.RECOVERY_REQUIRED
-                        if recovery_required
-                        else FlashSessionStatus.ABORTED_SAFE
-                    ),
-                    message=message,
-                    recovery_required=recovery_required,
-                )
-            except Exception:
-                pass
-        if session_dir is not None and session_dir.exists() and not final_written:
-            try:
-                _save_flash_result(
-                    session_dir,
-                    {
-                        "schema": "openmaxfire.flash-result.v2",
-                        "successful": False,
-                        "ready_for_operation": False,
-                        "recovery_required": recovery_required,
-                        "message": message,
-                    },
-                )
-            except Exception:
-                pass
-        _safe_console(message, error=True)
-        return 6 if recovery_required else 130
-    except (OSError, OpenMaxFireError, ProtocolError, TimeoutError, ValueError) as exc:
-        message = f"OpenMaxFire flash error: {exc}"
-        recovery_required = programming_armed or preexisting_recovery
-        if session_state is not None:
-            try:
-                session_state.transition(
-                    (
-                        FlashSessionStatus.RECOVERY_REQUIRED
-                        if recovery_required
-                        else FlashSessionStatus.FAILED_SAFE
-                    ),
-                    message=message,
-                    recovery_required=recovery_required,
-                )
-            except Exception:
-                pass
-        if session_dir is not None and session_dir.exists() and not final_written:
-            try:
-                _save_flash_result(
-                    session_dir,
-                    {
-                        "schema": "openmaxfire.flash-result.v2",
-                        "successful": False,
-                        "ready_for_operation": False,
-                        "recovery_required": recovery_required,
-                        "message": message,
-                    },
-                )
-            except Exception:
-                pass
-        _safe_console(message, error=True)
-        return 6 if recovery_required else 4
-    finally:
-        if tx_break_active and serial_transport is not None:
-            try:
-                serial_transport.set_break(False)
-                tx_break_active = False
-                if journal is not None:
-                    journal.record(
-                        "tx_break_changed",
-                        active=False,
-                        phase="final_cleanup",
-                        purpose="fail-safe BREAK release before closing serial handle",
-                    )
-            except (OSError, AttributeError, TypeError, ValueError) as exc:
-                _safe_console(
-                    f"Warning: explicit UART BREAK release failed; closing the serial "
-                    f"handle: {exc}",
-                    error=True,
-                )
-        if journal is not None:
-            try:
-                journal.close()
-            except OSError:
-                pass
-        if serial_transport is not None:
-            try:
-                serial_transport.close()
-            except OSError:
-                pass
+def _add_manual_loader_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", type=Path, help="exact preserved Downloader HEX image")
+    parser.add_argument(
+        "--session-dir",
+        required=True,
+        type=Path,
+        help="new directory for immutable preflight, traffic, and result evidence",
+    )
+    parser.add_argument(
+        "--cable-id",
+        required=True,
+        help="stable label for this exact as-built ADuM1201 cable",
+    )
+    parser.add_argument("--loader-identify-attempts", type=_positive_int, default=1500)
+    parser.add_argument(
+        "--loader-identify-retry-delay",
+        type=_nonnegative_float,
+        default=0.0,
+    )
+    parser.add_argument("--loader-probe-timeout", type=_positive_float, default=0.020)
+    parser.add_argument("--loader-response-timeout", type=_positive_float, default=0.50)
+    parser.add_argument("--loader-settle-delay", type=_nonnegative_float, default=0.0)
+    parser.add_argument("--retry-delay", type=_nonnegative_float, default=0.020)
+    parser.add_argument("--handoff-delay", type=_nonnegative_float, default=0.75)
+    parser.add_argument(
+        "--application-ready-timeout",
+        type=_positive_float,
+        default=30.0,
+    )
+    parser.add_argument("--confirm-cold-expendable-bench-target", action="store_true")
+    parser.add_argument("--confirm-igniters-unplugged", action="store_true")
+    parser.add_argument("--confirm-actuator-loads-unplugged", action="store_true")
+    parser.add_argument("--confirm-isolated-j3-wiring", action="store_true")
+    parser.add_argument(
+        "--j3-pin3-voltage",
+        required=True,
+        type=float,
+        help="fresh measured J3-3 to J3-4 voltage; must be 4.75-5.25 V",
+    )
+    parser.add_argument("--confirm-ftdi-vcc-host-side-only", action="store_true")
+    parser.add_argument(
+        "--confirm-ftdi-control-wires-disconnected",
+        action="store_true",
+        help="confirm green RTS# and brown CTS# are disconnected and insulated",
+    )
+    parser.add_argument("--confirm-host-target-grounds-isolated", action="store_true")
+    parser.add_argument("--confirm-manual-reset-ready", action="store_true")
+    parser.add_argument("--confirm-pickit-disconnected", action="store_true")
+    parser.add_argument(
+        "--confirm-pickit-recovery-tested-on-spare",
+        action="store_true",
+    )
+    parser.add_argument("--confirm-computer-power-stable", action="store_true")
+    parser.add_argument(
+        "--confirm-target-power-stable-during-write",
+        action="store_true",
+    )
+    parser.add_argument("--confirm-calibration-plan", action="store_true")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    parser = argparse.ArgumentParser(
         prog="maxfirectl",
         description="Cross-platform OpenMaxFire service/protocol utility",
     )
-    p.add_argument("--port", help="serial port, e.g. COM3, /dev/ttyUSB0, or /dev/cu.usbserial-*")
-    p.add_argument(
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--port",
+        help="serial port, e.g. COM3, /dev/ttyUSB0, or /dev/cu.usbserial-*",
+    )
+    parser.add_argument(
         "--baud",
         type=int,
         choices=(9600, 19200),
@@ -1734,45 +532,49 @@ def build_parser() -> argparse.ArgumentParser:
             "19200 intended for 2.70/2.71"
         ),
     )
-    p.add_argument(
+    parser.add_argument(
         "--timeout",
         type=_positive_float,
         default=0.35,
         help="serial read/write timeout in seconds",
     )
-    p.add_argument(
+    parser.add_argument(
         "--request-delay",
         type=_nonnegative_float,
         default=0.10,
         help="delay between multi-register read requests in seconds (default: 0.10)",
     )
-    p.add_argument(
+    parser.add_argument(
         "--traffic-log",
         type=Path,
         help="record exact TX/RX chunks and timing as JSON Lines",
     )
-    p.add_argument(
+    parser.add_argument(
         "--overwrite-traffic-log",
         action="store_true",
         help="replace an existing --traffic-log instead of refusing",
     )
 
-    sub = p.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command", required=True)
 
     ports = sub.add_parser("ports", help="list serial ports without opening them")
     ports.add_argument("--json", action="store_true", help="emit machine-readable JSON")
 
-    enc = sub.add_parser("encode", help="show a reconstructed J3 command without transmitting it")
-    enc_sub = enc.add_subparsers(dest="encode_command", required=True)
-    er = enc_sub.add_parser("read")
-    er.add_argument("address", type=_byte_auto)
-    er.add_argument("--unit", choices=("A", "C", "D"), default="C")
-    ew = enc_sub.add_parser("write")
-    ew.add_argument("address", type=_byte_auto)
-    ew.add_argument("value", type=_byte_auto)
-    ew.add_argument("--unit", choices=("A", "C", "D"), default="C")
-    eb = enc_sub.add_parser("button")
-    eb.add_argument("button", choices=[button.name.lower() for button in RemoteButton])
+    encode = sub.add_parser(
+        "encode", help="show a reconstructed J3 command without transmitting it"
+    )
+    encode_sub = encode.add_subparsers(dest="encode_command", required=True)
+    encode_read = encode_sub.add_parser("read")
+    encode_read.add_argument("address", type=_byte_auto)
+    encode_read.add_argument("--unit", choices=("A", "C", "D"), default="C")
+    encode_write = encode_sub.add_parser("write")
+    encode_write.add_argument("address", type=_byte_auto)
+    encode_write.add_argument("value", type=_byte_auto)
+    encode_write.add_argument("--unit", choices=("A", "C", "D"), default="C")
+    encode_button = encode_sub.add_parser("button")
+    encode_button.add_argument(
+        "button", choices=[button.name.lower() for button in RemoteButton]
+    )
 
     capture = sub.add_parser(
         "capture",
@@ -1789,8 +591,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_live_ack(read)
 
     write = sub.add_parser(
-        "write",
-        help="write one A/C/D byte, optionally followed by a fresh readback",
+        "write", help="write one A/C/D byte, optionally followed by a fresh readback"
     )
     write.add_argument("address", type=_byte_auto)
     write.add_argument("value", type=_byte_auto)
@@ -1811,10 +612,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     raw = sub.add_parser(
         "raw",
-        help=(
-            "transmit one exact A/C/D register request and capture an "
-            "uninterpreted response window"
-        ),
+        help="transmit one exact A/C/D request and capture an uninterpreted response",
     )
     raw_payload = raw.add_mutually_exclusive_group(required=True)
     raw_payload.add_argument(
@@ -1834,8 +632,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_state_change_ack(raw)
 
     transaction = sub.add_parser(
-        "transaction",
-        help="validate or execute a fail-fast JSON A/C/D register transaction",
+        "transaction", help="validate or execute a fail-fast JSON A/C/D transaction"
     )
     transaction.add_argument("input", type=Path)
     transaction.add_argument(
@@ -1848,15 +645,13 @@ def build_parser() -> argparse.ArgumentParser:
     _add_state_change_ack(transaction)
 
     identify = sub.add_parser(
-        "identify",
-        help="read CR00, CR08, and CR0B-CR0E without issuing writes",
+        "identify", help="read CR00, CR08, and CR0B-CR0E without issuing writes"
     )
     identify.add_argument("--json", action="store_true")
     _add_live_ack(identify)
 
     backup = sub.add_parser(
-        "backup",
-        help="identify the stove and save a complete read-only AR00-ARFF JSON backup",
+        "backup", help="identify and save a complete read-only AR00-ARFF JSON backup"
     )
     backup.add_argument("--output", required=True, type=Path)
     backup.add_argument("--overwrite", action="store_true")
@@ -1864,7 +659,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     monitor = sub.add_parser(
         "monitor",
-        help="continuously poll CR00-CR0E, retain interleaved telemetry, and emit snapshots",
+        help="poll CR00-CR0E, retain interleaved telemetry, and emit snapshots",
     )
     monitor.add_argument(
         "--duration",
@@ -1872,28 +667,25 @@ def build_parser() -> argparse.ArgumentParser:
         default=0.0,
         help="stop after this many seconds; zero means run until interrupted",
     )
-    monitor.add_argument(
-        "--cycles",
-        type=_positive_int,
-        help="stop after this many complete CR00-CR0E polling cycles",
-    )
+    monitor.add_argument("--cycles", type=_positive_int)
     monitor.add_argument("--stale-after", type=_positive_float, default=10.0)
-    monitor.add_argument("--output", type=Path, help="write decoded snapshots as JSON Lines")
+    monitor.add_argument("--output", type=Path, help="write snapshots as JSON Lines")
     monitor.add_argument("--overwrite", action="store_true")
     monitor.add_argument("--json", action="store_true", help="emit snapshots as JSON Lines")
     _add_live_ack(monitor)
 
     replay = sub.add_parser(
-        "replay",
-        help="reconstruct a final monitor state from a serial-capture JSONL file offline",
+        "replay", help="reconstruct monitor state from a serial-capture JSONL file"
     )
     replay.add_argument("input", type=Path)
     replay.add_argument("--stale-after", type=_positive_float, default=10.0)
-    replay.add_argument("--output", type=Path, help="save the final decoded snapshot as JSON")
+    replay.add_argument("--output", type=Path, help="save the final snapshot as JSON")
     replay.add_argument("--overwrite", action="store_true")
     replay.add_argument("--json", action="store_true", help="emit the final snapshot as JSON")
 
-    button = sub.add_parser("button", help="transmit a reconstructed remote front-panel command")
+    button = sub.add_parser(
+        "button", help="transmit a reconstructed remote front-panel command"
+    )
     button.add_argument("button", choices=[item.name.lower() for item in RemoteButton])
     _add_live_ack(button, writes=True)
     _add_state_change_ack(button)
@@ -1902,160 +694,66 @@ def build_parser() -> argparse.ArgumentParser:
         "flash",
         help="authenticate a J3 firmware plan offline",
         description=(
-            "Authenticate a J3 firmware plan offline. All physical loader "
-            "traffic, including non-writing rehearsal, E3 programming, and "
-            "recovery, is disabled until a fixture-specific path is implemented "
-            "and qualified on safely powered spare hardware."
+            "Authenticate a J3 firmware plan offline. This generic command has no "
+            "physical mode. The separate loader-rehearsal and bench-flash commands "
+            "are restricted to the documented target-powered ADuM1201/manual-reset "
+            "P0 cable on safely powered spare hardware."
         ),
     )
     flash.add_argument(
-        "image",
-        nargs="?",
-        type=Path,
-        help=(
-            "exact preserved factory Downloader HEX image for --plan-only"
-        ),
+        "image", type=Path, help="exact preserved factory Downloader HEX image"
     )
     flash.add_argument(
         "--plan-only",
         action="store_true",
-        help="authenticate and print the complete plan without opening a serial port",
+        help="authenticate and print the plan without opening a serial port",
     )
     flash.add_argument(
         "--current-profile",
         choices=tuple(PROFILES_BY_KEY),
-        help="current controller profile, required only for --plan-only",
+        help="current controller profile; required for --plan-only",
     )
-    flash.add_argument(
-        "--session-dir",
-        type=Path,
-        help="new directory for backups, journal, byte traffic, and results",
-    )
-    flash.add_argument(
-        "--recover-from-session",
-        type=Path,
-        help=(
-            "dormant recovery-bundle input; CLI replay is rejected while all "
-            "physical loader traffic is disabled"
+    flash.add_argument("--json", action="store_true", help="emit compact JSON")
+
+    rehearsal = sub.add_parser(
+        "loader-rehearsal",
+        help="run manual-reset EA/EB then ED/E4 cycles with E3 structurally disabled",
+        description=(
+            "Experimental cold-bench test for the target-powered ADuM1201 cable. "
+            "The serial handle remains open and the operator resets the target "
+            "manually. This command can transmit only EA and ED loader requests."
         ),
     )
-    flash.add_argument(
-        "--rehearsal-only",
-        action="store_true",
-        help=(
-            "retired; physical EA/EB and ED/E4 traffic is rejected before image "
-            "or serial access"
-        ),
-    )
-    flash.add_argument(
-        "--hold-tx-break-during-power-off",
-        action="store_true",
-        help=(
-            "retired with the manual-AC physical loader workflow; accepted only "
-            "as syntax and always rejected outside --plan-only validation"
-        ),
-    )
-    flash.add_argument("--json", action="store_true", help="compact JSON for --plan-only")
-    flash.add_argument(
-        "--loader-identify-attempts",
+    _add_manual_loader_arguments(rehearsal)
+    rehearsal.add_argument(
+        "--cycles",
         type=_positive_int,
-        default=1500,
-        help="rapid bounded EA/EB probes after the manual power cycle (default: 1500)",
-    )
-    flash.add_argument(
-        "--loader-identify-retry-delay",
-        type=_nonnegative_float,
-        default=0.0,
+        default=1,
         help=(
-            "additional delay between missed EA/EB identify probes in seconds "
-            "(0 to 0.050; default: 0)"
-        ),
-    )
-    flash.add_argument(
-        "--retry-delay",
-        type=_nonnegative_float,
-        default=0.020,
-        help=(
-            "dormant direct-executor program-block retry delay; the CLI "
-            "cannot send E3 (default: 0.020)"
-        ),
-    )
-    flash.add_argument(
-        "--loader-probe-timeout",
-        type=_positive_float,
-        default=0.020,
-        help=(
-            "timeout for each EA/EB loader identify probe in seconds "
-            "(0.001 to 0.050; default: 0.020)"
-        ),
-    )
-    flash.add_argument(
-        "--loader-settle-delay",
-        type=_nonnegative_float,
-        default=0.0,
-        help=(
-            "dormant direct-executor delay after EB and before E3; the CLI "
-            "cannot send E3 (default: 0.0)"
-        ),
-    )
-    flash.add_argument(
-        "--loader-response-timeout",
-        type=_positive_float,
-        default=0.50,
-        help=(
-            "timeout for loader responses (E4 in a rehearsal; E7/E4 only in "
-            "the dormant direct executor; default: 0.50)"
-        ),
-    )
-    flash.add_argument(
-        "--handoff-delay",
-        type=_nonnegative_float,
-        default=0.75,
-        help=(
-            "minimum transmit-silent settle time before passively waiting for "
-            "application telemetry (default: 0.75)"
-        ),
-    )
-    flash.add_argument(
-        "--application-ready-timeout",
-        type=_positive_float,
-        default=30.0,
-        help=(
-            "maximum passive wait for unsolicited T/DW telemetry before any "
-            "application request is allowed (default: 30)"
-        ),
-    )
-    flash.add_argument("--confirm-stove-cold-and-off", action="store_true")
-    flash.add_argument("--confirm-igniters-unplugged", action="store_true")
-    flash.add_argument(
-        "--confirm-actuator-loads-unplugged",
-        action="store_true",
-        help=(
-            "confirm hazardous actuator loads are physically disconnected for the "
-            "powered rehearsal"
-        ),
-    )
-    flash.add_argument("--confirm-correct-5v-ttl-wiring", action="store_true")
-    flash.add_argument("--confirm-j3-pin3-disconnected", action="store_true")
-    flash.add_argument("--confirm-adapter-vcc-disconnected", action="store_true")
-    flash.add_argument("--confirm-pickit-recovery-tested-on-spare", action="store_true")
-    flash.add_argument("--confirm-computer-power-stable", action="store_true")
-    flash.add_argument("--confirm-stove-power-stable", action="store_true")
-    flash.add_argument(
-        "--confirm-calibration-plan",
-        action="store_true",
-        help="required whenever the target firmware version differs",
-    )
-    flash.add_argument(
-        "--confirm-recovery-target-matches-backup",
-        action="store_true",
-        help=(
-            "dormant recovery interlock; --recover-from-session is rejected "
-            "by the CLI E3 lock"
+            "consecutive verified cycles (default: 1; 100 are required before "
+            "the prototype writer can send E3)"
         ),
     )
 
-    return p
+    bench_flash = sub.add_parser(
+        "bench-flash",
+        help="qualification-gated manual-reset E3 writer for an expendable controller",
+        description=(
+            "Experimental, attended J3 programming path for the exact target-powered "
+            "ADuM1201/manual-reset cable. It requires an adjacent, intact 100-cycle "
+            "qualification corpus, performs a fresh zero-write rehearsal, preserves "
+            "a recovery bundle, and arms a recovery marker before E3."
+        ),
+    )
+    _add_manual_loader_arguments(bench_flash)
+    bench_flash.add_argument(
+        "--qualification",
+        required=True,
+        type=Path,
+        help="qualification.json from 100 consecutive loader-rehearsal cycles",
+    )
+
+    return parser
 
 
 def _validate_live_args(
@@ -2070,14 +768,13 @@ def _validate_live_args(
     if not args.port or args.baud is None:
         print("--port and --baud are required for live I/O", file=sys.stderr)
         return 2
-    if args.request_delay < 0:
-        print("--request-delay must be finite and nonnegative", file=sys.stderr)
-        return 2
     if not args.i_understand_unverified_io:
         print(
-            "Refusing live I/O: J3 ground/TX/RX and 9,600-baud reads are live-validated on "
-            "serial 5215, but pin 3, idle margins, loaded operation, and writes remain "
-            "unresolved. Pass --i-understand-unverified-io only after reading SAFETY.md.",
+            "Refusing live I/O: J3 ground/TX/RX and 9,600-baud reads are live-validated "
+            "on serial 5215. J3-3 measured 4.95 V on the P0 target, but its current "
+            "margin, power ramps, broader loaded operation, and most writes remain "
+            "unresolved. Pass --i-understand-unverified-io only after reading "
+            "SAFETY.md.",
             file=sys.stderr,
         )
         return 3
@@ -2094,10 +791,7 @@ def _validate_live_args(
         )
         return 3
     if args.command == "capture" and args.traffic_log is not None:
-        print(
-            "capture uses --output as its traffic log; do not also pass --traffic-log",
-            file=sys.stderr,
-        )
+        print("capture uses --output; do not also pass --traffic-log", file=sys.stderr)
         return 2
     if (
         args.command == "monitor"
@@ -2110,12 +804,50 @@ def _validate_live_args(
     return None
 
 
+def _prepare_transaction(args: argparse.Namespace) -> tuple[TransactionPlan | None, int | None]:
+    if args.command != "transaction":
+        return None, None
+    try:
+        plan = load_transaction_plan(args.input)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"OpenMaxFire error: {exc}", file=sys.stderr)
+        return None, 4
+    if not args.dry_run:
+        return plan, None
+    if args.traffic_log is not None:
+        print("--traffic-log cannot be used with transaction --dry-run", file=sys.stderr)
+        return None, 2
+    print(json.dumps(plan.to_dict(), indent=None if args.json else 2, sort_keys=True))
+    return None, 0
+
+
+def _prepare_raw_payload(args: argparse.Namespace) -> tuple[bytes | None, int | None]:
+    if args.command != "raw":
+        return None, None
+    if args.ascii is not None:
+        try:
+            payload = args.ascii.encode("ascii")
+        except UnicodeEncodeError:
+            print("OpenMaxFire error: --ascii must contain only ASCII", file=sys.stderr)
+            return None, 4
+        if not payload:
+            print("OpenMaxFire error: raw ASCII payload cannot be empty", file=sys.stderr)
+            return None, 4
+    else:
+        payload = args.raw_hex
+    try:
+        validate_generic_raw_payload(payload)
+    except (SafetyInterlockError, ValueError) as exc:
+        print(f"OpenMaxFire error: {exc}", file=sys.stderr)
+        return None, 4
+    return payload, None
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.command == "ports":
         return _run_ports(args)
-
     if args.command == "encode":
         if args.encode_command == "read":
             payload = encode_read_register(args.address, unit=args.unit)
@@ -2125,7 +857,6 @@ def main(argv: list[str] | None = None) -> int:
             payload = encode_remote_button(RemoteButton[args.button.upper()])
         print(payload.decode("ascii"))
         return 0
-
     if args.command == "replay":
         try:
             return _run_replay(args)
@@ -2135,60 +866,37 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ProtocolError, ValueError) as exc:
             print(f"OpenMaxFire error: {exc}", file=sys.stderr)
             return 4
-
     if args.command == "flash":
         try:
             return _run_flash(args)
-        except KeyboardInterrupt:
-            print(
-                "Interrupted. Preserve power if programming had begun; inspect the "
-                "session journal.",
-                file=sys.stderr,
-            )
-            return 130
-
-    transaction_plan = None
-    if args.command == "transaction":
-        try:
-            transaction_plan = load_transaction_plan(args.input)
-        except (OSError, json.JSONDecodeError, ValueError) as exc:
+        except UnsupportedControllerError as exc:
+            print(f"OpenMaxFire compatibility error: {exc}", file=sys.stderr)
+            return 6
+        except (OpenMaxFireError, OSError, ProtocolError, ValueError) as exc:
             print(f"OpenMaxFire error: {exc}", file=sys.stderr)
             return 4
-        if args.dry_run:
-            if args.traffic_log is not None:
-                print(
-                    "--traffic-log cannot be used with transaction --dry-run",
-                    file=sys.stderr,
-                )
-                return 2
-            indent = None if args.json else 2
-            print(json.dumps(transaction_plan.to_dict(), indent=indent, sort_keys=True))
-            return 0
-
-    raw_payload = None
-    if args.command == "raw":
-        if args.ascii is not None:
-            try:
-                raw_payload = args.ascii.encode("ascii")
-            except UnicodeEncodeError:
-                print(
-                    "OpenMaxFire error: --ascii payload must contain only ASCII characters",
-                    file=sys.stderr,
-                )
-                return 4
-            if not raw_payload:
-                print("OpenMaxFire error: raw ASCII payload cannot be empty", file=sys.stderr)
-                return 4
-        else:
-            raw_payload = args.raw_hex
+    if args.command in ("loader-rehearsal", "bench-flash"):
         try:
-            validate_generic_raw_payload(raw_payload)
-        except (SafetyInterlockError, ValueError) as exc:
-            print(
-                f"OpenMaxFire error: {exc}",
-                file=sys.stderr,
-            )
+            return _run_manual_loader_command(args)
+        except FileExistsError as exc:
+            print(f"Refusing to replace existing path: {exc.filename}", file=sys.stderr)
             return 4
+        except UnsupportedControllerError as exc:
+            print(f"OpenMaxFire compatibility error: {exc}", file=sys.stderr)
+            return 6
+        except (OpenMaxFireError, OSError, ProtocolError, ValueError) as exc:
+            print(f"OpenMaxFire error: {exc}", file=sys.stderr)
+            return 4
+        except KeyboardInterrupt:
+            print("Interrupted.", file=sys.stderr)
+            return 130
+
+    transaction_plan, early_result = _prepare_transaction(args)
+    if early_result is not None:
+        return early_result
+    raw_payload, early_result = _prepare_raw_payload(args)
+    if early_result is not None:
+        return early_result
 
     if args.command == "write":
         write_payload = encode_write_register(args.address, args.value, unit=args.unit)
@@ -2225,6 +933,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"raw={response.raw.decode('ascii')}"
             )
         elif args.command == "write":
+            _require_supported_controller(client, request_delay=args.request_delay)
             if args.verify:
                 receipt = client.write_register_verified(
                     args.address,
@@ -2232,11 +941,7 @@ def main(argv: list[str] | None = None) -> int:
                     unit=args.unit,
                     settle_delay=args.settle_delay,
                 )
-                readback = (
-                    receipt.response.decode("ascii")
-                    if receipt.response is not None
-                    else "none"
-                )
+                readback = receipt.response.decode("ascii") if receipt.response else "none"
                 print(
                     f"{receipt.request.decode('ascii')} readback={readback} "
                     f"verified={'yes' if receipt.verified else 'no'}"
@@ -2244,17 +949,15 @@ def main(argv: list[str] | None = None) -> int:
                 if not receipt.verified:
                     return 5
             else:
-                receipt = client.write_register(
-                    args.address,
-                    args.value,
-                    unit=args.unit,
-                )
+                receipt = client.write_register(args.address, args.value, unit=args.unit)
                 print(
                     f"{receipt.request.decode('ascii')} transmitted; "
                     "controller acceptance not verified"
                 )
         elif args.command == "raw":
             assert raw_payload is not None
+            if decode_register_request(raw_payload).opcode == "W":
+                _require_supported_controller(client, request_delay=args.request_delay)
             receipt = client.exchange_raw(raw_payload, receive_duration=args.read_for)
             response = receipt.response or b""
             document = {
@@ -2273,10 +976,10 @@ def main(argv: list[str] | None = None) -> int:
                 print("No acknowledgement or success semantics inferred.")
         elif args.command == "transaction":
             assert transaction_plan is not None
+            if transaction_plan.has_writes:
+                _require_supported_controller(client, request_delay=args.request_delay)
             document = execute_transaction(
-                client,
-                transaction_plan,
-                allow_writes=transaction_plan.has_writes,
+                client, transaction_plan, allow_writes=transaction_plan.has_writes
             )
             print(json.dumps(document, indent=None if args.json else 2, sort_keys=True))
             if not document["success"]:
@@ -2284,16 +987,21 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "identify":
             identity = client.identify(request_delay=args.request_delay)
             _print_identity(identity, as_json=args.json)
+            if identity.support.status is not ControllerSupportStatus.SUPPORTED:
+                print(
+                    f"OpenMaxFire compatibility error: {identity.support.message}",
+                    file=sys.stderr,
+                )
+                return 6
         elif args.command == "backup":
-            identity = client.identify(request_delay=args.request_delay)
+            identity = _require_supported_controller(
+                client, request_delay=args.request_delay
+            )
             if args.request_delay:
                 time.sleep(args.request_delay)
             eeprom = client.read_eeprom(request_delay=args.request_delay)
             document = build_eeprom_backup(
-                identity,
-                eeprom,
-                port=args.port,
-                baudrate=args.baud,
+                identity, eeprom, port=args.port, baudrate=args.baud
             )
             save_json_document(document, args.output, overwrite=args.overwrite)
             print(f"Saved complete read-only A00-AFF backup: {args.output}")
@@ -2305,6 +1013,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "monitor":
             return _run_monitor(client, args)
         elif args.command == "button":
+            _require_supported_controller(client, request_delay=args.request_delay)
             receipt = client.remote_button(RemoteButton[args.button.upper()])
             print(receipt.request.decode("ascii"))
         else:
@@ -2313,7 +1022,10 @@ def main(argv: list[str] | None = None) -> int:
     except FileExistsError as exc:
         print(f"Refusing to replace existing file: {exc.filename}", file=sys.stderr)
         return 4
-    except (OSError, ProtocolError, TimeoutError, ValueError) as exc:
+    except UnsupportedControllerError as exc:
+        print(f"OpenMaxFire compatibility error: {exc}", file=sys.stderr)
+        return 6
+    except (OpenMaxFireError, OSError, ProtocolError, TimeoutError, ValueError) as exc:
         print(f"OpenMaxFire error: {exc}", file=sys.stderr)
         return 4
     except KeyboardInterrupt:

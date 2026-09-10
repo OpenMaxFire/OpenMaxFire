@@ -17,15 +17,27 @@ class CliTests(unittest.TestCase):
     def test_connection_log_records_inactive_requested_control_lines(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "traffic.jsonl"
-            args = SimpleNamespace(port="SIM0", baud=9600, timeout=0.5, command="identify")
+            args = SimpleNamespace(
+                port="SIM0", baud=9600, timeout=0.5, command="identify"
+            )
             with mock.patch("openmaxfire.cli.SerialTransport") as constructor:
                 client = _connect(args, traffic_path=path)
                 client.close()
             constructor.return_value.close.assert_called_once_with()
-            metadata = json.loads(path.read_text().splitlines()[0])["metadata"]
+            metadata = json.loads(path.read_text(encoding="utf-8").splitlines()[0])[
+                "metadata"
+            ]
         self.assertIs(metadata["rts"], False)
         self.assertIs(metadata["dtr"], False)
         self.assertIn("not measured", metadata["control_line_evidence"])
+
+    def test_version_is_available_without_serial_settings(self):
+        output = io.StringIO()
+        with self.assertRaises(SystemExit) as raised:
+            with contextlib.redirect_stdout(output):
+                main(["--version"])
+        self.assertEqual(raised.exception.code, 0)
+        self.assertRegex(output.getvalue(), r"^maxfirectl \d+\.\d+\.\d+\n$")
 
     def test_offline_encode_does_not_require_serial_settings(self):
         output = io.StringIO()
@@ -92,6 +104,9 @@ class CliTests(unittest.TestCase):
         class FakeClient:
             closed = False
 
+            def identify(self, *, request_delay):
+                return StoveIdentity(0, 7, 2, 0x71, 0, 0)
+
             def write_register_verified(self, address, value, *, unit, settle_delay):
                 self.call = (address, value, unit, settle_delay)
                 return CommandReceipt(b"DW1234", b"DR1234", True)
@@ -119,6 +134,40 @@ class CliTests(unittest.TestCase):
         self.assertEqual(client.call, (0x12, 0x34, "D", 0.0))
         self.assertIn("verified=yes", output.getvalue())
         self.assertTrue(client.closed)
+
+    def test_unknown_controller_blocks_write_before_transmission(self):
+        class FakeClient:
+            closed = False
+            wrote = False
+
+            def identify(self, *, request_delay):
+                return StoveIdentity(0, 7, 9, 0x99, 0, 0)
+
+            def write_register(self, *args, **kwargs):
+                self.wrote = True
+                raise AssertionError("write must not be reached")
+
+            def close(self):
+                self.closed = True
+
+        client = FakeClient()
+        error = io.StringIO()
+        with mock.patch("openmaxfire.cli._connect", return_value=client):
+            with contextlib.redirect_stderr(error):
+                result = main(
+                    [
+                        "--port", "COM7",
+                        "--baud", "9600",
+                        "write", "0x01", "0x02",
+                        "--i-understand-unverified-io",
+                        "--i-understand-this-can-change-stove-state",
+                    ]
+                )
+        self.assertEqual(result, 6)
+        self.assertFalse(client.wrote)
+        self.assertTrue(client.closed)
+        self.assertIn("contact@openmaxfire.com", error.getvalue())
+        self.assertIn("https://openmaxfire.com/", error.getvalue())
 
     def test_generic_cw0fc4_write_is_rejected_before_opening_port(self):
         error = io.StringIO()
@@ -289,6 +338,37 @@ class CliTests(unittest.TestCase):
                 )
         self.assertEqual(result, 0)
         self.assertIn("Firmware: 2.71", output.getvalue())
+        self.assertIn("OpenMaxFire support: supported", output.getvalue())
+        self.assertTrue(client.closed)
+
+    def test_unknown_identity_returns_contact_guided_compatibility_error(self):
+        class FakeClient:
+            closed = False
+
+            def identify(self, *, request_delay):
+                return StoveIdentity(0, 7, 2, 0x73, 0, 0)
+
+            def close(self):
+                self.closed = True
+
+        client = FakeClient()
+        output = io.StringIO()
+        error = io.StringIO()
+        with mock.patch("openmaxfire.cli._connect", return_value=client):
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(error):
+                result = main(
+                    [
+                        "--port", "COM7", "--baud", "19200", "identify",
+                        "--json", "--i-understand-unverified-io",
+                    ]
+                )
+        self.assertEqual(result, 6)
+        self.assertEqual(
+            json.loads(output.getvalue())["support"]["status"],
+            "known_unsupported",
+        )
+        self.assertIn("contact@openmaxfire.com", error.getvalue())
+        self.assertIn("https://openmaxfire.com/", error.getvalue())
         self.assertTrue(client.closed)
 
     def test_replay_is_offline_and_emits_machine_readable_snapshot(self):
@@ -318,16 +398,27 @@ class CliTests(unittest.TestCase):
             def __init__(self):
                 self.addresses = []
                 self.closed = False
+                self.identity = StoveIdentity(0, 7, 2, 0x71, 0, 0)
 
             def query_register(self, address, *, on_frame):
                 self.addresses.append(address)
-                value = 0x07 if address == 0x08 else 0
+                value = {
+                    0x00: self.identity.probe,
+                    0x08: self.identity.data_format,
+                    0x0B: self.identity.firmware_major,
+                    0x0C: self.identity.firmware_minor,
+                    0x0D: self.identity.reserved,
+                    0x0E: self.identity.version_readback,
+                }.get(address, 0)
                 raw = f"CR{address:02x}{value:02x}".encode("ascii")
                 response = AddressedResponse("C", "R", address, value, raw)
                 on_frame(response)
                 if address == 0x08:
                     on_frame(TelemetryResponse(0x09, (0x20,), b"T0920"))
                 return response
+
+            def identify(self, *, request_delay):
+                return self.identity
 
             def close(self):
                 self.closed = True

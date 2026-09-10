@@ -3,12 +3,12 @@
 Status: statically reconstructed from BixCheck 5.0.21, 5.5.00, and 5.5.01,
 the complete 2.06 PICkit firmware, and the recovered Downloader images. The
 `EA`/`EB` identify exchange is corroborated in the experimental PIC16F877A
-emulator and historical physical zero-write rehearsals. Failed physical first-block
-attempts exposed the former byte-order defect, but the corrected programming,
-interruption, and recovery behavior has not been validated on expendable
-hardware. Version 0.10 permits only offline planning; rehearsal and the
-complete write state machine are exact-simulator-only, and application handoff
-waits for passive telemetry before transmitting a request.
+emulator and historical physical zero-write rehearsals. Failed physical
+first-block attempts exposed the former byte-order defect, but the corrected
+programming, interruption, and recovery behavior has not been validated on
+expendable hardware. Version 0.11 exposes only offline planning in the CLI;
+rehearsal and the complete write state machine are exact-simulator-only, and
+application handoff waits for passive telemetry before transmitting a request.
 
 ## Two separate programming methods
 
@@ -288,14 +288,14 @@ attempts plus its terminal unread transmission, treats `ED` as one-shot
 completion, and fails closed on simulated application reconnect. Exact attempt
 responses and audit bytes remain available in the result.
 
-Version 0.9 accepts only exact allowlisted factory Downloader images and
-authenticates the complete block-frame sequence. The historical manual-power
-non-writing research implementation performed `EA/EB`, `ED/E4`, then target-
-identity and byte-identical EEPROM verification; it is now physically locked.
-The rehearsal and complete write/retry/recovery state machines remain available
-only to exact in-process simulator types. Every physical transport is rejected
-before the first loader byte; BixCheck's terminal unread transmission is never
-reproduced.
+Version 0.9 introduced exact allowlisting for factory Downloader images and
+complete block-frame authentication. The historical manual-power non-writing
+research implementation performed `EA/EB`, `ED/E4`, then target-identity and
+byte-identical EEPROM verification. Version 0.11 removes that CLI path and its
+flags. The rehearsal and complete write/retry/recovery state machines remain
+available only to exact in-process simulator types. Every physical transport
+is rejected before the first loader byte; BixCheck's terminal unread
+transmission is never reproduced.
 
 The 2026-08-30 corpus review found that the manual bare-FTDI/BREAK entry was
 nondeterministic and that the corrected high-byte-first program frame has never
@@ -338,10 +338,11 @@ The implementation keeps these boundaries explicit:
 ## Safety boundary
 
 OpenMaxFire does not expose `CW0FC4`, identify, program-block, or done
-operations through its normal or raw client. Its CLI and public executors
-hard-reject all physical loader traffic; the bare-FTDI/manual-AC path is
-retired. Restoring even a non-writing path requires a separate,
-fixture-specific qualification implementation after preliminary validation on
-an externally recoverable spare PIC or bench controller that is not
-responsible for heating. Production use remains locked until the complete
+operations through its normal or raw client. Its generic CLI and executors
+hard-reject physical loader traffic; the bare-FTDI/manual-AC and direct
+RTS/diode reset paths are retired. The separate P0 implementation admits only
+the target-powered ADuM1201 cable, manual target reset, durable evidence, and
+an externally recoverable cold spare controller. Its rehearsal cannot call the
+`E3` executor; its prototype writer requires an intact 100-cycle zero-write
+corpus and a fresh rehearsal. Production use remains locked until the complete
 multi-specimen, forced-interruption, and cross-host qualification plan passes.

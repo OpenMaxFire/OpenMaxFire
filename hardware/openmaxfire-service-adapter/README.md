@@ -2,12 +2,12 @@
 
 Status: **PCB-design input package; not fabrication-ready or approved for use on a stove**
 
-Snapshot: 2026-09-01
+Snapshot: 2026-09-10
 
 This is the larger protected UART plus direct-PICkit option. The selected first
 prototype is now the separate
 [minimal J3 service/loader cable](../openmaxfire-j3-service-cable/README.md),
-which uses an ADuM1201 and one reset optocoupler and deliberately omits ICSP.
+which uses one target-powered ADuM1201 breakout, manual reset, and no J5 branch.
 This package remains preserved as the next option if the minimum cable fails
 partial-power qualification or direct J5/PICkit service is required.
 

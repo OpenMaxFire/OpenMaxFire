@@ -1,6 +1,6 @@
 # Full-controller hardware checkpoint
 
-- Snapshot: 2026-09-01
+- Snapshot: 2026-09-09
 - Revision: Rev A engineering design
 - Source format: tscircuit, with generated Specctra/Freerouting and KiCad handoff
 
@@ -20,17 +20,21 @@ remain authoritative and are linked below.
 
 ## Product split
 
-OpenMaxFire is intentionally becoming two related hardware builds. Work is
-currently focused only on the full controller.
+OpenMaxFire is intentionally becoming two related hardware builds. Current
+hardware work is focused on the portable service adapter. The full controller
+remains a paused reference design until the smaller service interfaces are
+qualified independently.
 
 | Build | Purpose | Included | Status |
 | --- | --- | --- | --- |
-| **Full OpenMaxFire controller** | Permanently installed supervisor and complete service interface | Full J3 and main-board J5/PICkit service capability, ESP32-S3, fail-back thermostat relay, permanent power, native USB, protected expansion, and service test points | Rev A design and routing in progress |
-| **Portable service cable** | Small, inexpensive maintenance tool for stove owners and technicians | The reusable J3 and main-board J5 service functions, without the ESP32, thermostat transfer, permanent power, or expansion hardware | Deferred until the full controller's service interface is electrically qualified |
+| **Portable service adapter** | Small, inexpensive maintenance tool for stove owners and technicians | The reusable J3 and main-board J5 service functions, without the ESP32, thermostat transfer, permanent power, or expansion hardware | Active Rev A priority; requirements and electrical-design package prepared, with no PCB design yet |
+| **Full OpenMaxFire controller** | Permanently installed supervisor and complete service interface | Full J3 and main-board J5/PICkit service capability, ESP32-S3, fail-back thermostat relay, permanent power, native USB, protected expansion, and service test points | Paused Rev A reference; current route is obsolete and no fabrication release exists |
 
-The portable service cable is not an optional ESP32 variant of this PCB. It
-will be a separate, smaller, cost-focused product. The full controller must
-nevertheless provide every service function planned for that cable.
+The portable service adapter is not an optional ESP32 variant of this PCB. It
+is a separate, smaller, cost-focused product with its own source package under
+[`../openmaxfire-service-adapter/`](../openmaxfire-service-adapter/). Evidence
+from qualifying it may inform a later full-controller revision; it does not
+qualify this paused controller design by implication.
 
 ## Intended full-controller capability
 

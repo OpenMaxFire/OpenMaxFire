@@ -14,6 +14,7 @@ import time
 from dataclasses import dataclass
 from typing import Callable
 
+from .compatibility import ControllerSupportDecision, assess_controller_support
 from .errors import SafetyInterlockError
 from .profiles import ControllerProfile, select_profile
 from .protocol import (
@@ -117,6 +118,23 @@ class StoveIdentity:
     reserved: int
     version_readback: int
 
+    def __post_init__(self) -> None:
+        for name in (
+            "probe",
+            "data_format",
+            "firmware_major",
+            "firmware_minor",
+            "reserved",
+            "version_readback",
+        ):
+            value = getattr(self, name)
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, int)
+                or not 0 <= value <= 0xFF
+            ):
+                raise ValueError(f"{name} must be an integer byte")
+
     @property
     def firmware_version(self) -> str:
         return f"{self.firmware_major:X}.{self.firmware_minor:02X}"
@@ -128,6 +146,10 @@ class StoveIdentity:
     @property
     def profile(self) -> ControllerProfile | None:
         return select_profile(self)
+
+    @property
+    def support(self) -> ControllerSupportDecision:
+        return assess_controller_support(self)
 
     def to_dict(self) -> dict[str, object]:
         values = {
@@ -144,6 +166,7 @@ class StoveIdentity:
             "probe_ok": self.probe == 0,
             "recognized_static_pairing": self.recognized,
             "profile_key": self.profile.key if self.profile else None,
+            "support": self.support.to_dict(),
             "registers": values,
         }
 
@@ -170,9 +193,10 @@ class MaxFireClient:
         exactly one recovered A/C/D register request; arbitrary and fragmented
         byte streams are disabled. Known binary loader markers, the entire
         ``CW0F`` reset-register family, boundary fragments, and the keyed
-        ``CW0FC4`` reset are isolated from this generic API. Dedicated rehearsal
-        code accepts only exact simulator transports. Direct Transport access
-        is outside this API safety boundary.
+        ``CW0FC4`` reset are isolated from this generic API. Loader rehearsal
+        exists only in exact simulator executors and the separately guarded P0
+        manual-reset workflow. Direct Transport access is outside this API
+        safety boundary.
         """
 
         payload = bytes(command)
@@ -208,7 +232,12 @@ class MaxFireClient:
         this keeps register and loader state machines separate.
         """
 
-        if not math.isfinite(receive_duration) or receive_duration < 0:
+        if (
+            isinstance(receive_duration, bool)
+            or not isinstance(receive_duration, (int, float))
+            or not math.isfinite(receive_duration)
+            or receive_duration < 0
+        ):
             raise ValueError("receive_duration must be finite and nonnegative")
         receipt = self.send_raw(command)
         response = (
@@ -238,8 +267,12 @@ class MaxFireClient:
         an additional explicit bound.
         """
 
-        if max_frames is not None and max_frames < 1:
-            raise ValueError("max_frames must be at least one")
+        if max_frames is not None and (
+            isinstance(max_frames, bool)
+            or not isinstance(max_frames, int)
+            or max_frames < 1
+        ):
+            raise ValueError("max_frames must be a positive integer or None")
         self.send_raw(encode_read_register(address, unit=unit))
         frames_seen = 0
         while max_frames is None or frames_seen < max_frames:
@@ -299,7 +332,12 @@ class MaxFireClient:
     ) -> StoveIdentity:
         """Run BixCheck's read-only controller identity sequence."""
 
-        if not math.isfinite(request_delay) or request_delay < 0:
+        if (
+            isinstance(request_delay, bool)
+            or not isinstance(request_delay, (int, float))
+            or not math.isfinite(request_delay)
+            or request_delay < 0
+        ):
             raise ValueError("request_delay must be finite and nonnegative")
         addresses = (0x00, 0x08, 0x0B, 0x0C, 0x0D, 0x0E)
         values: dict[int, int] = {}
@@ -343,9 +381,20 @@ class MaxFireClient:
     ) -> dict[int, int]:
         """Read a contiguous A-space range without issuing any write."""
 
-        if not 0 <= first <= last <= 0xFF:
+        if (
+            isinstance(first, bool)
+            or not isinstance(first, int)
+            or isinstance(last, bool)
+            or not isinstance(last, int)
+            or not 0 <= first <= last <= 0xFF
+        ):
             raise ValueError("EEPROM range must satisfy 0x00 <= first <= last <= 0xFF")
-        if not math.isfinite(request_delay) or request_delay < 0:
+        if (
+            isinstance(request_delay, bool)
+            or not isinstance(request_delay, (int, float))
+            or not math.isfinite(request_delay)
+            or request_delay < 0
+        ):
             raise ValueError("request_delay must be finite and nonnegative")
         values: dict[int, int] = {}
         for address in range(first, last + 1):
@@ -365,10 +414,19 @@ class MaxFireClient:
         :class:`openmaxfire.transport.SerialTransport`.
         """
 
-        if not math.isfinite(duration) or duration <= 0:
+        if (
+            isinstance(duration, bool)
+            or not isinstance(duration, (int, float))
+            or not math.isfinite(duration)
+            or duration <= 0
+        ):
             raise ValueError("duration must be greater than zero")
-        if chunk_size < 1:
-            raise ValueError("chunk_size must be at least one")
+        if (
+            isinstance(chunk_size, bool)
+            or not isinstance(chunk_size, int)
+            or chunk_size < 1
+        ):
+            raise ValueError("chunk_size must be a positive integer")
         deadline = time.monotonic() + duration
         captured = bytearray()
         while time.monotonic() < deadline:
@@ -378,6 +436,12 @@ class MaxFireClient:
     def receive_response(self, max_bytes: int = 255) -> ResponseFrame:
         """Read and strictly parse one CR/LF-terminated response line."""
 
+        if (
+            isinstance(max_bytes, bool)
+            or not isinstance(max_bytes, int)
+            or max_bytes < 1
+        ):
+            raise ValueError("max_bytes must be a positive integer")
         line = bytearray()
         while len(line) <= max_bytes:
             value = self.transport.read(1)
@@ -418,7 +482,12 @@ class MaxFireClient:
         intended physical effect.
         """
 
-        if not math.isfinite(settle_delay) or settle_delay < 0:
+        if (
+            isinstance(settle_delay, bool)
+            or not isinstance(settle_delay, (int, float))
+            or not math.isfinite(settle_delay)
+            or settle_delay < 0
+        ):
             raise ValueError("settle_delay must be finite and nonnegative")
         receipt = self.write_register(address, value, unit=unit)
         if settle_delay:

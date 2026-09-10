@@ -16,6 +16,10 @@ class UnsupportedControllerError(OpenMaxFireError):
     """The detected firmware/data-format pairing has no exact profile."""
 
 
+class UnsupportedFirmwareError(UnsupportedControllerError):
+    """The detected firmware version is explicitly known to be unsupported."""
+
+
 class CapabilityUnavailableError(OpenMaxFireError):
     """A controller profile does not currently expose a requested capability."""
 

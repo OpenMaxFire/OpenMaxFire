@@ -1,0 +1,73 @@
+name: Software bug
+description: Report a reproducible OpenMaxFire API, CLI, simulator, or tooling problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this form for a safety/security issue or an unsupported controller. Read SECURITY.md and SUPPORT.md first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Python API
+        - maxfirectl CLI
+        - Simulator or replay
+        - Preservation or analysis tool
+        - Documentation
+        - GitHub workflow or packaging
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenMaxFire version or commit
+      placeholder: 0.11.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and installation method
+      placeholder: Debian 12, Python 3.13, editable install
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: Controller identity
+      description: Firmware/data format/build and board revision, if hardware is relevant. Remove private serial numbers.
+      placeholder: Firmware 2.02, data format 04, build 21, board 9067-0604
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include the exact command or smallest safe offline reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Attach sanitized logs only. Do not include credentials or personal information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I did not bypass factory interlocks or test an unvalidated state-changing operation on an installed stove.
+          required: true
+        - label: This report does not concern unsupported firmware or a private safety/security vulnerability.
+          required: true

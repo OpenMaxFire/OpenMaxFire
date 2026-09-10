@@ -99,13 +99,13 @@ state-changing request.
 
 ## External archive
 
-Archive.org status: **complete for all three recovered factory firmware/service-software releases** (2026-08-21).
-
-The owner-controller 2.02 read is preserved in this Git repository; its
-external-archive item remains pending.
+Archive.org status: **complete for all four preserved firmware generations**
+(2026-08-28). The 2.02 item is an owner-controller archival read rather than an
+original factory software-distribution package.
 
 | Release | Archive.org item |
 | --- | --- |
+| Firmware 2.02 | [Bixby MaxFire 110/115 Firmware 2.02](https://archive.org/details/bixby-maxfire-110-115-firmware-2.02) |
 | Firmware 2.06 / BixCheck 5.0.21 | [Bixby MaxFire 110/115 Firmware 2.06 and BixCheck 5.0.21 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.06-bixcheck-5.0.21) |
 | Firmware 2.70 / BixCheck 5.5.00 | [Bixby MaxFire 110/115 Firmware 2.70 and BixCheck 5.5.00 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.70-bixcheck-5.5.00) |
 | Firmware 2.71 / BixCheck 5.5.01 | [Bixby MaxFire 110/115 Firmware 2.71 and BixCheck 5.5.01 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) |

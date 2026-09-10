@@ -3,10 +3,10 @@
 Status: required future physical release gate; **not yet passed**. Initial
 zero-write sessions proved loader identify/completion on one controller but
 also exposed a host handoff defect and inconsistent loader entry; they are
-diagnostic evidence, not qualifying repetitions. The current CLI and public
-executors hard-reject all physical loader traffic, so Stages 2-4 require
-separate reviewed fixture-specific implementations after each preceding gate
-passes.
+diagnostic evidence, not qualifying repetitions. A separate target-powered
+ADuM1201/manual-reset prototype executor now exists, but its first physical
+identity and zero-write cycle have not run. Generic physical loader APIs and
+physical J3 recovery remain locked.
 
 The retained offline planner and simulator host are not a consumer updater.
 Every mandatory item in this plan must pass on expendable, externally
@@ -64,8 +64,9 @@ Required equipment:
 - current-limited, instrumented controller power under a qualified operator's
   control;
 - a logic analyzer or oscilloscope on controller VDD and J3 TX/RX;
-- a target-power-safe UART isolator or receive-domain `Ioff` buffer fixture,
-  plus a fail-safe open-drain/open-collector MCLR control channel;
+- a target-power-safe UART isolator or receive-domain `Ioff` buffer fixture;
+- a repeatable manual reset/power method for P0, or a fail-safe physically
+  armed open-drain/open-collector MCLR channel for a later automatic fixture;
 - at least two reputable 5 V TTL USB adapters behind that fixture;
 - Windows, Linux, and macOS hosts on stable power;
 - a controlled USB-disconnect method and a controlled controller-power cut;
@@ -98,9 +99,11 @@ Before a loader command is enabled:
    that PIC RX/J3-1 remains UART idle-high or high-impedance with a verified
    target pull-up and produces no low pulse, BREAK condition, false start bit,
    or malformed first byte.
-6. Prove reset control defaults released on USB removal, process exit, floating
-   control input, and fixture power loss; never drive MCLR high.
-7. On the exact spare 2.02 target, complete 100 consecutive hardware-reset
+6. For P0, prove there is no host-controlled reset connection and RTS#/CTS# are
+   physically parked. For any later automatic fixture, prove reset defaults
+   released on USB removal, process exit, floating control input, and fixture
+   power loss; never drive MCLR high.
+7. On the exact current spare 2.06 target, complete 100 consecutive manual-reset
    `EA/EB`, `ED/E4` cycles with zero `E3` and no framing/overrun anomaly.
 
 An upstream USB isolator or an isolator with an always-powered stove-side
@@ -133,11 +136,11 @@ J3 tests.
 
 ## Stage 2: non-writing path
 
-After Stage 0's 100/100 gate, add a separately reviewed fixture-specific
-non-writing executor that uses the qualified MCLR/UART fixture. The current
-manual-AC/BREAK `--rehearsal-only` path is retired and software-blocked; its
-historical sessions are evidence only and do not satisfy this stage. Run the
-fixture-specific rehearsal at least ten times
+After Stage 0's 100/100 gate, use the reviewed fixture-specific
+`loader-rehearsal` executor for the target-powered ADuM/manual-reset cable. The
+historical bare-FTDI manual-AC/BREAK path and direct RTS#/diode reset are
+removed; their saved sessions are evidence only and do not satisfy this stage.
+Run the fixture-specific rehearsal at least ten times
 for each additional host/adapter/controller combination selected for the
 matrix, capturing J3, VDD, and MCLR on the analyzer.
 
@@ -166,17 +169,18 @@ downgrade, incompatible current profile, invalid EEPROM checksum, mismatched
 data format, corrupt rescue manifest, pre-existing session directory, and
 unavailable sleep inhibitor fails before the first `E3` frame.
 
-After a separately reviewed fixture-specific write/recovery path exists, prove
+After a separately reviewed fixture-specific physical recovery path exists, prove
 that recovery refuses a completed session and any source already carrying
 `RECOVERY_DELEGATED_TO.json`. Abort one recovery before `E3`, confirm the old
 source points to the new self-contained session, and successfully continue only
-from that new session. These recovery operations are not reachable in the
-current CLI or on a physical transport through the public executor.
+from that new session. These recovery operations remain unreachable in the
+current CLI and physical recovery executor.
 
 ## Stage 3: future successful programming sequence
 
-This stage begins only after Stages 0-2 pass and a separate reviewed change adds
-a fixture-specific physical executor. On each representative specimen, use
+This stage begins only after Stages 0-2 pass and the qualification-gated
+`bench-flash` prototype executor receives a separate pre-E3 review. On each
+representative specimen, use
 only exact preserved Downloader images and execute this qualification sequence:
 
 | Current profile | Target image | Expected target | Blocks | Loader baud |

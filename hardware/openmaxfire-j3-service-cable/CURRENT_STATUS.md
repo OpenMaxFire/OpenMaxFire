@@ -1,117 +1,115 @@
 # Minimal J3 service/loader cable checkpoint
 
-Snapshot: 2026-09-09
-Status: **selected optocoupler-based prototype remains a design; a separate
-owner-built isolator/plain-diode cable passed UART checks but failed the
-unintended-reset test; neither reset nor flashing is qualified**
+Snapshot: 2026-09-10
 
-## September 9 bench update
+Status: **P0 assembled; 4.95 V target supply and isolated 2.06 application
+communication confirmed; first manual-reset zero-write rehearsal is next**
 
-The [preserved session report](../../research/live/2026-09-09-isolated-cable/README.md)
-records successful 2.06/05/21 communication with the owner's reported isolator
-installed and J5-1 disconnected. The connected green-RTS#/plain-diode reset
-branch caused restarts during serial/USB activity; J5-1 removal restored
-communication. The exact built isolator model, position, supplies, and diode
-orientation were not established. **This was not the VOL618A circuit below.**
+## What is physically built
 
-Software now requests RTS/DTR inactive before open, but no scoped release or
-partial-power qualification was performed. The owner subsequently disconnected
-the stove. Physical flashing remains disabled; the completed rehearsal and
-481-block transfer tests were simulations only. The design-specific open
-items below are not resolved by those software tests.
+The prototype is now a one-module J3-only cable:
 
-## Product decision
+- genuine FTDI `TTL-232R-5V-WE` on the host side;
+- purchased purple ADuM1201-class breakout;
+- four populated controller J3 conductors; and
+- heat-shrunk, disconnected FTDI green RTS# and brown CTS# conductors.
 
-The first OpenMaxFire hardware experiment is now the minimal J3 service/loader
-cable, not the combined UART/PICkit adapter and not the full replacement
-controller.
+There is no diode, optocoupler, J5 lead, PICkit connection, automatic reset, or
+shared host/target ground in the active P0 configuration.
 
-The selected circuit has exactly two active devices:
+## As-built map
 
-- `ADuM1201` for one isolated UART channel in each direction; and
-- `VOL618A-3X001T` for isolated FTDI RTS# to MCLR pull-down.
+| Domain | Red | Yellow | Orange | Black |
+| --- | --- | --- | --- | --- |
+| FTDI/host -> module side 1 | `VDD1` | `VOA` / FTDI RX | `VIB` / FTDI TX | `GND1` |
+| Module side 2 -> controller | `VDD2` -> J3-3 | `VIA` -> J3-2 | `VOB` -> J3-1 | `GND2` -> J3-4 |
 
-The cable provides J3 UART service and deterministic reset only. It uses
-main-board J5 pin 2 as target power and J5 pin 1 as the MCLR tap, but it has no
-PICkit or ICSP function.
+The owner measured J3-3 at **4.95 VDC relative to J3-4** before connection.
+That supported the cautious communication test on the same cold bench
+controller. It does not prove available current, output behavior
+during target power loss, or installed-appliance safety.
 
-## Decisions already made
+## Application communication result
 
-- Keep the existing genuine FTDI `TTL-232R-5V-WE` external.
-- Use the ordered ADuM1201-class module for the first bench prototype.
-- Use bare chips, not breakout modules, on the eventual tiny PCB.
-- Keep FTDI and target grounds isolated.
-- Power ADuM side 1 from FTDI red/black.
-- Power ADuM side 2 from main-board J5-2 and target ground from J3-4.
-- J3-3 was owner-confirmed +5 V on September 7. Leave it disconnected for this
-  candidate until its available-current and protected-load behavior are qualified.
-- Route FTDI green RTS# through the optocoupler LED circuit.
-- Let the optocoupler transistor pull J5-1/MCLR low through `100 ohm` only.
-- Include a normally removed physical `RESET ARM` jumper.
-- Do not connect J5-3, J5-4, or J5-5 in the minimum baseline.
-- Preserve the combined J3/J5 adapter and full controller as separate later
-  options.
+With J5-1 absent and FTDI green/brown disconnected, the assembled cable passed
+application-level communication at 9,600 8N1:
 
-## Current parts state
+- exact identity remained 2.06 / format 05 / build 21;
+- ten monitor cycles completed 150 CR reads with zero timeouts; and
+- two complete EEPROM backups were byte-identical and checksum-valid, with raw
+  SHA-256 `5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2`.
 
-- The owner reports that small ADuM1201-class breakout modules were ordered.
-- The exact IC suffix, module maker, module schematic, and pinout have not been
-  preserved in the repository.
-- `ADuM1201ARZ` is the current bare-chip Rev A candidate, not a frozen purchase
-  authorization.
-- `VOL618A-3X001T` is the selected reset optocoupler; possession/purchase has not
-  been confirmed.
-- The exact J3 and main-board J5 mating connector families remain unidentified.
+The complete byte evidence and limits are preserved in the
+[2026-09-09 isolated-cable report](../../research/live/2026-09-09-isolated-cable/README.md).
+This proves application UART operation for the exact P0/controller pairing; it
+does not prove loader entry, partial-power safety, or a physical firmware write.
 
-## Open electrical facts
+## Rejected reset experiment
 
-- Main-board J5-1=MCLR/VPP and J5-2=VDD have one documented continuity pass;
-  repeat measurement is still required.
-- J5-2 powered voltage and available current have not been recorded.
-- The actual controller MCLR pull-up, RC network, reset-low current, and release
-  timing have not been measured at J5-1.
-- ADuM1201 asymmetric-power backfeed and output behavior have not been measured
-  in this circuit.
-- With ADuM side 1 at 5 V, its guaranteed 3.5 V input-high threshold does not
-  overlap the FTDI cable's documented 3.2 V minimum high output. The exact pair
-  may work at its actual near-zero load, but production DC margin is unresolved.
-- FTDI RTS# voltage, polarity, plug-in state, and port-open/close transitions
-  have not been scoped with the exact cable.
-- The ordered breakout's decoupling and isolation layout are unknown.
+The FTDI green RTS# wire was temporarily connected through a diode to
+J5-1/MCLR. The controller reset when the port opened, closed, or changed state,
+and the connection introduced more instability rather than deterministic
+entry. The experiment is closed:
 
-## Exact next session
+- remove the diode/J5 lead;
+- keep green and brown physically disconnected and insulated;
+- do not attempt to fix the behavior with an RTS polarity or driver setting;
+- retain manual target reset for P0.
 
-1. Photograph both sides of the received ADuM1201 module, including every
-   marking and pin label, and preserve the purchase link if available.
-2. With the controller fully unpowered, repeat J5-1/J5-2/J5-3 continuity and
-   verify the square-pad pin-1 orientation.
-3. On an electrically safe, unloaded spare-controller bench, measure J5-2 VDD
-   and J3-4/J5-3 ground relationship.
-4. Power the module on two independent 5 V bench domains and confirm the exact
-   TX/RX direction before attaching J3.
-5. Build the optocoupler reset branch off-target and verify that RTS# low turns
-   the transistor on while host and target grounds remain open-circuit.
-6. Attach the spare controller, scope MCLR, and verify reset thresholds and
-   release behavior with no UART traffic.
-7. Prove ordinary `CR00` communication, then begin the staged zero-write
-   `EA/EB -> ED/E4` qualification.
+An isolated, physically armed optocoupler MCLR circuit remains a possible later
+revision, not a component of this prototype.
 
-Do not design the production PCB until steps 1-6 have produced preserved
-measurements. Do not send `E3` during this phase.
+## Software now prepared
 
-## Branch point after testing
+The repository contains a fixture-specific manual-reset workflow:
 
-- **If partial-power and reset tests pass:** capture the two-chip bare-component
-  schematic and lay out the tiny Rev A cable PCB.
-- **If UART works but partial-power tests fail:** keep the optocoupler reset
-  result and move to the combined service adapter's buffer/supervisor design.
-- **If the exact UART pair works but worst-case logic margin cannot be proven:**
-  treat P0 as evidence only and select a lower host-side supply or a different
-  isolator for a released schematic.
-- **If MCLR reset works but loader entry remains unreliable:** retain the cable
-  as an isolated J3 monitor/control adapter and investigate reset-to-`EA` timing.
-- **If the module pinout or isolation construction is uncertain:** do not attach
-  it; replace it with a traceable bare-device prototype.
+- one serial handle is opened with DTR and RTS configured inactive and retained
+  from preflight through handoff;
+- `loader-rehearsal` can transmit only `EA`, and then `ED` after `EB`;
+- every cycle records a durable byte audit, passive application return, three
+  stable identities, and two identical full EEPROM reads;
+- 100 consecutive clean cycles generate the qualification needed by
+  `bench-flash`;
+- `bench-flash` repeats a fresh rehearsal, authenticates the exact firmware,
+  preserves the recovery image, and creates `RECOVERY_REQUIRED.txt` before the
+  first possible `E3`; and
+- generic flashing and physical recovery remain disabled.
 
-The controlling design is [README.md](README.md), with pin-level wiring in
-[docs/ELECTRICAL_DESIGN.md](docs/ELECTRICAL_DESIGN.md).
+The full workflow has been exercised in the exact in-process session simulator
+for both the preserved 476-block 2.02-to-2.06 path and the current 481-block
+2.06-to-2.70 path, including the 19,200-baud post-flash handoff and verification.
+Physical application reads/backups have passed on P0; no physical loader byte
+or firmware write has been sent through this cable.
+
+## Next live sequence
+
+1. Reconfirm the exact 2.06/format-05/build-21 identity and checksum-valid
+   EEPROM baseline with green/brown and every J5 lead absent.
+2. Run **one** `loader-rehearsal` cycle against the authenticated 2.70
+   Downloader image using manual target reset. Confirm the
+   saved loader traffic contains only one or more `EA` requests followed by
+   exactly one `ED`; it must contain no `E3`.
+3. Inspect the application-return and EEPROM evidence before increasing the
+   cycle count.
+4. Complete 100 consecutive cycles only after the first cycle is clean.
+5. Review the PICkit recovery image and recovery bench before invoking
+   `bench-flash`.
+
+Stop immediately on a malformed identity, timeout after previously stable
+communication, unexpected reset, unexpected byte, rail movement, heat, smell,
+or any nonzero `E3` count in a rehearsal artifact.
+
+## Still open
+
+- exact ADuM IC suffix and breakout source/schematic;
+- independent continuity check of the finished harness;
+- measured current drawn from J3-3;
+- host-only and target-only reverse-power measurements;
+- UART idle/high/low margins and power-transition waveforms;
+- first physical manual-reset `EA/EB -> ED/E4` result;
+- 100-cycle qualification; and
+- independent PICkit whole-chip readback after the first successful J3 write.
+
+The controlling wiring is in [ELECTRICAL_DESIGN.md](docs/ELECTRICAL_DESIGN.md),
+and the exact live procedure is in
+[manual-reset-j3-flashing.md](../../docs/guides/manual-reset-j3-flashing.md).

@@ -1,8 +1,9 @@
 # BixCheck feature-parity target
 
-The cross-platform Windows/Linux/macOS OpenMaxFire application is intended to
-replace essentially all documented and discovered BixCheck behavior. The
-permanent ESP32 controller has a much smaller scope; see
+The cross-platform OpenMaxFire application is intended to replace essentially
+all documented and discovered BixCheck behavior. Windows and Linux are
+first-class targets; macOS is best effort. The permanent ESP32 controller has a
+much smaller scope; see
 [architecture](../ARCHITECTURE.md).
 
 ## Connection and identity
@@ -51,6 +52,12 @@ permanent ESP32 controller has a much smaller scope; see
 - Safety isolation between Checkout actuator control and the ordinary API.
 
 ## Firmware servicing
+
+This remains a parity target, not a production claim. Version 0.11 keeps the
+generic CLI at authenticated offline planning. Its only physical exception is
+the named P0 manual-reset cold-bench path: zero-write rehearsal is implemented,
+while `E3` remains gated by 100 consecutive rehearsals and expendable-hardware
+interlocks. No P0 loader traffic has yet been run.
 
 - Identify installed firmware and expected database format.
 - Load embedded or external firmware.

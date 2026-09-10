@@ -1,8 +1,9 @@
 # Physical J3 flash-session forensics
 
-Status: complete retrospective of the 2026-08-29/30 serial-5215 sessions. No
-new hardware traffic was generated for this analysis. The saved session
-directories are evidence and must remain unedited.
+Status: complete retrospective of the 2026-08-29/30 serial-5215 sessions, plus
+the 2026-09-10 electrical decisions for the P0 replacement cable. No new loader
+traffic was generated for this analysis. The saved session directories are
+evidence and must remain unedited.
 
 ## Bottom line
 
@@ -140,8 +141,11 @@ The retained simulator/future-fixture executor now:
 - refuses to send the first `E3` if that durability barrier fails.
 
 These changes remove one source of missed windows in the tested state machine.
-All physical loader traffic is now hard-disabled in the CLI and public
-executors, so they cannot reuse the retired manual electrical reset boundary.
+The generic physical-loader path remains hard-disabled so it cannot reuse the
+retired bare-FTDI boundary. A separate fixture-specific path now exists for the
+target-powered ADuM1201 P0 cable. It retains one serial handle, requires manual
+target reset, limits rehearsal TX to `EA` and `ED`, and keeps `E3` locked behind
+100 independently revalidated zero-write cycles.
 
 ## Reconstructed reset-time behavior
 
@@ -201,8 +205,10 @@ as unplugged.
 That workflow used active cable P/N 2013324 between PC RS-232 and the four-wire
 J3 connector. The recovered evidence does not prove that the cable was
 galvanically isolated. The fourth visible conductor and the R10/C5 network by
-J3-3 are consistent with a target-powered level translator, but this remains a
-hypothesis until J3-3 and an original cable are measured.
+J3-3 are consistent with a target-powered level translator. J3-3 on the
+available controller was measured at 4.95 VDC relative to J3-4 on 2026-09-10.
+Its available current, source impedance, ramp behavior, and the original
+factory cable remain unmeasured.
 
 ## Leading electrical explanation
 
@@ -275,7 +281,7 @@ write `EA`; none of those software precautions substitutes for scope evidence.
 
 ## Hardware paths that can be deterministic
 
-### Deterministic reset component: powered MCLR reset
+### Future automatic reset option: isolated MCLR pull-down
 
 Keep the controller logic and UART powered, hold PIC MCLR low through a
 reviewed open-drain/open-collector stage, arm the serial receiver, release
@@ -297,10 +303,13 @@ and actuator loads, and a separately reviewed mains-safety procedure. Resetting
 a powered appliance controller can tri-state or reinitialize its outputs and is
 not authorized by this design note.
 
-This is a candidate, not current wiring authorization. Never drive MCLR high or
-connect FTDI RTS directly. The board's pull-up/RC/ICSP network must be traced,
-the control stage must default released on USB loss or process exit, and the
-actual reset/entry sequence must be qualified on the spare fixture first.
+This is a later candidate, not the P0 wiring. A direct FTDI RTS/diode lead to
+J5-1 was tried and rejected because port open, close, and control-state changes
+caused unwanted resets. P0 has no active J5 connection: FTDI green RTS# and
+brown CTS# are physically disconnected and insulated, and the operator resets
+the target manually. Any future automatic design must never drive MCLR high,
+must cross the isolation boundary through a reviewed target-side pull-down,
+and must default released through USB and process transitions.
 
 ### Preferred isolated UART fixture: target-powered secondary
 
@@ -322,9 +331,11 @@ stove-facing output must remain UART idle-high or high-impedance with a
 verified target pull-up. A default-low, low pulse, or false start bit could
 hold BREAK or become the loader's fatal first byte.
 
-J3-3 is a plausible source for a target-powered interface but is unresolved and
-must remain disconnected until continuity, powered voltage, and source
-impedance are established.
+The P0 prototype uses the measured 4.95 VDC from J3-3 for ADuM1201 VDD2 and
+J3-4 for GND2. This is authorization only for the attended spare-controller
+qualification setup. Available current, source impedance, loss-of-target
+leakage, supply ramps, and UART waveforms still require measurement before the
+design can advance beyond P0.
 
 ### Non-isolated alternative: dual-supply partial-power translator
 
@@ -368,22 +379,24 @@ requirements.
 
 ## Prototype gates before full qualification
 
-1. With all power removed, map J3-3 to PIC VDD/VSS and trace R8/R9/R10/C5;
-   map the complete MCLR pull-up/RC/ICSP network.
+1. Record the already observed J3-3 value (4.95 VDC relative to J3-4), then
+   measure its source impedance/current margin and map J3-3 to PIC VDD/VSS and
+   R8/R9/R10/C5 with all power removed.
 2. Derive numeric pass/fail limits and required instrument bandwidth from the
    exact PIC, interface, supply, and reset-network specifications, then use
    appropriately isolated or differential instrumentation to record PIC
-   VDD, RC7/J3-1, MCLR, and RC6/J3-2 for the stove-off/USB-on, BREAK, power-up,
-   and powered-MCLR cases. Never connect an earth-grounded scope reference to
-   an unproven stove reference.
+   VDD, RC7/J3-1, and RC6/J3-2 for target-off/USB-on, manual reset or manual
+   power-up, application traffic, and loader entry. Never connect an
+   earth-grounded scope reference to an unproven stove reference.
 3. Verify the proposed interface in both partial-power states: neither side may
    lift the other side's supply rail; the fixture output toward PIC RX/J3-1
    must be high-impedance whenever target VDD is absent; with target VDD
    present and host power absent or ramping, PIC RX must stay idle-high or
    high-impedance without a low/glitch; and the fixture output toward FTDI RX
    must be high-impedance whenever host power is absent.
-4. On the exact spare 2.02 fixture, pass 100/100 hardware-reset `EA/EB` then
-   zero-write `ED/E4` cycles, with zero `E3` frames and captured waveforms.
+4. On the exact spare 2.02 fixture, first prove ordinary application
+   communication, then pass 100/100 manual-reset `EA/EB` followed by zero-write
+   `ED/E4` cycles, with zero `E3` frames and captured waveforms.
 5. Perform one complete corrected 2.02 -> 2.06 flash on the spare, then use a
    PICkit whole-chip readback to compare program memory, the four expected
    relocated reset words, all remaining loader words, EEPROM, configuration,

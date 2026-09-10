@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
@@ -54,15 +55,19 @@ FW270 = ROOT / "reverse-engineering/firmware/2.70/extracted/Bixby_0270_070206.he
 
 def safe_interlocks(**overrides):
     values = {
-        "stove_cold_and_off": True,
+        "cold_expendable_bench_target": True,
         "igniters_physically_unplugged": True,
         "actuator_loads_physically_unplugged": True,
-        "correct_5v_ttl_wiring": True,
-        "j3_pin3_disconnected": True,
-        "adapter_vcc_disconnected": True,
+        "verified_isolated_j3_wiring": True,
+        "j3_pin3_voltage": 4.95,
+        "ftdi_vcc_host_side_only": True,
+        "ftdi_control_wires_disconnected": True,
+        "host_target_grounds_isolated": True,
+        "manual_reset_method_ready": True,
+        "pickit_disconnected": True,
         "pickit_recovery_tested_on_spare": True,
         "computer_power_stable": True,
-        "stove_power_stable": True,
+        "target_power_stable_during_write": True,
         "calibration_plan_ready": True,
         "downgrade_stale_flash_accepted": False,
     }
@@ -184,14 +189,14 @@ class LiveFlashingTests(unittest.TestCase):
         self.assertEqual(transport.writes[1][0], 0xE3)
 
     def test_live_loader_policy_rejects_invalid_settle_delay(self):
-        for value in (-0.01, 5.01, float("inf"), float("nan")):
+        for value in (-0.01, 5.01, True, float("inf"), float("nan")):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     LiveLoaderPolicy(post_identify_settle_delay=value)
 
     def test_live_loader_policy_bounds_probe_timeout(self):
         self.assertEqual(LiveLoaderPolicy(probe_timeout=0.005).probe_timeout, 0.005)
-        for value in (0, 0.0009, 0.0501, float("inf"), float("nan")):
+        for value in (0, 0.0009, 0.0501, True, float("inf"), float("nan")):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     LiveLoaderPolicy(probe_timeout=value)
@@ -303,6 +308,7 @@ class LiveFlashingTests(unittest.TestCase):
         ):
             wait_for_application_ready(client, timeout=0.001)
         self.assertEqual(transport.writes, [])
+
     def test_rehearsal_rejects_simulator_subclass_before_loader_traffic(self):
         class PhysicalLookalike(SimulatedLoaderTransport):
             pass
@@ -1091,6 +1097,48 @@ class LiveFlashingTests(unittest.TestCase):
             with self.assertRaises(VerificationError):
                 load_recovery_bundle(session)
 
+    def test_recovery_bundle_accepts_pre_v011_identity_document(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session = Path(directory) / "session"
+            session.mkdir()
+            preparation = self.preparation.to_dict()
+            save_json_document(preparation, session / "preparation.json")
+            save_json_document(
+                self.preparation.eeprom_backup,
+                session / "eeprom-before.json",
+            )
+            preserve_recovery_bundle(
+                FW206,
+                self.image,
+                preparation,
+                session_dir=session,
+            )
+
+            preparation_path = session / "preparation.json"
+            legacy = json.loads(preparation_path.read_text())
+            legacy["current_identity"].pop("support")
+            preparation_path.unlink()
+            save_json_document(legacy, preparation_path)
+
+            manifest_path = session / "rescue" / "recovery-manifest.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["preparation_sha256"] = hashlib.sha256(
+                preparation_path.read_bytes()
+            ).hexdigest()
+            manifest_path.unlink()
+            save_json_document(manifest, manifest_path)
+
+            state = FlashSessionState(
+                session, metadata={"image_sha256": self.image.sha256}
+            )
+            state.transition(
+                FlashSessionStatus.RECOVERY_REQUIRED,
+                message="simulated legacy interrupted session",
+                recovery_required=True,
+            )
+            _, rebuilt, _, _ = load_recovery_bundle(session)
+            self.assertNotIn("support", rebuilt["current_identity"])
+
     def test_recovery_bundle_requires_unresolved_marker_and_delegates_once(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1130,50 +1178,53 @@ class LiveFlashingTests(unittest.TestCase):
                 message="successor owns recovery",
                 recovery_required=True,
             )
-            delegate_recovery_source(
+            delegation = delegate_recovery_source(
                 source,
                 successor,
                 image_sha256=self.image.sha256,
             )
+            self.assertEqual(delegation["recovery_session"], "successor")
+            self.assertNotIn(str(root), json.dumps(delegation))
             self.assertFalse((source / "RECOVERY_REQUIRED.txt").exists())
             self.assertTrue((source / "RECOVERY_DELEGATED_TO.json").is_file())
             with self.assertRaises(VerificationError) as raised:
                 load_recovery_bundle(source)
-            self.assertIn(str(successor.resolve()), str(raised.exception))
+            self.assertIn("successor", str(raised.exception))
+
+    def test_recovery_delegation_authenticates_successor_before_mutation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source"
+            successor = Path(directory) / "successor"
+            source.mkdir()
+            successor.mkdir()
+            source_state = FlashSessionState(
+                source, metadata={"image_sha256": self.image.sha256}
+            )
+            source_state.transition(
+                FlashSessionStatus.RECOVERY_REQUIRED,
+                message="source requires recovery",
+                recovery_required=True,
+            )
+
+            with self.assertRaises(VerificationError):
+                delegate_recovery_source(
+                    source,
+                    successor,
+                    image_sha256=self.image.sha256,
+                )
+            self.assertTrue((source / "RECOVERY_REQUIRED.txt").is_file())
+            self.assertFalse((source / "RECOVERY_DELEGATED_TO.json").exists())
+
+            with self.assertRaises(VerificationError):
+                delegate_recovery_source(
+                    source,
+                    source,
+                    image_sha256=self.image.sha256,
+                )
+            self.assertTrue((source / "RECOVERY_REQUIRED.txt").is_file())
 
 
 class FlashCliPlanTests(unittest.TestCase):
-    @staticmethod
-    def _build_recovery_source(path: Path):
-        image = FirmwareImage.load(FW206)
-        safety = safe_interlocks()
-        client = MaxFireClient(
-            SimulatedTransport(SimulatedController("fw202-format04"))
-        )
-        try:
-            preparation = prepare_live_flash(
-                client,
-                image,
-                port="SIM0",
-                current_baudrate=9600,
-                interlocks=safety,
-                request_delay=0,
-            )
-        finally:
-            client.close()
-        path.mkdir()
-        document = preparation.to_dict()
-        save_json_document(document, path / "preparation.json")
-        save_json_document(preparation.eeprom_backup, path / "eeprom-before.json")
-        preserve_recovery_bundle(FW206, image, document, session_dir=path)
-        state = FlashSessionState(path, metadata={"image_sha256": image.sha256})
-        state.transition(
-            FlashSessionStatus.RECOVERY_REQUIRED,
-            message="simulated interrupted source",
-            recovery_required=True,
-        )
-        return preparation
-
     def test_plan_only_authenticates_image_and_never_opens_serial(self):
         from openmaxfire.cli import main
 
@@ -1205,744 +1256,7 @@ class FlashCliPlanTests(unittest.TestCase):
         self.assertTrue(loader_plan["authenticated_simulator_plan"])
         self.assertFalse(loader_plan["physical_e3_enabled"])
         self.assertNotIn("live_executable", loader_plan)
-        self.assertIn("hard-disabled", loader_plan["safety_boundary"])
-
-    def test_postwrite_verification_continues_when_traffic_log_cannot_open(self):
-        from openmaxfire.cli import _open_recorded_client
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05"
-        )
-        errors = []
-        args = SimpleNamespace(timeout=0.35, port="SIM0")
-        with mock.patch(
-            "openmaxfire.cli.JsonlTrafficRecorder",
-            side_effect=OSError("simulated full disk"),
-        ):
-            with contextlib.redirect_stderr(io.StringIO()):
-                client = _open_recorded_client(
-                    args,
-                    transport=transport,
-                    baudrate=9600,
-                    traffic_path=Path("unused-postflash.jsonl"),
-                    phase="postflash-test",
-                    diagnostic_errors=errors,
-                )
-                try:
-                    identity = client.identify(request_delay=0)
-                finally:
-                    client.close()
-        self.assertEqual(identity.firmware_version, "2.02")
-        self.assertTrue(any("full disk" in item for item in errors))
-        self.assertFalse(transport.closed)
-
-    @unittest.skip("retired: public CLI no longer exposes live E3 programming")
-    def test_live_cli_runs_preflight_loader_and_postflash_as_separate_phases(self):
-        from openmaxfire.cli import main
-
-        raw = default_eeprom(PROFILES_BY_KEY["fw202-format04"])
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05", eeprom=raw
-        )
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "flash-session"
-            output = io.StringIO()
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport) as opened:
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=["POWER OFF FOR REHEARSAL", "POWER OFF FOR FLASH"],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(output):
-                                result = main(
-                                    [
-                                        "--port", "SIM0",
-                                        "--baud", "9600",
-                                        "--request-delay", "0",
-                                        "flash", str(FW206),
-                                        "--session-dir", str(session),
-                                        "--retry-delay", "0",
-                                        "--loader-identify-retry-delay", "0.007",
-                                        "--loader-probe-timeout", "0.005",
-                                        "--confirm-stove-cold-and-off",
-                                        "--confirm-igniters-unplugged",
-                                        "--confirm-actuator-loads-unplugged",
-                                        "--confirm-correct-5v-ttl-wiring",
-                                        "--confirm-j3-pin3-disconnected",
-                                        "--confirm-adapter-vcc-disconnected",
-                                        "--confirm-pickit-recovery-tested-on-spare",
-                                        "--confirm-computer-power-stable",
-                                        "--confirm-stove-power-stable",
-                                        "--confirm-calibration-plan",
-                                    ]
-                                )
-            self.assertEqual(result, 0)
-            self.assertEqual(opened.call_count, 1)
-            self.assertEqual(transport.loader_entries, 2)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["successful"])
-            self.assertFalse(final["ready_for_operation"])
-            self.assertEqual(final["completion_evidence"], "loader_e4")
-            self.assertTrue((session / "eeprom-before.json").is_file())
-            self.assertTrue((session / "eeprom-after.json").is_file())
-            self.assertTrue((session / "loader-traffic.jsonl").is_file())
-            self.assertTrue((session / "rehearsal-verification.json").is_file())
-            self.assertTrue(
-                (session / "rehearsal-application-readiness.json").is_file()
-            )
-            self.assertTrue((session / "postflash-readiness-1.json").is_file())
-            self.assertTrue((session / "offline-qualification.json").is_file())
-            self.assertTrue((session / "rescue" / FW206.name).is_file())
-            self.assertFalse((session / "RECOVERY_REQUIRED.txt").exists())
-            journal = [
-                json.loads(line)
-                for line in (session / "journal.jsonl").read_text().splitlines()
-            ]
-            loader_start = next(
-                event for event in journal if event.get("event") == "loader_start"
-            )
-            self.assertEqual(loader_start["probe_timeout"], 0.005)
-            self.assertEqual(loader_start["identify_retry_delay"], 0.007)
-            rehearsal_start = next(
-                event
-                for event in journal
-                if event.get("event") == "loader_rehearsal_start"
-            )
-            self.assertEqual(rehearsal_start["identify_retry_delay"], 0.007)
-
-            rehearsal_events = [
-                json.loads(line)
-                for line in (session / "rehearsal-app-traffic.jsonl")
-                .read_text()
-                .splitlines()
-                if '"event": "traffic"' in line
-            ]
-            first_tx = next(
-                index
-                for index, event in enumerate(rehearsal_events)
-                if event["direction"] == "tx"
-            )
-            passive_bytes = b"".join(
-                bytes.fromhex(event["data_hex"])
-                for event in rehearsal_events[:first_tx]
-                if event["direction"] == "rx"
-            )
-            self.assertIn(b"T0800\n", passive_bytes)
-            self.assertEqual(rehearsal_events[first_tx]["data_hex"], "43 52 30 30")
-
-    @unittest.skip("retired: public CLI no longer exposes physical rehearsal")
-    def test_rehearsal_can_hold_tx_break_low_during_power_off(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05"
-        )
-
-        def open_transport(_settings):
-            transport.closed = False
-            transport.break_active = False
-            return transport
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "break-rehearsal"
-            with mock.patch(
-                "openmaxfire.cli.SerialTransport", side_effect=open_transport
-            ):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=[
-                        "POWER OFF FOR REHEARSAL",
-                        "AC OFF USB OUT AFTER REHEARSAL",
-                        "APPLICATION BOOTED AFTER REHEARSAL",
-                        "USB CONNECTED AFTER REHEARSAL",
-                    ],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with contextlib.redirect_stdout(io.StringIO()):
-                            result = main(
-                                [
-                                    "--port", "SIM0",
-                                    "--baud", "9600",
-                                    "--request-delay", "0",
-                                    "flash", str(FW206),
-                                    "--session-dir", str(session),
-                                    "--rehearsal-only",
-                                    "--hold-tx-break-during-power-off",
-                                    "--retry-delay", "0",
-                                    "--confirm-stove-cold-and-off",
-                                    "--confirm-igniters-unplugged",
-                                    "--confirm-actuator-loads-unplugged",
-                                    "--confirm-correct-5v-ttl-wiring",
-                                    "--confirm-j3-pin3-disconnected",
-                                    "--confirm-adapter-vcc-disconnected",
-                                    "--confirm-pickit-recovery-tested-on-spare",
-                                    "--confirm-computer-power-stable",
-                                    "--confirm-stove-power-stable",
-                                    "--confirm-calibration-plan",
-                                ]
-                            )
-            self.assertEqual(result, 0)
-            self.assertEqual(
-                transport.break_states,
-                [True, False, True],
-            )
-            self.assertEqual(transport.loader_entries, 1)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["successful"])
-            self.assertFalse(final["programming_performed"])
-            journal = [
-                json.loads(line)
-                for line in (session / "journal.jsonl").read_text().splitlines()
-            ]
-            transitions = [
-                event["active"]
-                for event in journal
-                if event.get("event") == "tx_break_changed"
-            ]
-            self.assertEqual(transitions, [True, False, True, False])
-
-    @unittest.skip("retired: manual AC/BREAK entry cannot reach E3 from the CLI")
-    def test_full_flash_can_guard_every_power_off_with_tx_break(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05"
-        )
-
-        def open_transport(_settings):
-            transport.closed = False
-            transport.break_active = False
-            return transport
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "guarded-full-flash"
-            with mock.patch(
-                "openmaxfire.cli.SerialTransport", side_effect=open_transport
-            ) as opened:
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=[
-                        "POWER OFF FOR REHEARSAL",
-                        "AC OFF USB OUT AFTER REHEARSAL",
-                        "APPLICATION BOOTED AFTER REHEARSAL",
-                        "USB CONNECTED AFTER REHEARSAL",
-                        "POWER OFF FOR FLASH",
-                        "AC OFF USB OUT AFTER FLASH",
-                        "TARGET APPLICATION BOOTED",
-                        "USB CONNECTED AFTER FLASH",
-                    ],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                result = main(
-                                    [
-                                        "--port", "SIM0",
-                                        "--baud", "9600",
-                                        "--request-delay", "0",
-                                        "flash", str(FW206),
-                                        "--session-dir", str(session),
-                                        "--hold-tx-break-during-power-off",
-                                        "--retry-delay", "0",
-                                        "--confirm-stove-cold-and-off",
-                                        "--confirm-igniters-unplugged",
-                                        "--confirm-actuator-loads-unplugged",
-                                        "--confirm-correct-5v-ttl-wiring",
-                                        "--confirm-j3-pin3-disconnected",
-                                        "--confirm-adapter-vcc-disconnected",
-                                        "--confirm-pickit-recovery-tested-on-spare",
-                                        "--confirm-computer-power-stable",
-                                        "--confirm-stove-power-stable",
-                                        "--confirm-calibration-plan",
-                                    ]
-                                )
-            self.assertEqual(result, 0)
-            self.assertEqual(
-                transport.break_states,
-                [True, False, True, True, False, True],
-            )
-            self.assertEqual(opened.call_count, 3)
-            self.assertEqual(transport.loader_entries, 2)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["successful"])
-            self.assertTrue(final["programming_performed"])
-            self.assertFalse(final["recovery_required"])
-            self.assertEqual(
-                final["post_flash"]["identity"]["firmware_version"],
-                "2.06",
-            )
-            self.assertFalse((session / "RECOVERY_REQUIRED.txt").exists())
-
-    @unittest.skip("retired: manual AC/BREAK entry cannot reach E3 from the CLI")
-    def test_post_flash_cold_boot_abort_releases_break_and_requires_recovery(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05"
-        )
-
-        def open_transport(_settings):
-            transport.closed = False
-            transport.break_active = False
-            return transport
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "aborted-post-flash-cold-boot"
-            with mock.patch(
-                "openmaxfire.cli.SerialTransport", side_effect=open_transport
-            ):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=[
-                        "POWER OFF FOR REHEARSAL",
-                        "AC OFF USB OUT AFTER REHEARSAL",
-                        "APPLICATION BOOTED AFTER REHEARSAL",
-                        "USB CONNECTED AFTER REHEARSAL",
-                        "POWER OFF FOR FLASH",
-                        "ABORT",
-                    ],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                with contextlib.redirect_stderr(io.StringIO()):
-                                    result = main(
-                                        [
-                                            "--port", "SIM0",
-                                            "--baud", "9600",
-                                            "--request-delay", "0",
-                                            "flash", str(FW206),
-                                            "--session-dir", str(session),
-                                            "--hold-tx-break-during-power-off",
-                                            "--retry-delay", "0",
-                                            "--confirm-stove-cold-and-off",
-                                            "--confirm-igniters-unplugged",
-                                            "--confirm-actuator-loads-unplugged",
-                                            "--confirm-correct-5v-ttl-wiring",
-                                            "--confirm-j3-pin3-disconnected",
-                                            "--confirm-adapter-vcc-disconnected",
-                                            "--confirm-pickit-recovery-tested-on-spare",
-                                            "--confirm-computer-power-stable",
-                                            "--confirm-stove-power-stable",
-                                            "--confirm-calibration-plan",
-                                        ]
-                                    )
-            self.assertEqual(result, 6)
-            self.assertEqual(
-                transport.break_states,
-                [True, False, True, True, False, True, False],
-            )
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["programming_performed"])
-            self.assertTrue(final["recovery_required"])
-            self.assertTrue((session / "RECOVERY_REQUIRED.txt").is_file())
-
-    @unittest.skip("retired: public CLI no longer exposes physical rehearsal")
-    def test_rehearsal_abort_releases_tx_break_without_loader_traffic(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04", "fw206-format05"
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "aborted-break-rehearsal"
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch("builtins.input", return_value="ABORT"):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with contextlib.redirect_stdout(io.StringIO()):
-                            with contextlib.redirect_stderr(io.StringIO()):
-                                result = main(
-                                    [
-                                        "--port", "SIM0",
-                                        "--baud", "9600",
-                                        "--request-delay", "0",
-                                        "flash", str(FW206),
-                                        "--session-dir", str(session),
-                                        "--rehearsal-only",
-                                        "--hold-tx-break-during-power-off",
-                                        "--retry-delay", "0",
-                                        "--confirm-stove-cold-and-off",
-                                        "--confirm-igniters-unplugged",
-                                        "--confirm-actuator-loads-unplugged",
-                                        "--confirm-correct-5v-ttl-wiring",
-                                        "--confirm-j3-pin3-disconnected",
-                                        "--confirm-adapter-vcc-disconnected",
-                                        "--confirm-pickit-recovery-tested-on-spare",
-                                        "--confirm-computer-power-stable",
-                                        "--confirm-stove-power-stable",
-                                        "--confirm-calibration-plan",
-                                    ]
-                                )
-            self.assertEqual(result, 3)
-            self.assertEqual(transport.break_states, [True, False])
-            self.assertEqual(transport.loader_entries, 0)
-            final = json.loads((session / "result.json").read_text())
-            self.assertFalse(final["programming_performed"])
-
-    @unittest.skip("superseded by the early public CLI E3 safety-lock tests")
-    def test_live_cli_checks_physical_gates_before_opening_serial(self):
-        from openmaxfire.cli import main
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "flash-session"
-            with mock.patch("openmaxfire.cli.SerialTransport", side_effect=AssertionError):
-                with contextlib.redirect_stderr(io.StringIO()):
-                    result = main(
-                        [
-                            "--port", "SIM0",
-                            "--baud", "9600",
-                            "flash", str(FW206),
-                            "--session-dir", str(session),
-                        ]
-                    )
-            self.assertEqual(result, 4)
-            self.assertFalse(session.exists())
-
-    @unittest.skip("retired: public CLI no longer exposes physical rehearsal")
-    def test_rehearsal_sends_nothing_after_handoff_until_passive_readiness(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04",
-            "fw206-format05",
-            emit_application_telemetry=False,
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "flash-session"
-            error = io.StringIO()
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch(
-                    "builtins.input", return_value="POWER OFF FOR REHEARSAL"
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stderr(error):
-                                result = main(
-                                    [
-                                        "--port", "SIM0",
-                                        "--baud", "9600",
-                                        "--request-delay", "0",
-                                        "flash", str(FW206),
-                                        "--rehearsal-only",
-                                        "--session-dir", str(session),
-                                        "--application-ready-timeout", "0.001",
-                                        "--confirm-stove-cold-and-off",
-                                        "--confirm-igniters-unplugged",
-                                        "--confirm-correct-5v-ttl-wiring",
-                                        "--confirm-j3-pin3-disconnected",
-                                        "--confirm-adapter-vcc-disconnected",
-                                        "--confirm-pickit-recovery-tested-on-spare",
-                                        "--confirm-computer-power-stable",
-                                        "--confirm-stove-power-stable",
-                                        "--confirm-calibration-plan",
-                                    ]
-                                )
-            self.assertEqual(result, 4)
-            self.assertIn("no valid periodic telemetry", error.getvalue())
-            self.assertEqual(transport.writes[-1], b"\xED")
-            self.assertFalse(
-                any(write.startswith(b"\xE3") for write in transport.writes)
-            )
-            self.assertFalse(
-                any(
-                    write == b"CR00"
-                    for write in transport.writes[
-                        transport.writes.index(b"\xED") + 1 :
-                    ]
-                )
-            )
-
-    @unittest.skip("retired: public CLI J3 recovery is locked before bundle access")
-    def test_recovery_gate_failure_still_reports_unresolved_recovery(self):
-        from openmaxfire.cli import main
-
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            source = root / "failed-source"
-            self._build_recovery_source(source)
-            session = root / "recovery"
-            with mock.patch("openmaxfire.cli.SerialTransport", side_effect=AssertionError):
-                with contextlib.redirect_stderr(io.StringIO()):
-                    result = main(
-                        [
-                            "--port", "SIM0",
-                            "--baud", "9600",
-                            "flash",
-                            "--session-dir", str(session),
-                            "--recover-from-session", str(source),
-                        ]
-                    )
-            self.assertEqual(result, 6)
-            self.assertFalse(session.exists())
-            self.assertTrue((source / "RECOVERY_REQUIRED.txt").is_file())
-
-    @unittest.skip("retired: public CLI J3 recovery cannot reach E3")
-    def test_recovery_cli_needs_no_external_hex_and_replays_from_block_zero(self):
-        from openmaxfire.cli import main
-
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            source = root / "failed-source"
-            preparation = self._build_recovery_source(source)
-            session = root / "recovery"
-            raw = bytes(
-                preparation.eeprom_before[address] for address in range(0x100)
-            )
-            transport = SimulatedFlashSessionTransport(
-                "fw202-format04",
-                "fw206-format05",
-                eeprom=raw,
-                skip_rehearsal=True,
-            )
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch("builtins.input", return_value="POWER OFF FOR FLASH"):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                result = main(
-                                    [
-                                        "--port", "SIM0",
-                                        "--baud", "9600",
-                                        "--request-delay", "0",
-                                        "flash",
-                                        "--session-dir", str(session),
-                                        "--recover-from-session", str(source),
-                                        "--retry-delay", "0",
-                                        "--confirm-stove-cold-and-off",
-                                        "--confirm-igniters-unplugged",
-                                        "--confirm-actuator-loads-unplugged",
-                                        "--confirm-correct-5v-ttl-wiring",
-                                        "--confirm-j3-pin3-disconnected",
-                                        "--confirm-adapter-vcc-disconnected",
-                                        "--confirm-pickit-recovery-tested-on-spare",
-                                        "--confirm-computer-power-stable",
-                                        "--confirm-stove-power-stable",
-                                        "--confirm-calibration-plan",
-                                        "--confirm-recovery-target-matches-backup",
-                                    ]
-                                )
-            self.assertEqual(result, 0)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["successful"])
-            self.assertTrue(final["programming_performed"])
-            self.assertFalse(final["recovery_required"])
-            self.assertEqual(transport.loader_entries, 2)
-            self.assertTrue((session / "rescue" / FW206.name).is_file())
-            self.assertFalse((source / "RECOVERY_REQUIRED.txt").exists())
-            self.assertTrue((source / "RECOVERY_DELEGATED_TO.json").is_file())
-
-    @unittest.skip("retired: public CLI cannot begin E3 programming")
-    def test_cli_disconnect_after_programming_begins_leaves_recovery_marker(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04",
-            "fw206-format05",
-            programming_faults=SimulatedLoaderFaults(disconnect_after_blocks=3),
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "interrupted"
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=["POWER OFF FOR REHEARSAL", "POWER OFF FOR FLASH"],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                with contextlib.redirect_stderr(io.StringIO()):
-                                    result = main(
-                                        [
-                                            "--port", "SIM0",
-                                            "--baud", "9600",
-                                            "--request-delay", "0",
-                                            "flash", str(FW206),
-                                            "--session-dir", str(session),
-                                            "--retry-delay", "0",
-                                            "--confirm-stove-cold-and-off",
-                                            "--confirm-igniters-unplugged",
-                                            "--confirm-actuator-loads-unplugged",
-                                            "--confirm-correct-5v-ttl-wiring",
-                                            "--confirm-j3-pin3-disconnected",
-                                            "--confirm-adapter-vcc-disconnected",
-                                            "--confirm-pickit-recovery-tested-on-spare",
-                                            "--confirm-computer-power-stable",
-                                            "--confirm-stove-power-stable",
-                                            "--confirm-calibration-plan",
-                                        ]
-                                    )
-            self.assertEqual(result, 6)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["recovery_required"])
-            self.assertEqual(final["loader"]["failure_outcome"], "transport_error")
-            self.assertEqual(final["loader"]["blocks_completed"], 3)
-            self.assertTrue((session / "RECOVERY_REQUIRED.txt").is_file())
-
-    @unittest.skip("retired: public CLI cannot enter the programming phase")
-    def test_cli_identify_failure_before_e3_is_not_mislabeled_as_new_damage(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04",
-            "fw206-format05",
-            programming_faults=SimulatedLoaderFaults(identify_failures=10),
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "no-loader"
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=["POWER OFF FOR REHEARSAL", "POWER OFF FOR FLASH"],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                with contextlib.redirect_stderr(io.StringIO()):
-                                    result = main(
-                                        [
-                                            "--port", "SIM0",
-                                            "--baud", "9600",
-                                            "--request-delay", "0",
-                                            "flash", str(FW206),
-                                            "--session-dir", str(session),
-                                            "--loader-identify-attempts", "2",
-                                            "--retry-delay", "0",
-                                            "--confirm-stove-cold-and-off",
-                                            "--confirm-igniters-unplugged",
-                                            "--confirm-actuator-loads-unplugged",
-                                            "--confirm-correct-5v-ttl-wiring",
-                                            "--confirm-j3-pin3-disconnected",
-                                            "--confirm-adapter-vcc-disconnected",
-                                            "--confirm-pickit-recovery-tested-on-spare",
-                                            "--confirm-computer-power-stable",
-                                            "--confirm-stove-power-stable",
-                                            "--confirm-calibration-plan",
-                                        ]
-                                    )
-            self.assertEqual(result, 5)
-            final = json.loads((session / "result.json").read_text())
-            self.assertFalse(final["programming_performed"])
-            self.assertFalse(final["recovery_required"])
-            self.assertFalse((session / "RECOVERY_REQUIRED.txt").exists())
-
-    @unittest.skip("retired: public CLI cannot begin E3 programming")
-    def test_cli_recovered_e5_finishes_but_blocks_operation_for_inspection(self):
-        from openmaxfire.cli import main
-
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04",
-            "fw206-format05",
-            programming_faults=SimulatedLoaderFaults(write_failures={0: 1}),
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "recovered-e5"
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=["POWER OFF FOR REHEARSAL", "POWER OFF FOR FLASH"],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                with contextlib.redirect_stderr(io.StringIO()):
-                                    result = main(
-                                        [
-                                            "--port", "SIM0",
-                                            "--baud", "9600",
-                                            "--request-delay", "0",
-                                            "flash", str(FW206),
-                                            "--session-dir", str(session),
-                                            "--retry-delay", "0",
-                                            "--confirm-stove-cold-and-off",
-                                            "--confirm-igniters-unplugged",
-                                            "--confirm-actuator-loads-unplugged",
-                                            "--confirm-correct-5v-ttl-wiring",
-                                            "--confirm-j3-pin3-disconnected",
-                                            "--confirm-adapter-vcc-disconnected",
-                                            "--confirm-pickit-recovery-tested-on-spare",
-                                            "--confirm-computer-power-stable",
-                                            "--confirm-stove-power-stable",
-                                            "--confirm-calibration-plan",
-                                        ]
-                                    )
-            self.assertEqual(result, 0)
-            final = json.loads((session / "result.json").read_text())
-            self.assertTrue(final["successful"])
-            self.assertFalse(final["ready_for_operation"])
-            self.assertTrue(final["hardware_inspection_required"])
-            self.assertEqual(final["loader"]["write_failure_events"], 1)
-
-    @unittest.skip("retired: public CLI cannot begin E3 programming")
-    def test_postflash_verification_failure_is_persisted(self):
-        from openmaxfire.cli import main
-
-        raw = default_eeprom(PROFILES_BY_KEY["fw202-format04"])
-        changed = bytearray(raw)
-        changed[0x40] ^= 1
-        transport = SimulatedFlashSessionTransport(
-            "fw202-format04",
-            "fw206-format05",
-            eeprom=raw,
-            post_eeprom=changed,
-        )
-
-        with tempfile.TemporaryDirectory() as directory:
-            session = Path(directory) / "flash-session"
-            with mock.patch("openmaxfire.cli.SerialTransport", return_value=transport):
-                with mock.patch(
-                    "builtins.input",
-                    side_effect=["POWER OFF FOR REHEARSAL", "POWER OFF FOR FLASH"],
-                ):
-                    with mock.patch("openmaxfire.cli.time.sleep"):
-                        with mock.patch(
-                            "openmaxfire.cli.SleepInhibitor", FakeSleepInhibitor
-                        ):
-                            with contextlib.redirect_stdout(io.StringIO()):
-                                with contextlib.redirect_stderr(io.StringIO()):
-                                    result = main(
-                                        [
-                                            "--port", "SIM0",
-                                            "--baud", "9600",
-                                            "--request-delay", "0",
-                                            "flash", str(FW206),
-                                            "--session-dir", str(session),
-                                            "--retry-delay", "0",
-                                            "--confirm-stove-cold-and-off",
-                                            "--confirm-igniters-unplugged",
-                                            "--confirm-actuator-loads-unplugged",
-                                            "--confirm-correct-5v-ttl-wiring",
-                                            "--confirm-j3-pin3-disconnected",
-                                            "--confirm-adapter-vcc-disconnected",
-                                            "--confirm-pickit-recovery-tested-on-spare",
-                                            "--confirm-computer-power-stable",
-                                            "--confirm-stove-power-stable",
-                                            "--confirm-calibration-plan",
-                                        ]
-                                    )
-            self.assertEqual(result, 6)
-            final = json.loads((session / "result.json").read_text())
-            self.assertFalse(final["successful"])
-            self.assertIn("EEPROM changed", final["message"])
-            self.assertTrue(final["recovery_required"])
-            self.assertTrue((session / "RECOVERY_REQUIRED.txt").is_file())
+        self.assertIn("authorizes no physical", loader_plan["safety_boundary"])
 
 
 if __name__ == "__main__":

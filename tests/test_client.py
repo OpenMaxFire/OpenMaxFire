@@ -122,8 +122,12 @@ class ClientReadOnlyTests(unittest.TestCase):
             MaxFireClient(transport).query_register(0x08, max_frames=2)
 
     def test_invalid_explicit_frame_limit_is_rejected(self):
-        with self.assertRaises(ValueError):
-            MaxFireClient(FakeTransport()).query_register(0x08, max_frames=0)
+        for value in (0, True, 1.5, "2"):
+            with self.subTest(value=value):
+                transport = FakeTransport()
+                with self.assertRaises(ValueError):
+                    MaxFireClient(transport).query_register(0x08, max_frames=value)
+                self.assertEqual(transport.writes, [])
 
     def test_generic_write_can_target_all_addressed_units(self):
         transport = FakeTransport()
@@ -155,10 +159,33 @@ class ClientReadOnlyTests(unittest.TestCase):
         self.assertFalse(receipt.verified)
 
     def test_invalid_raw_receive_duration_sends_nothing(self):
-        transport = FakeTransport()
-        with self.assertRaises(ValueError):
-            MaxFireClient(transport).exchange_raw(b"CR00", receive_duration=-1)
-        self.assertEqual(transport.writes, [])
+        for value in (-1, True, "1"):
+            with self.subTest(value=value):
+                transport = FakeTransport()
+                with self.assertRaises(ValueError):
+                    MaxFireClient(transport).exchange_raw(
+                        b"CR00", receive_duration=value
+                    )
+                self.assertEqual(transport.writes, [])
+
+    def test_invalid_receive_and_delay_bounds_send_nothing(self):
+        calls = (
+            lambda client: client.identify(request_delay=True),
+            lambda client: client.read_eeprom(first=True, last=2),
+            lambda client: client.read_eeprom(request_delay=True),
+            lambda client: client.capture_receive_only(True),
+            lambda client: client.capture_receive_only(1, chunk_size=True),
+            lambda client: client.receive_response(True),
+            lambda client: client.write_register_verified(
+                0x01, 0x02, settle_delay=True
+            ),
+        )
+        for call in calls:
+            with self.subTest(call=call):
+                transport = FakeTransport()
+                with self.assertRaises(ValueError):
+                    call(MaxFireClient(transport))
+                self.assertEqual(transport.writes, [])
 
     def test_generic_client_rejects_binary_loader_markers_anywhere(self):
         for payload in (b"\xEA", b"prefix\xE3payload", b"\xED", b"x\xE7y"):

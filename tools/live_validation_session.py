@@ -22,8 +22,9 @@ from typing import Callable, Mapping, Sequence
 
 import openmaxfire
 from openmaxfire import AuditTrail, ControllerSession, RemoteButton
+from openmaxfire.compatibility import require_supported_profile
 from openmaxfire.discovery import DetectionStatus, detect_controller
-from openmaxfire.errors import OpenMaxFireError, UnsupportedControllerError
+from openmaxfire.errors import OpenMaxFireError
 from openmaxfire.transport import RecordingTransport, SerialTransport
 
 
@@ -1143,10 +1144,8 @@ def _connect_physical(
         raise OpenMaxFireError(f"no supported controller responded on {args.port}")
     if detection.status is DetectionStatus.UNSUPPORTED:
         assert detection.identity is not None
-        raise UnsupportedControllerError(
-            f"unsupported controller {detection.identity.firmware_version}/"
-            f"format {detection.identity.data_format:02X} on {args.port}"
-        )
+        require_supported_profile(detection.identity)
+        raise AssertionError("unsupported identity unexpectedly selected a profile")
     assert detection.baudrate is not None
     session = ControllerSession.connect(
         args.port,

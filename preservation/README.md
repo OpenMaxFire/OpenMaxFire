@@ -19,7 +19,8 @@ its own checksums and interpretation boundary.
 - `SHA256SUMS.txt` covers every file in `preservation/` and `reverse-engineering/`.
 - `MANIFEST.md` records provenance, relationships, versions, and important notes.
 - Original files should never be edited in place. Add a derived copy under `reverse-engineering/` instead.
-- Archive.org identifiers and URLs for the preserved factory releases are recorded in `MANIFEST.md`; the newly recovered owner-controller read is preserved on GitHub while an external mirror remains pending.
+- Archive.org identifiers and URLs for the preserved factory releases and the
+  owner-controller 2.02 archival read are recorded in `MANIFEST.md`.
 
 All retained originals catalogued with repository paths in `MANIFEST.md` are
 present in normal binary form. No split, encoded, or reconstructed copies are

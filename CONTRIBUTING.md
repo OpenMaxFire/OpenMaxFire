@@ -13,6 +13,8 @@ three categories have different rules.
 4. Do not enable a physical state-changing path merely because it works in the
    simulator. Capability gates require preserved live evidence and a documented
    recovery path.
+5. Read [SUPPORT.md](SUPPORT.md) before attaching controller evidence and
+   [SECURITY.md](SECURITY.md) before publicly describing a safety-sensitive bug.
 
 ## Preservation rules
 
@@ -22,6 +24,8 @@ three categories have different rules.
   archive artifact is added or intentionally changed.
 - Keep raw live traffic byte-identical. Put interpretation in documentation,
   not inside the capture.
+- Remove private serial numbers, addresses, credentials, usernames, and local
+  workstation paths from metadata and reports before committing them.
 - Do not recommit duplicate root-level bench captures after they have been
   curated under `research/live/`.
 - Vendor artifacts and user photographs are not relicensed by the MIT license.
@@ -43,7 +47,9 @@ Before submitting a change:
 - keep hardware I/O bounded and fail closed;
 - preserve exact raw bytes in structured results or audit trails;
 - update the applicable API/status/research documentation;
-- run `bash tools/verify_archive.sh` if archive content changed.
+- run `python tools/check_repository.py` and `bash tools/verify_archive.sh`;
+- follow the [release checklist](docs/RELEASE_CHECKLIST.md) for a release
+  candidate.
 
 ## Documentation boundaries
 
@@ -55,3 +61,7 @@ Before submitting a change:
 
 When a conclusion is uncertain, retain the raw value and state the evidence
 level instead of assigning a convenient meaning.
+
+Use the issue and pull-request templates so environment, evidence, privacy, and
+safety boundaries are explicit. Firmware 2.73 and every other unrecognized
+exact identity must fail closed; do not add a nearby-profile fallback.

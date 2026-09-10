@@ -77,9 +77,19 @@ class ReadOnlyCheckoutRunner:
     ) -> CheckoutResult:
         """Poll one test until it passes or its bounded read-only window ends."""
 
-        if not math.isfinite(timeout_seconds) or timeout_seconds < 0:
+        if (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds < 0
+        ):
             raise ValueError("timeout_seconds must be finite and nonnegative")
-        if not math.isfinite(poll_interval) or poll_interval < 0:
+        if (
+            isinstance(poll_interval, bool)
+            or not isinstance(poll_interval, (int, float))
+            or not math.isfinite(poll_interval)
+            or poll_interval < 0
+        ):
             raise ValueError("poll_interval must be finite and nonnegative")
         test = checkout_test(number)
         if test.kind in (CheckoutKind.ACTUATOR, CheckoutKind.MANUAL):

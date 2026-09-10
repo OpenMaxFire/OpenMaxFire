@@ -7,8 +7,12 @@ read-only on serial 5215's older firmware 2.02/data-format 04 controller on
 incorrectly low-byte-first `E3` attempts before their underlying transport
 writes; three subsequent `E7` replies prove at least three complete frames
 reached the controller, and PICkit readback proved three changed reset-vector
-words. The corrected high-byte-first frame has never been attempted physically,
-and all physical loader traffic is now locked in the CLI and public executors.
+words. The corrected high-byte-first frame has never been attempted physically.
+Generic/raw physical loader traffic remains locked. A separate experimental
+P0 manual-reset path is implemented for zero-write qualification and an
+eventual gated expendable-target test; no P0 loader traffic has yet been sent.
+P0 application communication is live-validated on firmware 2.06/format 05/
+build 21; the remaining unrun boundary is manual-reset loader entry.
 
 ## Physical interface
 
@@ -24,22 +28,34 @@ directly show both PCB sides, complete `9067-0604` marking, PIC16F877A, and
 `10.000` MHz oscillator. Owner continuity tracing plus successful live traffic
 establish J3-1=stove RX, J3-2=stove TX, and J3-4=ground. Follow-up
 owner-reported unpowered tracing measured approximately 100 ohms from J3-3 to
-both PIC VDD pins 11 and 32 and found broad logic-supply-net fan-out. J3-3 is
-therefore provisionally nominal +5 V through a series resistor, but its powered
-voltage and available current remain unverified and it stays disconnected. The
-preserved pre-validation FTDI photograph has the two signal wires reversed and
-is explicitly marked incorrect. See
+both PIC VDD pins 11 and 32 and found broad logic-supply-net fan-out. On
+2026-09-10 J3-3 measured 4.95 VDC relative to J3-4 on the P0 target. The P0
+prototype therefore uses it only for the ADuM1201 target-side VDD2; available
+current, source impedance, transition behavior, and wider appliance use remain
+unqualified. The preserved pre-validation FTDI photograph has the two signal
+wires reversed and is explicitly marked incorrect. See
 [the hardware pinout](../hardware/j3-interface.md).
 
-The working adapter is an FTDI `TTL-232R-5V-WE`; adapter VCC was not connected.
-This validates non-inverted TTL UART compatibility for the tested board. It
-does not make a generic DB9/bipolar RS-232 adapter safe on J3.
+The earlier working adapter was a direct FTDI `TTL-232R-5V-WE`; adapter VCC was
+not connected. This validates non-inverted TTL UART compatibility for the
+tested board but that shared-ground cable is retired for loader work. P0 places
+a one-forward/one-reverse ADuM1201 between the same FTDI TX/RX and J3, keeps
+FTDI VCC/GND on side 1, uses J3-3/J3-4 on side 2, parks RTS#/CTS#, and has no
+J5 lead. This exact assembly completed stable 9,600-baud 2.06 identity,
+monitoring, and two matching checksum-valid EEPROM backups. The next physical
+test is one manual-reset `EA/EB` then `ED/E4` rehearsal. Neither result makes a
+generic DB9/bipolar RS-232 adapter safe on J3.
 
 ## PC serial settings
 
 Direct reconstruction of BixCheck's Win32 DCB setup establishes 8 data bits, no
 parity, and one stop bit. DTR and RTS are enabled; hardware/software flow
 control is disabled.
+
+That modem-control setting describes BixCheck and its unknown factory cable,
+not P0. OpenMaxFire requests DTR/RTS inactive before opening the P0 port, and
+the FTDI green RTS# and brown CTS# conductors are physically disconnected so
+driver transitions cannot reach the controller.
 
 | BixCheck | Intended firmware | Selectable baud |
 | --- | --- | --- |

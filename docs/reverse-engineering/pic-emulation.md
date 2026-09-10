@@ -52,9 +52,10 @@ For all four application generations, the emulator:
 5. captures the real TXREG writes.
 
 That is strong independent support for request length, response structure, the
-CR00 constant, and LF termination. It also confirms the bootloader's `EA`/`EB`
-identify pair. These remain emulated findings until reproduced through a
-protected, read-only J3 connection.
+CR00 constant, and LF termination. Those application-framing findings now also
+have live 2.02 and 2.06 evidence. The CPU harness confirms the bootloader's
+`EA`/`EB` identify path independently; physical loader evidence remains bounded
+by the separately documented failed-session and fixture-safety constraints.
 
 The exhaustive pass now reaches all 58 real CR handlers and all 58 shared
 response-formatter paths: CR00-CR0C in 2.02 and CR00-CR0E in each later
@@ -101,6 +102,8 @@ python tools/pic14_emulator.py probe path/to/image.hex --bytes 43523030
 - The 2.02 fixture stops at its first state dispatch and seeds the
   live-observed `0x20` Off state because the lightweight model does not yet
   advance its synchronous CCP1 actuator-initialization wait.
-- The bootloader program/erase path has not been emulated or exercised.
+- This instruction-level CPU harness does not emulate the bootloader's Flash
+  program/erase path. The separate protocol-level loader simulator models the
+  recovered row behavior without claiming CPU-cycle or physical validation.
 - A passing trace is evidence about software control flow, not permission to
   send writes to a stove.

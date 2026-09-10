@@ -35,9 +35,12 @@ class SimulatorTests(unittest.TestCase):
     def test_format04_remote_control_changes_t0c_not_t09(self):
         controller = SimulatedController("fw202-format04", allow_writes=True)
         client = MaxFireClient(SimulatedTransport(controller))
+        identity_before = client.identify()
         client.remote_button(RemoteButton.ON)
         self.assertEqual(controller.telemetry[0x0C], 0x30)
         self.assertEqual(controller.telemetry[0x09], 0x07)
+        self.assertEqual(client.identify(), identity_before)
+        self.assertEqual(controller.command_values[("C", 0x0E)], 0x12)
         client.remote_button(RemoteButton.OFF)
         self.assertEqual(controller.telemetry[0x0C], 0x20)
 

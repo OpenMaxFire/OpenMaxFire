@@ -81,7 +81,11 @@ class MonitorState:
         format04_indicator_hold: float = FORMAT04_INDICATOR_HOLD_SECONDS,
         profile: ControllerProfile | None = None,
     ):
-        if not isinstance(stale_after, (int, float)) or not math.isfinite(stale_after):
+        if (
+            isinstance(stale_after, bool)
+            or not isinstance(stale_after, (int, float))
+            or not math.isfinite(stale_after)
+        ):
             raise ValueError("stale_after must be a finite number")
         if stale_after <= 0:
             raise ValueError("stale_after must be greater than zero")
@@ -119,7 +123,11 @@ class MonitorState:
         """Apply one parsed frame without discarding its raw byte values."""
 
         observed_ns = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
-        if not isinstance(observed_ns, int) or observed_ns < 0:
+        if (
+            isinstance(observed_ns, bool)
+            or not isinstance(observed_ns, int)
+            or observed_ns < 0
+        ):
             raise ValueError("monotonic_ns must be a nonnegative integer")
         self.last_monotonic_ns = observed_ns
         self.last_observed_utc = created_utc or _utc_now()
@@ -165,10 +173,9 @@ class MonitorState:
         return self._telemetry_observed_ns.get(index)
 
     def _effective_profile(self) -> ControllerProfile | None:
-        if self.profile is not None:
-            return self.profile
         required = (0x00, 0x08, 0x0B, 0x0C, 0x0D, 0x0E)
-        if all(address in self.controller for address in required):
+        complete_identity = all(address in self.controller for address in required)
+        if complete_identity:
             identity = StoveIdentity(
                 probe=self.controller[0x00],
                 data_format=self.controller[0x08],
@@ -177,8 +184,18 @@ class MonitorState:
                 reserved=self.controller[0x0D],
                 version_readback=self.controller[0x0E],
             )
-            if (profile := select_profile(identity)) is not None:
-                return profile
+            observed_profile = select_profile(identity)
+            if self.profile is not None:
+                # An explicitly supplied profile came from an earlier identity
+                # read. Revoke it if a complete identity observed in this state
+                # no longer matches instead of continuing to decode stale
+                # assumptions.
+                return self.profile if observed_profile == self.profile else None
+            # A complete but unknown identity must never fall through to a
+            # representative profile selected only by data-format byte.
+            return observed_profile
+        if self.profile is not None:
+            return self.profile
         if (data_format := self.controller.get(0x08)) is not None:
             return profile_for_data_format(data_format)
         return None
@@ -220,7 +237,11 @@ class MonitorState:
         """Return the profile-driven typed API view of the latest raw state."""
 
         now_ns = time.monotonic_ns() if now_monotonic_ns is None else now_monotonic_ns
-        if not isinstance(now_ns, int) or now_ns < 0:
+        if (
+            isinstance(now_ns, bool)
+            or not isinstance(now_ns, int)
+            or now_ns < 0
+        ):
             raise ValueError("now_monotonic_ns must be a nonnegative integer")
         age_seconds, stale = self._freshness(now_ns)
         return decode_stove_snapshot(
@@ -265,13 +286,12 @@ class MonitorState:
 
     def _decoded_telemetry(self) -> dict[str, object]:
         decoded: dict[str, object] = {}
-        data_format = self.controller.get(0x08)
         profile = self._effective_profile()
         later_layout = bool(
             profile and profile.telemetry_layout is TelemetryLayout.BIXCHECK_5
         )
         if (value := self.telemetry.get(0x08)) is not None:
-            if data_format == 0x04:
+            if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04:
                 active_mask = self._format04_indicator_mask()
                 active_mask = value if active_mask is None else active_mask
                 indication = decode_format04_indicator_mask(active_mask)
@@ -307,7 +327,7 @@ class MonitorState:
 
         # Format-04 keeps its distinct telemetry layout. State decoding below
         # is backed by the exact recovered 2.02 image as well as live captures.
-        if data_format == 0x04:
+        if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04:
             format04: dict[str, object] = {}
             names = {
                 0x03: "fan_trim_raw",
@@ -350,12 +370,16 @@ class MonitorState:
         """Return a lossless latest-value snapshot with freshness diagnostics."""
 
         now_ns = time.monotonic_ns() if now_monotonic_ns is None else now_monotonic_ns
-        if not isinstance(now_ns, int) or now_ns < 0:
+        if (
+            isinstance(now_ns, bool)
+            or not isinstance(now_ns, int)
+            or now_ns < 0
+        ):
             raise ValueError("now_monotonic_ns must be a nonnegative integer")
         age_seconds, stale = self._freshness(now_ns)
 
         words: dict[str, object] = {}
-        data_format = self.controller.get(0x08)
+        profile = self._effective_profile()
         for high_index, label in TELEMETRY_WORD_PAIRS.items():
             if high_index in self.telemetry and high_index + 1 in self.telemetry:
                 value = combine_telemetry_word(
@@ -365,7 +389,7 @@ class MonitorState:
                     "value": value,
                     "hex": f"{value:04X}",
                 }
-                if data_format in (0x05, 0x07):
+                if profile and profile.telemetry_layout is TelemetryLayout.BIXCHECK_5:
                     word["label"] = label
                 else:
                     word["candidate_label_from_later_formats"] = label
@@ -373,7 +397,6 @@ class MonitorState:
 
         decoded = self._decoded_inputs()
         decoded.update(self._decoded_telemetry())
-        profile = self._effective_profile()
         return {
             "schema": MONITOR_SNAPSHOT_SCHEMA,
             "source": source,
@@ -403,12 +426,12 @@ class MonitorState:
                 "live correlations from serial 5215. Fault lights 1, 4, 5, and 8 are "
                 "live-confirmed; other named fault patterns come from the factory manual "
                 "with serial bit positions inferred from the confirmed bitmap."
-                if data_format == 0x04
+                if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04
                 else (
                     "Raw values are preserved. Named format-05/07 telemetry fields and "
                     "conversions come from recovered BixCheck software and firmware paths; "
                     "physical meanings remain bounded by explicit live correlations."
-                    if data_format in (0x05, 0x07)
+                    if profile and profile.telemetry_layout is TelemetryLayout.BIXCHECK_5
                     else "Raw values are preserved; telemetry meaning is unresolved until "
                     "the controller data format is identified."
                 )
@@ -578,7 +601,11 @@ def replay_capture(
             rx_bytes += len(data)
             buffer.extend(data)
             value = event.get("monotonic_ns")
-            event_ns = value if isinstance(value, int) and value >= 0 else None
+            event_ns = (
+                value
+                if isinstance(value, int) and not isinstance(value, bool) and value >= 0
+                else None
+            )
             if event_ns is not None:
                 last_monotonic_ns = event_ns
             created_utc = event.get("created_utc")

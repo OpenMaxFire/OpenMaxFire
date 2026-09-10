@@ -28,8 +28,9 @@ responses use the same addressed and telemetry grammar.
 
 The matching firmware 2.06 loads `SPBRG=0x40`, while later firmware loads
 `0x20`. The exact 9,600-baud host setting strongly supports a 10 MHz controller
-oscillator for 2.06, although that oscillator has not yet been physically
-checked on serial 5215.
+oscillator for 2.06. The serial-5215 controller board's oscillator is visibly
+marked `10.000` MHz, and the same board later ran the separately programmed 2.06
+PIC at 9,600 baud.
 
 ## Configuration generation
 

@@ -47,7 +47,9 @@ protocol or controller logic.
   logging, report files, QuickCal/debug construction, and flue/fuel monitors.
 - [x] Record hashes, sizes, provenance, and the relationship between original and derived files.
 - [x] Preserve the prior OpenMaxFire v0.1 snapshot.
-- [x] Publish all three recovered factory firmware/service-software releases to Archive.org after reviewing redistribution and privacy.
+- [x] Publish the three recovered factory firmware/service-software packages
+  and the owner-controller 2.02 archival read to Archive.org after reviewing
+  redistribution and privacy.
 - [x] Add a fail-closed PIC16F877A read-export/clone comparator covering
   program memory, EEPROM, User IDs, configuration, Device ID, CP/CPD, and
   section-level SHA-256 manifests.
@@ -69,10 +71,9 @@ protocol or controller logic.
   and compare visible connector placement with the preserved 9067-0404 diagram.
 - [x] Photograph the unobstructed full part-number silkscreen and solder side of
   the installed board, then trace J3 without assuming the 9067-0404 routing.
-- [x] Identify J3 ground/TX/RX without assuming standard RS-232 and passively
-  trace pin 3 through approximately 100 ohms to PIC VDD.
-- [x] Record the owner's September 7 confirmation that J3-3 is verified +5 V;
-  keep it unloaded until protected-input/current-limit review is complete.
+- [x] Identify J3 ground/TX/RX without assuming standard RS-232, trace pin 3
+  through approximately 100 ohms to PIC VDD, and measure 4.95 VDC from J3-3
+  to J3-4 on the current bench controller.
 - [ ] Measure idle voltage and polarity through a protected interface.
 - [x] Physically confirm the controller oscillator's `10.000` MHz marking.
 - [ ] Capture BixCheck startup traffic if the Windows application can run.
@@ -188,15 +189,16 @@ protocol or controller logic.
   BixCheck's exact 30-accepted/31st-unread retry edge, one-shot completion, and
   simulated application handoff/reconnect.
 - [x] Implement authenticated planning, a historical zero-E3 physical research
-  rehearsal now retired, and a complete simulator-only rehearsal/write/recovery state machine: exact file and
-  wire-frame allowlist and rescue bundle, fixed 9,600-baud loader, rapid
+  rehearsal now retired, and a complete simulator-only rehearsal/write/recovery
+  state machine: exact file and wire-frame allowlist and rescue bundle, fixed
+  9,600-baud loader, rapid
   reset-window probing, repeated identity/EEPROM preflight, outcome-specific
   retries, durable state, phase-matched delayed replies, target identity, and
-  EEPROM comparison. Hard-lock all physical loader traffic in the CLI and
-  public executors.
-- [ ] After the target-power-safe reset fixture passes its spare-target gates,
-  add separately reviewed fixture-specific non-writing and write executors; do
-  not revive the retired manual-AC/BREAK path.
+  EEPROM comparison. Keep generic physical loader traffic hard-locked.
+- [x] Add separate target-powered ADuM1201/manual-reset prototype executors: a
+  structurally zero-write rehearsal and a full writer that requires 100 cycle
+  artifacts, a fresh rehearsal, durable recovery state, and exact physical
+  interlocks. Do not revive bare-FTDI/BREAK or direct RTS/diode reset.
 - [x] Document a PICkit 3 original-chip read procedure with a hard code-
   protection stop and offline repeated-read/clone authentication commands.
 - [x] Read and preserve one complete firmware 2.02 program-memory, EEPROM,
@@ -218,25 +220,28 @@ protocol or controller logic.
 
 - [x] Keep this as a distinct minimum product rather than reducing or replacing
   either larger hardware design.
-- [x] Select the external FTDI plus ADuM1201 isolated TX/RX and VOL618A isolated
-  MCLR pull-down architecture.
-- [x] Document exact channel direction, FTDI colors, J3 mapping, J5 power/reset
-  taps, minimum BOM, reset-arm disconnect, partial-power limitation, and staged
-  qualification.
+- [x] Select the external FTDI plus ADuM1201 isolated TX/RX architecture for P0.
+- [x] Document exact channel direction, FTDI/target colors, J3 mapping,
+  J3-3 target power, parked control wires, manual reset, partial-power limits,
+  and staged qualification.
 - [ ] Photograph and trace the received ADuM1201 breakout, including exact IC
   suffix, module pinout, decoupling, and isolation layout.
-- [ ] Independently repeat main-board J5-1/J5-2/J5-3 continuity and measure J5-2
-  target voltage/current behavior on an unloaded spare controller.
-- [ ] Build the two-active-device P0 prototype and verify both signal directions
-  on isolated bench supplies before connecting J3.
+- [x] Measure J3-3 at 4.95 VDC relative to J3-4 before connection.
+- [x] Build the one-module P0 cable; remove every J5 lead and physically park
+  FTDI RTS#/CTS# after the diode reset experiment caused open/close resets.
+- [ ] Repeat J3-3 voltage under module load and measure target-side current.
 - [ ] Prove numeric host-only/target-only back-power and ramp limits; abandon the
   minimum circuit for the buffered adapter if these fail.
-- [ ] Prove ordinary J3 identity traffic, isolated optocoupler MCLR reset, and
-  safe behavior during USB insertion and serial-port open/close.
+- [x] Prove ordinary J3 identity/EEPROM traffic and safe behavior during USB
+  insertion and serial-port open/close with green/brown disconnected: exact
+  2.06/05/21 identity, ten monitor cycles, and two matching checksum-valid
+  backups are preserved in the September 9 evidence set.
+- [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
 - [ ] Complete 100/100 `EA/EB -> ED/E4` zero-write loader cycles with zero `E3`
   frames on expendable hardware.
 - [ ] Only after those gates, capture and review a bare-chip schematic and tiny
-  two-layer PCB using a frozen orderable ADuM1201 suffix.
+  two-layer PCB using a frozen orderable ADuM1201 suffix; consider an isolated
+  armed optocoupler reset only as a separately qualified later variant.
 
 See the [minimal J3 cable package](../hardware/openmaxfire-j3-service-cable/README.md).
 

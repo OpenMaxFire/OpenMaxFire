@@ -91,44 +91,55 @@ class SerialSettings:
     baudrate: int
     timeout: float = 0.25
     exclusive: bool = False
+    dtr: bool = False
+    rts: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.port, str) or not self.port.strip():
             raise ValueError("port must be a non-empty serial device name")
-        if not isinstance(self.baudrate, int) or self.baudrate <= 0:
+        if (
+            isinstance(self.baudrate, bool)
+            or not isinstance(self.baudrate, int)
+            or self.baudrate <= 0
+        ):
             raise ValueError("baudrate must be a positive integer")
         if (
-            not isinstance(self.timeout, (int, float))
+            isinstance(self.timeout, bool)
+            or not isinstance(self.timeout, (int, float))
             or not math.isfinite(self.timeout)
             or self.timeout <= 0
         ):
             raise ValueError("timeout must be greater than zero")
         if not isinstance(self.exclusive, bool):
             raise TypeError("exclusive must be a boolean")
+        if not isinstance(self.dtr, bool):
+            raise TypeError("dtr must be a boolean")
+        if not isinstance(self.rts, bool):
+            raise TypeError("rts must be a boolean")
 
 
 class SerialTransport:
     """Thin pyserial wrapper for controlled cross-platform bench research.
 
-    Uses BixCheck's 8N1 framing with hardware and software flow control disabled.
-    Unlike BixCheck, requests DTR/RTS inactive before opening the port: an
-    asserted FTDI RTS# can hold a connected MCLR reset branch low.
+    BixCheck uses 8N1 and disables hardware and software flow control.
     BixCheck 5.0.21 selects 9,600 baud; 5.5.00/5.5.01 select either
-    9,600 or 19,200 baud. Firmware 2.02 and the J3 TTL-UART path have been
-    live-validated at 9,600 baud; callers still choose the rate explicitly
-    because preserved later firmware generations have not been live-tested.
+    9,600 or 19,200 baud. Firmware 2.02 on the earlier direct cable and firmware
+    2.06 through the target-powered ADuM1201 P0 cable have been live-validated
+    at 9,600 baud; callers still choose the rate explicitly because preserved
+    later firmware generations have not been live-tested.
 
-    Opening a serial device can transition DTR/RTS even when no payload is
-    transmitted. A receive-only capture is therefore not an electrically
-    passive measurement. Presetting the lines does not eliminate USB/driver
-    glitches; keep an unqualified reset branch physically disconnected.
+    The handle is configured with DTR and RTS inactive before the device is
+    opened. Some USB drivers can still glitch modem-control outputs while a
+    port opens, closes, enumerates, or disappears, so safety must never depend
+    on this software setting. The manual-reset J3 cable physically parks the
+    FTDI green RTS# and brown CTS# conductors.
     """
 
     def __init__(self, settings: SerialSettings):
         import serial
 
         self.settings = settings
-        self._serial = serial.Serial(
+        device = serial.Serial(
             port=None,
             baudrate=settings.baudrate,
             bytesize=serial.EIGHTBITS,
@@ -142,18 +153,19 @@ class SerialTransport:
             exclusive=True if settings.exclusive and os.name == "posix" else None,
         )
         try:
-            self._serial.rts = False
-            self._serial.dtr = False
-            self._serial.port = settings.port
-            self._serial.open()
+            device.dtr = settings.dtr
+            device.rts = settings.rts
+            device.port = settings.port
+            device.open()
         except BaseException:
-            # Also clean up a partially opened handle, without masking the
-            # original failure if the driver's close operation itself fails.
+            # Clean up a partially opened handle without allowing a driver's
+            # close failure to hide the original setup error.
             try:
-                self._serial.close()
+                device.close()
             except Exception:
                 pass
             raise
+        self._serial = device
 
     def write(self, data: bytes) -> None:
         payload = bytes(data)
@@ -181,7 +193,8 @@ class SerialTransport:
         """Adjust the read timeout for a bounded protocol phase."""
 
         if (
-            not isinstance(timeout, (int, float))
+            isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float))
             or not math.isfinite(timeout)
             or timeout <= 0
         ):
@@ -192,6 +205,8 @@ class SerialTransport:
             self.settings.baudrate,
             float(timeout),
             self.settings.exclusive,
+            self.settings.dtr,
+            self.settings.rts,
         )
 
     def set_baudrate(self, baudrate: int) -> None:
@@ -210,6 +225,8 @@ class SerialTransport:
             baudrate,
             self.settings.timeout,
             self.settings.exclusive,
+            self.settings.dtr,
+            self.settings.rts,
         )
 
     def set_break(self, active: bool) -> None:

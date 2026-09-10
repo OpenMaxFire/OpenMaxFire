@@ -1,31 +1,37 @@
 # Research log
 
-## 2026-09-09 - isolated-cable UART, unintended RTS resets, and offline flash tests
+## 2026-09-10 - target-powered ADuM1201 P0 cable and manual-reset flasher
 
-- Preserved the [complete bench report and raw evidence](../research/live/2026-09-09-isolated-cable/README.md).
-  With the owner-reported isolator present and J5-1 disconnected, firmware
-  2.06/format 05/build 21 answered at 9,600 baud; ten monitor cycles completed
-  150 CR reads with zero timeouts.
-- The actual reset experiment used a plain diode on green FTDI RTS# to
-  main-board J5-1, not the proposed VOL618A optocoupler circuit. Two requested
-  100-ms pulses coincided with owner-observed restarts, but application UART
-  did not return in their 15-second captures. Later owner observations placed
-  restarts at port opening and USB insertion too. J5-1 removal stopped the
-  unwanted resets and restored successful identity reads.
-- Corrected serial startup to request RTS/DTR inactive before open, with
-  exception cleanup and truthful requested-state metadata. This does not
-  eliminate possible USB/driver glitches or qualify the reset circuit.
-- Two fresh 256-byte EEPROM reads matched each other and the August 30
-  checksum-repaired baseline: checksum `576B/576B`, raw SHA-256
-  `5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2`.
-- The physical rehearsal invocation exited 4 before serial access. The new
-  `tools/offline_flash_test.py` passed a zero-write rehearsal and a 481-block
-  2.06-to-2.70 transfer/whole-image verification only in simulation. No physical
-  loader, firmware, or calibration write was performed; all live loader locks
-  remain intact.
-- Final live identity after the serial change remained 2.06/05/21. The owner
-  subsequently left and reported the stove disconnected. Documentation and
-  publication proceeded offline; unrelated hardware-design work was retained.
+- Assembled the first minimal J3 service-cable prototype around the external
+  FTDI and purple ADuM1201 breakout. Host mapping is red/VDD1, yellow/VOA,
+  orange/VIB, black/GND1. Target mapping is red/VDD2 to J3-3, yellow/VIA to
+  J3-2, orange/VOB to J3-1, and black/GND2 to J3-4. Host and target grounds
+  remain separated.
+- Measured J3-3 at 4.95 VDC relative to J3-4 with the controller powered. This
+  supports the P0 VDD2 connection but does not establish current margin,
+  source impedance, ramp behavior, or partial-power leakage.
+- Tried a separate direct FTDI green RTS#-through-diode lead to J5-1/MCLR. It
+  caused unwanted resets during serial-port open, close, and control-state
+  transitions. Removed and rejected that branch. Green RTS# and brown CTS# are
+  now physically disconnected and insulated; P0 has no J5 connection and uses
+  manual target reset/power cycling.
+- With that reset branch removed, P0 completed stable 9,600-baud application
+  communication on 2.06/format 05/build 21: ten monitor cycles, 150 CR reads
+  with zero timeouts, and two byte-identical checksum-valid EEPROM backups.
+  The dated raw evidence is preserved under
+  `research/live/2026-09-09-isolated-cable/`.
+- Added a fixture-specific manual-reset software path. The zero-write command
+  can transmit only `EA` probes and final `ED`; it preserves preflight,
+  identity, EEPROM, traffic, application-return, and per-cycle evidence. The
+  prototype writer independently revalidates 100 adjacent raw/cycle evidence
+  pairs, performs a fresh rehearsal, records durable recovery state before the
+  first possible `E3`, and verifies identity plus EEPROM after handoff.
+- No P0 loader or programming byte was sent while implementing this path. The
+  next physical step is one `EA/EB -> ED/E4` rehearsal against the authenticated
+  2.70 Downloader image, followed by evidence review and only then the
+  100-cycle qualification. Integration tests cover the complete current
+  2.06-to-2.70 481-block transfer and 19,200-baud post-flash handoff in
+  simulation.
 
 ## 2026-08-30 - first live firmware-2.06 compatibility pass
 

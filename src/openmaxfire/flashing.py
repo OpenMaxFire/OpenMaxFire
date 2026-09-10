@@ -1,22 +1,24 @@
-"""Authenticated J3 firmware planning, rehearsal, and simulation workflow.
+"""Authenticated J3 firmware planning, rehearsal, and bench workflow.
 
 The resident MaxFire loader is a separate binary protocol from the normal
 ASCII service protocol.  This module is deliberately narrow: it accepts only
 the exact authenticated factory Downloader images in :mod:`firmware_catalog`,
-never sends the application's ``CW0FC4`` reset command. Rehearsal, programming,
-and recovery executors accept only exact in-process simulator transports.
+never sends the application's ``CW0FC4`` reset command. The general rehearsal,
+programming, and recovery executors accept only exact in-process simulator
+transports. A separate prototype path accepts the exact built-in serial
+transport for the measured target-powered ADuM1201 cable, leaves reset entirely
+manual, and requires durable evidence plus 100 consecutive zero-write cycles
+before an ``E3`` frame can be transmitted.
 
-All physical loader execution is hard-disabled. The complete write executor is
-retained for the in-process loader simulator so the authenticated image,
-framing, retry, and recovery state machine can be tested without hardware.
-Re-enabling any physical loader traffic requires a separate reviewed implementation tied
-to an electrically qualified loader-entry fixture and expendable-target proof.
+That prototype path is not a consumer updater or a production qualification.
+External PICkit recovery, expendable hardware, independent readback, and the
+project-wide qualification matrix remain mandatory.
 """
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import math
 import os
 import time
@@ -31,7 +33,17 @@ from typing import Callable, Mapping, TextIO
 from .audit import AuditTrail
 from .backup import build_eeprom_backup, save_json_document
 from .client import MaxFireClient, StoveIdentity
-from .errors import SafetyInterlockError, UnsupportedControllerError, VerificationError
+from .compatibility import (
+    PROJECT_CONTACT_EMAIL,
+    PROJECT_URL,
+    firmware_version_is_known_unsupported,
+    require_supported_profile,
+)
+from .errors import (
+    SafetyInterlockError,
+    UnsupportedFirmwareError,
+    VerificationError,
+)
 from .firmware import (
     LOADER_CHECKSUM_ACCEPTED_RESPONSE,
     LOADER_CHECKSUM_REJECTED_RESPONSE,
@@ -51,14 +63,14 @@ from .loader import (
     LoaderAttemptReceipt,
     LoaderBlockReceipt,
     LoaderPlan,
+    LoaderPolicy,
     LoaderState,
     build_loader_plan,
     execute_loader_plan,
-    LoaderPolicy,
 )
 from .profiles import ControllerProfile, PROFILES_BY_KEY, select_profile
 from .protocol import AddressedResponse, ProtocolError, TelemetryResponse
-from .transport import Transport
+from .transport import SerialTransport, Transport
 
 
 LOADER_BAUDRATE = 9600
@@ -74,9 +86,11 @@ FLASH_STATE_FILENAME = "state.json"
 RECOVERY_MANIFEST_FILENAME = "recovery-manifest.json"
 RECOVERY_DELEGATION_FILENAME = "RECOVERY_DELEGATED_TO.json"
 UNSUPPORTED_FIRMWARE_MESSAGE = (
-    "firmware 2.73 is not preserved or supported; contact "
-    "contact@openmaxfire.com and see https://github.com/OpenMaxFire/OpenMaxFire"
+    "firmware 2.73 is documented but not preserved or supported; contact "
+    f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}"
 )
+MANUAL_RESET_FIXTURE = "target-powered-adum1201-manual-reset.v1"
+MANUAL_RESET_MINIMUM_REHEARSALS = 100
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,19 +159,25 @@ APPROVED_FIRMWARE: Mapping[str, ApprovedFirmware] = {
 
 def _looks_like_273(image: FirmwareImage) -> bool:
     normalized = image.filename.casefold().replace("_", "").replace("-", "")
-    return image.firmware_version == "2.73" or "0273" in normalized or "2.73" in normalized
+    return (
+        firmware_version_is_known_unsupported(image.firmware_version)
+        or "0273" in normalized
+        or "2.73" in normalized
+    )
 
 
 def approve_live_firmware(image: FirmwareImage) -> ApprovedFirmware:
     """Authenticate an exact vendor J3 image or fail without a bypass."""
 
     if _looks_like_273(image):
-        raise UnsupportedControllerError(UNSUPPORTED_FIRMWARE_MESSAGE)
+        raise UnsupportedFirmwareError(UNSUPPORTED_FIRMWARE_MESSAGE)
     approved = APPROVED_FIRMWARE.get(image.sha256)
     if approved is None:
         raise VerificationError(
             "firmware SHA-256 is not in the authenticated J3 allowlist; unknown, "
-            "modified, PICkit, and unpreserved images are blocked"
+            "modified, PICkit, and unpreserved images are blocked. Contact "
+            f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL} if this is an "
+            "unlisted original image"
         )
     entry = approved.entry
     mismatches: list[str] = []
@@ -176,7 +196,10 @@ def approve_live_firmware(image: FirmwareImage) -> ApprovedFirmware:
             "authenticated firmware metadata mismatch: " + ", ".join(mismatches)
         )
     blocks = build_program_blocks(image)
-    if len(blocks) != approved.block_count or _loader_frames_sha256(blocks) != approved.wire_sha256:
+    if (
+        len(blocks) != approved.block_count
+        or _loader_frames_sha256(blocks) != approved.wire_sha256
+    ):
         raise VerificationError("authenticated firmware loader-frame sequence mismatch")
     return approved
 
@@ -192,20 +215,59 @@ def _loader_frames_sha256(blocks) -> str:
 
 @dataclass(frozen=True, slots=True)
 class FlashSafetyInterlocks:
-    """Human-observable prerequisites that software cannot infer from J3."""
+    """Human-observable manual-reset bench prerequisites.
 
-    stove_cold_and_off: bool = False
+    These fields describe the target-powered ADuM1201 cable that was built and
+    measured, not the retired bare-FTDI or direct-RTS reset arrangements. The
+    control-wire and isolation assertions are intentionally physical: no
+    serial-driver setting can prove them.
+    """
+
+    cold_expendable_bench_target: bool = False
     igniters_physically_unplugged: bool = False
     actuator_loads_physically_unplugged: bool = False
-    correct_5v_ttl_wiring: bool = False
-    j3_pin3_disconnected: bool = False
-    adapter_vcc_disconnected: bool = False
+    verified_isolated_j3_wiring: bool = False
+    j3_pin3_voltage: float | None = None
+    ftdi_vcc_host_side_only: bool = False
+    ftdi_control_wires_disconnected: bool = False
+    host_target_grounds_isolated: bool = False
+    manual_reset_method_ready: bool = False
+    pickit_disconnected: bool = False
     pickit_recovery_tested_on_spare: bool = False
     computer_power_stable: bool = False
-    stove_power_stable: bool = False
+    target_power_stable_during_write: bool = False
     calibration_plan_ready: bool = False
     downgrade_stale_flash_accepted: bool = False
     recovery_target_matches_backup: bool = False
+
+    def __post_init__(self) -> None:
+        boolean_fields = (
+            "cold_expendable_bench_target",
+            "igniters_physically_unplugged",
+            "actuator_loads_physically_unplugged",
+            "verified_isolated_j3_wiring",
+            "ftdi_vcc_host_side_only",
+            "ftdi_control_wires_disconnected",
+            "host_target_grounds_isolated",
+            "manual_reset_method_ready",
+            "pickit_disconnected",
+            "pickit_recovery_tested_on_spare",
+            "computer_power_stable",
+            "target_power_stable_during_write",
+            "calibration_plan_ready",
+            "downgrade_stale_flash_accepted",
+            "recovery_target_matches_backup",
+        )
+        for name in boolean_fields:
+            if not isinstance(getattr(self, name), bool):
+                raise TypeError(f"{name} must be a boolean")
+        if self.j3_pin3_voltage is not None and (
+            isinstance(self.j3_pin3_voltage, bool)
+            or not isinstance(self.j3_pin3_voltage, (int, float))
+            or not math.isfinite(self.j3_pin3_voltage)
+            or not 0 <= self.j3_pin3_voltage <= 6
+        ):
+            raise ValueError("j3_pin3_voltage must be between 0 and 6 V")
 
     def missing(
         self,
@@ -214,23 +276,44 @@ class FlashSafetyInterlocks:
         downgrade: bool,
         recovery_mode: bool = False,
     ) -> tuple[str, ...]:
+        j3_supply_verified = self.j3_pin3_voltage is not None and (
+            4.75 <= self.j3_pin3_voltage <= 5.25
+        )
         requirements = {
-            "stove is cold and OFF": self.stove_cold_and_off,
+            "target is a cold, expendable bench controller": (
+                self.cold_expendable_bench_target
+            ),
             "both igniters are physically unplugged": self.igniters_physically_unplugged,
             "hazardous actuator loads are physically unplugged": (
                 self.actuator_loads_physically_unplugged
             ),
-            "J3 uses the verified 5 V TTL ground/TX/RX wiring": self.correct_5v_ttl_wiring,
-            "J3 pin 3 is disconnected": self.j3_pin3_disconnected,
-            "adapter VCC is disconnected": self.adapter_vcc_disconnected,
+            "J3 uses the photographed and continuity-checked isolated TX/RX wiring": (
+                self.verified_isolated_j3_wiring
+            ),
+            "J3 pin 3 target supply is measured between 4.75 V and 5.25 V": (
+                j3_supply_verified
+            ),
+            "FTDI red VCC powers only the ADuM host side": (
+                self.ftdi_vcc_host_side_only
+            ),
+            "FTDI green RTS# and brown CTS# are physically disconnected and insulated": (
+                self.ftdi_control_wires_disconnected
+            ),
+            "host and target grounds remain isolated": self.host_target_grounds_isolated,
+            "manual target reset method is ready; software reset is absent": (
+                self.manual_reset_method_ready
+            ),
+            "PICkit is physically disconnected during J3 operation": (
+                self.pickit_disconnected
+            ),
             "PICkit recovery was tested on a spare PIC/controller": (
                 self.pickit_recovery_tested_on_spare
             ),
             "computer power is stable and the lid will remain open": (
                 self.computer_power_stable
             ),
-            "stove AC is under deliberate operator control for the rehearsal": (
-                self.stove_power_stable
+            "target power will remain stable after manual reset and throughout writes": (
+                self.target_power_stable_during_write
             ),
         }
         if calibration_required:
@@ -265,19 +348,23 @@ class FlashSafetyInterlocks:
                 + "; ".join(missing)
             )
 
-    def to_dict(self) -> dict[str, bool]:
+    def to_dict(self) -> dict[str, object]:
         return {
-            "stove_cold_and_off": self.stove_cold_and_off,
+            "cold_expendable_bench_target": self.cold_expendable_bench_target,
             "igniters_physically_unplugged": self.igniters_physically_unplugged,
             "actuator_loads_physically_unplugged": (
                 self.actuator_loads_physically_unplugged
             ),
-            "correct_5v_ttl_wiring": self.correct_5v_ttl_wiring,
-            "j3_pin3_disconnected": self.j3_pin3_disconnected,
-            "adapter_vcc_disconnected": self.adapter_vcc_disconnected,
+            "verified_isolated_j3_wiring": self.verified_isolated_j3_wiring,
+            "j3_pin3_voltage": self.j3_pin3_voltage,
+            "ftdi_vcc_host_side_only": self.ftdi_vcc_host_side_only,
+            "ftdi_control_wires_disconnected": self.ftdi_control_wires_disconnected,
+            "host_target_grounds_isolated": self.host_target_grounds_isolated,
+            "manual_reset_method_ready": self.manual_reset_method_ready,
+            "pickit_disconnected": self.pickit_disconnected,
             "pickit_recovery_tested_on_spare": self.pickit_recovery_tested_on_spare,
             "computer_power_stable": self.computer_power_stable,
-            "stove_power_stable": self.stove_power_stable,
+            "target_power_stable_during_write": self.target_power_stable_during_write,
             "calibration_plan_ready": self.calibration_plan_ready,
             "downgrade_stale_flash_accepted": self.downgrade_stale_flash_accepted,
             "recovery_target_matches_backup": self.recovery_target_matches_backup,
@@ -343,7 +430,8 @@ class LiveLoaderPolicy:
         ):
             raise ValueError("max_block_transmissions must be between 1 and 5")
         if (
-            not isinstance(self.retry_delay, (int, float))
+            isinstance(self.retry_delay, bool)
+            or not isinstance(self.retry_delay, (int, float))
             or not math.isfinite(self.retry_delay)
             or self.retry_delay < 0
             or self.retry_delay > 5
@@ -360,13 +448,15 @@ class LiveLoaderPolicy:
                 "identify_retry_delay must be between 0 and 0.050 seconds"
             )
         if (
-            not isinstance(self.probe_timeout, (int, float))
+            isinstance(self.probe_timeout, bool)
+            or not isinstance(self.probe_timeout, (int, float))
             or not math.isfinite(self.probe_timeout)
             or not 0.001 <= self.probe_timeout <= 0.050
         ):
             raise ValueError("probe_timeout must be between 0.001 and 0.050 seconds")
         if (
-            not isinstance(self.post_identify_settle_delay, (int, float))
+            isinstance(self.post_identify_settle_delay, bool)
+            or not isinstance(self.post_identify_settle_delay, (int, float))
             or not math.isfinite(self.post_identify_settle_delay)
             or self.post_identify_settle_delay < 0
             or self.post_identify_settle_delay > 5
@@ -375,7 +465,8 @@ class LiveLoaderPolicy:
                 "post_identify_settle_delay must be between 0 and 5 seconds"
             )
         if (
-            not isinstance(self.response_timeout, (int, float))
+            isinstance(self.response_timeout, bool)
+            or not isinstance(self.response_timeout, (int, float))
             or not math.isfinite(self.response_timeout)
             or not 0.05 <= self.response_timeout <= 5
         ):
@@ -547,10 +638,11 @@ class FlashSessionState:
                 "Do not operate the stove or reconnect the igniters. Do not delete or "
                 "edit this directory. Physical J3 recovery is currently disabled. Use "
                 "the documented conservative external-programmer/PICkit recovery "
-                "procedure, or a future separately reviewed fixture-specific recovery "
-                "tool that replays the preserved exact image from block zero; do not "
-                "retry the bare-FTDI/manual-AC path. J3 pin 3 and adapter VCC must "
-                "remain disconnected.\n"
+                "procedure; any separately reviewed recovery must replay the exact "
+                "image from block zero. Do not improvise a second J3 attempt. Preserve the exact "
+                "target-powered ADuM1201 cable and manual-reset evidence, keep FTDI "
+                "RTS#/CTS# physically parked, and never return to the rejected direct-"
+                "diode or bare-FTDI reset paths.\n"
             ).encode("utf-8")
             _atomic_write_bytes(self.marker_path, marker)
         _atomic_write_json(self.path, document)
@@ -615,6 +707,33 @@ def preserve_recovery_bundle(
     }
     _atomic_write_json(rescue / RECOVERY_MANIFEST_FILENAME, manifest)
     return manifest
+
+
+def _identity_document_matches(
+    document: object,
+    identity: StoveIdentity,
+) -> bool:
+    """Compare recovery identities across additive serialization changes.
+
+    Recovery bundles created before v0.11 do not contain the structured
+    ``support`` decision.  Their hash-bound core identity remains valid, while
+    a present support document must still agree with the current decision.
+    """
+
+    if not isinstance(document, Mapping):
+        return False
+    expected = identity.to_dict()
+    core_keys = (
+        "firmware_version",
+        "data_format",
+        "probe_ok",
+        "recognized_static_pairing",
+        "profile_key",
+        "registers",
+    )
+    if any(document.get(key) != expected[key] for key in core_keys):
+        return False
+    return "support" not in document or document["support"] == expected["support"]
 
 
 def load_recovery_bundle(
@@ -746,12 +865,13 @@ def load_recovery_bundle(
             "recovery preparation, manifest, and approved firmware do not agree"
         )
     backup_identity = _backup_identity(backup)
-    backup_profile = select_profile(backup_identity)
+    backup_profile = require_supported_profile(backup_identity)
     backup_eeprom = _backup_eeprom(backup)
     if (
-        backup_profile is None
-        or backup_profile.key != manifest.get("current_profile")
-        or preparation.get("current_identity") != backup_identity.to_dict()
+        backup_profile.key != manifest.get("current_profile")
+        or not _identity_document_matches(
+            preparation.get("current_identity"), backup_identity
+        )
         or preparation.get("eeprom_before_sha256") != _eeprom_sha256(backup_eeprom)
     ):
         raise VerificationError(
@@ -775,20 +895,40 @@ def delegate_recovery_source(
 
     source = Path(source_session)
     successor = Path(recovery_session)
-    successor_marker = successor / RECOVERY_MARKER_FILENAME
-    successor_manifest = successor / "rescue" / RECOVERY_MANIFEST_FILENAME
-    if not successor_marker.is_file() or not successor_manifest.is_file():
+    source_resolved = source.resolve()
+    successor_resolved = successor.resolve()
+    if source_resolved == successor_resolved:
+        raise VerificationError("a recovery session cannot delegate to itself")
+    try:
+        successor_image, _, _, _ = load_recovery_bundle(successor)
+    except VerificationError as exc:
         raise VerificationError(
-            "new recovery session is not self-contained; source was not delegated"
+            "new recovery session is not an authenticated self-contained bundle; "
+            "source was not delegated"
+        ) from exc
+    if successor_image.sha256 != image_sha256:
+        raise VerificationError(
+            "new recovery session identifies a different firmware image; "
+            "source was not delegated"
         )
     marker = source / RECOVERY_MARKER_FILENAME
     if not marker.is_file():
         raise VerificationError("recovery source marker disappeared before delegation")
+    try:
+        relative_successor = os.path.relpath(
+            successor_resolved,
+            start=source_resolved.parent,
+        )
+        successor_reference = Path(relative_successor).as_posix()
+    except ValueError:
+        # Windows cannot express a relative path across drive letters. The
+        # basename remains a portable human locator without leaking a home path.
+        successor_reference = successor.name
     document: dict[str, object] = {
         "schema": "openmaxfire.recovery-delegation.v1",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "image_sha256": image_sha256,
-        "recovery_session": str(successor.resolve()),
+        "recovery_session": successor_reference,
         "rule": "continue any unresolved recovery from the delegated session",
     }
     _exclusive_write_json(source / RECOVERY_DELEGATION_FILENAME, document)
@@ -828,10 +968,424 @@ class FlashPreparation:
             "eeprom_before_sha256": _eeprom_sha256(self.eeprom_before),
             "physical_e3_enabled": False,
             "safety_boundary": (
-                "preflight and authenticated simulator qualification only; physical "
-                "loader traffic is hard-disabled"
+                "this preparation cannot authorize physical E3; the separate "
+                "manual-reset prototype executor additionally requires a matching "
+                "100-cycle qualification and armed recovery session"
             ),
         }
+
+
+@dataclass(frozen=True, slots=True)
+class ManualResetQualification:
+    """Evidence summary that may unlock the experimental manual-reset writer.
+
+    This is a prototype gate, not a production-release certificate. The full
+    qualification plan still requires multiple specimens, instrumented power
+    and signal traces, and independent PICkit whole-chip readback.
+    """
+
+    cable_id: str
+    created_utc: str
+    image_sha256: str
+    current_profile_key: str
+    controller_identity: Mapping[str, object]
+    eeprom_sha256: str
+    total_cycles: int
+    consecutive_successes: int
+    flash_write_commands_sent: int
+    unexpected_tx_events: int
+    evidence_sha256s: tuple[str, ...]
+    anomalies: tuple[str, ...] = ()
+    fixture: str = MANUAL_RESET_FIXTURE
+
+    def __post_init__(self) -> None:
+        if self.fixture != MANUAL_RESET_FIXTURE:
+            raise VerificationError("manual-reset qualification fixture is not recognized")
+        for name in ("cable_id", "created_utc", "current_profile_key"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.strip():
+                raise VerificationError(
+                    f"manual-reset qualification {name} must be non-empty"
+                )
+        for name in ("image_sha256", "eeprom_sha256"):
+            value = getattr(self, name)
+            if (
+                not isinstance(value, str)
+                or len(value) != 64
+                or any(character not in "0123456789abcdef" for character in value)
+            ):
+                raise VerificationError(
+                    f"manual-reset qualification {name} is not a lowercase SHA-256"
+                )
+        for name in (
+            "total_cycles",
+            "consecutive_successes",
+            "flash_write_commands_sent",
+            "unexpected_tx_events",
+        ):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise VerificationError(
+                    f"manual-reset qualification {name} must be a nonnegative integer"
+                )
+        if self.consecutive_successes > self.total_cycles:
+            raise VerificationError(
+                "manual-reset consecutive successes exceed the total cycle count"
+            )
+        if len(self.evidence_sha256s) != self.total_cycles:
+            raise VerificationError(
+                "manual-reset qualification must contain one evidence hash per cycle"
+            )
+        for digest in self.evidence_sha256s:
+            if (
+                not isinstance(digest, str)
+                or len(digest) != 64
+                or any(character not in "0123456789abcdef" for character in digest)
+            ):
+                raise VerificationError(
+                    "manual-reset qualification contains an invalid evidence SHA-256"
+                )
+        if not isinstance(self.controller_identity, Mapping):
+            raise VerificationError(
+                "manual-reset qualification controller identity must be an object"
+            )
+        if not isinstance(self.anomalies, tuple) or any(
+            not isinstance(item, str) or not item.strip() for item in self.anomalies
+        ):
+            raise VerificationError(
+                "manual-reset qualification anomalies must be non-empty strings"
+            )
+
+    @property
+    def qualified_for_e3(self) -> bool:
+        return (
+            self.total_cycles >= MANUAL_RESET_MINIMUM_REHEARSALS
+            and self.consecutive_successes >= MANUAL_RESET_MINIMUM_REHEARSALS
+            and self.flash_write_commands_sent == 0
+            and self.unexpected_tx_events == 0
+            and not self.anomalies
+        )
+
+    def validate_for(
+        self,
+        preparation: FlashPreparation,
+        *,
+        cable_id: str,
+    ) -> None:
+        if not self.qualified_for_e3:
+            raise SafetyInterlockError(
+                "manual-reset qualification has not passed 100 consecutive zero-write "
+                "EA/EB then ED/E4 cycles with no anomaly"
+            )
+        if self.cable_id != cable_id:
+            raise SafetyInterlockError(
+                "manual-reset qualification was recorded for a different cable"
+            )
+        if self.image_sha256 != preparation.approved.entry.sha256:
+            raise SafetyInterlockError(
+                "manual-reset qualification was recorded for a different target image"
+            )
+        if self.current_profile_key != preparation.current_profile.key:
+            raise SafetyInterlockError(
+                "manual-reset qualification was recorded for a different controller profile"
+            )
+        if not _identity_document_matches(
+            self.controller_identity, preparation.current_identity
+        ):
+            raise SafetyInterlockError(
+                "manual-reset qualification was recorded for a different controller identity"
+            )
+        if self.eeprom_sha256 != _eeprom_sha256(preparation.eeprom_before):
+            raise SafetyInterlockError(
+                "manual-reset qualification EEPROM baseline does not match this preflight"
+            )
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "schema": "openmaxfire.manual-reset-qualification.v1",
+            "fixture": self.fixture,
+            "cable_id": self.cable_id,
+            "created_utc": self.created_utc,
+            "image_sha256": self.image_sha256,
+            "current_profile_key": self.current_profile_key,
+            "controller_identity": dict(self.controller_identity),
+            "eeprom_sha256": self.eeprom_sha256,
+            "total_cycles": self.total_cycles,
+            "consecutive_successes": self.consecutive_successes,
+            "minimum_consecutive_successes": MANUAL_RESET_MINIMUM_REHEARSALS,
+            "flash_write_commands_sent": self.flash_write_commands_sent,
+            "unexpected_tx_events": self.unexpected_tx_events,
+            "evidence_sha256s": list(self.evidence_sha256s),
+            "anomalies": list(self.anomalies),
+            "qualified_for_e3": self.qualified_for_e3,
+            "scope": "single-cable single-controller prototype qualification",
+            "production_release_qualified": False,
+        }
+
+    @classmethod
+    def from_document(cls, document: Mapping[str, object]) -> "ManualResetQualification":
+        if document.get("schema") != "openmaxfire.manual-reset-qualification.v1":
+            raise VerificationError(
+                "manual-reset qualification schema is not recognized"
+            )
+        evidence = document.get("evidence_sha256s")
+        anomalies = document.get("anomalies")
+        if not isinstance(evidence, list) or not isinstance(anomalies, list):
+            raise VerificationError(
+                "manual-reset qualification evidence/anomalies must be arrays"
+            )
+        return cls(
+            cable_id=document.get("cable_id"),  # type: ignore[arg-type]
+            created_utc=document.get("created_utc"),  # type: ignore[arg-type]
+            image_sha256=document.get("image_sha256"),  # type: ignore[arg-type]
+            current_profile_key=document.get("current_profile_key"),  # type: ignore[arg-type]
+            controller_identity=document.get("controller_identity"),  # type: ignore[arg-type]
+            eeprom_sha256=document.get("eeprom_sha256"),  # type: ignore[arg-type]
+            total_cycles=document.get("total_cycles"),  # type: ignore[arg-type]
+            consecutive_successes=document.get("consecutive_successes"),  # type: ignore[arg-type]
+            flash_write_commands_sent=document.get("flash_write_commands_sent"),  # type: ignore[arg-type]
+            unexpected_tx_events=document.get("unexpected_tx_events"),  # type: ignore[arg-type]
+            evidence_sha256s=tuple(evidence),  # type: ignore[arg-type]
+            anomalies=tuple(anomalies),  # type: ignore[arg-type]
+            fixture=document.get("fixture"),  # type: ignore[arg-type]
+        )
+
+
+def build_manual_reset_qualification(
+    preparation: FlashPreparation,
+    *,
+    cable_id: str,
+    evidence_sha256s: tuple[str, ...],
+    anomalies: tuple[str, ...] = (),
+) -> ManualResetQualification:
+    """Summarize consecutive fully verified zero-write cycle artifacts."""
+
+    return ManualResetQualification(
+        cable_id=cable_id,
+        created_utc=datetime.now(timezone.utc).isoformat(),
+        image_sha256=preparation.approved.entry.sha256,
+        current_profile_key=preparation.current_profile.key,
+        controller_identity=preparation.current_identity.to_dict(),
+        eeprom_sha256=_eeprom_sha256(preparation.eeprom_before),
+        total_cycles=len(evidence_sha256s),
+        consecutive_successes=len(evidence_sha256s) if not anomalies else 0,
+        flash_write_commands_sent=0,
+        unexpected_tx_events=0,
+        evidence_sha256s=evidence_sha256s,
+        anomalies=anomalies,
+    )
+
+
+def load_manual_reset_qualification(
+    path: str | Path,
+) -> ManualResetQualification:
+    try:
+        document = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise VerificationError(
+            "manual-reset qualification is not readable JSON"
+        ) from exc
+    if not isinstance(document, Mapping):
+        raise VerificationError("manual-reset qualification must be a JSON object")
+    return ManualResetQualification.from_document(document)
+
+
+def _read_manual_rehearsal_audit_tx(
+    path: Path,
+    *,
+    cycle: int,
+    cable_id: str,
+) -> list[str]:
+    """Parse durable JSONL instead of trusting a cycle's TX summary."""
+
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise VerificationError(f"cannot read rehearsal audit {path.name}") from exc
+    if not lines:
+        raise VerificationError(f"rehearsal audit {path.name} is empty")
+
+    documents: list[Mapping[str, object]] = []
+    for line_number, line in enumerate(lines, start=1):
+        try:
+            document = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise VerificationError(
+                f"rehearsal audit {path.name}:{line_number} is not JSON"
+            ) from exc
+        if not isinstance(document, Mapping):
+            raise VerificationError(
+                f"rehearsal audit {path.name}:{line_number} is not an object"
+            )
+        documents.append(document)
+
+    session = documents[0]
+    metadata = session.get("metadata")
+    if (
+        session.get("schema") != AuditTrail.SCHEMA
+        or session.get("event") != "session"
+        or not isinstance(metadata, Mapping)
+        or metadata.get("phase") != "manual-reset-zero-write-rehearsal"
+        or metadata.get("cycle") != cycle
+        or metadata.get("fixture") != MANUAL_RESET_FIXTURE
+        or metadata.get("cable_id") != cable_id
+        or metadata.get("program_blocks_allowed") is not False
+        or metadata.get("manual_reset") is not True
+    ):
+        raise VerificationError(f"rehearsal audit {path.name} has wrong session metadata")
+
+    tx_payloads: list[str] = []
+    expected_sequence = 1
+    identify_probe_sent = False
+    loader_identified = False
+    completion_sent = False
+    completion_acknowledged = False
+    for line_number, event in enumerate(documents[1:], start=2):
+        data_hex = event.get("data_hex")
+        try:
+            data = bytes.fromhex(data_hex) if isinstance(data_hex, str) else None
+        except ValueError as exc:
+            raise VerificationError(
+                f"rehearsal audit {path.name}:{line_number} has invalid data_hex"
+            ) from exc
+        if (
+            event.get("schema") != AuditTrail.SCHEMA
+            or event.get("event") != "traffic"
+            or event.get("sequence") != expected_sequence
+            or event.get("direction") not in ("tx", "rx")
+            or data is None
+            or not data
+            or event.get("byte_count") != len(data)
+        ):
+            raise VerificationError(
+                f"rehearsal audit {path.name}:{line_number} is not a valid traffic event"
+            )
+        expected_sequence += 1
+        if event.get("direction") == "tx":
+            payload = data.hex().upper()
+            tx_payloads.append(payload)
+            if payload == "EA" and not completion_sent:
+                identify_probe_sent = True
+                continue
+            if payload == "ED" and loader_identified and not completion_sent:
+                completion_sent = True
+                continue
+            raise VerificationError(
+                f"rehearsal audit {path.name} contains an invalid TX sequence"
+            )
+        if not completion_sent:
+            clean_identify = all(
+                value == LOADER_IDENTIFY_RESPONSE[0] for value in data
+            )
+            if loader_identified and not clean_identify:
+                raise VerificationError(
+                    f"rehearsal audit {path.name} contains bytes after its clean EB"
+                )
+            if identify_probe_sent and clean_identify:
+                loader_identified = True
+        elif data == LOADER_COMPLETE_RESPONSE and not completion_acknowledged:
+            completion_acknowledged = True
+        else:
+            raise VerificationError(
+                f"rehearsal audit {path.name} contains an invalid completion response"
+            )
+
+    if (
+        len(tx_payloads) < 2
+        or not loader_identified
+        or not completion_acknowledged
+        or tx_payloads[-1] != "ED"
+        or any(payload != "EA" for payload in tx_payloads[:-1])
+    ):
+        raise VerificationError(
+            f"rehearsal audit {path.name} does not prove EA/EB then ED/E4"
+        )
+    return tx_payloads
+
+
+def validate_manual_reset_qualification_artifacts(
+    qualification_path: str | Path,
+    qualification: ManualResetQualification,
+) -> None:
+    """Re-read all cycle summaries and exact-byte traffic before physical E3."""
+
+    if not qualification.qualified_for_e3:
+        raise SafetyInterlockError(
+            "manual-reset qualification has not passed 100 consecutive zero-write "
+            "EA/EB then ED/E4 cycles with no anomaly"
+        )
+    source = Path(qualification_path)
+    cycles_dir = source.parent / "cycles"
+    for cycle, expected_digest in enumerate(qualification.evidence_sha256s, start=1):
+        path = cycles_dir / f"cycle-{cycle:03d}.json"
+        if not path.is_file() or _file_sha256(path) != expected_digest:
+            raise VerificationError(
+                f"manual-reset qualification cycle {cycle} evidence is missing or changed"
+            )
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise VerificationError(
+                f"manual-reset qualification cycle {cycle} is not readable JSON"
+            ) from exc
+        loader = document.get("loader") if isinstance(document, Mapping) else None
+        unchanged = (
+            document.get("application_unchanged")
+            if isinstance(document, Mapping)
+            else None
+        )
+        tx_payloads = (
+            document.get("loader_tx_payloads")
+            if isinstance(document, Mapping)
+            else None
+        )
+        traffic_digest = (
+            document.get("loader_traffic_sha256")
+            if isinstance(document, Mapping)
+            else None
+        )
+        traffic_path = cycles_dir / f"loader-{cycle:03d}.jsonl"
+        audit_tx_payloads: list[str] | None = None
+        if traffic_path.is_file():
+            try:
+                audit_tx_payloads = _read_manual_rehearsal_audit_tx(
+                    traffic_path,
+                    cycle=cycle,
+                    cable_id=qualification.cable_id,
+                )
+            except VerificationError:
+                audit_tx_payloads = None
+        if (
+            not isinstance(document, Mapping)
+            or document.get("schema")
+            != "openmaxfire.manual-reset-rehearsal-cycle.v1"
+            or document.get("cycle") != cycle
+            or document.get("fixture") != qualification.fixture
+            or document.get("cable_id") != qualification.cable_id
+            or document.get("image_sha256") != qualification.image_sha256
+            or document.get("successful") is not True
+            or document.get("flash_write_commands_sent") != 0
+            or document.get("unexpected_tx_events") != 0
+            or not isinstance(tx_payloads, list)
+            or not tx_payloads
+            or tx_payloads[-1] != "ED"
+            or any(payload != "EA" for payload in tx_payloads[:-1])
+            or audit_tx_payloads != tx_payloads
+            or not isinstance(traffic_digest, str)
+            or not traffic_path.is_file()
+            or _file_sha256(traffic_path) != traffic_digest
+            or not isinstance(loader, Mapping)
+            or loader.get("successful") is not True
+            or loader.get("flash_write_commands_sent") != 0
+            or loader.get("program_blocks_sent") != 0
+            or not isinstance(unchanged, Mapping)
+            or unchanged.get("successful") is not True
+            or unchanged.get("identity") != qualification.controller_identity
+            or unchanged.get("eeprom_sha256") != qualification.eeprom_sha256
+        ):
+            raise VerificationError(
+                f"manual-reset qualification cycle {cycle} did not prove a clean zero-write return"
+            )
 
 
 def _confirm_identity(
@@ -905,13 +1459,7 @@ def prepare_live_flash(
         request_delay=request_delay,
         confirmations=identity_confirmations,
     )
-    profile = select_profile(identity)
-    if profile is None:
-        if identity.firmware_version == "2.73":
-            raise UnsupportedControllerError(UNSUPPORTED_FIRMWARE_MESSAGE)
-        raise UnsupportedControllerError(
-            "controller firmware/data-format identity is not an exact preserved profile"
-        )
+    profile = require_supported_profile(identity)
     if current_baudrate not in profile.baudrates:
         raise VerificationError(
             f"controller {profile.key} is cataloged at {profile.baudrates}, not "
@@ -1044,13 +1592,7 @@ def prepare_recovery_flash(
         raise VerificationError("recovery backup schema is not recognized")
     approved = approve_live_firmware(image)
     identity = _backup_identity(backup)
-    profile = select_profile(identity)
-    if profile is None:
-        if identity.firmware_version == "2.73":
-            raise UnsupportedControllerError(UNSUPPORTED_FIRMWARE_MESSAGE)
-        raise UnsupportedControllerError(
-            "recovery backup identity is not an exact preserved profile"
-        )
+    profile = require_supported_profile(identity)
     if current_baudrate not in profile.baudrates:
         raise VerificationError(
             f"recovery backup profile {profile.key} is cataloged at {profile.baudrates}, "
@@ -1176,7 +1718,61 @@ def execute_loader_rehearsal(
 ) -> LoaderRehearsalResult:
     """Exercise the non-writing loader exchange in the exact simulator only."""
 
-    _require_simulated_programming_transport(transport)
+    return _execute_loader_rehearsal(
+        transport,
+        preparation,
+        interlocks=interlocks,
+        policy=policy,
+        audit=audit,
+        journal=journal,
+        manual_reset_physical=False,
+    )
+
+
+def execute_manual_reset_loader_rehearsal(
+    transport: SerialTransport,
+    preparation: FlashPreparation,
+    *,
+    interlocks: FlashSafetyInterlocks,
+    policy: LiveLoaderPolicy | None = None,
+    audit: AuditTrail,
+    journal: FlashJournal,
+) -> LoaderRehearsalResult:
+    """Run the zero-write exchange on the exact manual-reset bench cable.
+
+    The function never sends ``E3``. It accepts only the built-in serial
+    transport with inactive DTR/RTS configuration and requires durable audit
+    and journal sinks. Reset remains a physical operator action outside this
+    function.
+    """
+
+    _require_manual_reset_transport(transport)
+    _require_physical_evidence_sinks(audit, journal)
+    return _execute_loader_rehearsal(
+        transport,
+        preparation,
+        interlocks=interlocks,
+        policy=policy,
+        audit=audit,
+        journal=journal,
+        manual_reset_physical=True,
+    )
+
+
+def _execute_loader_rehearsal(
+    transport: Transport,
+    preparation: FlashPreparation,
+    *,
+    interlocks: FlashSafetyInterlocks,
+    policy: LiveLoaderPolicy | None,
+    audit: AuditTrail | None,
+    journal: FlashJournal | None,
+    manual_reset_physical: bool,
+) -> LoaderRehearsalResult:
+    """Shared simulator/manual-reset implementation; never emits ``E3``."""
+
+    if not manual_reset_physical:
+        _require_simulated_programming_transport(transport)
 
     if preparation.recovery_mode:
         raise SafetyInterlockError(
@@ -1193,7 +1789,7 @@ def execute_loader_rehearsal(
         recovery_mode=False,
     )
     _require_loader_baud(transport)
-    if journal is not None:
+    if journal is not None and not manual_reset_physical:
         journal.record(
             "loader_rehearsal_start",
             loader_baudrate=LOADER_BAUDRATE,
@@ -1204,14 +1800,16 @@ def execute_loader_rehearsal(
         )
     _set_transport_timeout(transport, selected.probe_timeout)
     identified = False
+    probes_sent = 0
     attempts_used = 0
     for attempt in range(1, selected.identify_attempts + 1):
         attempts_used = attempt
         buffered = _drain_available(transport, audit)
-        if _contains_only_identify_responses(buffered):
+        if probes_sent and _contains_only_identify_responses(buffered):
             identified = True
             break
         _record_probe_write(transport, LOADER_IDENTIFY_REQUEST, audit)
+        probes_sent += 1
         if _record_read(transport, audit) == LOADER_IDENTIFY_RESPONSE:
             identified = True
             break
@@ -1326,7 +1924,8 @@ def wait_for_application_ready(
     """
 
     if (
-        not isinstance(timeout, (int, float))
+        isinstance(timeout, bool)
+        or not isinstance(timeout, (int, float))
         or not math.isfinite(timeout)
         or timeout <= 0
     ):
@@ -1577,7 +2176,7 @@ def _finish_probe_audit(
 
 
 def _require_simulated_programming_transport(transport: Transport) -> None:
-    """Hard-disable loader traffic except in the exact in-process simulator."""
+    """Hard-disable the generic loader executor except in the exact simulator."""
 
     # Import locally to keep the production flashing module independent of the
     # simulator at import time.  The class check prevents a physical transport
@@ -1591,10 +2190,98 @@ def _require_simulated_programming_transport(transport: Transport) -> None:
     ):
         return
     raise SafetyInterlockError(
-        "physical loader traffic is disabled until a fixture-specific path has "
-        "been electrically qualified on safely powered spare hardware; attributes "
-        "and simulator subclasses cannot bypass this lock"
+        "generic physical loader traffic is disabled; use only a separately named "
+        "fixture-specific executor after satisfying its spare-hardware gates. "
+        "Attributes and simulator subclasses cannot bypass this lock"
     )
+
+
+def _require_manual_reset_transport(transport: Transport) -> None:
+    """Accept only the package's exact serial transport in its safe line state."""
+
+    if type(transport) is not SerialTransport:
+        raise SafetyInterlockError(
+            "manual-reset loader traffic requires the exact built-in SerialTransport; "
+            "wrappers, subclasses, and capability attributes cannot opt in"
+        )
+    settings = transport.settings
+    if settings.dtr or settings.rts or not settings.exclusive:
+        raise SafetyInterlockError(
+            "manual-reset loader traffic requires an exclusive handle with DTR and "
+            "RTS configured inactive"
+        )
+
+
+def _require_physical_evidence_sinks(
+    audit: AuditTrail,
+    journal: FlashJournal,
+) -> None:
+    """Require real, open, crash-resistant evidence sinks for physical traffic."""
+
+    if (
+        type(audit) is not AuditTrail
+        or audit.path is None
+        or not audit.durable
+        or audit.closed
+    ):
+        raise SafetyInterlockError(
+            "physical loader traffic requires an open, path-backed, durable AuditTrail"
+        )
+    if type(journal) is not FlashJournal or journal._stream.closed:
+        raise SafetyInterlockError(
+            "physical loader traffic requires an open, path-backed FlashJournal"
+        )
+
+
+def _require_armed_physical_session(
+    session_state: FlashSessionState,
+    preparation: FlashPreparation,
+    *,
+    cable_id: str,
+    audit: AuditTrail,
+    journal: FlashJournal,
+) -> None:
+    """Require the recovery marker and state to predate the first possible E3."""
+
+    if type(session_state) is not FlashSessionState:
+        raise SafetyInterlockError(
+            "physical programming requires the built-in durable FlashSessionState"
+        )
+    directory = session_state.directory.resolve()
+    if audit.path is None or audit.path.resolve().parent != directory:
+        raise SafetyInterlockError(
+            "physical programming audit must be stored in the armed session directory"
+        )
+    if journal.path.resolve().parent != directory:
+        raise SafetyInterlockError(
+            "physical programming journal must be stored in the armed session directory"
+        )
+    try:
+        document = json.loads(session_state.path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SafetyInterlockError(
+            "physical programming session state is not durable/readable"
+        ) from exc
+    metadata = document.get("metadata") if isinstance(document, Mapping) else None
+    if (
+        not session_state.marker_path.is_file()
+        or not isinstance(document, Mapping)
+        or document.get("schema") != FlashSessionState.SCHEMA
+        or document.get("status") != FlashSessionStatus.PROGRAMMING.value
+        or document.get("recovery_required") is not True
+        or not isinstance(metadata, Mapping)
+        or metadata.get("fixture") != MANUAL_RESET_FIXTURE
+        or metadata.get("cable_id") != cable_id
+        or metadata.get("image_sha256") != preparation.approved.entry.sha256
+        or metadata.get("reset") != "manual"
+        or metadata.get("dtr") is not False
+        or metadata.get("rts") is not False
+        or metadata.get("uart_break") is not False
+    ):
+        raise SafetyInterlockError(
+            "physical programming requires a matching durable PROGRAMMING state and "
+            "RECOVERY_REQUIRED marker before the first E3"
+        )
 
 
 def _record_program_intent(
@@ -1837,6 +2524,104 @@ def execute_live_loader_plan(
     confirmation can bypass that boundary.
     """
 
+    return _execute_live_loader_plan(
+        transport,
+        preparation,
+        interlocks=interlocks,
+        policy=policy,
+        audit=audit,
+        journal=journal,
+        progress=progress,
+        attempt_callback=attempt_callback,
+        manual_reset_physical=False,
+    )
+
+
+def execute_manual_reset_live_loader_plan(
+    transport: SerialTransport,
+    preparation: FlashPreparation,
+    *,
+    cable_id: str,
+    qualification_path: str | Path,
+    session_state: FlashSessionState,
+    interlocks: FlashSafetyInterlocks,
+    confirm_release: Callable[[str, str], bool],
+    policy: LiveLoaderPolicy | None = None,
+    audit: AuditTrail,
+    journal: FlashJournal,
+    progress: ProgressCallback | None = None,
+    attempt_callback: AttemptCallback | None = None,
+) -> LiveLoaderResult:
+    """Run the prototype E3 writer after the complete manual-reset gate.
+
+    This is deliberately narrower than general live flashing: it accepts only
+    the exact target-powered ADuM1201/manual-reset fixture, a matching 100-cycle
+    qualification, and a session already carrying a durable recovery marker.
+    """
+
+    qualification = load_manual_reset_qualification(qualification_path)
+    validate_manual_reset_qualification_artifacts(
+        qualification_path,
+        qualification,
+    )
+    qualification.validate_for(preparation, cable_id=cable_id)
+    _require_manual_reset_transport(transport)
+    _require_physical_evidence_sinks(audit, journal)
+    _require_armed_physical_session(
+        session_state,
+        preparation,
+        cable_id=cable_id,
+        audit=audit,
+        journal=journal,
+    )
+    selected = policy or LiveLoaderPolicy()
+    arm_phrase = f"ARM E3 {preparation.approved.entry.sha256[:12]}"
+    journal.record(
+        "manual_flash_release_ready",
+        expected_phrase=arm_phrase,
+        image_sha256=preparation.approved.entry.sha256,
+        loader_baudrate=LOADER_BAUDRATE,
+        identify_attempts=selected.identify_attempts,
+        probe_timeout=selected.probe_timeout,
+        program_blocks=len(preparation.loader_plan.blocks),
+    )
+    if not confirm_release(
+        "Recovery state and byte audit are durable. Keep the target in reset or "
+        "powered OFF. After typing the phrase, immediately release reset or restore "
+        "target power; do not disturb target power, USB, J3, or the computer until "
+        "verification finishes.",
+        arm_phrase,
+    ):
+        raise SafetyInterlockError("operator did not release/arm the manual flash")
+    return _execute_live_loader_plan(
+        transport,
+        preparation,
+        interlocks=interlocks,
+        policy=policy,
+        audit=audit,
+        journal=journal,
+        progress=progress,
+        attempt_callback=attempt_callback,
+        manual_reset_physical=True,
+        record_start_event=False,
+    )
+
+
+def _execute_live_loader_plan(
+    transport: Transport,
+    preparation: FlashPreparation,
+    *,
+    interlocks: FlashSafetyInterlocks,
+    policy: LiveLoaderPolicy | None,
+    audit: AuditTrail | None,
+    journal: FlashJournal | None,
+    progress: ProgressCallback | None,
+    attempt_callback: AttemptCallback | None,
+    manual_reset_physical: bool,
+    record_start_event: bool = True,
+) -> LiveLoaderResult:
+    """Shared authenticated simulator/manual-reset loader state machine."""
+
     selected = policy or LiveLoaderPolicy()
     plan = preparation.loader_plan
     approved = APPROVED_FIRMWARE.get(plan.image_sha256)
@@ -1870,35 +2655,38 @@ def execute_live_loader_plan(
         downgrade=preparation.downgrade,
         recovery_mode=preparation.recovery_mode,
     )
-    _require_simulated_programming_transport(transport)
+    if not manual_reset_physical:
+        _require_simulated_programming_transport(transport)
     _require_loader_baud(transport)
 
     diagnostic_errors: list[str] = []
     anomalies: list[str] = []
-    _journal_record(
-        journal,
-        diagnostic_errors,
-        "loader_start",
-        image_sha256=plan.image_sha256,
-        block_count=len(plan.blocks),
-        loader_baudrate=LOADER_BAUDRATE,
-        boot_window_estimate_seconds=LOADER_BOOT_WINDOW_ESTIMATE_SECONDS,
-        probe_timeout=selected.probe_timeout,
-        identify_retry_delay=selected.identify_retry_delay,
-        post_identify_settle_delay=selected.post_identify_settle_delay,
-        response_timeout=selected.response_timeout,
-        retry_policy={
-            "checksum_retries": selected.checksum_retries,
-            "pre_accept_timeout_retries": selected.pre_accept_timeout_retries,
-            "post_accept_timeout_retries": selected.post_accept_timeout_retries,
-            "write_failure_retries": selected.write_failure_retries,
-            "max_block_transmissions": selected.max_block_transmissions,
-            "block_retry_delay": selected.retry_delay,
-            "second_e5_aborts_session": True,
-        },
-    )
+    if record_start_event:
+        _journal_record(
+            journal,
+            diagnostic_errors,
+            "loader_start",
+            image_sha256=plan.image_sha256,
+            block_count=len(plan.blocks),
+            loader_baudrate=LOADER_BAUDRATE,
+            boot_window_estimate_seconds=LOADER_BOOT_WINDOW_ESTIMATE_SECONDS,
+            probe_timeout=selected.probe_timeout,
+            identify_retry_delay=selected.identify_retry_delay,
+            post_identify_settle_delay=selected.post_identify_settle_delay,
+            response_timeout=selected.response_timeout,
+            retry_policy={
+                "checksum_retries": selected.checksum_retries,
+                "pre_accept_timeout_retries": selected.pre_accept_timeout_retries,
+                "post_accept_timeout_retries": selected.post_accept_timeout_retries,
+                "write_failure_retries": selected.write_failure_retries,
+                "max_block_transmissions": selected.max_block_transmissions,
+                "block_retry_delay": selected.retry_delay,
+                "second_e5_aborts_session": True,
+            },
+        )
 
     loader_identified = False
+    identify_probes_sent = 0
     identify_attempts_used = 0
     identify_transport_failed = False
     probe_miss_count = 0
@@ -1912,7 +2700,7 @@ def execute_live_loader_plan(
             _remember_diagnostic_error(diagnostic_errors, "loader identify transport", exc)
             identify_transport_failed = True
             break
-        if _contains_only_identify_responses(discarded):
+        if identify_probes_sent and _contains_only_identify_responses(discarded):
             loader_identified = True
             _journal_record(
                 journal,
@@ -1927,6 +2715,7 @@ def execute_live_loader_plan(
             _record_probe_write(
                 transport, LOADER_IDENTIFY_REQUEST, audit, diagnostic_errors
             )
+            identify_probes_sent += 1
             response = _record_read(transport, audit, diagnostic_errors)
         except (OSError, TimeoutError, ValueError) as exc:
             _remember_diagnostic_error(diagnostic_errors, "loader identify transport", exc)
@@ -2422,16 +3211,24 @@ def recover_live_loader_completion(
     """
 
     _require_simulated_programming_transport(transport)
-    if not result.pic_side_blocks_verified or result.blocks_completed != result.blocks_total:
+    if (
+        not result.pic_side_blocks_verified
+        or result.blocks_completed != result.blocks_total
+    ):
         raise SafetyInterlockError(
             "completion recovery requires E4 verification for every program block"
         )
     if result.completion_acknowledged:
         return True
-    if not 1 <= identify_attempts <= 10:
+    if (
+        isinstance(identify_attempts, bool)
+        or not isinstance(identify_attempts, int)
+        or not 1 <= identify_attempts <= 10
+    ):
         raise ValueError("identify_attempts must be between 1 and 10")
     if (
-        not isinstance(probe_timeout, (int, float))
+        isinstance(probe_timeout, bool)
+        or not isinstance(probe_timeout, (int, float))
         or not math.isfinite(probe_timeout)
         or not 0.001 <= probe_timeout <= 0.050
     ):
@@ -2534,16 +3331,11 @@ def verify_post_flash(
         request_delay=request_delay,
         confirmations=identity_confirmations,
     )
-    if identity.firmware_version == "2.73":
-        raise UnsupportedControllerError(UNSUPPORTED_FIRMWARE_MESSAGE)
-    profile = select_profile(identity)
-    target_matched = (
-        profile is not None and profile.key == preparation.approved.target_profile_key
-    )
+    profile = require_supported_profile(identity)
+    target_matched = profile.key == preparation.approved.target_profile_key
     if not target_matched:
-        actual = profile.key if profile is not None else identity.firmware_version
         raise VerificationError(
-            f"post-flash application identity {actual!r} does not match target "
+            f"post-flash application identity {profile.key!r} does not match target "
             f"{preparation.approved.target_profile_key}"
         )
     after = _confirm_eeprom(
@@ -2581,7 +3373,7 @@ def verify_post_flash(
 
 
 def live_flashing_supported() -> bool:
-    """Return whether physical E3 programming is currently qualified."""
+    """Return whether general/production physical E3 programming is qualified."""
 
     return False
 
@@ -2591,6 +3383,8 @@ __all__ = [
     "FLASH_STATE_FILENAME",
     "LOADER_BAUDRATE",
     "LOADER_BOOT_WINDOW_ESTIMATE_SECONDS",
+    "MANUAL_RESET_FIXTURE",
+    "MANUAL_RESET_MINIMUM_REHEARSALS",
     "RECOVERY_DELEGATION_FILENAME",
     "RECOVERY_MANIFEST_FILENAME",
     "RECOVERY_MARKER_FILENAME",
@@ -2606,11 +3400,16 @@ __all__ = [
     "LiveLoaderPolicy",
     "LiveLoaderResult",
     "LoaderRehearsalResult",
+    "ManualResetQualification",
     "PostFlashVerification",
     "approve_live_firmware",
+    "build_manual_reset_qualification",
     "delegate_recovery_source",
     "execute_loader_rehearsal",
     "execute_live_loader_plan",
+    "execute_manual_reset_live_loader_plan",
+    "execute_manual_reset_loader_rehearsal",
+    "load_manual_reset_qualification",
     "load_recovery_bundle",
     "live_flashing_supported",
     "prepare_live_flash",
@@ -2620,5 +3419,6 @@ __all__ = [
     "recover_live_loader_completion",
     "verify_application_unchanged",
     "verify_post_flash",
+    "validate_manual_reset_qualification_artifacts",
     "validate_live_transition",
 ]

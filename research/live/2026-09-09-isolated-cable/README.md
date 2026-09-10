@@ -5,6 +5,9 @@ UTC and therefore also contain September 10 timestamps. Documentation was
 completed after the owner left and reported that the stove was no longer
 connected. No new hardware access was attempted during documentation.
 
+This is a historical session record. The later manual-reset P0 rehearsal and
+qualification-gated writer do not change what was or was not transmitted here.
+
 ## Outcome and final state
 
 - With the owner-reported isolator installed and **J5-1 disconnected**, J3
@@ -73,7 +76,7 @@ restore process. J3 identity and EEPROM are not whole-program-memory readback.
 | First deliberate reset | Preset RTS/DTR inactive, opened the port, listened for two seconds, requested RTS assertion for 100 ms, released it, listened for 15 seconds, then closed. Before the pulse only `00 0A` arrived; afterward no bytes arrived | `reset-01-summary.json`, `reset-01-traffic.jsonl` |
 | Read after first reset | Opened with RTS requested inactive, listened, transmitted exactly one `CR00`, and received no reply | `reset-01-released-cr00-traffic.jsonl` |
 | Second deliberate reset | Repeated the bounded pulse after explicit owner authorization; again `00 0A` before, zero bytes after | `reset-02-summary.json`, `reset-02-traffic.jsonl` |
-| Owner timing test | Created and ran the separately described manual timing script. Owner reported an immediate restart at launch, then lights sweeping 1-8 around each checkpoint | Owner observations and `tools/manual_rts_reset.py`; not an instrumented edge trace |
+| Owner timing test | Created and ran the separately described manual timing script. Owner reported an immediate restart at launch, then lights sweeping 1-8 around each checkpoint | Owner observations and `manual-rts-reset-historical.py.txt`; not an instrumented edge trace |
 | Unwanted-reset diagnosis | Owner reported normal `identify` caused a restart/timeout, then that merely connecting USB restarted it. Owner disconnected J5-1 and reported no reset | Owner observations; subsequent successful J3 identify |
 | J5-1 absent again | Read exact 2.06/05/21 identity successfully | `j5-disconnected-identify-traffic.jsonl` |
 | Flash preparation | Read identity plus all A00-AFF twice: 524 recorded outbound read requests, identical data and valid checksum | `eeprom-01.json`, `eeprom-02.json`, corresponding traffic logs |
@@ -120,9 +123,10 @@ The manually run script printed:
 The owner first reported a restart immediately on pressing Enter, before the
 five-second pulse, and then lights sweeping 1-8 around every checkpoint.
 Those qualitative observations are retained as such; they are not four
-independently timed reset measurements. The original script remains a bench
-artifact, **not a qualified reset or flashing procedure**. It really opens
-the named port and toggles RTS if run; do not run it as an offline test.
+independently timed reset measurements. The original source is retained only
+as a `.txt` evidence artifact, **not a qualified reset or flashing procedure**.
+It would open the named port and toggle RTS if renamed and executed; do not do
+that.
 
 The decisive comparison was J5-1 removal: the owner reported that the unwanted
 resets stopped, and a fresh identify immediately worked. This localizes the
@@ -160,9 +164,10 @@ Changes retained in this checkpoint:
 - [src/openmaxfire/cli.py](../../../src/openmaxfire/cli.py): log the new
   requested control-line states and explicitly distinguish them from measured
   pin states. The physical-flashing lock was not changed.
-- [tools/manual_rts_reset.py](../../../tools/manual_rts_reset.py): retain
-  the owner-requested 5-second / 100-ms / 15-second timing experiment, clearly
-  labelled as a hardware-affecting, unqualified bench artifact.
+- `manual-rts-reset-historical.py.txt`: byte-preserved source of the
+  owner-requested 5-second / 100-ms / 15-second timing experiment. It was moved
+  out of `tools/` and stored as text after the direct RTS/diode design was
+  permanently rejected; it is not an active utility.
 - [tools/offline_flash_test.py](../../../tools/offline_flash_test.py): add
   an executable **simulation-only** runner. Default mode runs a zero-write
   rehearsal, then a complete authenticated transfer and whole-image model
@@ -251,10 +256,11 @@ OK (skipped=13)
 ## Preserved evidence and offline reproduction
 
 All 16 captured files are copied byte-for-byte from the ignored
-`live-validation/` working directory. [ORIGINS.json](ORIGINS.json) maps the
-original relative paths to these names. [SHA256SUMS](SHA256SUMS) authenticates
-the captures. Original working copies and historical flash/recovery evidence
-were left unchanged.
+`live-validation/` working directory. The exact retired reset script is a
+seventeenth preserved artifact. [ORIGINS.json](ORIGINS.json) maps the original
+relative paths to these names, and [SHA256SUMS](SHA256SUMS) authenticates all
+17. Original working copies and historical flash/recovery evidence were left
+unchanged.
 
 | Group | Files |
 | --- | --- |

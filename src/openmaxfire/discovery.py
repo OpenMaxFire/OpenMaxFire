@@ -13,7 +13,8 @@ from enum import Enum
 from typing import Callable, Iterable
 
 from .client import MaxFireClient, StoveIdentity
-from .profiles import ControllerProfile, select_profile
+from .compatibility import ControllerSupportDecision, assess_controller_support
+from .profiles import ControllerProfile
 from .transport import (
     SerialPortInfo,
     SerialSettings,
@@ -63,6 +64,10 @@ class DetectionResult:
     def detected(self) -> bool:
         return self.status is DetectionStatus.DETECTED
 
+    @property
+    def support(self) -> ControllerSupportDecision | None:
+        return assess_controller_support(self.identity) if self.identity else None
+
     def to_dict(self) -> dict[str, object]:
         return {
             "status": self.status.value,
@@ -70,6 +75,7 @@ class DetectionResult:
             "baudrate": self.baudrate,
             "identity": self.identity.to_dict() if self.identity else None,
             "profile": self.profile.to_dict() if self.profile else None,
+            "support": self.support.to_dict() if self.support else None,
             "attempts": [attempt.to_dict() for attempt in self.attempts],
         }
 
@@ -110,10 +116,16 @@ def detect_controller(
 
     if not isinstance(port, str) or not port.strip():
         raise ValueError("port must be a non-empty serial device name")
-    if not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+    if (
+        isinstance(timeout, bool)
+        or not isinstance(timeout, (int, float))
+        or not math.isfinite(timeout)
+        or timeout <= 0
+    ):
         raise ValueError("timeout must be a finite positive number")
     if (
-        not isinstance(request_delay, (int, float))
+        isinstance(request_delay, bool)
+        or not isinstance(request_delay, (int, float))
         or not math.isfinite(request_delay)
         or request_delay < 0
     ):
@@ -144,7 +156,8 @@ def detect_controller(
                 client.close()
 
         attempts.append(ProbeAttempt(port=port, baudrate=baudrate, responded=True))
-        profile = select_profile(identity)
+        support = assess_controller_support(identity)
+        profile = support.profile
         return DetectionResult(
             status=(DetectionStatus.DETECTED if profile else DetectionStatus.UNSUPPORTED),
             port=port,

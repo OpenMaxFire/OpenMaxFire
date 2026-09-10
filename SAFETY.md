@@ -8,13 +8,12 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 - Operate only with the hopper door closed and the firebox door and ash drawer fully latched. The factory manual says a firebox door left open for about one minute or an ash drawer left open for about 20 minutes causes shutdown; opening the drawer also disables the ash dump and blocks startup.
 - On the validated 9067-0604 controller, J3-1 is stove RX, J3-2 is stove TX,
   and J3-4 is ground. Owner-reported unpowered tracing places J3-3 on the PIC
-  VDD/logic-supply net through approximately 100 ohms. On 2026-09-07 the owner
-  confirmed J3-3 is verified +5 V; available current and loading limits are
-  still unqualified. This is a stove-supplied rail, never an adapter power
-  output. Keep external adapter VCC disconnected and leave J3-3 unloaded until
-  a protected input/load is reviewed. Any attached identification lead must have its
-  free end individually insulated. Do not generalize this pinout to another
-  board revision without tracing it.
+  VDD/logic-supply net through approximately 100 ohms. On 2026-09-10 the owner
+  measured 4.95 VDC from J3-3 to J3-4 on the current bench controller. The P0
+  cable uses that rail only for the ADuM1201 target side. Available current,
+  source impedance, ramp behavior, and other board revisions remain
+  unqualified; remeasure before connection and never inject adapter VCC into
+  J3-3.
 - Do not connect standard RS-232 voltage levels directly to J3. Historical
   functional UART tests used an FTDI TTL-232R-5V-WE with black/GND on J3-4,
   orange/adapter-TX on J3-1, yellow/adapter-RX on J3-2, and no VCC connection.
@@ -24,10 +23,17 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
   incorrect shows orange and yellow reversed; do not copy it.
 - Do not describe a software receive-only capture as electrically passive.
   Opening a PC serial device can transition DTR/RTS before any payload byte is
-  sent; characterize an unfamiliar cable and interface with protected
-  instrumentation first.
+  sent. The serial layer now requests both inactive before open, but software
+  cannot eliminate driver/enumeration glitches. On the P0 cable, FTDI green
+  RTS# and brown CTS# must remain physically disconnected and individually
+  insulated.
 - Use current limiting, protection, and preferably galvanic isolation during initial electrical characterization.
 - Do not issue undocumented writes, Checkout actuator commands, or firmware updates on a running production stove.
+- Do not operate an unrecognized exact controller identity through a nearby
+  firmware or data-format profile. Firmware 2.73 is explicitly unsupported
+  until an authenticated image and profile are preserved; every other unknown
+  identity also fails closed. Contact `contact@openmaxfire.com` or visit
+  <https://openmaxfire.com/> with sanitized identity evidence.
 - Keep factory combustion control, interlocks, shutdown behavior, front-panel control, and thermostat operation intact.
 - Back up all readable configuration and calibration data before any write or firmware operation.
 - Treat remote ON as safety-sensitive. It must require verified stove state, fresh telemetry, command acknowledgement, and appropriate physical conditions.
@@ -42,20 +48,21 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 
 ## Firmware-flashing boundary
 
-All physical J3 loader traffic is unavailable in the current release. The CLI
-allows only offline `flash --plan-only`; public rehearsal, programming, and
-recovery executors reject physical transports before the first loader byte.
-The generic raw/register paths also reject known loader bytes and the `CW0FC4`
-entry request. There is no confirmation flag or session-replay option that
-bypasses these locks.
+The generic CLI/API loader path remains unavailable on physical transports:
+`flash` is planning-only, and generic raw/register paths reject loader bytes
+and `CW0FC4`. A separate prototype implementation is tied specifically to the
+target-powered ADuM1201/manual-reset cable. `loader-rehearsal` can send only
+`EA` and `ED`. `bench-flash` cannot send `E3` unless a matching intact
+100-cycle zero-write corpus, fresh rehearsal, exact image/identity/EEPROM
+preflight, tested external recovery, host sleep inhibitor, and durable recovery
+state all pass. Physical J3 recovery remains disabled.
 
-The bare-FTDI/manual-AC/BREAK method is retired for writes because loader entry
-was nondeterministic at the power boundary, and it is now retired for physical
-rehearsal as well because the shared electrical reference and partial-power
-behavior remain unqualified. Historical zero-write sessions remain useful
-protocol evidence, but the current software provides no physical loader path.
-Future zero-write qualification must use a reviewed fixture on safely powered
-spare hardware.
+The bare-FTDI/manual-AC/BREAK method remains retired. The later direct FTDI
+green RTS# through a diode to J5-1/MCLR experiment is also rejected: it reset
+the controller on port open, close, and other state transitions. Do not retry
+it by changing diode polarity or RTS software state. The P0 cable uses isolated
+TX/RX, physically parked control wires, one retained handle, and manual target
+reset on safely powered spare hardware.
 
 If a historical session may have sent an `E3`, preserve it and keep the stove
 out of operation until the whole chip is verified or restored through the
@@ -70,17 +77,17 @@ qualified process. Do not assert that merely owning a PICkit, spare chip, or
 known-good file proves recovery: authenticate the image, program it, read the
 whole chip back, and exercise it on a spare PIC/controller first.
 
-Any future physical executor requires a target-power-safe UART interface and
-deterministic hardware-reset fixture, followed by the complete multi-specimen,
-cross-host, forced-interruption qualification plan. Preliminary 100/100
-zero-write entries and one spare-target update admit a fixture only to that
-qualification; they do not authorize a production-stove write.
+The prototype executor does not constitute a production release. Preliminary
+100/100 zero-write entries and one spare-target update admit this cable only to
+the complete multi-specimen, cross-host, forced-interruption qualification
+plan; they do not authorize a production-stove write.
 
 The resident loader always uses 9,600 baud. A target 2.70/2.71 application uses
 19,200 only after handoff. Do not reconnect igniters or operate the stove after
 a data-format migration until the vendor calibration/Format procedure is
 complete. See the [guarded flashing guide](docs/guides/safe-j3-firmware-flashing.md),
-the [fixture requirements](docs/hardware/j3-loader-entry-fixture.md), and the mandatory
+the [manual-reset procedure](docs/guides/manual-reset-j3-flashing.md), the
+[fixture requirements](docs/hardware/j3-loader-entry-fixture.md), and the mandatory
 [sacrificial-hardware qualification plan](docs/guides/j3-flasher-qualification.md).
 
 ## Fail-out-of-the-way requirement

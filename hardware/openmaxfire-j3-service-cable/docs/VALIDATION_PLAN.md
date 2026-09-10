@@ -1,194 +1,195 @@
-# Minimal J3 service/loader cable validation plan
+# Minimal J3 manual-reset cable validation plan
 
-Status: proposed staged qualification; no stage has been executed
+Status: active P0 bench plan; isolated 2.06 application communication passed,
+but no physical loader cycle has been attempted
 
-This plan is intentionally front-loaded with inspection and zero-write tests.
-Passing one stage permits the next stage only; it does not release the cable for
-an installed stove or enable physical flashing in OpenMaxFire.
+Snapshot: 2026-09-10
+
+Passing a stage permits only the next stage. It does not approve installed
+stove use or production release.
 
 ## Global conditions
 
-- Use only an expendable `9067-0604` controller with PIC16F877A on an
-  electrically safe bench.
-- Remove every mains, igniter, motor, fan, thermostat, sensor, and appliance
-  harness not explicitly required by the reviewed bench setup.
-- Do not attach a PICkit while the cable or its MCLR branch is connected.
-- Use current-limited supplies and appropriately isolated/differential
-  instruments until the target reference has been formally classified.
-- Preserve photos, instrument models/settings, raw captures, cable serial,
-  controller identity, firmware identity, and pass/fail results.
-- Stop on any unexpected voltage, heat, smell, reset, UART byte, or target
-  state. Do not improvise around a failed gate.
+- Use a cold, expendable `9067-0604` controller/PIC16F877A bench target.
+- Physically disconnect both igniters and every hazardous actuator/heating
+  load.
+- Keep the PICkit disconnected throughout J3 operation.
+- Keep FTDI green RTS# and brown CTS# disconnected and separately insulated.
+- Remove the rejected diode/J5-1 lead completely.
+- Use the exact authenticated factory image and preserved recovery image.
+- Stop on any unexpected voltage, current, heat, smell, reset, UART byte, or
+  target state.
 
-## Stage 0 — identify every physical part
+## Stage 0 — as-built identity and continuity
 
-- [ ] Photograph both sides of the purchased ADuM1201 module.
-- [ ] Record its complete IC top marking, seller/listing, module markings, and
-  dimensions.
-- [ ] Trace module VDD/GND/input/output pins to the ADuM pins.
-- [ ] Confirm whether both `100 nF` bypass capacitors are present and located
-  appropriately.
-- [ ] Verify the exact VOL618A suffix, option-1 marking, pin-1 mark, and package.
-- [ ] Identify the exact FTDI cable by label, VID:PID, and serial.
-- [ ] Positively identify main controller PCB `9067-0604`, U3 PIC16F877A, J3,
-  and the five-contact main-board J5.
-- [ ] Confirm that the target connector is not the auxiliary igniter-board J5.
+- [x] Record the breakout labels on both domains.
+- [x] Wire FTDI red/yellow/orange/black to `VDD1/VOA/VIB/GND1`.
+- [x] Wire target red/yellow/orange/black to `VDD2/VIA/VOB/GND2`.
+- [x] Assign target connector colors as J3-3/J3-2/J3-1/J3-4 respectively.
+- [x] Park FTDI green and brown.
+- [ ] Record the complete ADuM IC top marking and seller/listing.
+- [ ] Perform and record a final unpowered point-to-point continuity test.
+- [ ] Confirm no host-to-target ground continuity.
+- [ ] Check every adjacent connector contact for an unintended short.
 
-**Gate:** every device and connector is positively identified. No unknown or
-untraceable breakout is attached to the controller.
+**Gate:** the finished harness matches
+[ELECTRICAL_DESIGN.md](ELECTRICAL_DESIGN.md) with no J5 connection.
 
-## Stage 1 — unpowered continuity and polarity
+## Stage 1 — target supply
 
-With USB, target power, and all controller harnesses absent:
+- [x] Measure J3-3 relative to J3-4 before connection: **4.95 VDC**.
+- [ ] Repeat the voltage with the ADuM target side connected.
+- [ ] Measure target-side module current.
+- [ ] Record J3-3 voltage during controller boot, idle, manual reset/power-off,
+  and loader entry.
+- [ ] Establish a reviewed upper current limit before any deliberate load test.
 
-- [ ] Repeat and record J5-1 to PIC pin 1/MCLR continuity.
-- [ ] Repeat and record J5-2 to PIC VDD pins 11/32 continuity.
-- [ ] Repeat and record J5-3 to PIC VSS pins 12/31 continuity.
-- [ ] Verify J3-1/J3-2/J3-4 against the established RX/TX/ground map.
-- [ ] Verify J3-3, J5-3, J5-4, J5-5, and FTDI CTS# are open at the adapter.
-- [ ] Verify no continuity between `GND_HOST` and `GND_TGT`.
-- [ ] Verify U301 collector-to-MCLR is open with `RESET ARM` removed.
-- [ ] Verify correct resistance through R301 and R302.
-- [ ] Check every adjacent connector pair for unintended shorts.
-- [ ] Confirm the keyed housings cannot be offset or interchanged.
+**Gate:** J3-3 remains in the approved 4.75-5.25 V window under the exact module
+load with no rail disturbance.
 
-**Gate:** the recorded netlist matches
-[ELECTRICAL_DESIGN.md](ELECTRICAL_DESIGN.md) exactly.
+## Stage 2 — application communication
 
-## Stage 2 — module-only two-domain proof
+No reset and no loader byte are used.
 
-Before connecting a controller, use two isolated, current-limited 5 V bench
-domains:
+1. Keep target power on and stable.
+2. Connect J3, then USB.
+3. List ports without opening them.
+4. Open once at 9,600 8N1 and run the exact read-only identity command.
+5. Require the known `fw206-format05` identity on the current 2.06 target.
+6. Repeat identity reads and save a complete A00-AFF EEPROM backup.
+7. Confirm no unexplained reset on USB insertion, port open, port close, or
+   process exit.
 
-- [ ] Apply target-domain power only and record both supplies and all four UART
-  pins.
-- [ ] Apply host-domain power only and repeat the measurements.
-- [ ] Apply both domains and prove host TX reaches the target output without
-  inversion.
-- [ ] Prove target TX reaches the host output without inversion.
-- [ ] Test static high, static low, and 9,600/19,200-baud patterns in both
-  directions.
-- [ ] Record FTDI TX `VOH` at the U101 input and compare it against U101's
-  worst-case `VIH`; do not approve Rev A from typical values alone.
-- [ ] Remove and restore each rail in both orders while capturing the outputs.
-- [ ] Confirm no host/target ground continuity develops through supplies,
-  instruments, or cable shields.
+- [x] First complete identity passes: 2.06 / format 05 / build 21.
+- [x] Repeated identities are identical across the preserved session phases.
+- [x] Two complete EEPROM reads are identical and checksum-valid.
+- [ ] 100 ordinary `CR00` exchanges pass without malformed data or timeout.
+- [x] Normal opens/closes produced no reported target reset after the
+  green/brown/J5 reset branch was removed.
 
-Before this stage, the electrical review must set numeric allowable reverse
-current, off-rail voltage, logic-threshold margin, and glitch-width limits for
-the exact module. Qualitative descriptions such as “looks low” do not pass.
+**Gate:** stable read-only application communication with no reset anomaly.
+The completed evidence is indexed in the
+[2026-09-09 isolated-cable report](../../../research/live/2026-09-09-isolated-cable/README.md);
+the remaining 100-`CR00` item is intentionally still open.
 
-**Gate:** correct direction and logic are proven, and every single-supply/ramp
-condition meets the recorded numeric limits.
+## Stage 3 — one zero-write manual-reset rehearsal
 
-## Stage 3 — optocoupler reset proof off-target
+The `loader-rehearsal` executor is structurally unable to send `E3`.
 
-- [ ] Measure `VHOST` and FTDI RTS# high/low levels with the exact cable.
-- [ ] Calculate and measure U301 LED current through R301.
-- [ ] Confirm RTS# high leaves the phototransistor open.
-- [ ] Confirm RTS# low turns the phototransistor on.
-- [ ] Verify the target transistor can sink the calculated worst-case MCLR
-  pull-up current while keeping its collector below `0.2 * VTGT`.
-- [ ] Characterize USB insertion, enumeration, port open, port close,
-  application exit, host reset, and cable removal.
-- [ ] Verify `RESET ARM` removal prevents every host event from reaching the
-  simulated MCLR load.
+1. Run exactly one cycle into a new session directory.
+2. Allow preflight to complete while the application is running.
+3. When prompted, manually hold reset or switch target power off.
+4. Type the exact arm phrase, then immediately release reset or restore power.
+5. Require `EA/EB` followed by `ED/E4`.
+6. Require passive `T` or `DW` telemetry before any application request.
+7. Require three unchanged identities and two EEPROM reads equal to preflight.
 
-**Gate:** reset polarity, current margin, and the physical arm disconnect are
-proven without a controller.
+- [ ] `result.json` reports success and no programming.
+- [ ] Loader audit TX events contain only one or more `EA` values and one final
+  `ED`.
+- [ ] `flash_write_commands_sent` is zero.
+- [ ] Application readiness reports zero host transmissions.
+- [ ] Identity and EEPROM are unchanged.
+- [ ] No unexpected reset, rail movement, or UART anomaly occurred.
 
-## Stage 4 — powered controller, UART only
+**Gate:** one fully inspected clean cycle. Do not jump directly from this result
+to physical flashing.
 
-Keep `RESET ARM` removed.
+## Stage 4 — 100 consecutive zero-write cycles
 
-- [ ] Measure main-board J5-2 VDD and J3-4/J5-3 ground relationship on the
-  unloaded spare controller.
-- [ ] Power the target first, then connect USB.
-- [ ] Measure J3-1/J3-2 idle levels and confirm no false BREAK/start condition.
-- [ ] Identify firmware using `CR00` and the complete read-only identity set.
-- [ ] Complete at least 100 consecutive `CR00` exchanges at 9,600 baud with no
-  malformed line, timeout, or identity change.
-- [ ] Repeat applicable UART tests at 19,200 baud using a compatible spare
-  firmware profile; do not infer support from a silent 2.02 target.
-- [ ] Disconnect USB first, then target power, while capturing both rails and
-  J3 signals.
-- [ ] Repeat host-only and target-only tests with the controller attached and
-  measure any back-power into PIC VDD.
+After Stage 3 review, run `loader-rehearsal --cycles 100` with the same labeled
+cable and controller. Any failure or unexplained observation resets the
+consecutive count.
 
-**Gate:** UART and partial-power behavior meet the signed limits. Any
-unacceptable back-power promotes the project to the buffered combined adapter.
+- [ ] 100/100 cycle JSON artifacts pass.
+- [ ] Every referenced loader traffic file matches its SHA-256.
+- [ ] Every TX payload is `EA` or `ED` and no `E3` exists.
+- [ ] All application identities and EEPROM hashes match the baseline.
+- [ ] No DTR/RTS/BREAK or software-reset action appears in metadata.
+- [ ] `qualification.json` reports `qualified_for_e3: true`.
+- [ ] Representative early, middle, and late VDD/TX/RX traces are reviewed.
 
-## Stage 5 — controller MCLR proof
+**Gate:** the repository-generated qualification corpus is intact and an
+independent reviewer accepts the physical observations.
 
-Transmit no loader or application bytes during the first reset tests.
+## Stage 5 — external recovery readiness
 
-- [ ] Measure released MCLR before attaching the optocoupler branch.
-- [ ] Attach the branch with `RESET ARM` still removed and prove no change.
-- [ ] Set RTS# inactive, fit `RESET ARM`, then assert RTS# deliberately.
-- [ ] Verify asserted MCLR is below `0.2 * VDD` and released MCLR is above
-  `0.8 * VDD`.
-- [ ] Capture reset-low duration, fall/rise edges, release behavior, oscillator
-  restart, J3 TX/RX, and controller VDD.
-- [ ] Verify the PIC restarts normally and returns the same application
-  identity after reset.
-- [ ] Repeat USB/port/software failure events with `RESET ARM` removed and prove
-  they cannot reset the PIC.
+Before `bench-flash`:
 
-**Gate:** MCLR reset is repeatable, within data-sheet thresholds, produces no
-  rail disturbance, and defaults disconnected for ordinary service.
+- [ ] Authenticate the exact before-state and recovery image.
+- [ ] Perform three fresh PICkit whole-chip reads with power cycle/reconnect and
+  compare program, EEPROM, User IDs, configuration, and Device ID.
+- [ ] Prove an external restore on the same expendable PIC/controller.
+- [ ] Perform three fresh post-restore reads and authenticate them.
+- [ ] Boot and identify the restored controller.
+- [ ] Keep the PICkit physically disconnected before returning to J3.
 
-## Stage 6 — zero-write loader entry
+**Gate:** a failed or partial J3 write can be recovered independently of J3.
 
-No `E3` frame is permitted in this stage.
+## Stage 6 — first prototype full flash
 
-For each cycle:
+Use only the next sequential authenticated transition for the current target:
 
-1. Open/configure the UART at 9,600 8N1 and drain receive buffers.
-2. Establish RTS# inactive, then fit/enable `RESET ARM` under the controlled
-   bench procedure.
-3. Assert MCLR for the characterized interval while transmitting nothing.
-4. Release MCLR and send a complete `EA` at the scope-qualified delay.
-5. Require exactly `EB`.
-6. Send `ED` and require exactly `E4`.
-7. Remove/disarm the MCLR link.
-8. Wait for application handoff and verify the same controller identity.
+| Current | Image | Expected target | Blocks |
+| --- | --- | --- | ---: |
+| 2.06 / format 05 | `Bixby_0270_070206.hex` | 2.70 / format 07 | 481 |
 
-- [ ] Complete 100 consecutive successful cycles.
-- [ ] Preserve a byte-exact and waveform record for representative early,
-  middle, and late cycles.
-- [ ] Audit the complete traffic log and prove zero `E3` bytes/frames were sent.
-- [ ] Repeat port-open/close and process-failure cases with `RESET ARM` removed.
+The `bench-flash` command must:
 
-**Gate:** 100/100 zero-write cycles pass with stable identity and no rail,
-UART, reset, or traffic anomaly.
+- validate the adjacent 100-cycle corpus and match cable ID, controller
+  identity, EEPROM hash, and firmware image;
+- rerun a fresh zero-write rehearsal;
+- preserve the exact image and preflight backup;
+- acquire a host sleep inhibitor;
+- require exact version/hash consent, target-held confirmation, and final E3
+  release phrases;
+- fsync `RECOVERY_REQUIRED.txt`, state, journal, and first-E3 intent before
+  programming;
+- accept each block only after `E7` then `E4`;
+- send `ED` and require `E4`;
+- remain transmit-silent until passive application telemetry;
+- switch to 19,200 baud, read the 2.70 identity three times and EEPROM twice;
+  and
+- retain the recovery marker on any incomplete verification.
 
-## Stage 7 — decision, not automatic continuation
+After apparent success:
 
-After Stage 6, publish a dated qualification report and choose one path:
+- [ ] Keep igniters and loads disconnected.
+- [ ] Perform a PICkit whole-chip read before calibration.
+- [ ] Compare all application words and relocated reset words against the exact
+  target image.
+- [ ] Prove loader-protected memory, configuration, User IDs, and EEPROM are
+  unchanged.
+- [ ] Complete the vendor 2.70 calibration/Format procedure.
+- [ ] Save a new independent EEPROM backup.
 
-- approve schematic capture of the bare-chip minimal cable;
-- retain the cable for UART only and investigate loader timing further; or
-- stop the minimal design and promote the combined adapter.
+Booting and reporting 2.70 is not independent whole-chip verification.
 
-Stage 6 does **not** authorize physical programming. Any future `E3` test needs
-the separate project-wide J3 flasher qualification, an authenticated recovery
-image, expendable hardware, and proven external PICkit readback/recovery.
+## Stage 7 — release decision
 
-## Required result record
+One successful cable/controller flash is prototype evidence only. The broader
+[J3 flasher qualification plan](../../../docs/guides/j3-flasher-qualification.md)
+still requires multiple specimens, forced interruptions, multiple hosts and
+adapter chipsets, measured electrical limits, and independent readback. Until
+that matrix passes:
 
-At minimum, record:
+- `live_flashing_supported()` remains false;
+- physical J3 recovery remains disabled;
+- the tool is not distributed as a consumer updater; and
+- the cable is not approved for permanent or installed-stove use.
+
+## Required record
 
 | Field | Required value |
 | --- | --- |
-| Date/operator | UTC timestamp and operator |
-| Controller | PCB, PIC, controller serial, firmware/data format/build |
-| Cable | revision, serial, complete as-built BOM |
+| Operator/date | operator and UTC timestamp |
+| Controller | PCB/PIC/serial/current identity |
+| Cable | ID, photographs, complete as-built mapping |
 | FTDI | model, VID:PID, serial, host OS/driver |
-| Instruments | model, serial, probes, bandwidth, grounding method |
-| Supply | model, voltage/current limits, power order |
-| Limits | approved numeric pass/fail thresholds |
-| UART | baud, frame count, errors, raw capture hashes |
-| Reset | low/high voltage, pulse width, release-to-EA delay |
-| Loader | EA/EB count, ED/E4 count, E3 count |
-| Partial power | reverse current and off-rail voltage in every condition |
-| Outcome | pass/fail, anomaly list, reviewer |
+| Supply | J3-3 voltage/current and power order |
+| UART | baud, frame count, timeouts, traffic hashes |
+| Reset | manual method and observed timing |
+| Loader | EA/EB, ED/E4, E3 counts |
+| EEPROM | before/after hashes and checksum |
+| Recovery | PICkit image/readback/restore evidence |
+| Outcome | pass/fail, anomalies, reviewer |

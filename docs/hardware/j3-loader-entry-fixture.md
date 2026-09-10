@@ -1,16 +1,18 @@
 # Deterministic J3 loader-entry fixture
 
-Status: design requirements only. No schematic is construction-ready, J3-3 is
-unresolved, and main-board J5-1 MCLR access on controller 9067-0604 has only one
-documented continuity pass; independent confirmation remains required.
+Status: the target-powered ADuM1201/manual-reset P0 cable is assembled and
+J3-3 measured 4.95 VDC relative to J3-4. Isolated application UART has passed
+on 2.06/format 05/build 21; loader entry remains untested. The direct RTS#/
+diode-to-J5-1 experiment caused port-state resets and is rejected. Automatic
+isolated MCLR remains a future option.
 
 ## Objective
 
-Enter the resident PIC16F877A loader on firmware 2.02 without relying on a
-human-timed AC restoration and without allowing either UART endpoint to
-partially power the other. The fixture must fail to an ordinary, released UART
-and must never assert a reset accidentally when software, USB, or fixture power
-is lost.
+Enter the resident PIC16F877A loader on the current 2.06 target without allowing
+either UART endpoint to partially power the other. P0 tests a retained serial
+handle plus repeatable manual target reset. A future automatic fixture must fail to an
+ordinary, released UART and must never assert reset accidentally when software,
+USB, or fixture power is lost.
 
 ## Architecture choices
 
@@ -20,6 +22,7 @@ is lost.
 | FTDI all-input bit-bang + manual AC | No power-edge sense; mode switch unqualified | Reduces TX injection but leaves ~200 kOhm pull-up | No | Retired; bench characterization only after separate review |
 | USB isolator before FTDI | No | No | Yes to host only | Insufficient |
 | Always-powered isolated UART secondary | No | No | Yes | Insufficient without target-controlled output gate |
+| Target-powered ADuM UART + manual target reset | Operator-controlled | Conditional on measured partial-power behavior | Yes across UART barrier | **Current P0 prototype** |
 | Dual-supply fixed-direction translator + shared ground | With qualified MCLR channel | Conditional on exact-part/ramp qualification | No | Good bench/service candidate after reference-safety review |
 | Target-powered UART isolator + isolated reset channel | With qualified reset channel | Conditional on exact-part/ramp qualification | Conditional on complete barrier construction | Preferred robust candidate |
 
@@ -74,12 +77,12 @@ barrier construction are established. Its mere presence does not provide
 isolated secondary power, deterministic reset, or a mains-safe insulation
 system.
 
-The selected first implementation candidate is now documented separately as
-the [minimal J3 service/loader cable](../../hardware/openmaxfire-j3-service-cable/README.md).
-It combines a target-powered ADuM1201 UART path with a VOL618A optocoupler MCLR
-sink and deliberately omits PICkit/ICSP. That candidate remains subject to all
-requirements on this page; its small component count is not evidence that the
-partial-power, reset, or appliance-isolation gates have passed.
+The selected first implementation is the
+[minimal J3 service/loader cable](../../hardware/openmaxfire-j3-service-cable/README.md):
+a J3-3-powered ADuM1201 UART path with physically parked FTDI control wires and
+manual reset. It deliberately omits J5 and PICkit/ICSP. Its small component
+count and the 4.95 V measurement do not prove partial-power, UART-margin, or
+appliance-isolation gates.
 
 ## Option B: shared-ground, partial-power-down fixture
 
@@ -127,7 +130,8 @@ instrumentation environment.
 
 ## MCLR control requirements
 
-The MCLR stage is independent of the UART isolation choice:
+An automatic MCLR stage is independent of the UART isolation choice and is not
+present in P0:
 
 MCLR makes loader entry deterministic but does not solve UART-line backfeed.
 Every qualified write fixture must combine it with either Option A's
@@ -142,7 +146,7 @@ bare FTDI plus MCLR is not, by itself, a qualified architecture.
 - Trace PIC pin 1 through every pull-up, capacitor, resistor, ICSP connector,
   and board test point before attachment.
 - Use open-drain/open-collector pull-low control. Never actively drive MCLR
-  high and never connect FTDI RTS directly.
+  high and never connect FTDI RTS directly or through a diode.
 - Hardware must default to released if USB is unplugged, the serial process
   exits, a GPIO floats, or fixture power disappears.
 - Provide a physical arm mechanism so ordinary monitoring cannot assert reset.
@@ -151,7 +155,7 @@ bare FTDI plus MCLR is not, by itself, a qualified architecture.
   reference network calls for pull-up R1 below 40 kΩ and series R2 between the
   RC node and MCLR above 1 kΩ; the actual board network remains authoritative.
 
-Proposed host sequence after electrical qualification:
+Proposed future automatic-MCLR sequence after electrical qualification:
 
 1. Open and configure UART at 9,600 8N1 with receive buffers drained.
 2. Arm the fixture and pull MCLR low for a characterized interval.
@@ -166,21 +170,22 @@ Proposed host sequence after electrical qualification:
 The exact hold and release-to-`EA` timing must come from scope captures, not an
 untested constant.
 
-## J3-3 measurement decision tree
+## J3-3 measurement state and remaining decision tree
 
-Leave J3-3 disconnected until all of these are recorded:
+The current controller measured 4.95 VDC from J3-3 to J3-4 and P0 assigns it
+only to ADuM `VDD2`. Before broader approval, record:
 
 1. Unpowered resistance/continuity to PIC VDD pins 11/32, PIC VSS pins 12/31,
    J3-4, R10, and C5.
-2. Powered high-impedance voltage relative to J3-4 during off, boot, normal
-   idle, and loader operation.
+2. Powered voltage relative to J3-4 under the exact ADuM load during off, boot,
+   normal idle, and loader operation.
 3. Source impedance/current-limited response using an electrically reviewed
    method appropriate to the measured voltage.
 
-If J3-3 tracks PIC VDD and can safely supply the characterized isolator load,
-it is a candidate stove-side supply. If not, locate a separately protected
-target-domain supply. Do not infer function from the historical cable's red
-wire.
+If J3-3 continues to track PIC VDD and safely supplies the characterized load,
+it remains the P0 target-side supply. If not, stop P0 and use a separately
+protected target-domain supply. Never connect FTDI red or another external 5 V
+source to J3-3.
 
 ## Instrumentation and acceptance
 
@@ -213,10 +218,13 @@ electrical and loader-entry gate:
   through target-supply undervoltage, power-down, and power-up ramps;
 - worst-case `VOH`/`VIH` and `VOL`/`VIL` limits overlap in both UART directions;
 - non-inverted 5 V UART idle and transitions, with no first-byte framing error;
-- reset control always defaults released;
-- 100 consecutive `EA/EB`, `ED/E4` reset cycles on the spare 2.02 target;
-- captured VDD/MCLR/RX/TX waveforms for representative cycles, with measured
-  values compared against every recorded numeric limit.
+- P0 has no host-controlled reset path and physically parks RTS#/CTS#; any
+  future automatic control must default released;
+- 100 consecutive `EA/EB`, `ED/E4` reset cycles on the current spare 2.06
+  target;
+- captured VDD/RX/TX and, where safely accessible, MCLR waveforms for
+  representative cycles, with measured values compared against every recorded
+  numeric limit.
 
 Only after the complete pre-`E3` gate passes may the fixture enter qualification
 with one complete expendable spare-target update followed by exact PICkit

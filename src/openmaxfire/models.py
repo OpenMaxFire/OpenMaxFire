@@ -379,7 +379,7 @@ def decode_stove_snapshot(
         if isinstance(feed_on, int) and isinstance(feed_off, int):
             values["feed_cycle_seconds"] = _seconds(feed_on + feed_off)
         evidence = profile.evidence
-    elif data_format == 0x04:
+    elif profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04:
         format04_state_candidate = decode_format04_state_candidate(telemetry)
         if 0x0C in telemetry:
             operating_state = decode_operating_state(telemetry[0x0C])

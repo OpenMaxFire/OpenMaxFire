@@ -1,0 +1,79 @@
+# Changelog
+
+Notable OpenMaxFire-authored changes are recorded here. Preserved vendor
+artifacts keep their original versions and are indexed separately in
+[`preservation/MANIFEST.md`](preservation/MANIFEST.md).
+
+## Unreleased — 0.11.0 candidate
+
+### Added
+
+- One public compatibility decision for exact controller identities, including
+  structured support metadata and contact-guided refusals.
+- `UnsupportedFirmwareError` for explicitly known unsupported firmware.
+- Repository-wide structural validation for source, manifests, data captures,
+  internal documentation links, archive hashes, and privacy-sensitive paths.
+- Package-version metadata, `maxfirectl --version`, build verification, support
+  guidance, security reporting, contribution templates, and a release checklist.
+- A durable index for the raw physical-loader session corpus.
+- A fixture-specific `loader-rehearsal` command for the target-powered
+  ADuM1201 P0 cable. It keeps one handle through manual reset and cannot send
+  an `E3` command.
+- A prototype `bench-flash` command gated by 100 consecutive zero-write cycle
+  records, independent raw-audit revalidation, a fresh rehearsal, exact image
+  consent, durable recovery state, and post-write verification.
+
+### Changed
+
+- Identity-aware CLI commands now fail closed before state-changing requests.
+- The monitor requires an exact supported profile instead of inferring one from
+  a nearby data format, and revokes a supplied profile after an observed
+  identity mismatch.
+- Simulator command writes are separate from readable register state, matching
+  the controller's write-command behavior.
+- The CLI flash surface is limited to offline planning; the retired physical
+  AC/BREAK and session-replay implementation and its unreachable flags were
+  removed. The later P0 commands are separate and cannot be selected through
+  `flash` or generic raw traffic.
+- Serial ports are constructed with DTR and RTS inactive before open. The P0
+  contract still requires FTDI green RTS# and brown CTS# to be physically
+  disconnected because drivers can transition modem-control outputs.
+- Recorded J3-3 at 4.95 VDC relative to J3-4 and documented the assembled
+  host/target ADuM1201 color mapping.
+- Rejected the attempted direct FTDI RTS#/diode-to-J5-1 reset branch after it
+  caused resets during port open, close, and state changes; P0 reset is manual.
+- Repository status, roadmap, preservation, API, and hardware documentation now
+  agree that the portable service adapter is active and the full controller is
+  paused.
+- Workstation-specific paths in raw-session metadata were normalized without
+  changing the captured wire bytes.
+- Safety-facing byte, timing, retry, and range inputs now reject booleans and
+  incompatible numeric types consistently.
+
+### Safety boundary
+
+- Firmware 2.73 is explicitly unsupported because no authenticated image or
+  profile is preserved. Every other unknown exact identity also fails closed
+  and directs the user to `contact@openmaxfire.com` and the project site.
+- No generic or production physical loader, configuration, Checkout-actuator,
+  or automatic remote-ON executor was enabled. The named P0 prototype executor
+  remains locked behind spare-hardware interlocks and uncompleted qualification.
+
+## 0.10.0 — 2026-09-01
+
+- Prepared the portable J3/J5 service-adapter requirements, electrical design,
+  harness, BOM, and qualification package.
+- Recorded the full-controller source/routing checkpoint and the physical J5
+  continuity evidence boundary.
+- Preserved and analyzed the failed J3 update sessions and external-programmer
+  recovery evidence.
+
+## 0.8.0 — 2026-08-28
+
+- Completed the evidence-backed simulator-only loader behaviors.
+- Added fail-closed PIC16F877A repeated-read and clone authentication.
+- Preserved and analyzed the first complete firmware 2.02 original-chip read.
+- Corrected format-04 T09 handling using preserved live control traffic.
+
+Earlier milestones are recorded under [`docs/api/`](docs/api/) and in the
+[research log](docs/RESEARCH_LOG.md).

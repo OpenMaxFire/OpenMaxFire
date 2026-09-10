@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "research/live/2026-09-09-isolated-cable"
-EEPROM_SHA256 = "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2"
+EEPROM_SHA256 = (
+    "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2"
+)
 
 
 def document(name):
@@ -15,14 +17,15 @@ def document(name):
 
 
 class IsolatedCableEvidenceTests(unittest.TestCase):
-    def test_all_sixteen_capture_hashes_match_manifest_and_origins(self):
+    def test_all_seventeen_evidence_hashes_match_manifest_and_origins(self):
         expected = {}
         for line in (EVIDENCE / "SHA256SUMS").read_text().splitlines():
             digest, name = line.split(maxsplit=1)
             expected[name] = digest
             with self.subTest(name=name):
-                self.assertEqual(hashlib.sha256((EVIDENCE / name).read_bytes()).hexdigest(), digest)
-        self.assertEqual(len(expected), 16)
+                actual = hashlib.sha256((EVIDENCE / name).read_bytes()).hexdigest()
+                self.assertEqual(actual, digest)
+        self.assertEqual(len(expected), 17)
         origins = document("ORIGINS.json")["artifacts"]
         self.assertEqual({item["preserved"]: item["sha256"] for item in origins}, expected)
 
@@ -34,7 +37,10 @@ class IsolatedCableEvidenceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(raw).hexdigest(), EEPROM_SHA256)
         for backup in (first, second):
             self.assertEqual(backup["controller_identity"]["profile_key"], "fw206-format05")
-            self.assertEqual(backup["checksum"], {"stored": "576B", "calculated": "576B", "matches": True})
+            self.assertEqual(
+                backup["checksum"],
+                {"stored": "576B", "calculated": "576B", "matches": True},
+            )
 
     def test_recorded_physical_payloads_are_reads_not_loader_or_writes(self):
         requests = []

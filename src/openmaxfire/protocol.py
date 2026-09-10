@@ -123,7 +123,7 @@ TELEMETRY_WORD_PAIRS: Mapping[int, str] = {
 
 
 def _byte(value: int, name: str) -> int:
-    if not isinstance(value, int) or not 0 <= value <= 0xFF:
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 0xFF:
         raise ValueError(f"{name} must be an integer from 0x00 to 0xFF")
     return value
 
@@ -413,7 +413,11 @@ def _bixcheck_center_round(value: int) -> int:
 def percentage_to_stove_multiply_parameter(percentage: int, address: int) -> int:
     """Reproduce BixCheck 5.5's percentage-to-EEPROM conversion exactly."""
 
-    if not isinstance(percentage, int) or not -128 <= percentage <= 127:
+    if (
+        isinstance(percentage, bool)
+        or not isinstance(percentage, int)
+        or not -128 <= percentage <= 127
+    ):
         raise ValueError("percentage must fit in a signed byte")
     address = _byte(address, "address")
     scaled = _trunc_div(percentage * 128, 100)

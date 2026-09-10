@@ -1,16 +1,19 @@
 # Low-level service layer
 
-Snapshot date: 2026-08-23
+Snapshot date: 2026-09-10
 
 This is the CLI-facing guide to the register-level service primitives. The
 authoritative separation of the reusable Python package from the CLI, future
 GUI, and Home Assistant clients is defined in the
 [Python API roadmap](../api/README.md).
 
-OpenMaxFire 0.4 provides the first complete register-level foundation beneath
-future Monitor, Checkout, configuration, and GUI workflows. These primitives
-are offline-tested. No A/C/D write, actuator action, or firmware-loader
-operation has been validated on the physical production controller.
+OpenMaxFire 0.11 retains the register-level foundation beneath Monitor,
+Checkout, configuration, and future GUI workflows. Generic writes remain
+research primitives: the four remote-button bytes and one narrowly scoped 2.06
+checksum-repair command have physical evidence, but arbitrary A/C/D writes
+remain unqualified. Generic firmware-loader access is blocked; the only
+physical-loader candidate is the separately documented P0 manual-reset
+cold-bench workflow.
 
 ## Capability boundary
 
@@ -23,7 +26,7 @@ operation has been validated on the physical production controller.
 | Exact-request exchange | `exchange_raw()` | `raw` | Outgoing bytes must be one complete A/C/D request; response is uninterpreted |
 | Ordered register plan | `execute_transaction()` | `transaction` | Validated, fail-fast, optional per-write readback |
 | Controller/EEPROM backup | `identify()` / `read_eeprom()` | `backup` | Live-validated read-only workflow |
-| Firmware-loader state machine | Separate `flashing` API | `flash` | Authenticated and safety-gated; never exposed through generic raw traffic |
+| Firmware-loader state machine | `flashing` plus fixture-specific `manual_flash` | `flash --plan-only`, `loader-rehearsal`, `bench-flash` | Generic/raw loader bytes stay blocked. The P0 command retains one handle, requires manual reset, makes rehearsal structurally incapable of `E3`, and requires an intact 100-cycle evidence corpus before the prototype writer can arm |
 | PIC program-memory dump | — | — | No J3 read command has been discovered |
 
 The same serial transport can carry all currently known BixCheck traffic, but
@@ -161,11 +164,12 @@ serial behavior:
    compatibility, checksum ordering, pre-write backup, and final verification.
 5. Build Checkout profiles with actuator timeouts, cleanup, interlocks, and
    durable reports.
-6. Implement the loader separately: image parsing, compatibility checks,
-   identify, erase/program acknowledgements, retry limits, interrupted-transfer
-   recovery, and post-flash verification.
-7. Validate recovery on a spare controller before loader entry or firmware
-   programming is allowed on a production stove.
+6. Keep the authenticated loader planner, exact-type simulator, and named P0
+   manual-reset workflow separate from normal register traffic.
+7. Prove ordinary communication on P0, then run one zero-write rehearsal,
+   100/100 consecutive evidence-preserving rehearsals, and one complete
+   expendable-target program/PICkit readback. Do not generalize the executor or
+   approve production use from that single prototype result.
 
 The generic layer therefore closes the software-mechanics gap for register
 traffic. It does not close the protocol-meaning, physical-safety, or firmware-

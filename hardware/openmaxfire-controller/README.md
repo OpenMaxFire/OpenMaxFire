@@ -12,6 +12,12 @@
 This directory is the fresh source of truth for the full OpenMaxFire controller.
 It does not import or depend on the earlier KiCad service-adapter design.
 
+Development of this full controller is currently **paused**. The smaller
+[portable service adapter](../openmaxfire-service-adapter/) is the active
+hardware priority because it isolates the J3 and J5 service paths that need
+qualification first. This directory remains a reviewable engineering reference,
+not an active routing or fabrication release.
+
 The controller combines three deliberately separated roles:
 
 1. a permanent ESP32-S3 supervisor for local temperature control, telemetry,
@@ -20,9 +26,10 @@ The controller combines three deliberately separated roles:
    loader reset and an independent external FTDI connection;
 3. a short, direct J5/PICkit recovery path for offline service.
 
-The future portable service cable will be derived from the reusable J3 and J5
-sections after this reference controller is electrically qualified. It will omit
-the ESP32, thermostat relay, permanent supply, and expansion circuitry.
+The separate portable service adapter reuses the J3 and J5 requirements while
+omitting the ESP32, thermostat relay, permanent supply, and expansion circuitry.
+Its qualification may provide evidence for a later revision here, but neither
+design automatically qualifies the other.
 
 Rev A is currently a 140 mm x 100 mm, four-layer engineering layout. That size
 is a working envelope for safe separation, accessible test points, and first-
@@ -52,6 +59,10 @@ feed motor, fans, burn plate, or ash mechanism directly.
   export-pipeline, and release-readiness checkpoint.
 - `docs/` records requirements, architecture, interfaces, safety analysis, and
   validation.
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) records the design decisions and
+  current separation from the active portable-adapter track.
+- [`docs/BOM_NOTES.md`](docs/BOM_NOTES.md) records BOM reconciliation and every
+  unresolved procurement gate.
 - [`docs/FIRMWARE_PIN_MAP.md`](docs/FIRMWARE_PIN_MAP.md) is the hardware/firmware
   GPIO contract.
 - [`docs/BRINGUP_CHECKLIST.md`](docs/BRINGUP_CHECKLIST.md) is the staged first-

@@ -10,17 +10,22 @@ from __future__ import annotations
 import math
 import time
 from dataclasses import dataclass
-from typing import Callable, Iterator
+from typing import Iterator
 
 from .audit import AuditTrail
 from .client import MaxFireClient, StoveIdentity
+from .compatibility import (
+    PROJECT_CONTACT_EMAIL,
+    PROJECT_URL,
+    require_supported_profile,
+)
 from .configuration import ConfigurationImage
 from .discovery import DetectionStatus, TransportFactory, detect_controller
 from .errors import OpenMaxFireError, UnsupportedControllerError
 from .faults import FORMAT04_INDICATOR_HOLD_SECONDS
 from .models import StoveSnapshot
 from .monitor import MonitorState
-from .profiles import ControllerCapabilities, ControllerProfile, select_profile
+from .profiles import ControllerCapabilities, ControllerProfile
 from .transport import RecordingTransport, SerialSettings, SerialTransport, Transport
 
 
@@ -54,7 +59,7 @@ class ControllerSession:
         format04_indicator_hold: float = FORMAT04_INDICATOR_HOLD_SECONDS,
         audit: AuditTrail | None = None,
     ):
-        if select_profile(identity) != profile:
+        if require_supported_profile(identity) != profile:
             raise ValueError("identity does not exactly match the supplied profile")
         self.client = client
         self.identity = identity
@@ -91,13 +96,11 @@ class ControllerSession:
         except Exception:
             client.close()
             raise
-        profile = select_profile(identity)
-        if profile is None:
+        try:
+            profile = require_supported_profile(identity)
+        except UnsupportedControllerError:
             client.close()
-            raise UnsupportedControllerError(
-                f"unsupported controller {identity.firmware_version}/"
-                f"format {identity.data_format:02X}"
-            )
+            raise
         connection = ConnectionInfo(
             port=port,
             baudrate=baudrate,
@@ -143,10 +146,8 @@ class ControllerSession:
                 raise OpenMaxFireError(f"no supported controller responded on {port}")
             if detection.status is DetectionStatus.UNSUPPORTED:
                 assert detection.identity is not None
-                raise UnsupportedControllerError(
-                    f"unsupported controller {detection.identity.firmware_version}/"
-                    f"format {detection.identity.data_format:02X} on {port}"
-                )
+                require_supported_profile(detection.identity)
+                raise AssertionError("unsupported detection unexpectedly passed policy")
             assert detection.baudrate is not None
             selected_baud = detection.baudrate
         settings = SerialSettings(
@@ -217,9 +218,11 @@ class ControllerSession:
     def refresh_identity(self, *, request_delay: float = 0.0) -> StoveIdentity:
         self._ensure_open()
         identity = self.client.identify(request_delay=request_delay)
-        if select_profile(identity) != self.profile:
+        if require_supported_profile(identity) != self.profile:
             raise UnsupportedControllerError(
-                "controller identity changed or no longer matches the active profile"
+                "controller identity changed and no longer matches the active profile. "
+                f"Close the session, then contact {PROJECT_CONTACT_EMAIL} or visit "
+                f"{PROJECT_URL} if the new identity is unexpected."
             )
         self.identity = identity
         return identity
@@ -238,9 +241,20 @@ class ControllerSession:
         """Poll C-space while ingesting every interleaved telemetry frame."""
 
         self._ensure_open()
-        if not 0 <= first <= last <= 0x0E:
+        if (
+            isinstance(first, bool)
+            or not isinstance(first, int)
+            or isinstance(last, bool)
+            or not isinstance(last, int)
+            or not 0 <= first <= last <= 0x0E
+        ):
             raise ValueError("controller poll range must be within CR00-CR0E")
-        if not math.isfinite(request_delay) or request_delay < 0:
+        if (
+            isinstance(request_delay, bool)
+            or not isinstance(request_delay, (int, float))
+            or not math.isfinite(request_delay)
+            or request_delay < 0
+        ):
             raise ValueError("request_delay must be finite and nonnegative")
         for address in range(first, last + 1):
             self.client.query_register(address, on_frame=self.monitor.observe)
@@ -257,7 +271,12 @@ class ControllerSession:
     ) -> Iterator[StoveSnapshot]:
         """Yield typed snapshots for presentation-neutral subscriptions."""
 
-        if not math.isfinite(interval) or interval < 0:
+        if (
+            isinstance(interval, bool)
+            or not isinstance(interval, (int, float))
+            or not math.isfinite(interval)
+            or interval < 0
+        ):
             raise ValueError("interval must be finite and nonnegative")
         if cycles is not None and (
             isinstance(cycles, bool) or not isinstance(cycles, int) or cycles < 1
@@ -296,7 +315,12 @@ class ControllerSession:
     def claim_control_window(self, minimum_interval: float) -> None:
         """Enforce an in-session lower bound between normal-control writes."""
 
-        if not math.isfinite(minimum_interval) or minimum_interval < 0:
+        if (
+            isinstance(minimum_interval, bool)
+            or not isinstance(minimum_interval, (int, float))
+            or not math.isfinite(minimum_interval)
+            or minimum_interval < 0
+        ):
             raise ValueError("minimum_interval must be finite and nonnegative")
         now = time.monotonic()
         if (

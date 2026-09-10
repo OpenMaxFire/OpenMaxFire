@@ -42,15 +42,19 @@ def run_simulation(
     # These are synthetic premises for a wholly in-process test. They are NOT
     # operator confirmations or evidence about the user's physical controller.
     synthetic_interlocks = FlashSafetyInterlocks(
-        stove_cold_and_off=True,
+        cold_expendable_bench_target=True,
         igniters_physically_unplugged=True,
         actuator_loads_physically_unplugged=True,
-        correct_5v_ttl_wiring=True,
-        j3_pin3_disconnected=True,
-        adapter_vcc_disconnected=True,
+        verified_isolated_j3_wiring=True,
+        j3_pin3_voltage=4.95,
+        ftdi_vcc_host_side_only=True,
+        ftdi_control_wires_disconnected=True,
+        host_target_grounds_isolated=True,
+        manual_reset_method_ready=True,
+        pickit_disconnected=True,
         pickit_recovery_tested_on_spare=True,
         computer_power_stable=True,
-        stove_power_stable=True,
+        target_power_stable_during_write=True,
         calibration_plan_ready=True,
     )
     client = MaxFireClient(SimulatedTransport(SimulatedController(current_profile)))
@@ -102,7 +106,7 @@ def run_simulation(
         "successful": rehearsal_clean,
         "evidence_boundary": (
             "software tests only; the loader model starts in loader mode; "
-            "physical flashing remains disabled"
+            "this tool cannot invoke the separately gated P0 physical workflow"
         ),
     }
     if rehearsal_only or not rehearsal_clean:

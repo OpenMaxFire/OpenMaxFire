@@ -9,6 +9,7 @@ from openmaxfire.monitor import (
     format_monitor_summary,
     replay_capture,
 )
+from openmaxfire.profiles import PROFILES_BY_KEY
 from openmaxfire.protocol import AddressedResponse, TelemetryResponse
 
 
@@ -107,6 +108,64 @@ class MonitorStateTests(unittest.TestCase):
     def test_unidentified_format_uses_unresolved_evidence_boundary(self):
         snapshot = MonitorState().snapshot(now_monotonic_ns=0)
         self.assertIn("meaning is unresolved", snapshot["evidence_boundary"])
+
+    def test_complete_unknown_identity_does_not_fall_back_by_data_format(self):
+        for data_format in (0x04, 0x07):
+            with self.subTest(data_format=data_format):
+                state = MonitorState()
+                for address, value in {
+                    0x00: 0x00,
+                    0x08: data_format,
+                    0x0B: 0x09,
+                    0x0C: 0x99,
+                    0x0D: 0xAA,
+                    0x0E: 0x55,
+                }.items():
+                    state.observe(addressed(address, value), monotonic_ns=1)
+                state.observe(
+                    TelemetryResponse(0x08, (0x80,), b"T0880"),
+                    monotonic_ns=2,
+                )
+                state.observe(
+                    TelemetryResponse(0x09, (0x43,), b"T0943"),
+                    monotonic_ns=2,
+                )
+                state.observe(
+                    TelemetryResponse(0x0C, (0x4B,), b"T0c4b"),
+                    monotonic_ns=2,
+                )
+                snapshot = state.snapshot(now_monotonic_ns=2)
+                typed = state.typed_snapshot(now_monotonic_ns=2)
+                self.assertIsNone(snapshot["profile"])
+                self.assertIsNone(typed.profile_key)
+                self.assertNotIn("operating_state", snapshot["decoded"])
+                self.assertNotIn("fault_indicators", snapshot["decoded"])
+                self.assertNotIn(
+                    "format04_live_correlations", snapshot["decoded"]
+                )
+                self.assertIsNone(typed.operating_state)
+                self.assertIsNone(typed.alarms.indicator_source)
+                self.assertIn("meaning is unresolved", snapshot["evidence_boundary"])
+
+    def test_explicit_profile_is_revoked_by_mismatched_observed_identity(self):
+        state = MonitorState(profile=PROFILES_BY_KEY["fw202-format04"])
+        for address, value in {
+            0x00: 0x00,
+            0x08: 0x07,
+            0x0B: 0x02,
+            0x0C: 0x71,
+            0x0D: 0x00,
+            0x0E: 0x00,
+        }.items():
+            state.observe(addressed(address, value), monotonic_ns=1)
+        state.observe(TelemetryResponse(0x09, (0x43,), b"T0943"), monotonic_ns=2)
+
+        snapshot = state.snapshot(now_monotonic_ns=2)
+        typed = state.typed_snapshot(now_monotonic_ns=2)
+        self.assertIsNone(snapshot["profile"])
+        self.assertNotIn("operating_state", snapshot["decoded"])
+        self.assertIsNone(typed.profile_key)
+        self.assertIsNone(typed.operating_state)
 
     def test_format04_fault_indicator_survives_dark_flash_phase_then_clears(self):
         state = MonitorState(format04_indicator_hold=8.0)

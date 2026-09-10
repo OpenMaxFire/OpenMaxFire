@@ -1,6 +1,6 @@
 """OpenMaxFire - open tooling for Bixby MaxFire 110/115."""
 
-__version__ = "0.10.0"
+from ._version import __version__
 
 from .audit import AuditEvent, AuditSpan, AuditTrail
 
@@ -15,6 +15,16 @@ from .checkout import (
     plan_checkout_test,
 )
 from .client import CommandReceipt, MaxFireClient, StoveIdentity
+from .compatibility import (
+    KNOWN_UNSUPPORTED_FIRMWARE_VERSIONS,
+    PROJECT_CONTACT_EMAIL,
+    PROJECT_URL,
+    ControllerSupportDecision,
+    ControllerSupportStatus,
+    assess_controller_support,
+    firmware_version_is_known_unsupported,
+    require_supported_profile,
+)
 from .configuration import (
     ConfigurationChange,
     ConfigurationField,
@@ -46,6 +56,7 @@ from .errors import (
     OpenMaxFireError,
     SafetyInterlockError,
     UnsupportedControllerError,
+    UnsupportedFirmwareError,
     VerificationError,
 )
 from .firmware import (
@@ -73,6 +84,8 @@ from .flashing import (
     FLASH_STATE_FILENAME,
     LOADER_BAUDRATE,
     LOADER_BOOT_WINDOW_ESTIMATE_SECONDS,
+    MANUAL_RESET_FIXTURE,
+    MANUAL_RESET_MINIMUM_REHEARSALS,
     RECOVERY_DELEGATION_FILENAME,
     RECOVERY_MANIFEST_FILENAME,
     RECOVERY_MARKER_FILENAME,
@@ -89,11 +102,16 @@ from .flashing import (
     LiveLoaderPolicy,
     LiveLoaderResult,
     LoaderRehearsalResult,
+    ManualResetQualification,
     PostFlashVerification,
     approve_live_firmware,
+    build_manual_reset_qualification,
     delegate_recovery_source,
     execute_loader_rehearsal,
     execute_live_loader_plan,
+    execute_manual_reset_live_loader_plan,
+    execute_manual_reset_loader_rehearsal,
+    load_manual_reset_qualification,
     load_recovery_bundle,
     live_flashing_supported,
     prepare_live_flash,
@@ -104,7 +122,14 @@ from .flashing import (
     wait_for_application_ready,
     verify_application_unchanged,
     verify_post_flash,
+    validate_manual_reset_qualification_artifacts,
     validate_live_transition,
+)
+from .manual_flash import (
+    ManualFlashOutcome,
+    ManualFlashSettings,
+    run_manual_reset_flash,
+    run_manual_reset_rehearsals,
 )
 from .runtime_safety import DeferredTerminationSignals, SleepInhibitor
 from .faults import (
@@ -202,6 +227,7 @@ from .services import (
 )
 
 __all__ = [
+    "__version__",
     "AuditEvent",
     "AuditSpan",
     "AuditTrail",
@@ -222,6 +248,15 @@ __all__ = [
     "detect_controllers",
     "OpenMaxFireError",
     "UnsupportedControllerError",
+    "UnsupportedFirmwareError",
+    "ControllerSupportDecision",
+    "ControllerSupportStatus",
+    "KNOWN_UNSUPPORTED_FIRMWARE_VERSIONS",
+    "PROJECT_CONTACT_EMAIL",
+    "PROJECT_URL",
+    "assess_controller_support",
+    "firmware_version_is_known_unsupported",
+    "require_supported_profile",
     "CapabilityUnavailableError",
     "SafetyInterlockError",
     "VerificationError",
@@ -299,6 +334,8 @@ __all__ = [
     "FLASH_STATE_FILENAME",
     "LOADER_BAUDRATE",
     "LOADER_BOOT_WINDOW_ESTIMATE_SECONDS",
+    "MANUAL_RESET_FIXTURE",
+    "MANUAL_RESET_MINIMUM_REHEARSALS",
     "RECOVERY_DELEGATION_FILENAME",
     "RECOVERY_MANIFEST_FILENAME",
     "RECOVERY_MARKER_FILENAME",
@@ -314,11 +351,16 @@ __all__ = [
     "LiveLoaderPolicy",
     "LiveLoaderResult",
     "LoaderRehearsalResult",
+    "ManualResetQualification",
     "PostFlashVerification",
     "approve_live_firmware",
+    "build_manual_reset_qualification",
     "delegate_recovery_source",
     "execute_loader_rehearsal",
     "execute_live_loader_plan",
+    "execute_manual_reset_live_loader_plan",
+    "execute_manual_reset_loader_rehearsal",
+    "load_manual_reset_qualification",
     "load_recovery_bundle",
     "live_flashing_supported",
     "prepare_live_flash",
@@ -328,7 +370,12 @@ __all__ = [
     "recover_live_loader_completion",
     "verify_application_unchanged",
     "verify_post_flash",
+    "validate_manual_reset_qualification_artifacts",
     "validate_live_transition",
+    "ManualFlashOutcome",
+    "ManualFlashSettings",
+    "run_manual_reset_flash",
+    "run_manual_reset_rehearsals",
     "DeferredTerminationSignals",
     "SleepInhibitor",
     "LoaderAttemptOutcome",

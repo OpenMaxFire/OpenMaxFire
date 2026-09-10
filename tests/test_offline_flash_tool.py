@@ -5,6 +5,7 @@ import runpy
 import tempfile
 import unittest
 from pathlib import Path
+from types import ModuleType
 from unittest import mock
 
 
@@ -13,13 +14,22 @@ TOOL = ROOT / "tools/offline_flash_test.py"
 FW270 = ROOT / "reverse-engineering/firmware/2.70/extracted/Bixby_0270_070206.hex"
 
 
+def block_physical_serial():
+    module = ModuleType("serial")
+    module.EIGHTBITS = 8
+    module.PARITY_NONE = "N"
+    module.STOPBITS_ONE = 1
+    module.Serial = mock.Mock(side_effect=AssertionError("physical serial"))
+    return mock.patch.dict("sys.modules", {"serial": module})
+
+
 class OfflineFlashToolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.module = runpy.run_path(str(TOOL))
 
     def test_full_transfer_and_rehearsal_never_open_serial(self):
-        with mock.patch("serial.Serial", side_effect=AssertionError("physical serial")):
+        with block_physical_serial():
             report = self.module["run_simulation"](FW270, "fw206-format05")
         self.assertTrue(report["successful"])
         self.assertEqual(report["execution_mode"], "in_process_simulation_only")
@@ -28,7 +38,9 @@ class OfflineFlashToolTests(unittest.TestCase):
         self.assertTrue(report["rehearsal_exact_exchange_and_memory_unchanged"])
         self.assertEqual(report["rehearsal"]["program_blocks_sent"], 0)
         self.assertEqual(report["full_transfer"]["blocks_completed"], 481)
-        self.assertTrue(report["whole_image_model_verification"]["memory_verified"])
+        self.assertTrue(
+            report["whole_image_model_verification"]["memory_verified"]
+        )
 
     def test_rehearsal_only_cannot_reach_full_executor(self):
         function = self.module["run_simulation"]
@@ -37,7 +49,7 @@ class OfflineFlashToolTests(unittest.TestCase):
             execute_live_loader_plan=mock.Mock(side_effect=AssertionError("full transfer")),
             qualify_flash_preparation=mock.Mock(side_effect=AssertionError("image transfer")),
         ):
-            with mock.patch("serial.Serial", side_effect=AssertionError("physical serial")):
+            with block_physical_serial():
                 report = function(FW270, "fw206-format05", rehearsal_only=True)
         self.assertTrue(report["successful"])
         self.assertIsNone(report["full_transfer"])
@@ -57,7 +69,7 @@ class OfflineFlashToolTests(unittest.TestCase):
         self.assertIsNone(report["full_transfer"])
 
     def test_cli_rejects_physical_port_argument(self):
-        with mock.patch("serial.Serial", side_effect=AssertionError("physical serial")):
+        with block_physical_serial():
             with contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit) as raised:
                     self.module["main"]([
@@ -68,7 +80,7 @@ class OfflineFlashToolTests(unittest.TestCase):
 
     def test_unknown_image_fails_without_serial_access(self):
         with tempfile.TemporaryDirectory() as directory:
-            with mock.patch("serial.Serial", side_effect=AssertionError("physical serial")):
+            with block_physical_serial():
                 with contextlib.redirect_stderr(io.StringIO()):
                     result = self.module["main"]([
                         str(Path(directory) / "missing.hex"),
@@ -78,7 +90,7 @@ class OfflineFlashToolTests(unittest.TestCase):
 
     def test_same_version_is_rejected_with_a_clean_error(self):
         error = io.StringIO()
-        with mock.patch("serial.Serial", side_effect=AssertionError("physical serial")):
+        with block_physical_serial():
             with contextlib.redirect_stderr(error):
                 result = self.module["main"]([
                     str(FW270), "--current-profile", "fw270-format07",

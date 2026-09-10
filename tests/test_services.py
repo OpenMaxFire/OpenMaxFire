@@ -154,7 +154,7 @@ class SimulatedWorkflowTests(unittest.TestCase):
                 session, 20, authorize=True, observation_provider=broken_observer
             )
         self.assertEqual(result.outcome, CheckoutOutcome.INDETERMINATE)
-        self.assertEqual(controller.registers[("C", 0x08)], 0)
+        self.assertEqual(controller.command_values[("C", 0x08)], 0)
         self.assertEqual(result.observations["cleanup_requests"], ["435730383030"])
 
     def test_checkout_without_proven_cleanup_stays_blocked(self):

@@ -146,11 +146,11 @@ class LoaderPlan:
             "compatibility": self.compatibility.to_dict(),
             "blocks": [block.to_dict() for block in self.blocks],
             "safety_boundary": (
-                "authenticated simulator plan only; all physical loader traffic "
-                "is hard-disabled"
+                "authenticated plan; this document alone authorizes no physical "
+                "traffic, and generic physical execution is hard-disabled"
                 if self.authenticated_simulator_plan
-                else "offline planning and simulator execution only; all physical "
-                "loader traffic is hard-disabled"
+                else "offline plan only; this document authorizes no physical "
+                "traffic and generic physical execution is hard-disabled"
             ),
         }
 

@@ -9,7 +9,6 @@ safety interlocks.
 from __future__ import annotations
 
 import hashlib
-import re
 from collections import Counter
 from dataclasses import dataclass
 from enum import Enum
@@ -17,6 +16,11 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
+from .compatibility import (
+    PROJECT_CONTACT_EMAIL,
+    PROJECT_URL,
+    firmware_version_is_known_unsupported,
+)
 from .profiles import ControllerProfile
 
 
@@ -159,6 +163,7 @@ def _metadata_from_name(filename: str) -> tuple[str | None, FirmwareVariant]:
     # Bixby_0270_070206.hex). Check the explicit firmware tokens before the
     # shorter 0206 token so a 2007-02-06 date is not misidentified as v2.06.
     for pattern, value in (
+        ("0273", "2.73"),
         ("0271", "2.71"),
         ("0270", "2.70"),
         ("0206", "2.06"),
@@ -314,7 +319,11 @@ def build_program_blocks(
     must be reversed while constructing the loader's wire payload.
     """
 
-    if not isinstance(max_words, int) or not 1 <= max_words <= 16:
+    if (
+        isinstance(max_words, bool)
+        or not isinstance(max_words, int)
+        or not 1 <= max_words <= 16
+    ):
         raise ValueError("max_words must be between 1 and 16")
     blocks: list[ProgramBlock] = []
     addresses = sorted(image.program_words)
@@ -391,6 +400,11 @@ def assess_firmware_compatibility(
         blockers.append("PICkit/unknown images are not J3 downloader layouts")
     if not image.program_words:
         blockers.append("firmware contains no program words")
+    if firmware_version_is_known_unsupported(image.firmware_version):
+        blockers.append(
+            "firmware 2.73 is not preserved or supported; contact "
+            f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}"
+        )
     expected_format = (
         EXPECTED_FORMAT_BY_VERSION.get(image.firmware_version)
         if image.firmware_version

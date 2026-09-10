@@ -2,7 +2,7 @@
   "schema": "openmaxfire.evidence-origins.v1",
   "session_local_date": "2026-09-09",
   "session_timezone": "America/New_York",
-  "note": "Byte-for-byte copies of existing working captures; no hardware I/O during documentation. Source paths are relative to the original repository checkout.",
+  "note": "Byte-for-byte copies of existing working captures plus the exact retired RTS timing script; no hardware I/O during documentation. Source paths are relative to the original repository checkout.",
   "artifacts": [
     {
       "source": "live-validation/2026-09-09-isolated-cable-identify-9600.jsonl",
@@ -83,6 +83,11 @@
       "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/post-transport-fix-identify.jsonl",
       "preserved": "post-transport-fix-identify.jsonl",
       "sha256": "812fd2c1b8763c416980df81ed4bfc63b3ab096152354f2b4d0f7ae1289510cc"
+    },
+    {
+      "source": "tools/manual_rts_reset.py",
+      "preserved": "manual-rts-reset-historical.py.txt",
+      "sha256": "6ca9d9f6b79d57475e35197a273f74e7771963c121b56bb8228ac301f9f6b7a5"
     }
   ]
 }

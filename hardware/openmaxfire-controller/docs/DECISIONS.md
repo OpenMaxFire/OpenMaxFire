@@ -1,11 +1,12 @@
 # Design decisions
 
-## D-001: separate full controller and portable cable
+## D-001: separate full controller and portable adapter
 
-The full controller is the reference design. The later portable service cable is
-a reduced derivative of its proven J3/J5 blocks rather than a depopulated ESP
-option on the same board. This keeps the field cable small and inexpensive while
-letting the permanent controller prioritize robustness and serviceability.
+The full controller is a paused reference design. The portable service adapter
+is the active, independently specified first hardware proof platform rather than
+a depopulated ESP option or an assumed derivative of unqualified circuitry.
+This keeps the field tool small and inexpensive while allowing its J3/J5
+evidence to inform a later permanent-controller revision.
 
 ## D-002: ESP32-S3 module with external antenna
 
@@ -57,13 +58,14 @@ qualify the selected power source, physically admit FTDI VCC only in FTDI mode,
 and physically supply relay-coil power only in NORMAL. Software cannot turn a
 service mode into NORMAL. An open or invalid selection is safe/offline.
 
-## D-008: 140 mm x 100 mm four-layer controller; two-layer cable later
+## D-008: 140 mm x 100 mm four-layer controller; separate two-layer adapter
 
 Rev A uses a 140 mm x 100 mm engineering outline and four layers for return-
 path integrity, power distribution, RF/USB layout, accessible first-article
 test points, and clear domain separation. The final enclosure review may reduce
-the outline only after routing and isolation margins are proven. The later low-
-cost service cable may use two layers once the isolated interface is frozen.
+the outline only after routing and isolation margins are proven. The separately
+specified portable adapter targets two layers and must close its own schematic,
+layout, and physical qualification gates.
 
 ## D-009: independent FTDI cable-current ceiling
 

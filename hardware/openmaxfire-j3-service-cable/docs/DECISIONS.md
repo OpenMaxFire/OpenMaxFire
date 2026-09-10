@@ -1,119 +1,132 @@
 # Minimal J3 service/loader cable decision record
 
-Status: first-prototype decisions, 2026-09-09
+Status: P0 decisions through 2026-09-10
 
-## D-001 — make the minimum cable the first hardware proof
+## D-001 — keep the minimum cable as the first hardware proof
 
-**Decision:** build and test the minimal J3 cable before either larger hardware
-option.
+**Decision:** test the smallest J3-only cable before the combined J3/J5 adapter
+or full controller.
 
-**Reason:** the immediate unknown is whether target-powered UART isolation plus
-controlled MCLR reset can produce repeatable loader entry. A PICkit pass-through,
-ESP32, thermostat interface, and permanent power system do not help answer that
-question.
+**Reason:** the immediate questions are isolated UART integrity and repeatable
+manual-reset loader entry. PICkit pass-through, ESP32, thermostat, and permanent
+power do not answer them.
 
 ## D-002 — preserve multiple hardware options
 
-**Decision:** this design is an additional product, not a replacement for the
-combined J3/J5 adapter or full controller.
+**Decision:** P0 is an additional prototype, not a replacement for the combined
+adapter or full controller.
 
-**Reason:** minimal component count trades away powered-off output gating,
-supervision, and ICSP recovery. The larger designs remain valid fallback and
-future options if qualification shows those functions are required.
+**Reason:** minimum component count trades away target power supervision,
+automatic reset, installed-service safety, and onboard ICSP recovery.
 
-## D-003 — retain the external FTDI cable
+## D-003 — retain the genuine external FTDI
 
-**Decision:** use the live-validated genuine FTDI `TTL-232R-5V-WE`; do not add
-an onboard USB/UART bridge.
+**Decision:** use the existing `TTL-232R-5V-WE` instead of adding a USB/UART
+bridge.
 
-**Reason:** it already provides USB enumeration, a 5 V UART, TX/RX, +5 V host
-power, and active-low RTS#. Recreating those functions would add cost and a new
-driver/hardware validation problem.
+**Reason:** its TX/RX path already worked directly at 9,600 baud. P0 changes
+only the electrical isolation between that known adapter and J3.
 
-## D-004 — use ADuM1201 for the first UART proof
+## D-004 — use the received ADuM1201 breakout for P0
 
-**Decision:** use the already ordered ADuM1201-class module for P0, followed by
-a bare `ADuM1201ARZ` candidate on Rev A if P0 succeeds.
+**Decision:** wire the one-channel-each-direction breakout by its `VDD1`,
+`VOA`, `VIB`, `GND1` and `VDD2`, `VIA`, `VOB`, `GND2` labels.
 
-**Reason:** ADuM1201 has one channel in each direction and accepts independent
-2.7 V to 5.5 V supplies. The A-grade 1 Mbps limit is more than adequate for
-9,600/19,200-baud UART.
+**Reason:** its channel directions match the bidirectional J3 UART and the part
+supports independently powered domains.
 
-**Accepted limitation:** ADuM1201 does not provide the same explicit target-off
-high-impedance guarantee as the buffered combined adapter. The minimum cable is
-therefore an attended, sequence-controlled prototype until partial-power tests
-prove acceptable behavior.
+**Limit:** the exact suffix, module source, asymmetric-power behavior, barrier
+layout, and worst-case 5 V logic margin remain unresolved. A later bare-chip
+board is conditional on P0 evidence.
 
-At 5 V the ADuM1201 guaranteed input-high threshold is 3.5 V, while the FTDI
-cable's documented minimum high output is 3.2 V under its specified load. The
-ordered module and exact FTDI may work at their actual light load, but Rev A
-cannot be released around that unproven margin. A lower host-side supply or a
-different isolator remains an explicit branch after P0 measurement.
+## D-005 — power the target side from J3-3
 
-## D-005 — power the target side from main-board J5-2
+**Decision:** connect J3-3 to `VDD2` and J3-4 to `GND2` for the assembled P0
+cable.
 
-**Decision:** baseline target power is main-board J5-2/VDD; target ground is
-J3-4. J3-3 remains disconnected.
+**Evidence:** the owner measured **4.95 VDC from J3-3 to J3-4** on 2026-09-10.
 
-**Reason:** J3-3 has only an unpowered resistance trace to VDD. Its live voltage,
-source impedance, and available current are unknown. Main-board J5-2 is the
-documented VDD access point, although its mapping and powered behavior still
-require independent confirmation.
+**Limit:** this supersedes the earlier provisional J5-2 supply plan only for the
+present bench prototype. The spot voltage does not prove source impedance,
+available current, ramp behavior, or appliance-safety classification.
 
-**Future simplification:** if J3-3 is later proven to be a safe and adequate
-target supply, a one-MCLR-wire J5 variant may be evaluated. It is not part of
-the current baseline.
+## D-006 — reject direct RTS/diode reset
 
-## D-006 — isolate MCLR with a pull-down-only optocoupler
+**Decision:** remove the FTDI green RTS#-through-diode connection to
+J5-1/MCLR and do not retry it with a different software polarity.
 
-**Decision:** FTDI RTS# drives a `VOL618A-3X001T`; its phototransistor may only
-sink MCLR through `100 ohm`.
+**Evidence:** the target reset when the serial port opened, closed, or changed
+state, producing more problems rather than deterministic loader entry.
 
-**Reason:** the extra reset command must cross the isolation boundary without
-joining grounds. Open-collector behavior preserves the controller's existing
-MCLR pull-up and cannot intentionally drive the MCLR/VPP node high.
+**Reason:** modem-control outputs can transition outside the intended loader
+sequence. A diode cannot distinguish an intentional reset from enumeration or
+driver state changes and does not preserve the system isolation boundary.
 
-A direct RTS#/diode lead to MCLR is not part of this design because it would
-need a shared ground, defeat system isolation, and expose the FTDI control pin
-to a node that is also used for ICSP programming voltage.
+## D-007 — use manual reset for P0
 
-## D-007 — include a physical reset-arm disconnect
+**Decision:** reset is a physical operator action while one exclusive serial
+handle stays open. The software never asserts DTR, RTS, BREAK, or `CW0FC4`.
 
-**Decision:** the MCLR branch includes a normally removed two-pin
-`RESET ARM` shunt.
+**Reason:** this removes the observed control-line failure mode while retaining
+the new target-powered UART isolation. It also keeps the zero-write experiment
+focused on whether the loader can be caught reliably after a genuine reset.
 
-**Reason:** common serial drivers transition RTS# during USB enumeration and
-port open/close. The current OpenMaxFire transport also opens the FTDI with RTS
-active. A passive component cannot distinguish intentional loader entry from
-those transitions, so ordinary monitoring must physically disconnect the reset
-sink.
+An isolated, open-collector optocoupler with a physical arm link remains a
+future option. It is not required for P0 and cannot be added without a separate
+failure-state qualification.
 
-## D-008 — omit ICSP completely
+## D-008 — make P0 truly J3-only
 
-**Decision:** J5-3/VSS, J5-4/PGD, and J5-5/PGC are not populated in the minimum
-baseline; there is no PICkit header.
+**Decision:** the active cable has no J5 contacts, PICkit connector, MCLR/VPP,
+PGD, or PGC connection.
 
-**Reason:** J5 is present only to supply target-domain power and expose MCLR.
-Programming data stays on J3. A PICkit must never be attached simultaneously
-with this reset branch.
+**Reason:** every additional service branch adds a misconnection and transient
+path. External PICkit recovery remains a separate, disconnected bench setup.
 
-## D-009 — keep mandatory passives, omit conveniences
+## D-009 — physically park FTDI control wires
 
-**Decision:** fit both ADuM bypass capacitors, the optocoupler LED resistor, the
-MCLR series resistor, and the reset-arm header. Omit LEDs, fuses, regulators,
-USB bridge, supervisor, buffer, and isolated DC/DC converter from P0/Rev A.
+**Decision:** green RTS# and brown CTS# are individually disconnected and
+insulated.
 
-**Reason:** the four passives are required by the device application and reset
-circuit. The omitted functions are not required to answer the first
-qualification question. Any failure caused by an omitted protection function
-promotes the design to the combined adapter rather than silently expanding this
-board.
+**Reason:** the serial layer configures DTR/RTS inactive before open, but USB
+drivers can still glitch outputs during enumeration, open, close, or removal.
+Physical disconnection is the safety boundary.
 
-## D-010 — qualify without programming
+## D-010 — qualify without programming first
 
-**Decision:** the first 100-cycle loader test may transmit only `EA`, require
-`EB`, transmit `ED`, and require `E4`. `E3` remains prohibited.
+**Decision:** the initial test sends only `EA`, requires `EB`, sends `ED`, and
+requires `E4`. The rehearsal executor has no `E3` call site.
 
-**Reason:** this proves reset timing and loader entry without modifying program
-memory. Physical programming remains behind the project's separate flasher
-qualification and external-recovery gates.
+**Gate:** 100 consecutive cycles must preserve exact loader traffic, passive
+application return, unchanged identity, and unchanged EEPROM before the
+prototype writer will accept the resulting qualification.
+
+## D-011 — make full flashing a separate prototype command
+
+**Decision:** generic `flash` remains planning-only. `bench-flash` is the only
+manual-reset physical writer and is intentionally difficult to arm.
+
+It requires:
+
+- exact image authentication and a legal one-version forward transition;
+- stable identity and two equal full-EEPROM reads;
+- a matching intact 100-cycle qualification corpus for this cable, target, and
+  image;
+- a fresh zero-write rehearsal in the new session;
+- tested external PICkit recovery;
+- an active host sleep inhibitor;
+- exact version/hash, target-held, and final E3 release phrases; and
+- a durable recovery marker, journal, byte audit, and preserved rescue image
+  before the first possible `E3`.
+
+This is expendable-hardware research, not consumer release qualification.
+
+## D-012 — accept P0 application UART and advance only to rehearsal
+
+**Decision:** accept the preserved 2.06/05/21 identity, ten monitor cycles, and
+two matching checksum-valid EEPROM backups as the P0 application-communication
+gate. Advance next to exactly one manual-reset zero-write rehearsal.
+
+**Limit:** this result does not qualify target-off behavior, loader entry,
+programming, or installed-appliance use. The current sequential image is the
+2.70 Downloader (481 blocks), not the earlier 2.06 image.

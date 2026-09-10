@@ -7,7 +7,7 @@ different problems and should not be collapsed into one expanding board.
 
 | Order | Hardware option | Scope | Current state |
 | ---: | --- | --- | --- |
-| 1 | [Minimal J3 service/loader cable](openmaxfire-j3-service-cable/README.md) | External FTDI, ADuM1201 isolated J3 TX/RX, optocoupler MCLR reset; no PICkit/ICSP | **Selected first prototype; documented, not built** |
+| 1 | [Minimal J3 service/loader cable](openmaxfire-j3-service-cable/README.md) | External FTDI plus target-powered ADuM1201 J3 TX/RX; manual reset; no active J5 or PICkit/ICSP | **P0 assembled; J3-3 measured 4.95 V; isolated 2.06 application communication passed; first loader rehearsal next** |
 | 2 | [Combined J3/J5 portable service adapter](openmaxfire-service-adapter/README.md) | Protected isolated J3 plus direct external-PICkit J5 pass-through | Complete design-input package; no schematic or PCB |
 | 3 | [Full OpenMaxFire controller](openmaxfire-controller/CURRENT_STATUS.md) | ESP32, permanent power, thermostat fail-back, service interfaces, expansion | Paused reference design; not fabrication-ready |
 
@@ -18,10 +18,14 @@ loader-entry question:
 
 - the existing genuine FTDI `TTL-232R-5V-WE` remains external;
 - an `ADuM1201` carries one isolated TX channel and one isolated RX channel;
-- a `VOL618A-3X001T` optocoupler lets FTDI RTS# pull MCLR low without joining
-  host and target grounds;
-- main-board J5 contributes only target VDD and the MCLR tap; and
+- J3-3/J3-4 power only the target side (4.95 V observed on P0);
+- FTDI RTS#/CTS# and every J5 contact remain disconnected;
+- reset is a manual operator action; and
 - all service and future loader bytes still travel through J3.
+
+The attempted direct RTS#/diode-to-J5-1 reset branch caused resets on port
+open, close, and state changes and is rejected. An optocoupler reset remains a
+possible later, independently qualified revision rather than part of P0.
 
 This option deliberately omits PICkit/ICSP, target buffering/supervision,
 onboard USB, ESP32, thermostat, and permanent-installation functions. Its
@@ -42,11 +46,12 @@ PICkit access through main-board J5 is required.
 
 ## Current sequence
 
-1. identify and characterize the received ADuM1201 breakout;
-2. repeat main-board J5 power/reset continuity and measure target VDD;
-3. build the two-active-device P0 bench prototype;
-4. qualify partial-power behavior, J3 UART, and optocoupler MCLR reset;
-5. prove 100/100 `EA/EB -> ED/E4` zero-write loader entries;
+1. finish identification and continuity review of the received breakout/cable;
+2. repeat the 4.95 V J3-3 measurement under module load;
+3. retain the passed 9,600-baud 2.06 identity/monitor/EEPROM evidence as the
+   application baseline;
+4. inspect one manual-reset `EA/EB -> ED/E4` rehearsal;
+5. qualify partial-power behavior and prove 100/100 zero-write loader entries;
 6. choose the minimal bare-chip PCB or promote the buffered combined adapter;
 7. consider physical program/write qualification only after that separate gate;
    and

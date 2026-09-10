@@ -1,0 +1,51 @@
+name: Preservation lead
+description: Report surviving Bixby software, firmware, manuals, media, or hardware documentation
+title: "[Preservation]: "
+labels:
+  - preservation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping preserve the Bixby MaxFire ecosystem. Do not upload material containing private customer or dealer information. For firmware 2.73 or an unrecognized release, email contact@openmaxfire.com before attaching files publicly.
+  - type: dropdown
+    id: material
+    attributes:
+      label: Material type
+      options:
+        - Firmware image
+        - BixCheck or service software
+        - Installer CD or other media
+        - Manual or release notes
+        - Cable, schematic, or hardware documentation
+        - Other historical material
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, date, or identifying label
+      placeholder: Firmware 2.73, BixCheck 5.x, disc label, document number
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance
+      description: Explain where the material came from and whether you own the physical media or device.
+    validations:
+      required: true
+  - type: textarea
+    id: condition
+    attributes:
+      label: Current condition and available evidence
+      description: Note whether you have an original file, disk image, installed chip, photograph, checksum, or only a historical reference.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and originality
+      options:
+        - label: I will not publicly attach credentials, customer records, home addresses, or other private data.
+          required: true
+        - label: I have not modified the original artifact in place.
+          required: true

@@ -34,6 +34,15 @@ class FakeTransport:
         self.closed = True
 
 
+def fake_serial_module(device):
+    module = ModuleType("serial")
+    module.EIGHTBITS = 8
+    module.PARITY_NONE = "N"
+    module.STOPBITS_ONE = 1
+    module.Serial = mock.Mock(return_value=device)
+    return module
+
+
 class TransportTests(unittest.TestCase):
     def test_port_listing_is_sorted_and_normalized(self):
         ports = [
@@ -88,6 +97,10 @@ class TransportTests(unittest.TestCase):
             SerialSettings("COM3", 9600, 0)
         with self.assertRaises(ValueError):
             SerialSettings("COM3", 9600, float("nan"))
+        with self.assertRaises(ValueError):
+            SerialSettings("COM3", True)
+        with self.assertRaises(ValueError):
+            SerialSettings("COM3", 9600, True)
 
     def test_serial_transport_requests_inactive_lines_before_open(self):
         serial_module = ModuleType("serial")
@@ -125,8 +138,11 @@ class TransportTests(unittest.TestCase):
             dsrdtr=False,
             exclusive=None,
         )
-        device.write.assert_called_once_with(b"CR00")
+        self.assertEqual(device.dtr, False)
+        self.assertEqual(device.rts, False)
+        self.assertEqual(device.port, "COM7")
         device.open.assert_called_once_with()
+        device.write.assert_called_once_with(b"CR00")
         device.flush.assert_called_once_with()
         device.close.assert_called_once_with()
 
@@ -135,7 +151,8 @@ class TransportTests(unittest.TestCase):
         failure = OSError("open failed")
         device.open.side_effect = failure
         device.close.side_effect = OSError("close failed too")
-        with mock.patch("serial.Serial", return_value=device):
+        serial_module = fake_serial_module(device)
+        with mock.patch.dict("sys.modules", {"serial": serial_module}):
             with self.assertRaises(OSError) as raised:
                 SerialTransport(SerialSettings("COM7", 9600, exclusive=True))
         self.assertIs(raised.exception, failure)
@@ -156,7 +173,8 @@ class TransportTests(unittest.TestCase):
                 raise OSError("cannot configure RTS")
 
         device = BrokenControlLine()
-        with mock.patch("serial.Serial", return_value=device):
+        serial_module = fake_serial_module(device)
+        with mock.patch.dict("sys.modules", {"serial": serial_module}):
             with self.assertRaisesRegex(OSError, "cannot configure RTS"):
                 SerialTransport(SerialSettings("COM7", 9600))
         device.open.assert_not_called()

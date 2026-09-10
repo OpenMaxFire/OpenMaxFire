@@ -1,6 +1,6 @@
 # Portable service adapter checkpoint
 
-Snapshot: 2026-09-01  
+Snapshot: 2026-09-09
 Revision: Rev A preparation  
 Status: **requirements and electrical-design package prepared; no PCB design exists**
 

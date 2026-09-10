@@ -12,11 +12,13 @@ files remain under `preservation/original/`; raw live evidence remains under
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
 | [Project roadmap](ROADMAP.md) | Preservation, software, minimal/combined service hardware, and paused full-controller work |
 | [Research log](RESEARCH_LOG.md) | Chronological record of findings and implementation milestones |
-| [Minimal J3 service/loader cable](../hardware/openmaxfire-j3-service-cable/README.md) | Selected first prototype: ADuM1201 UART isolation plus optocoupler MCLR reset |
+| [Latest isolated-cable evidence](../research/live/2026-09-09-isolated-cable/README.md) | Live 2.06 identity/monitor/EEPROM result, rejected RTS/diode reset branch, raw hashes, and evidence limits |
+| [Minimal J3 service/loader cable](../hardware/openmaxfire-j3-service-cable/README.md) | Selected P0 prototype: target-powered ADuM1201 UART isolation, no J5 lead, and manual target reset |
 | [Combined service-adapter package](../hardware/openmaxfire-service-adapter/README.md) | Larger protected J3 plus direct J5/PICkit option |
 | [Full-controller hardware checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) | Rev A scope, corrected routing metrics, export safeguards, and remaining fabrication gates |
 | [Safety policy](../SAFETY.md) | Non-negotiable electrical, combustion, actuator, and firmware boundaries |
-| [Guarded J3 flashing](guides/safe-j3-firmware-flashing.md) | Offline authenticated planning, all-physical-loader lock, historical evidence, and future qualification gates |
+| [Guarded J3 flashing](guides/safe-j3-firmware-flashing.md) | Generic loader lock, named P0 prototype exception, historical evidence, and qualification gates |
+| [P0 manual-reset procedure](guides/manual-reset-j3-flashing.md) | Exact communication, zero-write rehearsal, 100-cycle gate, prototype flash, evidence, and recovery procedure |
 | [J3 flasher qualification](guides/j3-flasher-qualification.md) | Sacrificial-hardware fault matrix and consumer-release gate |
 | [Physical flash-session forensics](reverse-engineering/physical-flash-session-forensics.md) | Corpus-wide traffic results, root causes, electrical hypothesis, and next qualification gates |
 | [Loader-entry fixture](hardware/j3-loader-entry-fixture.md) | Target-power, UART, MCLR, instrumentation, and acceptance requirements |
@@ -40,11 +42,15 @@ files remain under `preservation/original/`; raw live evidence remains under
 | Area | Entry point |
 | --- | --- |
 | Reusable Python API | [API architecture and roadmap](api/README.md) |
-| Current API milestone | [v0.8 loader fidelity and PIC preservation](api/v0.8-offline-preservation.md) |
-| Prior API milestone | [v0.7 audit and loader laboratory](api/v0.7-audit-loader-lab.md) |
+| Current API milestone | [v0.11 compatibility and repository hardening](api/v0.11-repository-hardening.md) |
+| Offline loader milestone | [v0.8 loader fidelity and PIC preservation](api/v0.8-offline-preservation.md) |
 | Fault-state API | [Fault model](api/fault-model.md) |
 | Cross-platform CLI | [Service-tool guide](cli/cross-platform-service-tool.md) |
 | Low-level CLI layer | [Low-level service layer](cli/low-level-service-layer.md) |
+| BixCheck parity target | [Feature-parity target](bixcheck/feature-parity.md) |
+| Firmware-service evidence | [Image types, vendor workflow, and current policy](bixcheck/firmware-servicing.md) |
+| Virtual serial lab | [PTY-based offline lab](lab/virtual-serial-lab.md) |
+| Future heating coordination | [Heating-source orchestration boundary](automation/heating-orchestration.md) |
 
 The API, CLI, future GUI, and future Home Assistant integration are separate
 layers. Controller semantics and safety rules belong in the API.
@@ -59,7 +65,6 @@ layers. Controller semantics and safety rules belong in the API.
 | Telemetry | [Telemetry fields](protocol/telemetry-fields.md) |
 | Faults and flashing indicators | [Fault protocol](protocol/faults.md) |
 | Firmware 2.02 live session | [Live format-04 report](reverse-engineering/live-fw202-format04.md) |
-| September 9 isolated-cable bench | [UART, RTS reset diagnosis, EEPROM backups, and simulation-only flash results](../research/live/2026-09-09-isolated-cable/README.md) |
 | Guided physical validation | [Live-validation session](research/live-validation-session.md) |
 
 ## Static analysis and hardware
@@ -68,17 +73,23 @@ layers. Controller semantics and safety rules belong in the API.
 | --- | --- |
 | Minimal J3 service cable | [Active first-prototype package](../hardware/openmaxfire-j3-service-cable/README.md) |
 | Combined J3/J5 service adapter | [Protected UART/PICkit option](../hardware/openmaxfire-service-adapter/README.md) |
-| Full OpenMaxFire controller | [Current Rev A checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) and [hardware source guide](../hardware/openmaxfire-controller/README.md) |
+| Full OpenMaxFire controller | [Paused Rev A checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) and [hardware source guide](../hardware/openmaxfire-controller/README.md) |
 | BixCheck generations | [BixCheck comparison](reverse-engineering/bixcheck-comparison.md) |
+| Version-specific BixCheck analysis | [5.0.21](reverse-engineering/bixcheck-5.0.21.md), [5.5.00](reverse-engineering/bixcheck-5.5.00.md), and [5.5.01](reverse-engineering/bixcheck-5.5.01.md) |
 | BixCheck workflows | [Runtime workflows](reverse-engineering/bixcheck-runtime-workflows.md) |
 | Firmware generations | [Firmware comparison](reverse-engineering/firmware-comparison.md) |
+| Version-specific firmware analysis | [2.02 recovery](reverse-engineering/firmware-2.02-recovery.md), [2.06](reverse-engineering/firmware-2.06.md), [2.70](reverse-engineering/firmware-2.70.md), and [2.71](reverse-engineering/firmware-2.71.md) |
 | Firmware loader | [Downloader protocol](reverse-engineering/bixcheck-downloader-protocol.md) |
 | J3 flashing procedure | [Guarded firmware flashing](guides/safe-j3-firmware-flashing.md) |
 | J3 flasher release gate | [Qualification plan](guides/j3-flasher-qualification.md) |
 | Original-chip preservation | [PICkit 3 read-only guide](guides/pickit3-firmware-preservation.md) |
 | PIC emulation | [Exhaustive emulator pass](reverse-engineering/emulator-deep-pass.md) |
+| PIC emulation introduction | [Experimental PIC16F877A emulation](reverse-engineering/pic-emulation.md) |
 | Operating states | [Operating-state machine](reverse-engineering/operating-state-machine.md) |
 | Bare controller | [Bare-controller photographs](hardware/bare-controller-photographs.md) |
+| Serial-5215 appliance record | [Recovered stove identity and photographs](hardware/stove-5215.md) |
+| Controller-board evidence | [Firmware and installed-board notes](hardware/controller-board.md) |
+| Main-board J5 continuity | [Physical continuity evidence](hardware/j5-continuity-evidence.md) |
 | Historical J3 cable | [Bioburner forum photograph](hardware/historical-j3-cable-photograph.md) |
 | Deterministic loader entry | [Loader-entry fixture requirements](hardware/j3-loader-entry-fixture.md) |
 | Permanent interface | [Candidate hardware](hardware/permanent-controller-candidate.md) and [daughterboard design](hardware/daughterboard-preliminary-design.md) |

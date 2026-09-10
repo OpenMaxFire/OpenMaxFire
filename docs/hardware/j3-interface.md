@@ -1,9 +1,10 @@
 # J3 hardware interface
 
-Status: live-validated on serial 5215's `9067-0604` controller on 2026-08-22.
-The tested interface is a non-inverted 5 V TTL-level UART at 9,600 baud for
-firmware 2.02/data format 04. Do not generalize the physical pinout to another
-board revision without continuity checks.
+Status: live-validated on serial 5215's `9067-0604` controller. The direct
+interface passed at 9,600 baud on firmware 2.02/data format 04; the later P0
+isolated cable passed identity, monitoring, and EEPROM reads on firmware 2.06/
+format 05/build 21. Do not generalize the physical pinout to another board
+revision without continuity checks.
 
 ## Vendor evidence
 
@@ -30,7 +31,7 @@ The J3 square pad is pin 1. With the board upright in the documented view, pin
 | ---: | --- | --- |
 | 1 | Stove RX | Corrected continuity/tracing toward PIC physical pin 26, `RC7/RX/DT`; successful transmit path |
 | 2 | Stove TX | Corrected continuity/tracing toward PIC physical pin 25, `RC6/TX/CK`; successful receive path |
-| 3 | Stove-supplied +5 V, owner-verified; approximately 100 ohms to board VDD | Owner confirmed verified +5 V on 2026-09-07, superseding the earlier voltage-unverified status. Earlier unpowered tracing found approximately 100 ohms to PIC VDD pins 11/32. Available current and loading limits remain unqualified. |
+| 3 | Board VDD through approximately 100 ohms; observed 4.95 VDC relative to J3-4 | Owner-reported unpowered resistance of approximately 100 ohms to both PIC VDD pins plus owner measurement on 2026-09-10; available current and transient behavior remain unverified |
 | 4 | Board/signal ground | Continuity to board power-input ground |
 
 The two signal paths include nearby passive conditioning/protection components;
@@ -40,18 +41,15 @@ A preserved forum photograph shows a four-conductor historical cable and can
 be visually interpreted as putting a red wire in its third housing position.
 It does not show J3 pin numbering, cable electronics, continuity, or voltage.
 That unverified color/position clue is deliberately ignored. It does not
-override the successful three-wire connection: **do not connect J3-3 or adapter
-VCC**. See the [artifact-specific evidence limits](historical-j3-cable-photograph.md).
+override the successful original three-wire connection and is not the basis for
+the later 4.95 V measurement. Never connect adapter VCC to J3-3. See the
+[artifact-specific evidence limits](historical-j3-cable-photograph.md).
 
-The owner's 2026-09-07 confirmation establishes J3-3 as +5 V for this design;
-the earlier 0 V standalone-board observation is preserved as historical evidence.
-The confirmation did not include a measurement log or a current/load limit.
-Voltage identification is therefore no longer an open question, but usable
-supply current remains unqualified. Never connect J3-3 to another 5 V source.
-The current service-adapter routing draft labels this pin accurately while
-leaving it electrically unconnected; it still obtains its interface voltage
-reference from J5. A J3-only reference input needs a separate protected-input
-change and loading review, not a direct short between J3-3 and J5-2.
+The 4.95 V J3-3 measurement closes the voltage-identification question only for
+the current controller/test state. It does not qualify source impedance,
+available current, power ramps, another board, or an injected supply. The P0
+isolated cable uses J3-3 only as the ADuM target-domain input supply and must be
+tested under that small load.
 
 ## Validated cable connection
 
@@ -92,13 +90,36 @@ firmware identity at 9,600
 8N1. The red VCC wire was never connected. A DB9/bipolar RS-232 adapter, USB
 data cable, or unknown-color generic adapter must not be substituted directly.
 
+## Current P0 isolated cable
+
+The original direct FTDI connection above remains historical live evidence.
+The 2026-09-10 P0 prototype inserts a target-powered ADuM1201 breakout:
+
+| Path | P0 connection |
+| --- | --- |
+| Host TX | FTDI orange -> `VIB` / `VOB` -> J3-1 |
+| Target TX | J3-2 -> `VIA` / `VOA` -> FTDI yellow |
+| Host supply | FTDI red/black -> `VDD1/GND1` only |
+| Target supply | J3-3/J3-4 -> `VDD2/GND2` only |
+| Modem control | FTDI green RTS# and brown CTS# disconnected/insulated |
+| Reset/J5 | no cable connection; reset is manual |
+
+A separate RTS#/diode-to-J5-1 trial caused resets on port open, close, and
+state changes and is rejected. It is not part of the P0 pinout.
+
+With that branch removed, the exact P0 assembly completed ten monitor cycles
+covering 150 CR reads with zero timeouts and produced two byte-identical,
+checksum-valid EEPROM backups. See the
+[preserved session report](../../research/live/2026-09-09-isolated-cable/README.md).
+No physical loader byte was sent; this proves application communication only.
+
 ## Remaining electrical limits
 
-- J3-3 is owner-verified +5 V and passively traced to board VDD through
-  approximately 100 ohms. Source/load behavior remains unqualified; the current
-  adapter draft leaves it electrically unused pending protected-input review.
-- The successful adapter proves compatibility for this board/cable pair but is
-  not a substitute for measuring an unknown controller revision.
+- J3-3 measures 4.95 V on the present target and powers only the P0 ADuM target
+  side; current/source impedance and partial-power behavior remain unverified.
+- The successful isolated adapter proves application-UART compatibility for
+  this board/cable pair but is not a substitute for measuring an unknown
+  controller revision or testing loader entry.
 - The USB-powered FTDI TX idles high. During stove power removal it can
   plausibly inject through the PIC RX protection network; with USB removed,
   the stove TX can backfeed the FTDI receiver in the opposite direction. The

@@ -127,12 +127,14 @@ programming must match before they are promoted to verified recovery images.
 
 ## OpenMaxFire policy
 
-Version 0.9 provides offline planning plus simulator-only rehearsal and complete
-write executors. Its historical physical zero-write research path is now
-retired. Failed physical first-block attempts
-provided adverse evidence, not a validated updater; the corrected frame has
-never been sent. The CLI and public executors reject all physical loader
-traffic before its first byte. New fixture-specific paths will not be added until:
+Version 0.11 provides offline planning plus exact-simulator rehearsal and write
+executors. Its historical bare-FTDI zero-write CLI path and flags are removed.
+Failed physical first-block attempts provided adverse evidence, not a validated
+updater; the corrected frame has never been sent. Generic/raw loader traffic
+remains blocked. A separately named P0 path now implements manual-reset
+zero-write rehearsal and a qualification-gated prototype writer for the
+target-powered ADuM1201 cable. That implementation does not satisfy the
+following still-open physical gates:
 
 - the sole pre-write 2.02 program/EEPROM/configuration/User-ID read is preserved
   immutably and a spare readback is matched against it;
@@ -149,8 +151,10 @@ traffic before its first byte. New fixture-specific paths will not be added unti
 The original-chip preparation and offline dump-authentication commands are in
 the [PICkit 3 read-only preservation guide](../guides/pickit3-firmware-preservation.md).
 That workflow stops rather than erases if code protection is enabled or
-unknown. The retained offline planner and simulator host, its stronger checks, and
-the bench qualification procedure are documented in the
-[guarded J3 flashing guide](../guides/safe-j3-firmware-flashing.md). Physical
-release requires every case in the
+unknown. The retained offline planner, simulator host, stronger checks, and
+bench qualification procedure are documented in the
+[guarded J3 flashing guide](../guides/safe-j3-firmware-flashing.md). The exact
+P0 operating sequence is in the
+[manual-reset guide](../guides/manual-reset-j3-flashing.md). Physical release
+requires every case in the
 [J3 flasher qualification plan](../guides/j3-flasher-qualification.md).

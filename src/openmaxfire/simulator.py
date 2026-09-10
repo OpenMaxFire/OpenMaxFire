@@ -86,6 +86,7 @@ class SimulatedController:
         )
         self.allow_writes = allow_writes
         self.registers: dict[tuple[str, int], int] = {}
+        self.command_values: dict[tuple[str, int], int] = {}
         controller = default_controller_registers(self.profile)
         if controller_registers:
             controller.update(controller_registers)
@@ -140,7 +141,17 @@ class SimulatedController:
         assert request.value is not None
         if not self.allow_writes:
             return b"IWRITE-BLOCKED\n"
-        self.registers[key] = request.value
+        command_write = (
+            request.unit == "C"
+            and request.address in self.profile.controller_writes
+            and not self.profile.controller_writes[
+                request.address
+            ].same_address_readback_meaningful
+        )
+        if command_write:
+            self.command_values[key] = request.value
+        else:
+            self.registers[key] = request.value
         if request.unit == "C" and request.address == 0x01:
             raw = bytes(self.registers[("A", address)] for address in range(0x100))
             checksummed = ConfigurationImage(raw).with_checksum().raw
@@ -444,7 +455,10 @@ class SimulatedLoaderTransport:
                 self.faults.row_write_failures[row_address] = failures - 1
                 continue
             self.flash_words.update(intended)
-            if all(self.flash_words.get(address, 0x3FFF) == value for address, value in intended.items()):
+            if all(
+                self.flash_words.get(address, 0x3FFF) == value
+                for address, value in intended.items()
+            ):
                 for address, value in before.items():
                     if address not in updates and self.flash_words[address] != value:
                         self.preserved_neighbors_verified = False

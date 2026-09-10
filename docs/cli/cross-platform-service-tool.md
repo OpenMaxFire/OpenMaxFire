@@ -3,18 +3,23 @@
 Status: the portable foundation is implemented, tested offline, and
 live-validated on serial 5215's firmware 2.02/data-format 04 controller at
 9,600 baud. Remote OFF/ON/UP/DOWN bytes are live-validated; unrelated writes
-remain unvalidated and excluded from the documented workflow. Version 0.10
-contains authenticated J3 planning, passive post-handoff readiness, derived
-PICkit composition, and simulator-only rehearsal/write executors. Failed
+remain unvalidated and excluded from the documented workflow. Version 0.11
+adds one exact-identity compatibility policy, fail-closed command preflights,
+authenticated J3 planning, passive post-handoff readiness, derived PICkit
+composition, and exact-simulator rehearsal/write executors. Failed
 2026-08-29/30 physical attempts exposed a byte-order defect and nondeterministic
 loader entry; the corrected frame was never sent. The historical physical
-zero-write path is retired, and every physical loader workflow is hard-disabled
-in the CLI and public executors.
+bare-FTDI path is retired. A separate experimental command path now exists only
+for the target-powered ADuM1201 P0 cable with manual target reset. Ordinary P0
+communication, its first zero-write rehearsal, and all physical `E3` traffic
+remain unperformed as of 2026-09-10.
 
-Firmware work is not part of the generic live-I/O gate below. Read the
-[guarded J3 firmware-flashing guide](../guides/safe-j3-firmware-flashing.md);
-the dedicated `flash` command currently exposes only offline planning. It has
-no physical rehearsal, live-programming, or J3-recovery override.
+Firmware work is not part of the generic live-I/O gate below. `flash` remains
+offline planning only, while `loader-rehearsal` and `bench-flash` are the named
+P0 exception and have their own stronger interlocks. Read both the
+[guarded J3 firmware-flashing guide](../guides/safe-j3-firmware-flashing.md)
+and the [P0 operating procedure](../guides/manual-reset-j3-flashing.md). There
+is no physical J3-recovery override.
 
 `maxfirectl` uses one Python codebase on Windows, Linux, and macOS. The protocol,
 identity, backup, and safety logic does not contain OS-specific port assumptions.
@@ -24,7 +29,7 @@ Only the serial-device name changes:
 | --- | --- | --- |
 | Windows | `COM3` | First-class |
 | Linux | `/dev/ttyUSB0` or `/dev/ttyACM0` | First-class |
-| macOS | `/dev/cu.usbserial-*` or `/dev/cu.usbmodem-*` | First-class after hardware validation |
+| macOS | `/dev/cu.usbserial-*` or `/dev/cu.usbmodem-*` | Best effort pending broader host/hardware validation |
 
 The Unix pseudo-terminal virtual lab remains a Linux/macOS development aid. Its
 protocol model and tests are importable on Windows, but Windows does not provide
@@ -70,7 +75,8 @@ cable marking.
 
 ## Safety gate
 
-Every command that opens a serial port requires all three of:
+Every generic register/monitor command that opens a serial port requires all
+three of:
 
 - an explicit port;
 - an explicit baud rate;
@@ -92,6 +98,12 @@ record requested states, not measured voltages. See the
 Do not use the commands below until the received cable and J3 electrical
 interface have been inspected and proven suitable.
 
+The two P0 loader commands do not accept this generic acknowledgement. They
+instead require a new session directory, measured J3-3 voltage, cable identity,
+the complete cold-bench hardware checklist, and per-reset typed confirmation.
+`bench-flash` additionally requires an intact adjacent 100-cycle zero-write
+evidence corpus and a fresh rehearsal.
+
 ## Timestamped traffic capture
 
 This opens the selected serial device, transmits nothing, reads for ten seconds,
@@ -100,7 +112,7 @@ and records exact received chunks with UTC and monotonic timestamps:
 Windows:
 
 ```powershell
-maxfirectl --port COM3 --baud 19200 capture `
+maxfirectl --port COM3 --baud 9600 capture `
   --duration 10 --output cable-idle.jsonl `
   --i-understand-unverified-io
 ```
@@ -108,7 +120,7 @@ maxfirectl --port COM3 --baud 19200 capture `
 Linux/macOS:
 
 ```bash
-maxfirectl --port /dev/ttyUSB0 --baud 19200 capture \
+maxfirectl --port /dev/ttyUSB0 --baud 9600 capture \
   --duration 10 --output cable-idle.jsonl \
   --i-understand-unverified-io
 ```
@@ -128,7 +140,7 @@ transport timeout by default and resynchronizes after a partial opening line;
 the live format-04 controller can emit more than 16 frames before a valid reply.
 
 ```bash
-maxfirectl --port COM3 --baud 19200 \
+maxfirectl --port COM3 --baud 9600 \
   --traffic-log identify-traffic.jsonl \
   identify --json --i-understand-unverified-io
 ```
@@ -142,27 +154,28 @@ The known static pairings are:
 | 2.70 | `07` | `02` | `70` | `00` | `02` | 19,200 |
 | 2.71 | `07` | `02` | `71` | `00` | `00` | 19,200 |
 
-An unrecognized combination is reported as unrecognized rather than forced
-into one of these versions.
+An unrecognized combination is reported and then refused rather than forced
+into one of these versions. Firmware 2.73 and all other unknown exact
+identities include the project contact and URL in the refusal.
 
 ## One-byte reads
 
 Controller byte:
 
 ```bash
-maxfirectl --port COM3 --baud 19200 read 0x02 \
+maxfirectl --port COM3 --baud 9600 read 0x02 \
   --unit C --i-understand-unverified-io
 ```
 
 EEPROM byte:
 
 ```bash
-maxfirectl --port COM3 --baud 19200 read 0x03 \
+maxfirectl --port COM3 --baud 9600 read 0x03 \
   --unit A --i-understand-unverified-io
 ```
 
-Version 0.4 permits `--unit D` for low-level research while retaining an
-explicit warning that host-originated D-space semantics remain unresolved.
+`--unit D` remains available for low-level research with an explicit warning
+that host-originated D-space semantics are unresolved.
 
 ## Complete EEPROM backup
 
@@ -170,7 +183,7 @@ The backup workflow first runs the read-only identity sequence, then reads every
 byte from `AR00` through `ARFF` with the configured inter-request delay:
 
 ```bash
-maxfirectl --port COM3 --baud 19200 \
+maxfirectl --port COM3 --baud 9600 \
   --traffic-log backup-traffic.jsonl \
   backup --output serial-5215-eeprom.json \
   --i-understand-unverified-io
@@ -191,7 +204,7 @@ intentional.
 
 ## Continuous read-only monitor
 
-Version 0.3 adds a first-class monitor that cycles through CR00-CR0E and retains
+The monitor cycles through CR00-CR0E and retains
 every valid interleaved telemetry/status frame observed while it waits for each
 matching reply. It never sends `CW`, `AW`, `DW`, or loader bytes. The software
 path is covered by unit tests and preserved firmware-2.02 captures; the
@@ -250,7 +263,7 @@ altering the original capture.
 
 ## Most low-level writes remain unvalidated
 
-Version 0.4 added generic A/C/D writes, optional fresh readback, and validated
+The generic layer supports A/C/D writes, optional fresh readback, and validated
 register transaction plans. The former arbitrary exact-byte raw exchange is
 now restricted to one complete A/C/D request with an uninterpreted response
 window. State-changing commands require a second
@@ -265,8 +278,9 @@ known boundary fragments, and same-stream splits. See
 
 ## Cross-platform verification
 
-GitHub Actions runs the offline suite on Windows, Ubuntu, and macOS with Python
-3.11 and 3.13. The suite covers request/response parsing, interleaved telemetry,
+GitHub Actions requires the offline suite on Windows and Ubuntu and runs macOS
+as a best-effort compatibility check, each with Python 3.11 and 3.13. The suite
+covers request/response parsing, interleaved telemetry,
 identity ordering, A-space reads, backup integrity, port normalization, traffic
 recording, real-firmware emulation, and loader separation. Live-derived
 regressions cover a partial first line, 32 interleaved telemetry frames, and

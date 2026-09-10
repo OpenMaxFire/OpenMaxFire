@@ -37,7 +37,7 @@ def build_eeprom_backup(
     normalized: dict[int, int] = {}
     for address in range(0x100):
         value = values[address]
-        if not isinstance(value, int) or not 0 <= value <= 0xFF:
+        if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 0xFF:
             raise ValueError(f"EEPROM A{address:02X} is not a byte")
         normalized[address] = value
 

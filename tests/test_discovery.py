@@ -39,6 +39,8 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result.status, DetectionStatus.UNSUPPORTED)
         self.assertIsNotNone(result.identity)
         self.assertIsNone(result.profile)
+        self.assertEqual(result.support.code, "no_exact_profile")
+        self.assertIn("contact@openmaxfire.com", result.support.message)
 
     def test_discovery_report_preserves_no_response(self):
         factory = SimulatedTransportFactory("fw202-format04", port="OTHER")
