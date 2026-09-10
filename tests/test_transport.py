@@ -89,13 +89,20 @@ class TransportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             SerialSettings("COM3", 9600, float("nan"))
 
-    def test_serial_transport_applies_bixcheck_settings_portably(self):
+    def test_serial_transport_requests_inactive_lines_before_open(self):
         serial_module = ModuleType("serial")
         serial_module.EIGHTBITS = 8
         serial_module.PARITY_NONE = "N"
         serial_module.STOPBITS_ONE = 1
         device = mock.Mock()
         device.write.return_value = 4
+
+        def check_open_state():
+            self.assertIs(device.rts, False)
+            self.assertIs(device.dtr, False)
+            self.assertEqual(device.port, "COM7")
+
+        device.open.side_effect = check_open_state
         serial_module.Serial = mock.Mock(return_value=device)
         with mock.patch.dict("sys.modules", {"serial": serial_module}):
             transport = SerialTransport(SerialSettings("COM7", 19200, 0.35))
@@ -106,7 +113,7 @@ class TransportTests(unittest.TestCase):
             self.assertFalse(device.break_condition)
             transport.close()
         serial_module.Serial.assert_called_once_with(
-            port="COM7",
+            port=None,
             baudrate=19200,
             bytesize=8,
             parity="N",
@@ -119,7 +126,40 @@ class TransportTests(unittest.TestCase):
             exclusive=None,
         )
         device.write.assert_called_once_with(b"CR00")
+        device.open.assert_called_once_with()
         device.flush.assert_called_once_with()
+        device.close.assert_called_once_with()
+
+    def test_serial_open_failure_closes_partial_handle_and_preserves_error(self):
+        device = mock.Mock()
+        failure = OSError("open failed")
+        device.open.side_effect = failure
+        device.close.side_effect = OSError("close failed too")
+        with mock.patch("serial.Serial", return_value=device):
+            with self.assertRaises(OSError) as raised:
+                SerialTransport(SerialSettings("COM7", 9600, exclusive=True))
+        self.assertIs(raised.exception, failure)
+        device.close.assert_called_once_with()
+        device.write.assert_not_called()
+
+    def test_control_line_configuration_failure_never_opens_port(self):
+        class BrokenControlLine:
+            open = mock.Mock()
+            close = mock.Mock()
+
+            @property
+            def rts(self):
+                return True
+
+            @rts.setter
+            def rts(self, value):
+                raise OSError("cannot configure RTS")
+
+        device = BrokenControlLine()
+        with mock.patch("serial.Serial", return_value=device):
+            with self.assertRaisesRegex(OSError, "cannot configure RTS"):
+                SerialTransport(SerialSettings("COM7", 9600))
+        device.open.assert_not_called()
         device.close.assert_called_once_with()
 
     def test_recording_transport_preserves_exact_chunks(self):

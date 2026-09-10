@@ -187,8 +187,12 @@ def _connect(
                 "baudrate": settings.baudrate,
                 "timeout": settings.timeout,
                 "serial_format": "8N1",
-                "dtr": True,
-                "rts": True,
+                "dtr": False,
+                "rts": False,
+                "control_line_evidence": (
+                    "requested inactive before open; not measured pin states; "
+                    "USB/driver open/close transitions remain possible"
+                ),
                 "flow_control": "none",
                 "request_terminator": "none",
             },

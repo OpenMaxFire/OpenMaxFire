@@ -16,6 +16,8 @@ controller behavior belongs in the `openmaxfire` package and its separate CLI.
 | `compose_pickit_image.py` | Apply resident-loader address/remap rules over a complete PICkit base and generate deterministic post-J3/pre-calibration full-chip predictions | None; reads and writes HEX files only |
 | `build_pickit_recovery_image.py` | Retired, analysis-only constructor for the unqualified 2.06-program/format-04-data hybrid; emits explicit do-not-program metadata and requires an acknowledgement flag | None; reads/writes HEX files only and cannot access a programmer |
 | `analyze_flash_sessions.py` | Deterministic loader-frame counts, E3 byte-order checks, EEPROM hashes, journal/result summaries, and per-log EA timing from preserved flash sessions | None; opens session evidence and firmware references read-only |
+| `offline_flash_test.py` | Run the authenticated non-writing rehearsal, complete bounded transfer, and whole-image verification against in-process models | None; no serial-port argument; not a hardware test |
+| `manual_rts_reset.py` | Historical September 9 timing experiment; unqualified, not a general reset/flashing procedure | **Real hardware:** opens the hard-coded FTDI adapter and pulses RTS; do not run as an offline test |
 | `verify_archive.sh` | Verify preserved and derived archive hashes and inventory | None |
 
 `build_pickit_recovery_image.py` is not a recovery-image generator. Its hybrid
@@ -25,6 +27,20 @@ format 05 and vendor calibration/Format. The historical
 manifest are superseded forensic artifacts: do not import or program them. For
 serial 5215, the conservative recovery source is the exact complete 2.02 image
 named and hash-pinned in the emergency-recovery guide.
+
+Run the software-only rehearsal and full-transfer tests for a 2.06-to-2.70 plan:
+
+```bash
+.venv/bin/python tools/offline_flash_test.py \
+  reverse-engineering/firmware/2.70/extracted/Bixby_0270_070206.hex \
+  --current-profile fw206-format05
+```
+
+Add `--rehearsal-only` to test only the zero-program-block exchange, or
+`--output new-report.json` to preserve a new report. The synthetic loader starts
+in loader mode: this does not test reset-time entry, electrical isolation,
+physical erase/write behavior, or PICkit recovery, and does not enable live
+flashing. Synthetic interlocks are test premises, not owner confirmations.
 
 Run deterministic project regeneration from the repository root:
 

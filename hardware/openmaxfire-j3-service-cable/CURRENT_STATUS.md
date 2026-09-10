@@ -1,8 +1,24 @@
 # Minimal J3 service/loader cable checkpoint
 
 Snapshot: 2026-09-09
-Status: **selected first hardware prototype; design documented; no schematic,
-PCB, or qualification build exists**
+Status: **selected optocoupler-based prototype remains a design; a separate
+owner-built isolator/plain-diode cable passed UART checks but failed the
+unintended-reset test; neither reset nor flashing is qualified**
+
+## September 9 bench update
+
+The [preserved session report](../../research/live/2026-09-09-isolated-cable/README.md)
+records successful 2.06/05/21 communication with the owner's reported isolator
+installed and J5-1 disconnected. The connected green-RTS#/plain-diode reset
+branch caused restarts during serial/USB activity; J5-1 removal restored
+communication. The exact built isolator model, position, supplies, and diode
+orientation were not established. **This was not the VOL618A circuit below.**
+
+Software now requests RTS/DTR inactive before open, but no scoped release or
+partial-power qualification was performed. The owner subsequently disconnected
+the stove. Physical flashing remains disabled; the completed rehearsal and
+481-block transfer tests were simulations only. The design-specific open
+items below are not resolved by those software tests.
 
 ## Product decision
 
@@ -27,8 +43,8 @@ PICkit or ICSP function.
 - Keep FTDI and target grounds isolated.
 - Power ADuM side 1 from FTDI red/black.
 - Power ADuM side 2 from main-board J5-2 and target ground from J3-4.
-- Leave J3-3 disconnected until powered voltage and source behavior are
-  measured.
+- J3-3 was owner-confirmed +5 V on September 7. Leave it disconnected for this
+  candidate until its available-current and protected-load behavior are qualified.
 - Route FTDI green RTS# through the optocoupler LED circuit.
 - Let the optocoupler transistor pull J5-1/MCLR low through `100 ohm` only.
 - Include a normally removed physical `RESET ARM` jumper.

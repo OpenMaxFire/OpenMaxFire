@@ -110,15 +110,18 @@ class SerialSettings:
 class SerialTransport:
     """Thin pyserial wrapper for controlled cross-platform bench research.
 
-    BixCheck uses 8N1, enables DTR/RTS, and disables hardware and software flow
-    control. BixCheck 5.0.21 selects 9,600 baud; 5.5.00/5.5.01 select either
+    Uses BixCheck's 8N1 framing with hardware and software flow control disabled.
+    Unlike BixCheck, requests DTR/RTS inactive before opening the port: an
+    asserted FTDI RTS# can hold a connected MCLR reset branch low.
+    BixCheck 5.0.21 selects 9,600 baud; 5.5.00/5.5.01 select either
     9,600 or 19,200 baud. Firmware 2.02 and the J3 TTL-UART path have been
     live-validated at 9,600 baud; callers still choose the rate explicitly
     because preserved later firmware generations have not been live-tested.
 
     Opening a serial device can transition DTR/RTS even when no payload is
     transmitted. A receive-only capture is therefore not an electrically
-    passive measurement.
+    passive measurement. Presetting the lines does not eliminate USB/driver
+    glitches; keep an unqualified reset branch physically disconnected.
     """
 
     def __init__(self, settings: SerialSettings):
@@ -126,7 +129,7 @@ class SerialTransport:
 
         self.settings = settings
         self._serial = serial.Serial(
-            port=settings.port,
+            port=None,
             baudrate=settings.baudrate,
             bytesize=serial.EIGHTBITS,
             parity=serial.PARITY_NONE,
@@ -138,6 +141,19 @@ class SerialTransport:
             dsrdtr=False,
             exclusive=True if settings.exclusive and os.name == "posix" else None,
         )
+        try:
+            self._serial.rts = False
+            self._serial.dtr = False
+            self._serial.port = settings.port
+            self._serial.open()
+        except BaseException:
+            # Also clean up a partially opened handle, without masking the
+            # original failure if the driver's close operation itself fails.
+            try:
+                self._serial.close()
+            except Exception:
+                pass
+            raise
 
     def write(self, data: bytes) -> None:
         payload = bytes(data)

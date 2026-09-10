@@ -81,6 +81,14 @@ the program never transmits a payload. The `capture` command is receive-only,
 but it is **not** an electrically passive substitute for a protected meter or
 logic analyzer.
 
+Since the September 9 cable investigation, the transport constructs the serial
+object without a port, requests RTS/DTR inactive, then opens the device. This
+prevents the library from deliberately leaving the FTDI RTS# reset branch
+asserted by default, but it cannot guarantee glitch-free USB or driver behavior.
+Keep an unqualified J5-1 reset branch disconnected for monitoring. Traffic logs
+record requested states, not measured voltages. See the
+[bench evidence and limitations](../../research/live/2026-09-09-isolated-cable/README.md).
+
 Do not use the commands below until the received cable and J3 electrical
 interface have been inspected and proven suitable.
 

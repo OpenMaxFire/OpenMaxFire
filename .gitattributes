@@ -2,6 +2,10 @@
 # LF or CRLF records during checkout and staging.
 *.hex -text
 
+# Preserve exact serial captures and EEPROM/report bytes across host platforms.
+research/live/2026-09-09-isolated-cable/*.json -text
+research/live/2026-09-09-isolated-cable/*.jsonl -text
+
 # Generated research tables/listings deliberately retain CSV CRLF records and
 # fixed-width assembly padding emitted by the deterministic analysis tools.
 reverse-engineering/firmware/**/*.csv -whitespace

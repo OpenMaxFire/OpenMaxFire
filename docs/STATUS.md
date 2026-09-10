@@ -2,6 +2,22 @@
 
 Snapshot date: 2026-09-09
 
+## Latest bench checkpoint: September 9
+
+The [isolated-cable session](../research/live/2026-09-09-isolated-cable/README.md)
+confirmed 2.06/05/21 UART communication with the reported isolator installed
+and J5-1 disconnected. The plain-diode RTS-to-J5-1 experiment caused unintended
+port-open/USB-connect resets; disconnecting that branch restored communication.
+This is not validation of the proposed optocoupler reset circuit.
+
+RTS/DTR are now requested inactive before serial open, but USB/driver glitches
+remain unexcluded. Two new full EEPROM backups are identical and checksum-valid.
+The physical rehearsal command was rejected before serial access; the new
+rehearsal/full-flash test runner passed in simulation only. **No live flash was
+enabled or performed.** The owner has disconnected the stove; there is no
+current hardware connection. Details, hashes, and next-session requirements
+are preserved in the report.
+
 OpenMaxFire separates evidence into five levels:
 
 - **Vendor-documented**: stated in recovered Bixby documentation.
@@ -25,7 +41,7 @@ OpenMaxFire separates evidence into five levels:
 | Hopper sensing | Factory wiring diagram shows the hopper over-temperature switch but no hopper-level or hopper-lid sensor | Vendor-documented wiring diagram |
 | Controller | Bare-board photographs directly show PCB `9067-0604`, PIC16F877A-I/P, and `10.000` MHz oscillator; December 2005 manufacture and assembly `12/15` remain owner-reported | Direct photograph / owner report |
 | BixCheck pairing | 5.0.21→2.06/format 05; 5.5.00→2.70/07; 5.5.01→2.71/07 | Vendor package / EXE tables |
-| Installed firmware | Serial 5215's controller reports firmware 2.02/data format 04 at 9,600 baud; this older pairing was absent from the preserved packages | Live-validated JSONL traffic |
+| Latest observed firmware | Original-chip sessions established 2.02/format 04; the September 9 cable session most recently read 2.06/format 05/build 21 at 9,600 baud. The stove was later disconnected, and no live update was performed | Dated live identity captures; see the latest bench checkpoint above |
 | Spare-chip 2.06 identity | A separately PICkit-programmed controller reports exact firmware 2.06/data format 05/build 21 (`CR0B/CR0C=02/06`, `CR08=05`, `CR0E=21`) | Live read-only J3 capture |
 | BixCheck internals | EXEs retain 640/655 COFF function symbols, source-unit names, and fixed tables | Reproducible PE/COFF analysis |
 | PC serial | 5.0.21 uses 9,600; 5.5.x selects 9,600 or 19,200; all use 8N1; live 2.02 responds at 9,600 and not 19,200 | `async.cpp` methods plus live capture |
@@ -51,7 +67,7 @@ OpenMaxFire separates evidence into five levels:
 | J10 exhaust sensor | RA4/T0CKI falling-edge count is sampled into RAM 0x34 and returned as CR05; live 2.02 moved `00`→`0C` with the operator-observed blower and returned to `00` after OFF | Equivalent four-version producer paths, bounded live 2.02 correlation, BixCheck predicates, and board diagram |
 | J9 feeder sensor | RD0 high-then-low wheel cycle is timed while RB1 is active; CR02.4 is current state and CR07 is the scaled interval. 2.02 pre-shifts the latch once; a bounded start/stop changed CR02.4 0→1 and CR07 `1E`→`1F`, then both remained stable for 20 Off cycles. The observed `1F` excludes the `2D` boot initializer and `16` range clamp, proving runtime latch execution | Equivalent four-version paths plus live 2.02 cycle-latch evidence; physical edge polarity, movement per edge, and time unit remain unverified |
 | A-unit storage | Firmware reads A00-AFF through PIC16F877A internal data EEPROM registers | Emulator events and bank-aware handler trace |
-| J3/cable | J3-1=stove RX/PIC26 with FTDI orange/TX, J3-2=stove TX/PIC25 with FTDI yellow/RX, J3-4=ground; J3-3 measures approximately 100 ohms to PIC VDD pins 11/32 and is provisionally nominal +5 V, with powered voltage unverified; adapter VCC remains disconnected. Bare FTDI completed 10 zero-write loader handoffs but entry remained nondeterministic. Its powered idle-high TX can plausibly backfeed the unpowered PIC; the waveform is not yet captured | Corrected continuity/wiring, follow-up owner-reported unpowered tracing, application traffic, corpus-wide `EA/EB` and `ED/E4` evidence, PIC/FTDI electrical specifications |
+| J3/cable | J3-1=stove RX/PIC26 with FTDI orange/TX, J3-2=stove TX/PIC25 with FTDI yellow/RX, J3-4=ground. J3-3 is owner-verified +5 V (September 7), with earlier tracing approximately 100 ohms to PIC VDD pins 11/32; current/load limits remain unqualified and adapter VCC remains disconnected. Bare FTDI completed 10 zero-write loader handoffs but entry remained nondeterministic. Its powered idle-high TX can plausibly backfeed the unpowered PIC; the waveform is not yet captured | Corrected continuity/wiring, owner voltage confirmation and unpowered tracing, application traffic, corpus-wide `EA/EB` and `ED/E4` evidence, PIC/FTDI electrical specifications |
 | Board diagram | Online-found MaxFire pinout labels J3 and board subsystems; pictured PCB is 9067-0404 | Preserved image plus visible silkscreen; related-family evidence |
 | Factory wiring | Owner-manual page 31 independently labels J3 and the major switches/sensors but gives no J3 pin functions or electrical levels | Vendor-documented; not a J3 electrical pinout |
 | Input mux | CR01 button mux recovered; burn-drive switch=CR02.0; fuel selector=CR02.2 (`1`=Fuel A/corn, `0`=Fuel B/wood) | Equivalent 2.02/2.06/2.70/2.71 scanners with version-specific RAM staging, configuration-bank flow, BixCheck predicates, diagram labels |
@@ -73,7 +89,7 @@ OpenMaxFire separates evidence into five levels:
 
 | Question | Current position | Next evidence |
 | --- | --- | --- |
-| J3 pin 3 | Passively traced through approximately 100 ohms to PIC VDD pins 11/32 and the broad logic-supply net; nominal +5 V is strongly supported, but the powered voltage and source/load limits are unverified | Protected powered voltage/source characterization; do not connect or load |
+| J3 pin 3 loading | Owner-verified +5 V, confirmed September 7; earlier tracing approximately 100 ohms to PIC VDD pins 11/32. Voltage identification is resolved; current/load limits are not | Protected input/load qualification; never backfeed from an adapter rail |
 | M/I families | Outer dispatch known; CW0D emits `I` plus LF, but general payload semantics remain unresolved | Deeper data-flow analysis or controlled capture |
 | Board routing | Full 9067-0604 marking and both PCB sides are photographed; J3 continuity is owner-measured, including the pin-3-to-VDD series path; some under-component routing remains unresolved | Additional protected net tracing only as needed |
 | Input wiring | Door/drawer/thermostat/fuel/buttons/pots and the J10 blower correlation are live-validated; J9 has partial start/stop support; CR02.1/CR02.7, J9 polarity, and J9 timing remain unresolved | Passive observation or a separately supervised bounded sensor test |
@@ -100,10 +116,11 @@ relocated reset-vector words. The operator reported restoring the sole hash-
 pinned pre-write 2.02 image with the external programmer; the controller then
 showed a normal boot and matching J3 identity/EEPROM. No post-program whole-chip
 readback or IPE log was retained.
-J3-3 is passively traced through approximately 100 ohms to PIC VDD and is
-provisionally nominal +5 V, but its powered behavior remains unverified. It
-must stay disconnected regardless of the historical forum cable's red-wire
-position. No J3 update/recovery path has been proven on sacrificial hardware.
+J3-3 is owner-verified +5 V (September 7), with earlier tracing through
+approximately 100 ohms to PIC VDD. Available current remains unqualified; the
+current adapter draft leaves it unused pending protected-input review. Never
+join it to external adapter VCC. No J3 update/recovery path has been proven on
+sacrificial hardware.
 Configuration and Checkout actuators remain simulator-only. The corrected
 loader framing is not yet physically requalified. The current bare-FTDI/BREAK
 entry workflow is retired for every physical loader exchange; loader-entry hardware must

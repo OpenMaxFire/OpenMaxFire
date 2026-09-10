@@ -1,5 +1,32 @@
 # Research log
 
+## 2026-09-09 - isolated-cable UART, unintended RTS resets, and offline flash tests
+
+- Preserved the [complete bench report and raw evidence](../research/live/2026-09-09-isolated-cable/README.md).
+  With the owner-reported isolator present and J5-1 disconnected, firmware
+  2.06/format 05/build 21 answered at 9,600 baud; ten monitor cycles completed
+  150 CR reads with zero timeouts.
+- The actual reset experiment used a plain diode on green FTDI RTS# to
+  main-board J5-1, not the proposed VOL618A optocoupler circuit. Two requested
+  100-ms pulses coincided with owner-observed restarts, but application UART
+  did not return in their 15-second captures. Later owner observations placed
+  restarts at port opening and USB insertion too. J5-1 removal stopped the
+  unwanted resets and restored successful identity reads.
+- Corrected serial startup to request RTS/DTR inactive before open, with
+  exception cleanup and truthful requested-state metadata. This does not
+  eliminate possible USB/driver glitches or qualify the reset circuit.
+- Two fresh 256-byte EEPROM reads matched each other and the August 30
+  checksum-repaired baseline: checksum `576B/576B`, raw SHA-256
+  `5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2`.
+- The physical rehearsal invocation exited 4 before serial access. The new
+  `tools/offline_flash_test.py` passed a zero-write rehearsal and a 481-block
+  2.06-to-2.70 transfer/whole-image verification only in simulation. No physical
+  loader, firmware, or calibration write was performed; all live loader locks
+  remain intact.
+- Final live identity after the serial change remained 2.06/05/21. The owner
+  subsequently left and reported the stove disconnected. Documentation and
+  publication proceeded offline; unrelated hardware-design work was retained.
+
 ## 2026-08-30 - first live firmware-2.06 compatibility pass
 
 - Recorded owner-reported unpowered J3-3 tracing on serial 5215's `9067-0604`

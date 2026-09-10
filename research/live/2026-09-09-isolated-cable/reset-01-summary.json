@@ -1,0 +1,62 @@
+{
+  "after_rx_bytes": 0,
+  "after_rx_preview": "",
+  "after_t09": [],
+  "baudrate": 9600,
+  "before_rx_bytes": 2,
+  "before_t09": [],
+  "electrical_voltage_measured": false,
+  "events": [
+    {
+      "created_utc": "2026-09-10T00:11:26.113825+00:00",
+      "event": "port_open",
+      "intended_rts_pin": "high/released",
+      "monotonic_ns": 101018049182577,
+      "port_open_glitch_not_excluded": true,
+      "rts_asserted": false
+    },
+    {
+      "created_utc": "2026-09-10T00:11:28.137348+00:00",
+      "event": "before_pulse",
+      "monotonic_ns": 101020072719532,
+      "rx_bytes": 2,
+      "t09": []
+    },
+    {
+      "created_utc": "2026-09-10T00:11:28.238176+00:00",
+      "event": "pulse_released",
+      "monotonic_ns": 101020173547654,
+      "pin_voltage_not_measured": true,
+      "rts_asserted": false,
+      "software_pulse_ms": 100.381472
+    },
+    {
+      "created_utc": "2026-09-10T00:11:43.241097+00:00",
+      "event": "after_pulse",
+      "monotonic_ns": 101035176461346,
+      "preview": "",
+      "rx_bytes": 0,
+      "t09": []
+    },
+    {
+      "created_utc": "2026-09-10T00:11:43.241325+00:00",
+      "event": "no_application_telemetry",
+      "identity_reads_sent": false,
+      "monotonic_ns": 101035176680182
+    },
+    {
+      "created_utc": "2026-09-10T00:11:43.241485+00:00",
+      "event": "final_release",
+      "monotonic_ns": 101035176837343,
+      "rts_asserted": false
+    }
+  ],
+  "igniters_unplugged_owner_report": true,
+  "port": "/dev/serial/by-id/usb-FTDI_TTL-232R-5V-WE_ABBAUPPN-if00-port0",
+  "pulse_command_release_ns": 101020173468317,
+  "pulse_command_start_ns": 101020073086845,
+  "requested_pulse_seconds": 0.1,
+  "software_pulse_ms": 100.381472,
+  "user_authorized_reset": true,
+  "wiring_report": "Diode between green FTDI RTS# and main-board J5-1; isolator present, position not established"
+}

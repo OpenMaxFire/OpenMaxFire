@@ -16,6 +16,8 @@ python -m unittest discover -s tests -v
 | Deterministic analysis | `test_bixcheck_analysis.py`, `test_firmware_pipeline.py`, `test_pic14_emulator.py` | Reproducibility and static/emulator regression coverage |
 | Live-validation harness | `test_live_validation_tool.py` | Offline workflow, evidence files, conservative expectations, and overwrite refusal |
 | CLI adapter | `test_cli.py` | Presentation-layer argument and safety gates without redefining controller semantics |
+| Offline flash runner | `test_offline_flash_tool.py` | Authenticated rehearsal/full-transfer simulation, no physical serial access, failed-rehearsal blocking, argument/error handling, and report preservation |
+| September 9 cable checkpoint | `test_isolated_cable_evidence.py`, `test_manual_rts_reset.py` | Immutable capture hashes/read-only payloads and simulation boundaries; manual timing-script cleanup tested with a fake serial device only |
 
 The cross-platform workflow runs on Python 3.11 and 3.13 under Linux, Windows,
 and macOS. Tests that require the preserved firmware corpus run when those

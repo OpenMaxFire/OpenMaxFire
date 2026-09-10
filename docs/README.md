@@ -59,6 +59,7 @@ layers. Controller semantics and safety rules belong in the API.
 | Telemetry | [Telemetry fields](protocol/telemetry-fields.md) |
 | Faults and flashing indicators | [Fault protocol](protocol/faults.md) |
 | Firmware 2.02 live session | [Live format-04 report](reverse-engineering/live-fw202-format04.md) |
+| September 9 isolated-cable bench | [UART, RTS reset diagnosis, EEPROM backups, and simulation-only flash results](../research/live/2026-09-09-isolated-cable/README.md) |
 | Guided physical validation | [Live-validation session](research/live-validation-session.md) |
 
 ## Static analysis and hardware

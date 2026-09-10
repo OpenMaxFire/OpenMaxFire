@@ -142,6 +142,15 @@ described in the qualification plan.
 
 ## Authenticate the plan offline
 
+The [September 9 cable session](../../research/live/2026-09-09-isolated-cable/README.md)
+validated application communication with a reported isolator present, but the
+plain-diode RTS/J5-1 branch produced unintended resets. No physical rehearsal
+or update occurred, and the physical locks below remain unchanged. The new
+[offline flash test runner](../../tools/offline_flash_test.py) runs both
+rehearsal and complete transfer against in-process models; unlike
+`flash --plan-only` it executes software models, but it still cannot test
+reset-time hardware entry or authorize a stove update.
+
 For a 2.06 controller being upgraded to 2.70:
 
 ```bash

@@ -4,15 +4,29 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-from openmaxfire.cli import main
+from openmaxfire.cli import _connect, main
 from openmaxfire.client import CommandReceipt, StoveIdentity
 from openmaxfire.protocol import AddressedResponse, TelemetryResponse
 from openmaxfire.transport import SerialPortInfo
 
 
 class CliTests(unittest.TestCase):
+    def test_connection_log_records_inactive_requested_control_lines(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "traffic.jsonl"
+            args = SimpleNamespace(port="SIM0", baud=9600, timeout=0.5, command="identify")
+            with mock.patch("openmaxfire.cli.SerialTransport") as constructor:
+                client = _connect(args, traffic_path=path)
+                client.close()
+            constructor.return_value.close.assert_called_once_with()
+            metadata = json.loads(path.read_text().splitlines()[0])["metadata"]
+        self.assertIs(metadata["rts"], False)
+        self.assertIs(metadata["dtr"], False)
+        self.assertIn("not measured", metadata["control_line_evidence"])
+
     def test_offline_encode_does_not_require_serial_settings(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

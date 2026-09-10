@@ -70,8 +70,9 @@ protocol or controller logic.
 - [x] Photograph the unobstructed full part-number silkscreen and solder side of
   the installed board, then trace J3 without assuming the 9067-0404 routing.
 - [x] Identify J3 ground/TX/RX without assuming standard RS-232 and passively
-  trace pin 3 through approximately 100 ohms to PIC VDD; leave pin 3
-  disconnected pending powered-voltage verification.
+  trace pin 3 through approximately 100 ohms to PIC VDD.
+- [x] Record the owner's September 7 confirmation that J3-3 is verified +5 V;
+  keep it unloaded until protected-input/current-limit review is complete.
 - [ ] Measure idle voltage and polarity through a protected interface.
 - [x] Physically confirm the controller oscillator's `10.000` MHz marking.
 - [ ] Capture BixCheck startup traffic if the Windows application can run.

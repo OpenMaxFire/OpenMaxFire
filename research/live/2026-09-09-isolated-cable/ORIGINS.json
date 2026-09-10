@@ -1,0 +1,88 @@
+{
+  "schema": "openmaxfire.evidence-origins.v1",
+  "session_local_date": "2026-09-09",
+  "session_timezone": "America/New_York",
+  "note": "Byte-for-byte copies of existing working captures; no hardware I/O during documentation. Source paths are relative to the original repository checkout.",
+  "artifacts": [
+    {
+      "source": "live-validation/2026-09-09-isolated-cable-identify-9600.jsonl",
+      "preserved": "initial-identify-traffic.jsonl",
+      "sha256": "46363d4cb1e1872c7f448007c9009638c42dd034253c64ca38db100ee3a0ad47"
+    },
+    {
+      "source": "live-validation/2026-09-09-isolated-cable-monitor-9600.jsonl",
+      "preserved": "initial-monitor-traffic.jsonl",
+      "sha256": "1506f0a64482ad56c0d8d236955454536642edf99a27da09163b87e980c823fe"
+    },
+    {
+      "source": "live-validation/2026-09-09-isolated-cable-snapshots.jsonl",
+      "preserved": "initial-monitor-snapshots.jsonl",
+      "sha256": "2a0d5eb64984e7a38f43360033dae163e02c9f0df3af13a313c13d1f6c35e5a9"
+    },
+    {
+      "source": "live-validation/2026-09-09-rts-reset-8j10yzm6/summary.json",
+      "preserved": "reset-01-summary.json",
+      "sha256": "47fabd2e3caec924aeb9a4678b1282dc53c2659298990046d8f99a3a36599671"
+    },
+    {
+      "source": "live-validation/2026-09-09-rts-reset-8j10yzm6/traffic.jsonl",
+      "preserved": "reset-01-traffic.jsonl",
+      "sha256": "f2f5cab04d2173fc081f3b4ec998ac6ae4ca7658e7310bbe8306f581f85281f2"
+    },
+    {
+      "source": "live-validation/2026-09-09-rts-reset-8j10yzm6/released-cr00-check.jsonl",
+      "preserved": "reset-01-released-cr00-traffic.jsonl",
+      "sha256": "84da7a6f44febea67a1527ee94c1bdf2f95275a11fa700fd6a056e3fd0af38f4"
+    },
+    {
+      "source": "live-validation/2026-09-09-rts-reset-repeat-caku46p6/summary.json",
+      "preserved": "reset-02-summary.json",
+      "sha256": "0eaec8aeb0e669d71c4fddd1a8f8f24f653e90dbd4cd7a9328056316e826f4c7"
+    },
+    {
+      "source": "live-validation/2026-09-09-rts-reset-repeat-caku46p6/traffic.jsonl",
+      "preserved": "reset-02-traffic.jsonl",
+      "sha256": "37e74aa56dae7bbce9a6be4af027aa7d08bb584a7cdb43f5a14c3774492329bb"
+    },
+    {
+      "source": "live-validation/2026-09-09-j5-disconnected-identify.jsonl",
+      "preserved": "j5-disconnected-identify-traffic.jsonl",
+      "sha256": "073e80b41703553c6937e2c7ca36b2947e968747f28751d2b505e8c6778c065b"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/eeprom-01.json",
+      "preserved": "eeprom-01.json",
+      "sha256": "3d589eb9c3a0fd726c362e9c91b87314f42206f54b106e94509bca179c7d3d92"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/eeprom-02.json",
+      "preserved": "eeprom-02.json",
+      "sha256": "13b14e8358953ec5084e29719eb68184b20c54d86ad4a0aa19480ac9f3ecfce6"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/eeprom-01-traffic.jsonl",
+      "preserved": "eeprom-01-traffic.jsonl",
+      "sha256": "055ee3dc5b56b37c60e8728efb30cdbbd4240f6e80f05449c08eec94e1bea7b8"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/eeprom-02-traffic.jsonl",
+      "preserved": "eeprom-02-traffic.jsonl",
+      "sha256": "0a0452852d2b2621cb80bb7b7b68e02c89939041b60358c09d321227903103e3"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/offline-full-flash-test.json",
+      "preserved": "offline-full-flash-test.json",
+      "sha256": "4297f54c22c15b7887ca6d7f2549f52faa7e7448796067dcb6f66330da567621"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/offline-rehearsal-test.json",
+      "preserved": "offline-rehearsal-test.json",
+      "sha256": "7cb4868f4f8c959a2a53dcfad1fbd2afbd1760846b80a05c9926a4add9e455aa"
+    },
+    {
+      "source": "live-validation/2026-09-09-flash-preflight-1wn0kr/post-transport-fix-identify.jsonl",
+      "preserved": "post-transport-fix-identify.jsonl",
+      "sha256": "812fd2c1b8763c416980df81ed4bfc63b3ab096152354f2b4d0f7ae1289510cc"
+    }
+  ]
+}

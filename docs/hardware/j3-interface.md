@@ -30,7 +30,7 @@ The J3 square pad is pin 1. With the board upright in the documented view, pin
 | ---: | --- | --- |
 | 1 | Stove RX | Corrected continuity/tracing toward PIC physical pin 26, `RC7/RX/DT`; successful transmit path |
 | 2 | Stove TX | Corrected continuity/tracing toward PIC physical pin 25, `RC6/TX/CK`; successful receive path |
-| 3 | Board VDD through approximately 100 ohms; nominal +5 V; leave disconnected pending powered verification | Owner-reported unpowered resistance of approximately 100 ohms to both PIC VDD pins 11 and 32, with broad logic-supply-net fan-out; actual powered voltage and available current not measured |
+| 3 | Stove-supplied +5 V, owner-verified; approximately 100 ohms to board VDD | Owner confirmed verified +5 V on 2026-09-07, superseding the earlier voltage-unverified status. Earlier unpowered tracing found approximately 100 ohms to PIC VDD pins 11/32. Available current and loading limits remain unqualified. |
 | 4 | Board/signal ground | Continuity to board power-input ground |
 
 The two signal paths include nearby passive conditioning/protection components;
@@ -43,12 +43,15 @@ That unverified color/position clue is deliberately ignored. It does not
 override the successful three-wire connection: **do not connect J3-3 or adapter
 VCC**. See the [artifact-specific evidence limits](historical-j3-cable-photograph.md).
 
-The J3-3 resistance and fan-out identify its circuit topology with high
-confidence but do not constitute a live voltage measurement. The earlier 0 V
-standalone-board observation is therefore retained as historical evidence, not
-as a contradiction-free powered result. Do not use J3-3 as a supply or connect
-it to another 5 V source until its live voltage and source behavior are safely
-measured.
+The owner's 2026-09-07 confirmation establishes J3-3 as +5 V for this design;
+the earlier 0 V standalone-board observation is preserved as historical evidence.
+The confirmation did not include a measurement log or a current/load limit.
+Voltage identification is therefore no longer an open question, but usable
+supply current remains unqualified. Never connect J3-3 to another 5 V source.
+The current service-adapter routing draft labels this pin accurately while
+leaving it electrically unconnected; it still obtains its interface voltage
+reference from J5. A J3-only reference input needs a separate protected-input
+change and loading review, not a direct short between J3-3 and J5-2.
 
 ## Validated cable connection
 
@@ -91,9 +94,9 @@ data cable, or unknown-color generic adapter must not be substituted directly.
 
 ## Remaining electrical limits
 
-- J3-3 is passively traced to board VDD through approximately 100 ohms and is
-  provisionally nominal +5 V, but its powered voltage and source/load behavior
-  remain unverified; it must stay electrically unused.
+- J3-3 is owner-verified +5 V and passively traced to board VDD through
+  approximately 100 ohms. Source/load behavior remains unqualified; the current
+  adapter draft leaves it electrically unused pending protected-input review.
 - The successful adapter proves compatibility for this board/cable pair but is
   not a substitute for measuring an unknown controller revision.
 - The USB-powered FTDI TX idles high. During stove power removal it can

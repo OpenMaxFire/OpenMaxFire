@@ -1,0 +1,28 @@
+{
+  "current_profile": "fw206-format05",
+  "evidence_boundary": "software tests only; the loader model starts in loader mode; physical flashing remains disabled",
+  "execution_mode": "in_process_simulation_only",
+  "full_transfer": null,
+  "image_sha256": "c6decc8173cadd13f59743df416d783c6de22e55cc9636f5f79dd22dec3e7bca",
+  "interlocks": "synthetic test premises, not physical confirmations",
+  "physical_programming_performed": false,
+  "physical_recovery_verified": false,
+  "physical_serial_opened": false,
+  "rehearsal": {
+    "completion_acknowledged": true,
+    "completion_sent": true,
+    "flash_write_commands_sent": 0,
+    "identify_attempts": 1,
+    "loader_identified": true,
+    "message": "non-writing EA/EB and ED/E4 rehearsal completed",
+    "program_blocks_sent": 0,
+    "protocol": "EA/EB then ED/E4; no E3 frame",
+    "schema": "openmaxfire.loader-rehearsal-result.v1",
+    "successful": true
+  },
+  "rehearsal_exact_exchange_and_memory_unchanged": true,
+  "reset_time_loader_entry_tested": false,
+  "schema": "openmaxfire.offline-flash-test.v1",
+  "successful": true,
+  "target_profile": "fw270-format07"
+}
