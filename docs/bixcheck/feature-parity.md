@@ -47,6 +47,11 @@ the target. Physical outcomes still require verification.
 
 ## Configuration and calibration
 
+The [offline settings API](../api/configuration.md) covers both banks on
+all four profiles. Vendor calculation and report comparisons apply to the
+three 5.x pairings. Identity and Format are preview-only. Physical execution
+remains disabled. The following list describes the vendor feature target.
+
 - Complete configuration/EEPROM readback.
 - Save, compare, restore, and print durable backups.
 - Read and write individual calibration values.

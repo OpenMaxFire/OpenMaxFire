@@ -60,7 +60,7 @@ a fragmented loader-entry path.
 | EEPROM backup | Read path complete | Lossless A00-AFF read, identity metadata, checksum diagnostics, and shared import/validation model | Additional live fixtures from other formats/controllers |
 | Monitor | Offline telemetry and replay tested | Separate heat levels, per-field freshness, coherent words, raw diagnostics, alarm history, flue fields, ash estimate and selectable logging | Verify running levels, thermostat setback, sensor units, alarms, M/I payloads and 2.70/2.71 traffic |
 | Normal control | Low-level commands and 2.02 Off/Prefill state readback live-validated; verified service execution blocked | Typed plans plus authorization, idempotence, rate/door/drawer/profile/stale interlocks, simulated state transitions, exact audit spans, interruption receipts, preserved physical traffic, and retry-until-safe validation cleanup | Live-qualify format-04 level changes and bound startup UART recovery before enabling the high-level physical executor |
-| Configuration | Simulator workflow complete; general physical execution blocked. A checksum-only `CW0100` repair is live-validated on 2.06 | Schemas/plans plus fresh pre-write comparison, backup hash, authorized apply, firmware checksum persistence, complete A00-AFF verification, audit spans, and interruption receipts | Live-validate arbitrary A-unit write order/readback on recoverable hardware; reconstruct format-04 fields and expert formatting |
+| [Configuration](configuration.md) | Offline edits, restore and recovery verified | Formats 04, 05 and 07, fuel calculators and report comparisons on three 5.x builds, exclusive backups, complete readback and separate identity and Format previews | Resolve unpaired 2.02 calculator, 2.06 thermostat value and physical timing, persistence and recovery |
 | [Checkout](checkout.md) | Offline workflows covered | 45-row reports, separate operator evidence, signed thermometer, measured trims, paired igniters, timed fan and feed decisions, simulated cleanup and cancellation | Obtain the missing 2.02 host and validate each output and stop independently |
 | Firmware images | Sole pre-write 2.02 read preserved; offline validation toolkit complete | Strict Intel HEX/PIC14 parsing, five-image hash-pinned corpus, delivery-layout classification, compatibility/migration reports, E3 block construction, and read-export/clone section hashes with CP/CPD fail-closed checks; later reads cannot retroactively become independent pre-write captures after the original's emergency restore | Add a complete post-program readback and spare-clone proof; add calibration-preservation policy for any future physical programming |
 | Firmware loader | Generic physical path hard-disabled; experimental P0 manual-reset path implemented, with application UART proven but loader entry still untested | Exact file/wire allowlist; historical physical evidence; fixed 9,600-baud loader; exact-simulator executors; target-powered ADuM1201/manual-reset wrapper; one-handle preflight; structurally zero-write rehearsal; raw-evidence-validated 100-cycle gate; durable pre-`E3` recovery marker; post-write identity/EEPROM verification | Complete one rehearsal and 100/100 consecutive cycles, perform one reviewed expendable 2.06-to-2.70 flash, and verify the whole chip independently with PICkit before any broader qualification |
@@ -109,11 +109,14 @@ Physical execution remains blocked.
 
 ### Configuration and calibration
 
+See the [settings guide](configuration.md) for public calls, backup
+integrity checks, simulator execution and firmware evidence.
+
 - Decode and encode every BixCheck field using a data-format-specific schema.
 - Validate types, ranges, cross-field constraints, and controller compatibility.
 - Produce a no-I/O diff and an ordered write plan.
 - Take a mandatory pre-write backup before applying changes.
-- Write data and checksum bytes in the proven order and verify the entire result.
+- Verify each data edit, ask firmware to recompute its checksum and compare the full result.
 - Restore from a compatible backup without silently changing identity fields.
 - Isolate full formatting and controller individualization as expert operations.
 

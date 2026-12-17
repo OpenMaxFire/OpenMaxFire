@@ -205,12 +205,12 @@ class SimulatedWorkflowTests(unittest.TestCase):
             plan = plan_configuration_update(
                 current, {"fuel_a.fan.level_1": 0x42}, session.profile
             )
-            # Allow the executor's stale-image guard plus one write, then fail
-            # the first verified readback.
-            controller.faults.disconnect_after_requests = len(controller.requests) + 257
+            # Two full scans, each bracketed by six identity reads, then one write.
+            controller.faults.disconnect_after_requests = len(controller.requests) + 2 * (256 + 12) + 1
             result = execute_configuration_plan(session, plan, authorize=True)
         self.assertEqual(result.outcome, ConfigurationExecutionOutcome.FAILED)
         self.assertIsNone(result.observed)
+        self.assertTrue(result.recovery_required)
         self.assertIn("interrupted", result.message)
         self.assertGreater(result.audit_span.event_count, 0)
 

@@ -75,7 +75,7 @@ class ControllerSession:
         self.client.on_stream_gap = self.monitor.discard_incomplete_pairs
         self.audit = audit
         self._closed = False
-        self._control_lock = threading.Lock()
+        self._workflow_lock = threading.Lock()
         self._last_control_monotonic: float | None = None
 
     @classmethod
@@ -297,7 +297,9 @@ class ControllerSession:
     def read_configuration_image(self, *, request_delay: float = 0.0) -> ConfigurationImage:
         self._ensure_open()
         values = self.client.read_eeprom(request_delay=request_delay)
-        return ConfigurationImage.from_mapping(values)
+        return ConfigurationImage(
+            ConfigurationImage.from_mapping(values).raw, source_profile_key=self.profile.key
+        )
 
     def configuration_backup_document(
         self,

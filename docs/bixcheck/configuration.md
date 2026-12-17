@@ -58,6 +58,12 @@ up before any write.
 
 ## Fuel-table map
 
+The [format-04 firmware map](../reverse-engineering/configuration04.md)
+covers 2.02 separately. The following table describes formats 05 and 07.
+For 05 the software displays A9A but the calculator skips it. See the
+[settings API](../api/configuration.md) for the read-only policy, presets,
+report comparisons, exact-profile backups and recovery.
+
 Both generations expose Fuel A and Fuel B banks. The repeated eight-level
 ranges are:
 
@@ -82,8 +88,8 @@ ranges are:
 | A6B | A9B | LB threshold, unsigned 0-100% |
 | A6C | A9C | LB fan adjustment, signed -30..30 |
 | A6D | A9D | LB feed adjustment, signed -30..30 |
-| A6E bit 1 | A9E bit 1 | ratio/ash trimpot mode |
-| A6E bit 2 | A9E bit 2 | disable automatic restart |
+| A6E mask 01 | A9E mask 01 | ratio/ash trimpot mode |
+| A6E mask 02 | A9E mask 02 | disable automatic restart |
 
 The two bit records share each physical A6E/A9E byte. A replacement editor must
 merge bits rather than writing either record as an independent whole byte.

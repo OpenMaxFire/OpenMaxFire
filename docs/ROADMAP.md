@@ -157,17 +157,22 @@ protocol or controller logic.
 
 - [x] Decode identification, checksum, data-format, serial-number, production-date, and model addresses statically.
 - [x] Implement offline-tested read-only AR00-AFF readback and durable backups.
-- [x] Validate identity strings, checksum, and three identical read-only backups
-  against serial 5215; restore remains unimplemented and unauthorized.
-- [x] Generate the recovered format-05/07 fuel A/B fan, feed, ash, startup,
-  igniter, ash-dump, convection, flag, and lean-burn field schemas.
-- [x] Add offline range validation, version/data-format checks, typed edits,
-  diff/restore plans, checksum persistence, identity preservation, and a
-  whole-image verification contract; execution remains blocked.
-- [x] Execute the complete configuration plan against simulation with an exact
-  pre-write image check, backup hash, CW01 checksum persistence, and A00-AFF
-  post-write comparison; physical use remains blocked.
-- [ ] Keep full memory formatting behind a separate expert workflow.
+- [x] Replay all ten 2.02 and 2.06 EEPROM captures, including the checksum
+  repair and its cold-boot readback.
+- [x] Map both fuel banks on 04, 05 and 07. Preserve the unverified 05
+  thermostat byte. Verify edit policy and reject incompatible restores.
+- [x] Check both fuel calculators against the three BixCheck 5.x builds.
+  Compare grouped and Monitor reports separately from lossless backups.
+- [x] Save and verify a pre-write backup, test full readback and recover
+  interrupted edits in simulation. Exercise every editable setting in
+  the [PIC emulator](../tools/verify_configuration.py).
+- [x] Keep QuickCal, identity and Format previews separate. See the
+  [settings guide](api/configuration.md) for evidence and API examples.
+- [ ] Locate a matching 2.02 editor, resolve the 2.06 Fuel B thermostat
+  value and verify continuous 2.02 readback under the peripheral model.
+- [ ] Verify timing, full restoration, persistence and interruption recovery
+  on recoverable hardware before enabling physical settings changes.
+  Formatting and individualization remain separate research workflows.
 
 ## Phase 5 - service and factory Checkout parity
 

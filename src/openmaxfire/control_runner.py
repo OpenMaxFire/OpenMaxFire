@@ -291,7 +291,7 @@ def execute_control(
         raise ValueError("max_polls must be between 1 and 1024")
     if cancel is not None and not callable(cancel):
         raise TypeError("cancel must be callable")
-    if not session._control_lock.acquire(blocking=False):
+    if not session._workflow_lock.acquire(blocking=False):
         raise SafetyInterlockError("another control request is in progress")
     try:
         return _ControlRun(
@@ -299,4 +299,4 @@ def execute_control(
             max_polls, cancel,
         ).run(authorize)
     finally:
-        session._control_lock.release()
+        session._workflow_lock.release()

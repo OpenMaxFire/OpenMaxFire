@@ -7,11 +7,9 @@ used to bypass the evidence gates published by controller profiles.
 
 from __future__ import annotations
 
-import hashlib
 import time
-from dataclasses import dataclass, replace
-from enum import Enum
-from typing import Callable, Mapping
+from dataclasses import replace
+from typing import Callable
 
 from .audit import AuditSpan
 from .checkout import (
@@ -25,7 +23,9 @@ from .checkout import (
 )
 from .checkout_runner import READ_ONLY_CHECKOUT_TESTS, ReadOnlyCheckoutRunner, _read_sample
 from .checkout_sequences import CheckoutObservation, evaluate_checkout_sequence, exhaust_window
-from .configuration import ConfigurationImage, ConfigurationPlan
+from .configuration_runner import (
+    ConfigurationExecutionOutcome, ConfigurationExecutionResult, execute_configuration_plan,
+)
 from .control_runner import execute_control
 from .errors import (
     CapabilityUnavailableError,
@@ -33,115 +33,7 @@ from .errors import (
     VerificationError,
 )
 from .session import ControllerSession
-from .transactions import TransactionOperation, TransactionPlan, execute_transaction
-
-
-class ConfigurationExecutionOutcome(str, Enum):
-    NO_CHANGES = "no_changes"
-    VERIFIED = "verified"
-    FAILED = "failed"
-
-
-@dataclass(frozen=True, slots=True)
-class ConfigurationExecutionResult:
-    outcome: ConfigurationExecutionOutcome
-    profile_key: str
-    prewrite_backup_sha256: str
-    transaction: Mapping[str, object] | None
-    observed: ConfigurationImage | None
-    message: str = ""
-    audit_span: AuditSpan | None = None
-
-    @property
-    def verified(self) -> bool:
-        return self.outcome is ConfigurationExecutionOutcome.VERIFIED
-
-    def to_dict(self) -> dict[str, object]:
-        return {
-            "schema": "openmaxfire.configuration-execution-result.v1",
-            "outcome": self.outcome.value,
-            "profile_key": self.profile_key,
-            "prewrite_backup_sha256": self.prewrite_backup_sha256,
-            "transaction": dict(self.transaction) if self.transaction else None,
-            "observed_checksum": (
-                f"{self.observed.stored_checksum:04X}"
-                if self.observed is not None
-                else None
-            ),
-            "verified": self.verified,
-            "message": self.message,
-            "audit_span": self.audit_span.to_dict() if self.audit_span else None,
-            "evidence_boundary": "simulator execution only",
-        }
-
-
-def execute_configuration_plan(
-    session: ControllerSession,
-    plan: ConfigurationPlan,
-    *,
-    authorize: bool = False,
-) -> ConfigurationExecutionResult:
-    """Execute and fully verify a configuration plan on the simulator only."""
-
-    checkpoint = session.audit.checkpoint() if session.audit is not None else 0
-    if plan.profile_key != session.profile.key:
-        raise VerificationError("configuration plan profile does not match session")
-    before = session.read_configuration_image()
-    backup_sha = hashlib.sha256(before.raw).hexdigest()
-    if before != plan.current:
-        raise VerificationError("controller configuration changed after the plan was built")
-    if not plan.has_writes:
-        return ConfigurationExecutionResult(
-            ConfigurationExecutionOutcome.NO_CHANGES,
-            session.profile.key,
-            backup_sha,
-            None,
-            before,
-            "configuration already matches target",
-            _audit_span(session, checkpoint),
-        )
-    if not authorize:
-        raise PermissionError("configuration writes were not explicitly authorized")
-    if not session.simulated_backend:
-        raise CapabilityUnavailableError(
-            "physical configuration execution remains unvalidated and blocked"
-        )
-    try:
-        transaction = execute_transaction(
-            session.client,
-            TransactionPlan(plan.operations, "simulated configuration apply"),
-            allow_writes=True,
-        )
-        observed = session.read_configuration_image()
-    except Exception as exc:
-        return ConfigurationExecutionResult(
-            ConfigurationExecutionOutcome.FAILED,
-            session.profile.key,
-            backup_sha,
-            None,
-            None,
-            f"configuration execution interrupted: {exc}",
-            _audit_span(session, checkpoint),
-        )
-    transaction_ok = bool(transaction.get("success"))
-    verified = transaction_ok and observed == plan.target and observed.checksum_valid
-    return ConfigurationExecutionResult(
-        outcome=(
-            ConfigurationExecutionOutcome.VERIFIED
-            if verified
-            else ConfigurationExecutionOutcome.FAILED
-        ),
-        profile_key=session.profile.key,
-        prewrite_backup_sha256=backup_sha,
-        transaction=transaction,
-        observed=observed,
-        message=(
-            "complete A00-AFF image and checksum match"
-            if verified
-            else "post-write verification failed"
-        ),
-        audit_span=_audit_span(session, checkpoint),
-    )
+from .transactions import TransactionOperation
 
 
 ObservationProvider = Callable[[int], bool | None]
@@ -198,6 +90,24 @@ def _simulated_exhaust(
 
 
 def execute_simulated_checkout(
+    session: ControllerSession,
+    number: int,
+    *,
+    authorize: bool = False,
+    observation_provider: ObservationProvider | None = None,
+    cancel: Callable[[], bool] | None = None,
+) -> CheckoutResult:
+    """Keep simulated output work exclusive with normal control and settings."""
+    if not session._workflow_lock.acquire(blocking=False):
+        raise SafetyInterlockError("another controller workflow is in progress")
+    try:
+        return _execute_checkout(session, number, authorize=authorize,
+                                 observation_provider=observation_provider, cancel=cancel)
+    finally:
+        session._workflow_lock.release()
+
+
+def _execute_checkout(
     session: ControllerSession,
     number: int,
     *,

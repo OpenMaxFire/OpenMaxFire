@@ -16,6 +16,14 @@ OpenMaxFire separates the following kinds of evidence.
 
 ## Current API work
 
+[Configuration](api/configuration.md) now maps 58 settings on 2.02, 71 on
+2.06 and 82 each on 2.70 and 2.71. The 2.06 Fuel B thermostat byte remains
+read-only. Both fuel calculators matched all 28,080 displayed values in 720
+emulated BixCheck 5.x cases. Firmware emulation verified every editable
+setting and an exact restore on all four images. The 2.02 readback used
+batches from snapshots due to a CCP1 wait. Recovery after interruption has
+only been tested in simulation. Physical writes remain disabled.
+
 [Normal control](api/control.md) verifies power transitions and individual
 level steps in simulation across all four 2.x profiles. Tests cover all
 256 starting and requested selection pairs. The

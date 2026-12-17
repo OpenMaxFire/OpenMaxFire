@@ -29,6 +29,11 @@ Snapshot: **2026-09-10**, Python package **0.11.0**.
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
 
+[Settings and calibration](docs/api/configuration.md) cover both fuel banks
+on four profiles. [Replay ten archived backups](examples/replay_configuration.py)
+or [simulate an edit, restore and interrupted recovery](examples/simulate_configuration.py).
+Physical configuration writes stay disabled.
+
 [Normal control](docs/api/control.md) covers power and selected heat levels.
 Run the [simulator](examples/simulate_control.py) to see delayed and ignored
 commands or [replay recorded sessions](examples/replay_control.py). The
