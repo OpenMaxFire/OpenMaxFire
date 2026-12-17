@@ -12,9 +12,16 @@ from .checkout import (
     CheckoutReport,
     CheckoutResult,
     CheckoutTestDefinition,
+    CheckoutKind,
+    build_checkout_report,
+    checkout_host,
+    evaluate_checkout_output,
+    evaluate_checkout_verification,
     checkout_test,
     plan_checkout_test,
 )
+from .checkout_inputs import checkout_input_register, evaluate_checkout_input
+from .checkout_sequences import CheckoutObservation, evaluate_checkout_sequence
 from .client import CommandReceipt, MaxFireClient, StoveIdentity
 from .compatibility import (
     KNOWN_UNSUPPORTED_FIRMWARE_VERSIONS,
@@ -324,6 +331,15 @@ __all__ = [
     "CheckoutReport",
     "CheckoutResult",
     "CheckoutTestDefinition",
+    "CheckoutKind",
+    "build_checkout_report",
+    "checkout_host",
+    "evaluate_checkout_output",
+    "CheckoutObservation",
+    "evaluate_checkout_sequence",
+    "evaluate_checkout_verification",
+    "checkout_input_register",
+    "evaluate_checkout_input",
     "checkout_test",
     "plan_checkout_test",
     "FirmwareCompatibility",

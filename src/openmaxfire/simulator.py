@@ -152,6 +152,11 @@ class SimulatedController:
             self.command_values[key] = request.value
         else:
             self.registers[key] = request.value
+        if request.unit == "C" and request.address in (0x06, 0x07):
+            # Model only the pump command flag, never airflow. Read overrides
+            # can still inject a disagreement with the operator observation.
+            status = self.registers[("C", 3)] & ~0x04
+            self.registers[("C", 3)] = status | (4 if request.address == 6 else 0)
         if request.unit == "C" and request.address == 0x01:
             raw = bytes(self.registers[("A", address)] for address in range(0x100))
             checksummed = ConfigurationImage(raw).with_checksum().raw
@@ -217,6 +222,11 @@ class SimulatedTransport:
         chunk = bytes(self.incoming[:size])
         del self.incoming[:size]
         return chunk
+
+    def read_available(self) -> bytes:
+        """Read just the bytes buffered before the next simulated request."""
+
+        return self.read(len(self.incoming)) if self.incoming else b""
 
     def queue_incoming(self, data: bytes | bytearray | memoryview) -> None:
         self.incoming.extend(bytes(data))

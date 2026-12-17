@@ -1,5 +1,7 @@
 # BixCheck factory Checkout inventory
 
+See [the Python API](../api/checkout.md) for offline evaluation and evidence limits.
+
 The vendor manual documents 37 interactive/verification tests followed by eight
 automatic tests. Static extraction finds 46 data records, but the ninth
 automatic record is unreachable. Checkout directly actuates appliance hardware
@@ -73,14 +75,11 @@ table uses these direct serial actions (numbers are the manual/display numbers):
 | 10 LEDs off | `CW0400` |
 | 11-14 door/drawer switch states | Read `CR02`; door is bit 5/RD1, drawer bit 6/RD4 |
 | 15 plate motor on | `CW0500` |
-| 16 plate motor off | No direct write; result checks `CR02.0` (burn-drive limit switch) and `CR03.1` |
+| 16 plate motor off | Both `CR02.0` (burn-drive limit switch) and `CR03.1` must be clear |
 | 17 plates in burn position | No direct write; wait/observe |
 | 18 air pump on | `CW0600` |
 | 19 air pump off | `CW0700` |
-| 20 convection level 1 | `CW0801` on old format; `CW0819` on newer format |
-| 21 convection level 2 | `CW0802` / `CW0832` |
-| 22 convection level 3 | `CW0803` / `CW084B` |
-| 23 convection level 4 | `CW0804` / `CW0864` |
+| 20–23 convection | CR08 greater than 3 selects percentages 25, 50, 75 and 100 on all four profiles. See [sender evidence](../reverse-engineering/checkout-outputs.md). |
 | 24 convection fan off | `CW0800` |
 | 25 thermometer | Read `CR04` |
 | 26-28 fan potentiometer | Read `CR09` (AN3) |
@@ -136,6 +135,10 @@ test`, with instruction `Testing the plate motor` and failure hint `Plate
 motor`. Both `Bixby110SetupCheckoutAutomaticTests()` and the action dispatcher
 iterate only indices 0-7, so index 8 is never presented or executed. The
 operational count therefore remains 45, not 46.
+
+The table above shows individual samples. [Exhaust decisions](../reverse-engineering/checkout-outputs.md)
+depend on the build and history of completed batches. [Tests 41–45](../reverse-engineering/checkout-sequences.md)
+return two pairs of igniter results and a separate feed streak result.
 
 ## Report requirements
 

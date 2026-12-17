@@ -52,10 +52,10 @@ The telemetry table contains 30 records. Its addresses and labels match 5.5.00,
 including `T19 Drop limit`, `V1B Time to ash dump`, and the two computed heat
 level entries.
 
-Checkout data and command actions are byte-for-byte/semantically identical to
-the later applications, except convection-fan actions use legacy values
-`CW0801` through `CW0804`; newer data formats use percentage-like values
-`CW0819`, `CW0832`, `CW084B`, and `CW0864`.
+All three programs use percentage values for convection when CR08 exceeds 3,
+including format 05. The historical 1–4 encoding applies only to CR08 at
+most 3. The 5.0.21 exhaust sampling loop and stop tolerance differ from
+both 5.5 builds. See [the reconstructed output tests](checkout-outputs.md).
 
 The EXE contains the same dormant ninth automatic `Plate motor cycle test`
 record. Only eight automatic records are reachable, so the operational total is

@@ -8,21 +8,23 @@ used to bypass the evidence gates published by controller profiles.
 from __future__ import annotations
 
 import hashlib
-import math
 import time
 from dataclasses import dataclass, replace
 from enum import Enum
-from typing import Callable, Iterable, Mapping
+from typing import Callable, Mapping
 
 from .audit import AuditSpan
 from .checkout import (
     CheckoutKind,
     CheckoutOutcome,
-    CheckoutReport,
     CheckoutResult,
+    checkout_host,
     checkout_test,
+    evaluate_checkout_output,
     plan_checkout_test,
 )
+from .checkout_runner import READ_ONLY_CHECKOUT_TESTS, ReadOnlyCheckoutRunner, _read_sample
+from .checkout_sequences import CheckoutObservation, evaluate_checkout_sequence, exhaust_window
 from .configuration import ConfigurationImage, ConfigurationPlan
 from .control import ControlAction, ControlOutcome, ControlResult, plan_control
 from .errors import (
@@ -34,189 +36,7 @@ from .models import StoveSnapshot
 from .profiles import TelemetryLayout
 from .protocol import RemoteButton
 from .session import ControllerSession
-from .transactions import TransactionPlan, execute_transaction
-
-
-READ_ONLY_CHECKOUT_TESTS: tuple[int, ...] = (
-    1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 16, 33, 34, 36, 37
-)
-
-
-class ReadOnlyCheckoutRunner:
-    """Evaluate only non-writing BixCheck tests from fresh controller reads."""
-
-    def __init__(self, session: ControllerSession):
-        self.session = session
-        self._configuration: ConfigurationImage | None = None
-
-    def _configuration_image(self, *, refresh: bool = False) -> ConfigurationImage:
-        if refresh or self._configuration is None:
-            self._configuration = self.session.read_configuration_image()
-        return self._configuration
-
-    def run_test(
-        self,
-        number: int,
-        *,
-        timeout_seconds: float = 0.0,
-        poll_interval: float = 0.10,
-    ) -> CheckoutResult:
-        checkpoint = (
-            self.session.audit.checkpoint() if self.session.audit is not None else 0
-        )
-        result = self._run_test(
-            number,
-            timeout_seconds=timeout_seconds,
-            poll_interval=poll_interval,
-        )
-        return replace(result, audit_span=_audit_span(self.session, checkpoint))
-
-    def _run_test(
-        self,
-        number: int,
-        *,
-        timeout_seconds: float = 0.0,
-        poll_interval: float = 0.10,
-    ) -> CheckoutResult:
-        """Poll one test until it passes or its bounded read-only window ends."""
-
-        if (
-            isinstance(timeout_seconds, bool)
-            or not isinstance(timeout_seconds, (int, float))
-            or not math.isfinite(timeout_seconds)
-            or timeout_seconds < 0
-        ):
-            raise ValueError("timeout_seconds must be finite and nonnegative")
-        if (
-            isinstance(poll_interval, bool)
-            or not isinstance(poll_interval, (int, float))
-            or not math.isfinite(poll_interval)
-            or poll_interval < 0
-        ):
-            raise ValueError("poll_interval must be finite and nonnegative")
-        test = checkout_test(number)
-        if test.kind in (CheckoutKind.ACTUATOR, CheckoutKind.MANUAL):
-            return CheckoutResult(
-                test_number=number,
-                outcome=CheckoutOutcome.NOT_RUN,
-                observations={"kind": test.kind.value},
-                message="test requires state-changing output or operator observation",
-            )
-        if number == 1:
-            try:
-                probe = self.session.read_register(0x00)
-            except Exception as exc:
-                return CheckoutResult(number, CheckoutOutcome.INDETERMINATE, {}, str(exc))
-            return CheckoutResult(
-                number,
-                CheckoutOutcome.PASS if probe == 0 else CheckoutOutcome.FAIL,
-                {"CR00": f"{probe:02X}"},
-                "controller communication probe",
-            )
-        if number == 2:
-            try:
-                image = self._configuration_image(refresh=True)
-                validation = image.validate(self.session.profile)
-            except Exception as exc:
-                return CheckoutResult(number, CheckoutOutcome.INDETERMINATE, {}, str(exc))
-            return CheckoutResult(
-                number,
-                CheckoutOutcome.PASS if validation.valid else CheckoutOutcome.FAIL,
-                {
-                    "stored_checksum": f"{image.stored_checksum:04X}",
-                    "calculated_checksum": f"{image.calculated_checksum:04X}",
-                    "issues": [issue.message for issue in validation.issues],
-                },
-                "configuration checksum validation",
-            )
-        if number == 3:
-            try:
-                image = self._configuration_image()
-            except Exception as exc:
-                return CheckoutResult(number, CheckoutOutcome.INDETERMINATE, {}, str(exc))
-            matches = image.data_format == self.session.identity.data_format
-            return CheckoutResult(
-                number,
-                CheckoutOutcome.PASS if matches else CheckoutOutcome.FAIL,
-                {
-                    "controller_format": f"{self.session.identity.data_format:02X}",
-                    "eeprom_format": f"{image.data_format:02X}",
-                    "profile_key": self.session.profile.key,
-                },
-                "controller/EEPROM data-format comparison",
-            )
-
-        if not test.expectations:
-            return CheckoutResult(
-                number,
-                CheckoutOutcome.NOT_RUN,
-                {},
-                "no machine-evaluable read-only predicate is established",
-            )
-        deadline = time.monotonic() + timeout_seconds
-        last_values: dict[tuple[str, int], int] = {}
-        errors: list[str] = []
-        attempts = 0
-        while True:
-            attempts += 1
-            values: dict[tuple[str, int], int] = {}
-            errors.clear()
-            for expectation in test.expectations:
-                key = (expectation.unit, expectation.address)
-                if key in values:
-                    continue
-                try:
-                    values[key] = self.session.read_register(
-                        expectation.address, unit=expectation.unit
-                    )
-                except Exception as exc:
-                    errors.append(str(exc))
-            last_values = values
-            outcome = test.evaluate(values)
-            if outcome is CheckoutOutcome.PASS:
-                break
-            if time.monotonic() >= deadline:
-                outcome = (
-                    CheckoutOutcome.INDETERMINATE
-                    if errors or not values
-                    else CheckoutOutcome.FAIL
-                )
-                break
-            if poll_interval:
-                time.sleep(poll_interval)
-        observations = {
-            f"{unit}R{address:02X}": f"{value:02X}"
-            for (unit, address), value in sorted(last_values.items())
-        }
-        observations["attempts"] = attempts
-        if errors:
-            observations["errors"] = tuple(errors)
-        return CheckoutResult(number, outcome, observations, test.instruction)
-
-    def run_tests(
-        self,
-        numbers: Iterable[int],
-        *,
-        timeout_seconds: float = 0.0,
-        poll_interval: float = 0.10,
-    ) -> tuple[CheckoutResult, ...]:
-        return tuple(
-            self.run_test(
-                number,
-                timeout_seconds=timeout_seconds,
-                poll_interval=poll_interval,
-            )
-            for number in numbers
-        )
-
-    def report(self, results: Iterable[CheckoutResult]) -> CheckoutReport:
-        image = self._configuration_image()
-        return CheckoutReport(
-            profile_key=self.session.profile.key,
-            configuration_checksum=f"{image.stored_checksum:04X}",
-            configuration_backup_sha256=hashlib.sha256(image.raw).hexdigest(),
-            results=tuple(results),
-        )
+from .transactions import TransactionOperation, TransactionPlan, execute_transaction
 
 
 class ConfigurationExecutionOutcome(str, Enum):
@@ -453,89 +273,147 @@ def _control_verified(
 ObservationProvider = Callable[[int], bool | None]
 
 
+def _checkout_simulator(session: ControllerSession):
+    """Inspect the actual endpoint, including beneath serial auditing."""
+
+    from .simulator import SimulatedTransport
+    from .transport import RecordingTransport
+
+    transport = session.client.transport
+    while isinstance(transport, RecordingTransport):
+        transport = transport.transport
+    if not session.simulated_backend or not isinstance(transport, SimulatedTransport):
+        raise CapabilityUnavailableError(
+            "physical Checkout actuator execution remains unvalidated and blocked"
+        )
+    if session.closed or transport.closed or not transport.controller.allow_writes:
+        raise SafetyInterlockError("Checkout requires an open write-enabled simulator")
+    return transport
+
+
+def _simulated_exhaust(
+    session: ControllerSession, number: int, host: str, cancel: Callable[[], bool] | None,
+) -> CheckoutResult:
+    """Use simulated time and record the final sample of each five-read batch."""
+
+    limit, required, interval = exhaust_window(number, host)
+    test = checkout_test(number).for_profile(session.profile)
+    steps: list[CheckoutObservation] = []
+    streak = 0
+    for index in range(1, limit + 1):
+        for _ in range(5):
+            if cancel and cancel():
+                return evaluate_checkout_sequence(
+                    number, session.profile, steps, cancelled=True
+                )[0]
+            try:
+                value = _read_sample(session, 5)
+            except Exception as exc:
+                incomplete = evaluate_checkout_sequence(number, session.profile, steps)[0]
+                return replace(
+                    incomplete, outcome=CheckoutOutcome.INDETERMINATE,
+                    message=f"missing exhaust feedback in batch {index}: {exc}",
+                    observations={**incomplete.observations, "read_error": str(exc)},
+                )
+        steps.append(CheckoutObservation(index * interval, "CR05", value))
+        matched = test.evaluate({("C", 5): value}) is CheckoutOutcome.PASS
+        streak = streak + 1 if matched else 0
+        if required > 1 and streak >= required:
+            break
+    return evaluate_checkout_sequence(number, session.profile, steps)[0]
+
+
 def execute_simulated_checkout(
     session: ControllerSession,
     number: int,
     *,
     authorize: bool = False,
     observation_provider: ObservationProvider | None = None,
+    cancel: Callable[[], bool] | None = None,
 ) -> CheckoutResult:
-    """Exercise an actuator plan with unconditional cleanup in simulation."""
+    """Run only reconstructable actions on a write-enabled in-memory endpoint.
 
-    checkpoint = session.audit.checkpoint() if session.audit is not None else 0
+    No timing delays or physical responses are inferred. Tests without a
+    verified stop action remain available through offline evaluation only.
+    """
+
     test = checkout_test(number)
     if test.kind is not CheckoutKind.ACTUATOR:
-        return ReadOnlyCheckoutRunner(session).run_test(number)
-    if not authorize:
+        return ReadOnlyCheckoutRunner(session).run_test(number, cancel=cancel)
+    if authorize is not True:
         raise PermissionError("Checkout actuator execution was not explicitly authorized")
-    if not session.simulated_backend:
-        raise CapabilityUnavailableError(
-            "physical Checkout actuator execution remains unvalidated and blocked"
-        )
+    simulator = _checkout_simulator(session)
     plan = plan_checkout_test(number, session.profile)
     if not plan.operations:
-        raise CapabilityUnavailableError("complete Checkout action is not reconstructed")
+        raise CapabilityUnavailableError("no standalone Checkout action")
     if not plan.cleanup:
         raise SafetyInterlockError("proven Checkout cleanup action is unavailable")
-    observations: dict[str, object] = {"command_requests": [], "cleanup_requests": []}
-    outcome = CheckoutOutcome.INDETERMINATE
-    message = "simulated actuator observation is indeterminate"
+    host = checkout_host(session.profile)
+    if number >= 38 and host is None:
+        raise CapabilityUnavailableError("no paired BixCheck automatic test rule")
+    checkpoint = session.audit.checkpoint() if session.audit is not None else 0
+    began = time.monotonic()
+    commands: list[str] = []
+    cleanup: list[str] = []
+    cleanup_errors: list[str] = []
+    if cancel and cancel():
+        return CheckoutResult(
+            number, CheckoutOutcome.NOT_RUN, {}, "cancelled before action",
+            _audit_span(session, checkpoint), source="simulated",
+            profile_key=session.profile.key, cancelled=True, duration_seconds=0.0,
+        )
+
+    def issue(operation: TransactionOperation, requests: list[str]) -> None:
+        if _checkout_simulator(session) is not simulator or not simulator.responsive:
+            raise SafetyInterlockError("simulator unavailable or changed")
+        assert operation.address is not None and operation.value is not None
+        unit = operation.unit or "C"
+        receipt = session.client.write_register(operation.address, operation.value, unit=unit)
+        requests.append(receipt.request.hex().upper())
+        if simulator.controller.command_values.get((unit, operation.address)) != operation.value:
+            raise VerificationError("simulator did not record the command")
+
+    observed = None
     try:
         for operation in plan.operations:
-            assert operation.address is not None and operation.value is not None
-            receipt = session.client.write_register(
-                operation.address, operation.value, unit=operation.unit or "C"
+            issue(operation, commands)
+        if number >= 38:
+            assert host is not None
+            result = _simulated_exhaust(session, number, host, cancel)
+        else:
+            observed = observation_provider(number) if observation_provider else None
+            status = _read_sample(session, 3) if number in (18, 19) else None
+            result = evaluate_checkout_output(
+                number, session.profile, observed=observed, cr03=status, fresh=status is not None
             )
-            observations["command_requests"].append(receipt.request.hex().upper())
-        if test.expectations:
-            values = {
-                (expectation.unit, expectation.address): session.read_register(
-                    expectation.address, unit=expectation.unit
-                )
-                for expectation in test.expectations
-            }
-            outcome = test.evaluate(values)
-            observations.update(
-                {
-                    f"{unit}R{address:02X}": f"{value:02X}"
-                    for (unit, address), value in values.items()
-                }
+        if not result.cancelled and cancel and cancel():
+            result = replace(
+                result, cancelled=True, outcome=CheckoutOutcome.INDETERMINATE, message="cancelled"
             )
-            message = "simulated register predicate evaluated"
-        elif observation_provider is not None:
-            observed = observation_provider(number)
-            outcome = (
-                CheckoutOutcome.PASS
-                if observed is True
-                else CheckoutOutcome.FAIL
-                if observed is False
-                else CheckoutOutcome.INDETERMINATE
-            )
-            message = "simulated observation provider evaluated"
     except Exception as exc:
-        outcome = CheckoutOutcome.INDETERMINATE
-        message = f"actuator workflow failed: {exc}"
+        result = CheckoutResult(
+            number, CheckoutOutcome.INDETERMINATE, {"operator": observed, "error": str(exc)},
+            f"actuator workflow failed: {exc}"
+        )
     finally:
-        cleanup_errors: list[str] = []
         for operation in plan.cleanup:
             try:
-                assert operation.address is not None and operation.value is not None
-                receipt = session.client.write_register(
-                    operation.address, operation.value, unit=operation.unit or "C"
-                )
-                observations["cleanup_requests"].append(receipt.request.hex().upper())
+                issue(operation, cleanup)
             except Exception as exc:
                 cleanup_errors.append(str(exc))
-        if cleanup_errors:
-            outcome = CheckoutOutcome.INDETERMINATE
-            observations["cleanup_errors"] = cleanup_errors
-            message = "mandatory cleanup failed"
-    return CheckoutResult(
-        number,
-        outcome,
-        observations,
-        message,
-        _audit_span(session, checkpoint),
+    evidence = {
+        **result.observations, "command_requests": commands, "cleanup_requests": cleanup,
+        "cleanup_command_recorded": not cleanup_errors, "physical_stop_verified": False,
+    }
+    if cleanup_errors:
+        evidence["cleanup_errors"] = cleanup_errors
+        result = replace(
+            result, outcome=CheckoutOutcome.INDETERMINATE, message="mandatory cleanup failed"
+        )
+    return replace(
+        result, observations=evidence, audit_span=_audit_span(session, checkpoint),
+        source="simulated", profile_key=session.profile.key,
+        duration_seconds=time.monotonic() - began,
     )
 
 

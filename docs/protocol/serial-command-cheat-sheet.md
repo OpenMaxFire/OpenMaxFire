@@ -218,8 +218,7 @@ entries; `CW0F` falls into NOPs and does not implement `CW0FC4`.
 | --- | --- |
 | LEDs on / off | `CW04FF` / `CW0400` |
 | Convection off | `CW0800` |
-| Convection levels 1-4, data format 05 | `CW0801`, `CW0802`, `CW0803`, `CW0804` |
-| Convection levels 1-4, data format 07 | `CW0819`, `CW0832`, `CW084B`, `CW0864` |
+| Convection levels 1–4, formats 04, 05 and 07 ([sender rule](../reverse-engineering/checkout-outputs.md)) | `CW0819`, `CW0832`, `CW084B`, `CW0864` |
 | Exhaust full / half / off | `CW0980` / `CW0940` / `CW0900` |
 | Feed motor/sensor test | `CW0B20` |
 | Remote OFF | `CW0E11` |

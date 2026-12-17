@@ -207,7 +207,7 @@ class ControllerSession:
 
     @property
     def simulated_backend(self) -> bool:
-        return self.connection.simulated
+        return self.connection.simulated and _is_simulated_transport(self.client.transport)
 
     @property
     def closed(self) -> bool:
@@ -231,7 +231,8 @@ class ControllerSession:
 
     def read_register(self, address: int, *, unit: str = "C") -> int:
         self._ensure_open()
-        return self.client.query_register(address, unit=unit).value
+        # Bound unsolicited traffic as well as an idle serial timeout.
+        return self.client.query_register(address, unit=unit, max_frames=128).value
 
     def poll_snapshot(
         self,

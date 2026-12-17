@@ -174,6 +174,10 @@ protocol or controller logic.
 - [x] Add structured Checkout result/report models with configuration-backup identity.
 - [x] Add a bounded read-only runner for every machine-evaluable passive test
   and a simulator-only actuator executor with unconditional cleanup.
+- [x] Replay configuration evidence, collect operator judgments and score
+  version-specific timed observations in [45-row reports](api/checkout.md).
+- [ ] Verify isolated physical observations, output behavior, timing and
+  cleanup before enabling any real actuator test.
 - [ ] Add raw/debug communication tools for research.
 
 ## Phase 6 - firmware servicing

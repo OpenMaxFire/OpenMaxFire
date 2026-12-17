@@ -64,6 +64,8 @@ the target. Physical outcomes still require verification.
 
 ## Factory Checkout
 
+See [offline reports and evidence requirements](../api/checkout.md).
+
 - All 45 documented interactive/automatic tests.
 - Operator identity, test timing, pass/fail/not-performed result, diagnostic hints, and complete report.
 - Direct tests for front panel, LEDs, door and ash-drawer switches, plate drive, air pump, convection and exhaust fans, igniters, feed motor/sensor, thermocouple, thermometer, thermostat, fuel switch, and trim pots.

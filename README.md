@@ -29,10 +29,11 @@ Snapshot: **2026-09-10**, Python package **0.11.0**.
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
 
-The current priority is the Python monitoring API. Start with
-[reading stove telemetry](docs/api/telemetry.md) or run the
-[offline example](examples/replay_telemetry.py) to compare recorded heat
-selections, operating states and alarm indications.
+The current priority is [factory Checkout](docs/api/checkout.md). Run the
+[recording example](examples/replay_checkout.py) for diagnostics from saved
+traffic or the [synthetic example](examples/simulate_checkout.py) for all 45
+rows. [Reading stove telemetry](docs/api/telemetry.md) covers heat selections,
+operating states and alarm indications.
 
 The detailed evidence and open-gate ledger is in
 [`docs/STATUS.md`](docs/STATUS.md). The implementation sequence is in

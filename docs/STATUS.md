@@ -16,7 +16,12 @@ OpenMaxFire separates the following kinds of evidence.
 
 ## Current API work
 
-[Telemetry](api/telemetry.md) is the current priority. The offline sender
+[Factory Checkout](api/checkout.md) now covers all 45 rows in offline
+reports. The three paired 5.x builds have full synthetic examples. Firmware
+2.02 lacks paired rules for six trim and eight automatic tests. Physical
+actuation, timing and cleanup remain unverified.
+
+For [telemetry](api/telemetry.md), the offline sender
 tests cover all 256 combinations of running and selected heat across the
 four preserved firmware generations. The 2.02 recordings cover selection
 changes in Prefill and the 2.06 cooldown recording ends in Off. No preserved

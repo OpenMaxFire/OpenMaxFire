@@ -26,12 +26,15 @@ class CheckoutCatalogTests(unittest.TestCase):
         )
         self.assertEqual(door_open.evaluate({}), CheckoutOutcome.INDETERMINATE)
 
-    def test_convection_command_is_profile_specific(self):
-        old = plan_checkout_test(20, PROFILES_BY_KEY["fw206-format05"])
-        new = plan_checkout_test(20, PROFILES_BY_KEY["fw271-format07"])
-        self.assertEqual(old.operations[0].value, 0x01)
-        self.assertEqual(new.operations[0].value, 0x19)
-        self.assertEqual(new.cleanup[0].value, 0)
+    def test_convection_command_uses_percent_above_format_three(self):
+        for profile in PROFILES_BY_KEY.values():
+            for number, percent in enumerate((25, 50, 75, 100), start=20):
+                with self.subTest(profile=profile.key, number=number):
+                    plan = plan_checkout_test(number, profile)
+                    self.assertEqual(plan.operations[0].address, 8)
+                    self.assertEqual(plan.operations[0].value, percent)
+                    self.assertEqual(plan.cleanup[0].value, 0)
+                    self.assertFalse(plan.executable)
 
     def test_actuator_plans_remain_blocked(self):
         plan = plan_checkout_test(38, PROFILES_BY_KEY["fw271-format07"])

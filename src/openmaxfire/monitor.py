@@ -651,13 +651,15 @@ def replay_capture(
     stale_after: float = 10.0,
     format04_indicator_hold: float = FORMAT04_INDICATOR_HOLD_SECONDS,
     on_snapshot: Callable[[StoveSnapshot], None] | None = None,
+    on_frame: Callable[[ResponseFrame], None] | None = None,
 ) -> ReplayResult:
     """Replay RX chunks from one serial capture or audit, without opening a port.
 
     Older captures may omit schema tags, timestamps or the session header.
     Decoded snapshots cannot reconstruct the original byte stream.
-    When given, on_snapshot receives one typed view per parsed RX frame,
-    evaluated at its recorded timestamp. No sleeping or serial access occurs.
+    For each parsed RX frame, on_frame receives the original response, including
+    EEPROM reads omitted from snapshots. Then on_snapshot receives the typed
+    view at its recorded timestamp. No sleeping or serial access occurs.
     """
 
     source = Path(path)
@@ -783,6 +785,8 @@ def replay_capture(
                     frame, monotonic_ns=last_monotonic_ns or 0, created_utc=created_text or ""
                 )
                 parsed_frames += 1
+                if on_frame is not None:
+                    on_frame(frame)
                 if on_snapshot is not None:
                     on_snapshot(state.typed_snapshot(now_monotonic_ns=last_monotonic_ns or 0))
 

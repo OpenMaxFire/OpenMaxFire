@@ -39,8 +39,7 @@ The retained BixCheck tables and action paths establish these values:
 | Function | Request/value |
 | --- | --- |
 | Remote OFF / ON / UP / DOWN | `CW0E11` / `CW0E12` / `CW0E14` / `CW0E18` |
-| Convection levels 1-4, data format 5 | `CW0801` through `CW0804` |
-| Convection levels 1-4, data format 7 | `CW0819`, `CW0832`, `CW084B`, `CW0864` |
+| Convection levels 1–4, formats 04, 05 and 07 ([sender rule](../reverse-engineering/checkout-outputs.md)) | `CW0819`, `CW0832`, `CW084B`, `CW0864` |
 | Convection off | `CW0800` |
 | Exhaust full / half / off | `CW0980`, `CW0940`, `CW0900` |
 | LEDs on / off | `CW04FF`, `CW0400` |
