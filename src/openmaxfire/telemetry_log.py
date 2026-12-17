@@ -4,15 +4,16 @@ from __future__ import annotations
 
 import csv
 import json
-import re
 from collections.abc import Sequence
 from dataclasses import fields, is_dataclass
+from functools import cache
 from typing import Literal, TextIO, get_args, get_type_hints
 
 from .models import StoveSnapshot
 
 
-def _snapshot_fields() -> set[str]:
+@cache
+def _snapshot_fields() -> frozenset[str]:
     # Optional sections can be absent for an entire recording. Validate against
     # the model, independently of the first controller or sample encountered.
     names = set()
@@ -21,30 +22,21 @@ def _snapshot_fields() -> set[str]:
         for model in (annotation, *get_args(annotation)):
             if is_dataclass(model):
                 names.update(f"{name}.{field.name}" for field in fields(model))
-    return names
-
-
-_FIELDS = _snapshot_fields()
-_SAMPLE_KEY = r"(?:CR|T|DW)[0-9A-F]{2}|[MI]"
-_MAP_KEYS = {
-    "controller_registers": r"CR[0-9A-F]{2}",
-    "telemetry_bytes": r"T[0-9A-F]{2}",
-    "diagnostic_bytes": r"DW[0-9A-F]{2}",
-    "telemetry_sweeps": r"T[0-9A-F]{2}",
-    "status_payloads": r"[MI]",
-    "sample_age_seconds": _SAMPLE_KEY,
-    "sample_monotonic_ns": _SAMPLE_KEY,
-}
-
-
-def _validate_field(name: str) -> None:
-    if isinstance(name, str):
-        if name in _FIELDS:
-            return
-        root, _, key = name.partition(".")
-        if root in _MAP_KEYS and re.fullmatch(_MAP_KEYS[root], key):
-            return
-    raise ValueError(f"unknown telemetry field: {name!r}")
+    sample_keys = {"M", "I"}
+    names.update(f"status_payloads.{key}" for key in sample_keys)
+    for root, prefix in (
+        ("controller_registers", "CR"),
+        ("telemetry_bytes", "T"),
+        ("diagnostic_bytes", "DW"),
+        ("telemetry_sweeps", "T"),
+    ):
+        for index in range(256):
+            key = f"{prefix}{index:02X}"
+            names.add(f"{root}.{key}")
+            sample_keys.add(key)
+    for root in ("sample_age_seconds", "sample_monotonic_ns"):
+        names.update(f"{root}.{key}" for key in sample_keys)
+    return frozenset(names)
 
 
 class TelemetryRecorder:
@@ -57,6 +49,14 @@ class TelemetryRecorder:
         "telemetry.thermocouple_points", "telemetry.exhaust_fan_rpm",
         "alarms.raw", "alarms.fault_code",
     )
+
+    @classmethod
+    def available_fields(cls) -> tuple[str, ...]:
+        """All selectable names in sorted order, including optional and raw fields.
+
+        A name is selectable even when a particular profile never emits a value.
+        """
+        return tuple(sorted(_snapshot_fields()))
 
     def __init__(
         self,
@@ -73,7 +73,8 @@ class TelemetryRecorder:
             raise ValueError("fields must be a nonempty ordered sequence of field names")
         self._fields = tuple(fields)
         for name in self._fields:
-            _validate_field(name)
+            if not isinstance(name, str) or name not in _snapshot_fields():
+                raise ValueError(f"unknown telemetry field: {name!r}")
         if len(set(self._fields)) != len(self._fields):
             raise ValueError("duplicate telemetry fields")
 
@@ -82,7 +83,9 @@ class TelemetryRecorder:
         self._paused = False
         self._closed = False
         self._first = True
-        self._csv = csv.writer(stream) if format == "csv" else None
+        # A Windows text stream may translate LF to CRLF. Supplying CRLF to
+        # such a stream produces CRCRLF and an extra empty row on readback.
+        self._csv = csv.writer(stream, lineterminator="\n") if format == "csv" else None
         if self._csv is not None:
             self._csv.writerow(self._fields)
         elif format == "json":

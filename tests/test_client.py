@@ -45,7 +45,7 @@ class ClientReadOnlyTests(unittest.TestCase):
         self.assertEqual([type(frame).__name__ for frame in observed],
                          ["TelemetryResponse", "AddressedResponse"])
 
-    def test_query_register_has_no_default_frame_limit(self):
+    def test_query_register_handles_a_full_interleaved_sweep(self):
         telemetry = b"".join(f"T{index:02x}00\n".encode() for index in range(32))
         transport = FakeTransport(telemetry + b"CR0807\n")
         response = MaxFireClient(transport).query_register(0x08)

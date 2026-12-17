@@ -52,7 +52,8 @@ def _checkout_simulator(session: ControllerSession):
         raise CapabilityUnavailableError(
             "physical Checkout actuator execution remains unvalidated and blocked"
         )
-    if session.closed or transport.closed or not transport.controller.allow_writes:
+    if (session.closed or transport.closed or transport.controller.allow_writes is not True
+            or transport.controller.profile != session.profile or session.identity.profile != session.profile):
         raise SafetyInterlockError("Checkout requires an open write-enabled simulator")
     return transport
 
@@ -127,6 +128,7 @@ def _execute_checkout(
     if authorize is not True:
         raise PermissionError("Checkout actuator execution was not explicitly authorized")
     simulator = _checkout_simulator(session)
+    controller = simulator.controller
     plan = plan_checkout_test(number, session.profile)
     if not plan.operations:
         raise CapabilityUnavailableError("no standalone Checkout action")
@@ -148,7 +150,8 @@ def _execute_checkout(
         )
 
     def issue(operation: TransactionOperation, requests: list[str]) -> None:
-        if _checkout_simulator(session) is not simulator or not simulator.responsive:
+        if (_checkout_simulator(session) is not simulator or simulator.controller is not controller
+                or not simulator.responsive):
             raise SafetyInterlockError("simulator unavailable or changed")
         assert operation.address is not None and operation.value is not None
         unit = operation.unit or "C"

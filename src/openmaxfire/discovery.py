@@ -183,6 +183,11 @@ def detect_controllers(
 ) -> DiscoveryReport:
     """Probe explicit ports, or every enumerated port, without issuing writes."""
 
+    if isinstance(ports, (str, bytes)):
+        raise TypeError("pass a sequence of port names or use detect_controller for one port")
+    if "baudrates" in probe_options:
+        # Reuse generator inputs for every port, including after a failed probe.
+        probe_options["baudrates"] = _validated_baudrates(probe_options["baudrates"])
     candidates = list_serial_ports() if ports is None else list(ports)
     names = [item.device if isinstance(item, SerialPortInfo) else item for item in candidates]
     return DiscoveryReport(

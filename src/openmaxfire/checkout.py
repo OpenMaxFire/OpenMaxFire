@@ -356,6 +356,21 @@ def plan_checkout_test(number: int, profile: ControllerProfile) -> CheckoutPlan:
     )
 
 
+def _copy_observation(value: object) -> object:
+    """Detach nested observations and retain invalid samples as printable evidence."""
+    if isinstance(value, Mapping):
+        return {key: _copy_observation(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_copy_observation(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        # A malformed reading is scored before serialization. It must not
+        # introduce a nonstandard JSON NaN or Infinity into the report.
+        return repr(value)
+    if isinstance(value, (bytes, bytearray)):
+        return repr(value)
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class CheckoutResult:
     test_number: int
@@ -379,6 +394,7 @@ class CheckoutResult:
             raise ValueError("duration must be finite and nonnegative")
         if self.cancelled and self.outcome is CheckoutOutcome.PASS:
             raise ValueError("a cancelled check cannot pass")
+        object.__setattr__(self, "observations", _copy_observation(self.observations))
 
     def to_dict(self) -> dict[str, object]:
         test = checkout_test(self.test_number)
@@ -389,7 +405,7 @@ class CheckoutResult:
             "kind": test.kind.value,
             "failure_hint": test.failure_hint,
             "outcome": self.outcome.value,
-            "observations": dict(self.observations),
+            "observations": _copy_observation(self.observations),
             "message": self.message,
             "audit_span": self.audit_span.to_dict() if self.audit_span else None,
             "profile_key": self.profile_key,
@@ -397,6 +413,15 @@ class CheckoutResult:
             "cancelled": self.cancelled,
             "duration_seconds": self.duration_seconds,
         }
+
+
+def _check_backup_origin(
+    profile: ControllerProfile, configuration: ConfigurationImage | None
+) -> None:
+    # Untagged bytes can be evidence of a format mismatch (test 3). A bank
+    # attributed to a different controller cannot be this run's evidence.
+    if configuration is not None and configuration.source_profile_key not in (None, profile.key):
+        raise ValueError("configuration source does not match the Checkout profile")
 
 
 def evaluate_checkout_verification(
@@ -413,6 +438,7 @@ def evaluate_checkout_verification(
         raise ValueError("expected verification test 1, 2 or 3")
     if identity.profile != profile:
         raise ValueError("identity does not match the Checkout profile")
+    _check_backup_origin(profile, configuration)
 
     observations: dict[str, object] = {"bixcheck_version": checkout_host(profile)}
     outcome = CheckoutOutcome.INDETERMINATE
@@ -485,8 +511,18 @@ class CheckoutReport:
     aborted: bool = False
 
     def __post_init__(self) -> None:
-        if len({row.test_number for row in self.results}) != len(self.results):
+        rows = {row.test_number: row for row in self.results}
+        if len(rows) != len(self.results):
             raise ValueError("provide one final result per Checkout test")
+        # Each side of an igniter pair comes from the same final CR06 read.
+        # Combining the successful side of two different attempts is invalid.
+        for left, right in ((41, 42), (43, 44)):
+            if left in rows and right in rows:
+                a, b = rows[left], rows[right]
+                if CheckoutOutcome.NOT_RUN in (a.outcome, b.outcome):
+                    continue
+                if a.observations.get("trace") != b.observations.get("trace"):
+                    raise ValueError(f"Checkout tests {left} and {right} require the same trace")
         if self.profile_key not in PROFILES_BY_KEY:
             raise ValueError("unknown Checkout profile")
         if self.identity and self.identity.profile != PROFILES_BY_KEY[self.profile_key]:
@@ -532,7 +568,7 @@ class CheckoutReport:
             "profile_key": self.profile_key,
             "bixcheck": checkout_host(PROFILES_BY_KEY[self.profile_key]),
             "identity": self.identity.to_dict() if self.identity else None,
-            "configuration_identity": self.configuration_identity,
+            "configuration_identity": _copy_observation(self.configuration_identity),
             "operator_id": self.operator_id,
             "started_at": self.started_at,
             "duration_seconds": self.duration_seconds,
@@ -567,6 +603,7 @@ def build_checkout_report(
 
     if PROFILES_BY_KEY.get(profile.key) != profile:
         raise ValueError("unsupported Checkout profile")
+    _check_backup_origin(profile, configuration)
     rows = list(results)
     if include_unrun:
         present = {row.test_number for row in rows}

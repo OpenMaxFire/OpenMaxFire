@@ -127,7 +127,8 @@ def _parse_token(field: ConfigurationField, token: str) -> int | bool:
 
 def _identity(image: ConfigurationImage, profile: ControllerProfile) -> dict[str, str]:
     _build(profile)
-    if image.data_format != profile.data_format or image.source_profile_key not in (None, profile.key):
+    if (image.source_identity_unsupported or image.data_format != profile.data_format
+            or image.source_profile_key not in (None, profile.key)):
         raise ValueError("image does not match the report profile")
     schema = configuration_schema(image.data_format).by_name
     result = {}
@@ -189,7 +190,7 @@ def format_configuration_report(
     """Render a comparison with CRLF endings. COM 0 denotes an offline source."""
     identity = _identity(image, profile)
     if not image.checksum_valid:
-        raise ValueError("cannot export an image with a checksum mismatch")
+        raise ValueError("cannot export an image with a mismatched or zero checksum")
     if not isinstance(run_date, datetime):
         raise TypeError("run_date must be a datetime")
     if type(com_port) is not int or not 0 <= com_port <= 255:

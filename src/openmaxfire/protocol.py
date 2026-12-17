@@ -245,11 +245,14 @@ def parse_response_line(data: bytes | bytearray | memoryview | str) -> ResponseF
     if prefix == "T":
         if len(raw) not in (5, 7):
             raise ProtocolError("telemetry response must contain 5 or 7 bytes")
+        index = _incoming_hex_byte(raw[1:3], "telemetry index")
+        if len(raw) == 7 and index == 0xFF:
+            raise ProtocolError("two telemetry values would exceed the last slot")
         values = [_incoming_hex_byte(raw[3:5], "telemetry value")]
         if len(raw) == 7:
             values.append(_incoming_hex_byte(raw[5:7], "second telemetry value"))
         return TelemetryResponse(
-            index=_incoming_hex_byte(raw[1:3], "telemetry index"),
+            index=index,
             values=tuple(values),
             raw=raw,
         )
@@ -337,9 +340,10 @@ class ResponseLineParser:
     """Incremental CR/LF response splitter with a bounded receive buffer."""
 
     def __init__(self, max_line_length: int = 255):
-        if max_line_length < 7:
+        if type(max_line_length) is not int or max_line_length < 7:
             raise ValueError("max_line_length must be at least 7")
         self.max_line_length = max_line_length
+        self._discarding = False
         self._buffer = bytearray()
 
     def feed(self, data: bytes | bytearray | memoryview) -> list[ResponseFrame]:
@@ -358,10 +362,18 @@ class ResponseLineParser:
             del self._buffer[: end + 1]
             while self._buffer[:1] in (b"\r", b"\n"):
                 del self._buffer[:1]
+            if self._discarding:
+                self._discarding = False
+                continue
+            if len(line) > self.max_line_length:
+                raise ProtocolError("response exceeds receive limit")
             if line:
                 frames.append(parse_response_line(line))
-        if len(self._buffer) > self.max_line_length:
+        if self._discarding:
             self._buffer.clear()
+        elif len(self._buffer) > self.max_line_length:
+            self._buffer.clear()
+            self._discarding = True
             raise ProtocolError("unterminated response exceeds receive limit")
         return frames
 

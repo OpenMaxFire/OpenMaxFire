@@ -16,6 +16,11 @@ OpenMaxFire separates the following kinds of evidence.
 
 ## Current API work
 
+The [non-flashing API](api/verification.md) now supports an end-to-end
+application workflow on four profiles. Linux verification includes a real
+serial driver with a virtual peer and replay of 79 recordings. Native
+Windows and macOS runs and installed-stove behavior still need confirmation.
+
 [Configuration](api/configuration.md) now maps 58 settings on 2.02, 71 on
 2.06 and 82 each on 2.70 and 2.71. The 2.06 Fuel B thermostat byte remains
 read-only. Both fuel calculators matched all 28,080 displayed values in 720

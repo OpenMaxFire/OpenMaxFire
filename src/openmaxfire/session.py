@@ -10,8 +10,11 @@ from __future__ import annotations
 import math
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Iterator
+from enum import Enum
+from functools import wraps
+from typing import Callable, Iterator
 
 from .audit import AuditTrail
 from .client import MaxFireClient, StoveIdentity
@@ -22,12 +25,76 @@ from .compatibility import (
 )
 from .configuration import ConfigurationImage
 from .discovery import DetectionStatus, TransportFactory, detect_controller
-from .errors import OpenMaxFireError, UnsupportedControllerError
+from .errors import OpenMaxFireError, SafetyInterlockError, UnsupportedControllerError, VerificationError
+from .protocol import AddressedResponse, ResponseFrame
 from .faults import FORMAT04_INDICATOR_HOLD_SECONDS
 from .models import StoveSnapshot
 from .monitor import MonitorState
 from .profiles import ControllerCapabilities, ControllerProfile
 from .transport import RecordingTransport, SerialSettings, SerialTransport, Transport
+
+
+class LinkStatus(str, Enum):
+    """Outcome of the last session read, independent of retained sample ages."""
+
+    RESPONDING = "responding"
+    TIMED_OUT = "timed_out"
+    IO_ERROR = "io_error"
+    IDENTITY_CHANGED = "identity_changed"
+    CLOSED = "closed"
+
+
+class IdentityChangedError(UnsupportedControllerError, VerificationError):
+    """A new session is required before attributing any more samples."""
+
+
+class _SessionAccess:
+    """A workflow may perform its own reads. Competing work must not take its replies."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._owner = None
+
+    def acquire(self, *, blocking: bool) -> bool:
+        if not self._lock.acquire(blocking=blocking):
+            return False
+        self._owner = threading.get_ident()
+        return True
+
+    def release(self) -> None:
+        self._owner = None
+        self._lock.release()
+
+    @contextmanager
+    def reading(self):
+        if self._owner == threading.get_ident():
+            yield
+            return
+        if not self.acquire(blocking=False):
+            raise SafetyInterlockError("another controller workflow is in progress")
+        try:
+            yield
+        finally:
+            self.release()
+
+
+def _session_read(method):
+    @wraps(method)
+    def read(self, *args, **kwargs):
+        with self._workflow_lock.reading():
+            self._ensure_open()
+            try:
+                result = method(self, *args, **kwargs)
+            except OSError as exc:
+                self.monitor.discard_incomplete_pairs()
+                self._link_status = (
+                    LinkStatus.TIMED_OUT if isinstance(exc, TimeoutError) else LinkStatus.IO_ERROR
+                )
+                raise
+            if not self.closed:
+                self._link_status = LinkStatus.RESPONDING
+            return result
+    return read
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,11 +138,16 @@ class ControllerSession:
             format04_indicator_hold=format04_indicator_hold,
             profile=profile,
         )
-        self.client.frame_observer = self.monitor.observe
+        self._identity_bytes = dict(zip((0, 8, 11, 12, 13, 14), (
+            identity.probe, identity.data_format, identity.firmware_major,
+            identity.firmware_minor, identity.reserved, identity.version_readback,
+        )))
+        self.client.frame_observer = self._observe
         self.client.on_stream_gap = self.monitor.discard_incomplete_pairs
         self.audit = audit
         self._closed = False
-        self._workflow_lock = threading.Lock()
+        self._link_status = LinkStatus.RESPONDING
+        self._workflow_lock = _SessionAccess()
         self._last_control_monotonic: float | None = None
 
     @classmethod
@@ -93,33 +165,26 @@ class ControllerSession:
     ) -> "ControllerSession":
         """Identify an already-open client and take ownership of it."""
 
-        if audit is not None:
-            client.transport = RecordingTransport(client.transport, audit)
         try:
+            if audit is not None:
+                client.transport = RecordingTransport(client.transport, audit)
+            SerialSettings(port, baudrate, timeout)
             identity = client.identify(request_delay=request_delay)
-        except Exception:
-            client.close()
-            raise
-        try:
             profile = require_supported_profile(identity)
-        except UnsupportedControllerError:
-            client.close()
+            connection = ConnectionInfo(
+                port=port, baudrate=baudrate, timeout=float(timeout),
+                simulated=_is_simulated_transport(client.transport),
+            )
+            return cls(
+                client, identity, profile, connection, stale_after=stale_after,
+                format04_indicator_hold=format04_indicator_hold, audit=audit,
+            )
+        except BaseException:
+            try:
+                client.close()
+            except Exception:
+                pass
             raise
-        connection = ConnectionInfo(
-            port=port,
-            baudrate=baudrate,
-            timeout=float(timeout),
-            simulated=_is_simulated_transport(client.transport),
-        )
-        return cls(
-            client,
-            identity,
-            profile,
-            connection,
-            stale_after=stale_after,
-            format04_indicator_hold=format04_indicator_hold,
-            audit=audit,
-        )
 
     @classmethod
     def connect(
@@ -137,30 +202,37 @@ class ControllerSession:
     ) -> "ControllerSession":
         """Open an exact baud or safely detect it using identity reads only."""
 
-        selected_baud = baudrate
-        if selected_baud is None:
-            detection = detect_controller(
-                port,
-                baudrates=baudrates,
+        try:
+            expected = None
+            selected_baud = baudrate
+            if selected_baud is None:
+                detection = detect_controller(
+                    port,
+                    baudrates=baudrates,
+                    timeout=timeout,
+                    request_delay=request_delay,
+                    transport_factory=transport_factory,
+                )
+                if detection.status is DetectionStatus.NO_RESPONSE:
+                    raise OpenMaxFireError(f"no supported controller responded on {port}")
+                if detection.status is DetectionStatus.UNSUPPORTED:
+                    assert detection.identity is not None
+                    require_supported_profile(detection.identity)
+                    raise AssertionError("unsupported detection unexpectedly passed policy")
+                assert detection.baudrate is not None
+                selected_baud = detection.baudrate
+                expected = detection.identity
+            settings = SerialSettings(
+                port=port,
+                baudrate=selected_baud,
                 timeout=timeout,
-                request_delay=request_delay,
-                transport_factory=transport_factory,
             )
-            if detection.status is DetectionStatus.NO_RESPONSE:
-                raise OpenMaxFireError(f"no supported controller responded on {port}")
-            if detection.status is DetectionStatus.UNSUPPORTED:
-                assert detection.identity is not None
-                require_supported_profile(detection.identity)
-                raise AssertionError("unsupported detection unexpectedly passed policy")
-            assert detection.baudrate is not None
-            selected_baud = detection.baudrate
-        settings = SerialSettings(
-            port=port,
-            baudrate=selected_baud,
-            timeout=float(timeout),
-        )
-        client = MaxFireClient(transport_factory(settings))
-        return cls.from_client(
+            client = MaxFireClient(transport_factory(settings))
+        except BaseException:
+            if audit is not None:
+                audit.close()
+            raise
+        session = cls.from_client(
             client,
             port=port,
             baudrate=selected_baud,
@@ -170,6 +242,10 @@ class ControllerSession:
             format04_indicator_hold=format04_indicator_hold,
             audit=audit,
         )
+
+        if expected is not None and session.identity != expected:
+            session._identity_changed()
+        return session
 
     @classmethod
     def simulated(
@@ -219,33 +295,48 @@ class ControllerSession:
         if self._closed:
             raise RuntimeError("controller session is closed")
 
+    @property
+    def link_status(self) -> LinkStatus:
+        return self._link_status
+
+    def _identity_changed(self) -> None:
+        self.close()
+        self._link_status = LinkStatus.IDENTITY_CHANGED
+        raise IdentityChangedError(
+            "controller identity changed. Open a new session. If unexpected, contact "
+            f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}."
+        )
+
+    def _observe(self, frame: ResponseFrame) -> None:
+        if (isinstance(frame, AddressedResponse) and frame.unit == "C" and frame.opcode == "R"
+                and frame.address in self._identity_bytes
+                and frame.value != self._identity_bytes[frame.address]):
+            self._identity_changed()
+        self.monitor.observe(frame)
+
+    @_session_read
     def refresh_identity(self, *, request_delay: float = 0.0) -> StoveIdentity:
-        self._ensure_open()
         identity = self.client.identify(request_delay=request_delay)
-        if require_supported_profile(identity) != self.profile:
-            raise UnsupportedControllerError(
-                "controller identity changed and no longer matches the active profile. "
-                f"Close the session, then contact {PROJECT_CONTACT_EMAIL} or visit "
-                f"{PROJECT_URL} if the new identity is unexpected."
-            )
-        self.identity = identity
+        if identity != self.identity:
+            self._identity_changed()
         return identity
 
-    def read_register(self, address: int, *, unit: str = "C") -> int:
-        self._ensure_open()
-        # Bound unsolicited traffic as well as an idle serial timeout.
-        return self.client.query_register(address, unit=unit, max_frames=128).value
+    @_session_read
+    def read_register(self, address: int, *, unit: str = "C",
+                      on_frame: Callable[[ResponseFrame], None] | None = None) -> int:
+        return self.client.query_register(address, unit=unit, max_frames=128, on_frame=on_frame).value
 
+    @_session_read
     def poll_snapshot(
         self,
         *,
         request_delay: float = 0.0,
         first: int = 0x00,
         last: int = 0x0E,
+        on_frame: Callable[[ResponseFrame], None] | None = None,
     ) -> StoveSnapshot:
         """Poll C-space while ingesting every interleaved telemetry frame."""
 
-        self._ensure_open()
         if (
             isinstance(first, bool)
             or not isinstance(first, int)
@@ -262,7 +353,7 @@ class ControllerSession:
         ):
             raise ValueError("request_delay must be finite and nonnegative")
         for address in range(first, last + 1):
-            self.read_register(address)
+            self.read_register(address, on_frame=on_frame)
             if request_delay and address < last:
                 time.sleep(request_delay)
         return self.monitor.typed_snapshot()
@@ -294,29 +385,33 @@ class ControllerSession:
             if interval and (cycles is None or completed < cycles):
                 time.sleep(interval)
 
-    def read_configuration_image(self, *, request_delay: float = 0.0) -> ConfigurationImage:
-        self._ensure_open()
+    def _read_verified_eeprom(self, request_delay: float) -> dict[int, int]:
+        # Format alone cannot distinguish the two 07 controllers.
+        self.refresh_identity(request_delay=request_delay)
         values = self.client.read_eeprom(request_delay=request_delay)
+        self.refresh_identity(request_delay=request_delay)
+        return values
+
+    @_session_read
+    def read_configuration_image(self, *, request_delay: float = 0.0) -> ConfigurationImage:
+        values = self._read_verified_eeprom(request_delay)
         return ConfigurationImage(
             ConfigurationImage.from_mapping(values).raw, source_profile_key=self.profile.key
         )
 
+    @_session_read
     def configuration_backup_document(
         self,
         *,
         request_delay: float = 0.0,
     ) -> dict[str, object]:
-        """Return a complete read-only backup document without writing a file."""
+        """Return a lossless document bracketed by exact controller identity checks."""
 
         from .backup import build_eeprom_backup
 
-        self._ensure_open()
-        values = self.client.read_eeprom(request_delay=request_delay)
+        values = self._read_verified_eeprom(request_delay)
         return build_eeprom_backup(
-            self.identity,
-            values,
-            port=self.connection.port,
-            baudrate=self.connection.baudrate,
+            self.identity, values, port=self.connection.port, baudrate=self.connection.baudrate,
         )
 
     def claim_control_window(self, minimum_interval: float) -> None:
@@ -334,8 +429,6 @@ class ControllerSession:
             self._last_control_monotonic is not None
             and now - self._last_control_monotonic < minimum_interval
         ):
-            from .errors import SafetyInterlockError
-
             raise SafetyInterlockError("normal-control rate limit has not elapsed")
         self._last_control_monotonic = now
 
@@ -343,8 +436,9 @@ class ControllerSession:
         if not self._closed:
             self.client.frame_observer = None
             self.client.on_stream_gap = None
-            self.client.close()
             self._closed = True
+            self._link_status = LinkStatus.CLOSED
+            self.client.close()
 
     def __enter__(self) -> "ControllerSession":
         self._ensure_open()

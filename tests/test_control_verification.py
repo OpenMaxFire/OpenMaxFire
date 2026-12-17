@@ -291,12 +291,12 @@ class ExecutionTests(unittest.TestCase):
             original = session.poll_snapshot
             polls = 0
 
-            def poll():
+            def poll(**kwargs):
                 nonlocal polls
                 polls += 1
                 if polls == 3:  # Second preflight
                     session.client.transport.controller.telemetry[0x14] = 7
-                return original()
+                return original(**kwargs)
 
             with patch.object(session, "poll_snapshot", side_effect=poll):
                 result = control(session, "set_level", target_level=6)

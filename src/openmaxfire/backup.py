@@ -141,7 +141,8 @@ def _validate_document(document: dict[str, object]) -> tuple[StoveIdentity, Conf
         raise ValueError("a complete backup requires both raw_hex and the addressed eeprom map")
     raw = ConfigurationImage._backup_bytes(document)
     image = ConfigurationImage(
-        raw, source_profile_key=identity.profile.key if identity.profile else None
+        raw, source_profile_key=identity.profile.key if identity.profile else None,
+        source_identity_unsupported=identity.profile is None,
     )
     for key, expected in _diagnostics(identity, image).items():
         if (key == "individualization" and "raw_sha256" not in document

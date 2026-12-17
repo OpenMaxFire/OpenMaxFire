@@ -248,7 +248,7 @@ PROFILES: tuple[ControllerProfile, ...] = (
         telemetry_layout=TelemetryLayout.BIXCHECK_5,
         telemetry_last_periodic=0x1D,
         evidence="live identification, cooldown telemetry and configuration backup on serial 5215, plus static analysis and emulation",
-        capabilities=_capabilities(live_read=False),
+        capabilities=_capabilities(live_read=True),
         controller_registers=COMMON_CONTROLLER_REGISTERS,
         controller_writes=COMMON_CONTROLLER_WRITES,
     ),

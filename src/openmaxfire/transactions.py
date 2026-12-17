@@ -138,6 +138,8 @@ def _operation(document: object, index: int) -> TransactionOperation:
         raise ValueError(
             "CW0FC4 enters the firmware loader and is forbidden in register transactions"
         )
+    if (unit, address) == ("C", 0x0F):
+        raise ValueError("reset register is unavailable in register transactions")
     verify = document.get("verify", False)
     if not isinstance(verify, bool):
         raise ValueError(f"operation {index} verify must be true or false")
@@ -181,7 +183,39 @@ def parse_transaction_plan(document: object) -> TransactionPlan:
 
 def load_transaction_plan(path: str | Path) -> TransactionPlan:
     with Path(path).open("r", encoding="utf-8") as stream:
-        return parse_transaction_plan(json.load(stream))
+        return parse_transaction_plan(json.load(stream, object_pairs_hook=_unique_keys))
+
+
+def _unique_keys(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate transaction key {key!r}")
+        fields[key] = value
+    return fields
+
+
+def _validated_plan(plan: TransactionPlan) -> TransactionPlan:
+    """Recheck public dataclasses in full before any operation can run."""
+    if type(plan) is not TransactionPlan or not isinstance(plan.description, str):
+        raise TypeError("expected a transaction plan with a string description")
+    validated = []
+    for index, op in enumerate(plan.operations, 1):
+        if type(op) is not TransactionOperation:
+            raise TypeError("expected a transaction operation")
+        if op.op == "delay":
+            fields = {"seconds": op.seconds}
+        else:
+            fields = {"unit": op.unit, "address": op.address}
+            if op.op == "write":
+                fields.update(value=op.value, verify=op.verify, settle_delay=op.settle_delay)
+        rebuilt = _operation({"op": op.op, **fields}, index)
+        if op != rebuilt:
+            raise ValueError(f"operation {index} has inconsistent fields")
+        validated.append(rebuilt)
+    if not validated:
+        raise ValueError("transaction must contain at least one operation")
+    return TransactionPlan(tuple(validated), plan.description)
 
 
 def execute_transaction(
@@ -192,7 +226,8 @@ def execute_transaction(
 ) -> dict[str, object]:
     """Execute a validated plan in order and stop on failed verification."""
 
-    if plan.has_writes and not allow_writes:
+    plan = _validated_plan(plan)
+    if plan.has_writes and allow_writes is not True:
         raise PermissionError("transaction contains writes but writes were not authorized")
     results: list[dict[str, object]] = []
     success = True

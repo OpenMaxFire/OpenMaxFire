@@ -59,6 +59,15 @@ def evaluate_checkout_input(
 
     host = checkout_host(profile)
     evidence["bixcheck_version"] = host
+    stale = observations.get("stale_fields", ())
+    if not isinstance(stale, (list, tuple)) or any(
+        not isinstance(key, str) or not key.strip() for key in stale
+    ):
+        return result(unknown, "Invalid stale field list")
+    expired = {key.strip().upper() for key in stale}
+    operator_key = {25: "plausible", 32: "connected"}.get(number, "position_confirmed")
+    if operator_key.upper() in expired:
+        return result(unknown, "A current operator observation is required")
     if number == 32:
         # The program has no register predicate for this visual check.
         connected = observations.get("connected")
@@ -75,12 +84,7 @@ def evaluate_checkout_input(
     raw = observations.get(source)
     if type(raw) is not int or not 0 <= raw <= 255:
         return result(unknown, f"Missing or invalid {source} byte")
-    stale = observations.get("stale_fields", ())
-    if (
-        observations.get("fresh") is not True
-        or not isinstance(stale, (list, tuple))
-        or source in stale
-    ):
+    if observations.get("fresh") is not True or source in expired:
         return result(unknown, f"A fresh {source} reading is required")
 
     if number == 25:

@@ -46,6 +46,15 @@ class FlueLogFields:
     recent_sample_address: int | None = None
 
 
+def _validate_auxiliary(auxiliary: Mapping[int, int]) -> None:
+    # A boolean or float key could otherwise alias an actual DW address.
+    for address, value in auxiliary.items():
+        if type(address) is not int or not 0 <= address <= 255:
+            raise ValueError("DW addresses must be integer bytes")
+        if type(value) is not int or not 0 <= value <= 255:
+            raise ValueError("DW values must be integer bytes")
+
+
 def decode_flue_log_fields(
     profile: ControllerProfile | None,
     auxiliary: Mapping[int, int],
@@ -59,6 +68,11 @@ def decode_flue_log_fields(
 
     if profile != PROFILES_BY_KEY["fw271-format07"]:
         return None
+    _validate_auxiliary(auxiliary)
+    if latest_sample_address is not None and (
+        type(latest_sample_address) is not int or not 0 <= latest_sample_address <= 255
+    ):
+        raise ValueError("latest sample address must be an integer byte")
     recent = None
     if latest_sample_address is not None and 0x18 <= latest_sample_address <= 0x1F:
         recent = auxiliary.get(latest_sample_address)
@@ -87,6 +101,7 @@ def decode_flue_monitor(
         or PROFILES_BY_KEY.get(profile.key) != profile
     ):
         return None
+    _validate_auxiliary(auxiliary)
     if not any(address in auxiliary for address in range(16)):
         return None
     return FlueMonitor(

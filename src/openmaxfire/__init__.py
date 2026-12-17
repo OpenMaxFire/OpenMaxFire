@@ -95,6 +95,7 @@ from .discovery import (
     DetectionResult,
     DetectionStatus,
     DiscoveryReport,
+    ProbeAttempt,
     detect_controller,
     detect_controllers,
 )
@@ -226,7 +227,10 @@ from .pickit import (
     compose_pickit_image,
     serialize_intel_hex,
 )
-from .monitor import AlarmObservation, MonitorState, ReplayResult, replay_capture
+from .monitor import (
+    AlarmObservation, JsonlMonitorRecorder, MonitorState, ReplayResult, format_monitor_summary,
+    replay_capture,
+)
 from .telemetry_log import TelemetryRecorder
 from .profiles import (
     Capability,
@@ -240,6 +244,16 @@ from .profiles import (
     select_profile,
 )
 from .protocol import (
+    AddressedResponse,
+    ProtocolError,
+    RegisterRequest,
+    ResponseFrame,
+    ResponseLineParser,
+    StatusResponse,
+    TelemetryResponse,
+    decode_register_request,
+    encode_remote_button,
+    parse_response_line,
     IgniterState,
     OperatingState,
     RemoteButton,
@@ -265,7 +279,12 @@ from .simulator import (
     SimulatedTransportFactory,
     SimulationFaults,
 )
-from .session import ConnectionInfo, ControllerSession
+from .session import ConnectionInfo, ControllerSession, IdentityChangedError, LinkStatus
+from .diagnostics import DiagnosticReport, SessionFeatures, collect_diagnostics, session_features
+from .transport import (
+    JsonlTrafficRecorder, RecordingTransport, SerialPortInfo, SerialSettings, SerialTransport,
+    list_serial_ports,
+)
 from .services import (
     READ_ONLY_CHECKOUT_TESTS,
     ConfigurationExecutionOutcome,
@@ -277,6 +296,31 @@ from .services import (
 )
 
 __all__ = [
+    "IdentityChangedError",
+    "LinkStatus",
+    "DiagnosticReport",
+    "SessionFeatures",
+    "collect_diagnostics",
+    "session_features",
+    "JsonlTrafficRecorder",
+    "RecordingTransport",
+    "SerialPortInfo",
+    "SerialSettings",
+    "SerialTransport",
+    "list_serial_ports",
+    "ProbeAttempt",
+    "JsonlMonitorRecorder",
+    "format_monitor_summary",
+    "AddressedResponse",
+    "ProtocolError",
+    "RegisterRequest",
+    "ResponseFrame",
+    "ResponseLineParser",
+    "StatusResponse",
+    "TelemetryResponse",
+    "decode_register_request",
+    "encode_remote_button",
+    "parse_response_line",
     "__version__",
     "AuditEvent",
     "AuditSpan",

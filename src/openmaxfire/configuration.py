@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Mapping
@@ -370,6 +370,9 @@ class ConfigurationImage:
     raw: bytes
     # Byte equality remains independent of where an image came from.
     source_profile_key: str | None = field(default=None, compare=False, repr=False)
+    # A captured unsupported controller differs from a standalone byte dump
+    # that carries no identity. Keep this distinction through in-memory edits.
+    source_identity_unsupported: bool = field(default=False, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if not isinstance(self.raw, (bytes, bytearray, memoryview)):
@@ -453,7 +456,8 @@ class ConfigurationImage:
 
     @property
     def checksum_valid(self) -> bool:
-        return self.stored_checksum == self.calculated_checksum
+        """A matching zero word is still unusable for controller verification."""
+        return self.stored_checksum == self.calculated_checksum != 0
 
     def decoded(self) -> dict[str, object]:
         schema = configuration_schema(self.data_format)
@@ -475,6 +479,10 @@ class ConfigurationImage:
                         f"stored {self.stored_checksum:04X} != calculated {calculated:04X}",
                     )
                 )
+        if self.source_identity_unsupported:
+            issues.append(ConfigurationIssue(
+                "unsupported_source", "source controller identity has no supported profile",
+            ))
         if profile and self.source_profile_key not in (None, profile.key):
             issues.append(ConfigurationIssue(
                 "profile_mismatch", f"source profile {self.source_profile_key} differs from {profile.key}",
@@ -494,7 +502,7 @@ class ConfigurationImage:
         checksum = calculate_configuration_checksum(self.data_format, updated[0x02:])
         updated[0x00] = checksum >> 8
         updated[0x01] = checksum & 0xFF
-        return ConfigurationImage(bytes(updated), self.source_profile_key)
+        return replace(self, raw=bytes(updated))
 
     def with_edits(
         self,
@@ -514,22 +522,27 @@ class ConfigurationImage:
             fields[name].encode_into(updated, value, allow_read_only=allow_identity)
         if updated == self.raw:
             return self
+        if not self.checksum_valid:
+            raise ValueError("cannot edit an image with a mismatched or zero checksum")
         if updated[0x02] != self.data_format:
             raise ValueError("configuration edits cannot change data format")
-        edited = ConfigurationImage(bytes(updated), self.source_profile_key).with_checksum()
+        edited = replace(self, raw=bytes(updated)).with_checksum()
+        if edited.stored_checksum == 0:
+            raise ValueError("configuration edits would produce an unusable zero checksum")
         for issue in _changed_settings(self, edited):
             if not (allow_identity and issue.code == "protected_identity"):
                 raise ValueError(issue.message)
         return edited
 
     def diff(self, other: "ConfigurationImage") -> tuple[ConfigurationChange, ...]:
-        schema = configuration_schema(other.data_format)
+        """Compare bytes, naming settings only when both images share a layout."""
+        schema = configuration_schema(other.data_format) if self.data_format == other.data_format else None
         changes: list[ConfigurationChange] = []
         for address, (before, after) in enumerate(zip(self.raw, other.raw)):
             if before == after:
                 continue
             names = tuple(
-                field.name for field in schema.fields_at(address)
+                field.name for field in (schema.fields_at(address) if schema else ())
                 if not field.mask or (before ^ after) & field.mask
             )
             if address in (0x00, 0x01):
@@ -816,7 +829,8 @@ def _verify_plan(plan: ConfigurationPlan, profile: ControllerProfile) -> Configu
         canonical = _recovery_plan(plan.current, plan.target, plan.recovery_from, profile)
     else:
         raise ValueError("unknown configuration plan intent")
-    if plan != canonical or plan.target.source_profile_key != canonical.target.source_profile_key:
+    if (plan != canonical or plan.target.source_profile_key != canonical.target.source_profile_key
+            or plan.target.source_identity_unsupported != canonical.target.source_identity_unsupported):
         raise ValueError("configuration plan differs from validated operations")
     return canonical
 

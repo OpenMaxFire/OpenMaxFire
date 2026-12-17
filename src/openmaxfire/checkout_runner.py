@@ -88,10 +88,12 @@ class ReadOnlyCheckoutRunner:
                     evidence["transfer_attempts"] = attempt
                     try:
                         raw = bytearray()
+                        self.session.refresh_identity()
                         for address in range(256):
                             _check_cancel(cancel)
                             raw.append(_read_sample(self.session, address, unit="A"))
-                        self._configuration = ConfigurationImage(bytes(raw))
+                        self.session.refresh_identity()
+                        self._configuration = ConfigurationImage(bytes(raw), profile.key)
                         break
                     except _Cancelled:
                         raise
@@ -271,8 +273,9 @@ class ReadOnlyCheckoutRunner:
         """Collect one row. A standalone verification always reads a new bank."""
 
         _validate_window(timeout_seconds, poll_interval)
-        self._start_batch()
-        return self._collect(number, observation, note, timeout_seconds, poll_interval, cancel)
+        with self.session._workflow_lock.reading():
+            self._start_batch()
+            return self._collect(number, observation, note, timeout_seconds, poll_interval, cancel)
 
     def run_tests(
         self,
@@ -287,17 +290,18 @@ class ReadOnlyCheckoutRunner:
         """Run a batch, sharing one verified transfer only within that batch."""
 
         _validate_window(timeout_seconds, poll_interval)
-        self._start_batch()
-        results: list[CheckoutResult] = []
-        for number in numbers:
-            result = self._collect(
-                number, (observations or {}).get(number), (notes or {}).get(number, ""),
-                timeout_seconds, poll_interval, cancel,
-            )
-            results.append(result)
-            if result.cancelled:
-                break
-        return tuple(results)
+        with self.session._workflow_lock.reading():
+            self._start_batch()
+            results: list[CheckoutResult] = []
+            for number in numbers:
+                result = self._collect(
+                    number, (observations or {}).get(number), (notes or {}).get(number, ""),
+                    timeout_seconds, poll_interval, cancel,
+                )
+                results.append(result)
+                if result.cancelled:
+                    break
+            return tuple(results)
 
     def report(
         self, results: Iterable[CheckoutResult], *,
@@ -335,11 +339,12 @@ class ReadOnlyCheckoutRunner:
 
         if numbers is None:
             numbers = sorted(set(READ_ONLY_CHECKOUT_TESTS).union(observations or {}))
-        results = self.run_tests(
-            numbers, observations=observations, notes=notes,
-            timeout_seconds=timeout_seconds, poll_interval=poll_interval, cancel=cancel,
-        )
-        return self.report(
-            results, operator_id=operator_id, backup_reference=backup_reference,
-            include_unrun=True, aborted=any(result.cancelled for result in results),
-        )
+        with self.session._workflow_lock.reading():
+            results = self.run_tests(
+                numbers, observations=observations, notes=notes,
+                timeout_seconds=timeout_seconds, poll_interval=poll_interval, cancel=cancel,
+            )
+            return self.report(
+                results, operator_id=operator_id, backup_reference=backup_reference,
+                include_unrun=True, aborted=any(result.cancelled for result in results),
+            )

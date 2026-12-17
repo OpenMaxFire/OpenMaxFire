@@ -1,5 +1,11 @@
 # Recording telemetry
 
+Use `TelemetryRecorder.available_fields()` to build a field picker. The
+catalog includes optional, profile-specific and raw columns. Selection
+does not guarantee that a controller supplies a value. For a recorded
+session, `replay_capture(path).to_dict()` exports the final view, alarm
+history, frame counts, malformed lines and any incomplete trailing bytes.
+
 `TelemetryRecorder` writes selected fields from each `StoveSnapshot` to a text stream you supply. This example uses the in-memory simulator and saves two rows.
 
 ```python

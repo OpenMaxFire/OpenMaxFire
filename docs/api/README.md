@@ -1,5 +1,9 @@
 # Python API architecture and completion roadmap
 
+Start with the [non-flashing API verification guide](verification.md).
+It covers public entry points, connection state, simulator permissions,
+read-only reports and replay for the desktop client.
+
 Snapshot date: 2026-09-10
 
 This document tracks the reusable Python API required to reproduce BixCheck's

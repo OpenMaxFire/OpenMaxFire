@@ -91,6 +91,8 @@ class SimulatedController:
         self.profile = (
             PROFILES_BY_KEY[profile] if isinstance(profile, str) else profile
         )
+        if type(allow_writes) is not bool:
+            raise TypeError("allow_writes must be a boolean")
         self.allow_writes = allow_writes
         self.registers: dict[tuple[str, int], int] = {}
         self.command_values: dict[tuple[str, int], int] = {}
@@ -151,7 +153,7 @@ class SimulatedController:
             )
             return prefix + unsolicited + response
         assert request.value is not None
-        if not self.allow_writes:
+        if self.allow_writes is not True:
             return b"IWRITE-BLOCKED\n"
         command_write = (
             request.unit == "C"

@@ -1,5 +1,9 @@
 # Roadmap
 
+**Application milestone.** Use the [non-flashing verification baseline](api/verification.md)
+to build the desktop replacement against recordings and simulated controllers.
+Keep the physical validation backlog separate and safety limits in the API.
+
 This file tracks project-wide research, preservation, validation, packaging,
 and hardware work. The reusable Python implementation has its own
 [API architecture and completion roadmap](api/README.md). CLI, future GUI, and

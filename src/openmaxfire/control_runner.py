@@ -13,7 +13,11 @@ from .control import (
 )
 from .errors import CapabilityUnavailableError, SafetyInterlockError, VerificationError
 from .models import StoveSnapshot
-from .protocol import RemoteButton, decode_register_request, encode_remote_button
+from .profiles import TelemetryLayout
+from .protocol import (
+    AddressedResponse, RemoteButton, ResponseFrame, TelemetryResponse,
+    decode_operating_state, decode_register_request, encode_remote_button,
+)
 from .session import ControllerSession
 from .simulator import SimulatedTransport
 from .transport import RecordingTransport
@@ -42,8 +46,12 @@ def _check_inputs(view: StoveSnapshot) -> None:
         raise SafetyInterlockError("ash drawer is open")
     if view.panel_buttons.raw:
         raise SafetyInterlockError("a local panel button is active")
-    if view.alarms.fault_code or view.alarms.firebox_door_warning:
-        raise SafetyInterlockError("a recognized fault or door warning is active")
+    alarms = view.alarms
+    if (
+        alarms.fault_code or alarms.firebox_door_warning
+        or alarms.ash_drawer_warning or alarms.feeder_wheel_warning
+    ):
+        raise SafetyInterlockError("a recognized fault or warning is active")
 
 
 def _sample(view: StoveSnapshot, index: int) -> ControlSample:
@@ -118,9 +126,36 @@ class _ControlRun:
         if self.transport.read_available():
             self.session.monitor.discard_incomplete_pairs()
         self._guard()
+        # A snapshot only retains the last byte per slot. Check the entire poll
+        # so a later matching reading cannot hide a jump or a changed interlock.
+        evidence: dict[str, set[int | str]] = {}
+        check_inputs = self.action is not ControlAction.OFF
+        later = self.profile.telemetry_layout is TelemetryLayout.BIXCHECK_5
+
+        def observe(frame: ResponseFrame) -> None:
+            if isinstance(frame, TelemetryResponse):
+                for index, value in enumerate(frame.values, frame.index):
+                    if index == self.state_slot:
+                        phase = decode_operating_state(value).phase
+                        group = "active" if phase in _ACTIVE else phase
+                        evidence.setdefault("phase", set()).add(group)
+                    elif self.action in _HEAT and index == self.select_slot:
+                        evidence.setdefault("selection", set()).add((value & 7) + 1)
+                    elif check_inputs and later and index == 0x13:
+                        evidence.setdefault("door warning", set()).add(value & 8)
+            elif (
+                check_inputs and isinstance(frame, AddressedResponse)
+                and frame.unit == "C" and frame.opcode == "R" and frame.address in (1, 2)
+            ):
+                value = frame.value if frame.address == 1 else frame.value & 0x60
+                evidence.setdefault(f"CR{frame.address:02X}", set()).add(value)
+
         fence = time.monotonic_ns()
-        view = self.session.poll_snapshot()
+        view = self.session.poll_snapshot(on_frame=observe)
         self._guard()
+        for field, values in evidence.items():
+            if len(values) > 1:
+                raise VerificationError(f"conflicting {field} readings in one poll: {sorted(values)}")
         required = ["CR00", "CR01", "CR02", "CR08", "CR0B", "CR0C", "CR0D", "CR0E",
                     f"T{self.state_slot:02X}"]
         if self.action in _HEAT:
@@ -145,10 +180,14 @@ class _ControlRun:
 
     def _confirm_no_write(self, first: StoveSnapshot) -> ControlResult:
         self.after = first
+        self._check_cancel()
+        self._guard()
         if self.action not in _HEAT:
             # Count independent polls even when no transmission is needed.
             second = self._poll()
             self.after = second
+            self._check_cancel()
+            self._guard()
             self._require_settled()
             initial = first.operating_state.phase
             phase = second.operating_state.phase

@@ -14,6 +14,11 @@ and engineering work toward safe service hardware.
 
 ## Where the project stands
 
+See the [application API guide](docs/api/verification.md) for offline
+verification and physical limits. The [diagnostic example](examples/simulate_diagnostics.py)
+collects a read-only report, saves a backup, logs telemetry and replays
+the recorded traffic through the same library.
+
 Snapshot: **2026-09-10**, Python package **0.11.0**.
 
 | Area | Current state |

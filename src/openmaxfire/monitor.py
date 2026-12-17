@@ -22,7 +22,7 @@ from .faults import (
     decode_format04_indicator_mask,
 )
 from .models import StoveSnapshot, decode_stove_snapshot
-from .profiles import PROFILES, ControllerProfile, TelemetryLayout
+from .profiles import PROFILES, PROFILES_BY_KEY, ControllerProfile, TelemetryLayout
 from .protocol import (
     TELEMETRY_WORD_PAIRS,
     AddressedResponse,
@@ -58,6 +58,9 @@ class AlarmObservation:
     monotonic_ns: int
     after_gap: bool
 
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
 
 @dataclass(frozen=True, slots=True)
 class ReplayResult:
@@ -77,6 +80,22 @@ class ReplayResult:
         """Return the final view on the capture's own clock."""
 
         return self.state.typed_snapshot(now_monotonic_ns=self.last_monotonic_ns or 0)
+
+    def to_dict(self) -> dict[str, object]:
+        """Return the replay summary, final typed view and bounded alarm history."""
+
+        return {
+            "session_metadata": dict(self.session_metadata),
+            "traffic_events": self.traffic_events,
+            "rx_chunks": self.rx_chunks,
+            "rx_bytes": self.rx_bytes,
+            "parsed_frames": self.parsed_frames,
+            "malformed_lines": self.malformed_lines,
+            "trailing_bytes_hex": self.trailing_bytes.hex().upper(),
+            "last_monotonic_ns": self.last_monotonic_ns,
+            "snapshot": self.typed_snapshot().to_dict(),
+            "alarm_history": [event.to_dict() for event in self.state.alarm_history],
+        }
 
 
 # Identity is session metadata. A changing identity invalidates earlier samples.
@@ -122,7 +141,12 @@ class MonitorState:
         self.controller: dict[int, int] = {}
         self.telemetry: dict[int, int] = {}
         self.status: dict[str, bytes] = {}
-        self._alarm_history: deque[AlarmObservation] = deque(maxlen=256)
+        # RX traffic can precede identification by several seconds. Keep
+        # the two possible sources separate until CR08 establishes a layout.
+        self._alarm_history: dict[int, deque[AlarmObservation]] = {
+            0x08: deque(maxlen=256),
+            0x13: deque(maxlen=256),
+        }
         self.frame_count = 0
         self.addressed_frame_count = 0
         self.telemetry_frame_count = 0
@@ -150,7 +174,8 @@ class MonitorState:
         self.diagnostic_bytes.clear()
         self.status.clear()
         self._sample_times.clear()
-        self._alarm_history.clear()
+        for history in self._alarm_history.values():
+            history.clear()
         self._telemetry_sweeps.clear()
         self.discard_incomplete_pairs()
         self._latest_sample_address = None
@@ -162,25 +187,25 @@ class MonitorState:
     def alarm_history(self) -> tuple[AlarmObservation, ...]:
         """Up to 256 observed changes in this session, oldest first."""
 
-        return tuple(self._alarm_history)
-
-    def _record_alarm(self, address: int, value: int, now: int) -> None:
         profile, _ = self._layout()
         if profile is None:
-            return
-        early = profile.telemetry_layout is TelemetryLayout.FORMAT_04
-        if address != (0x08 if early else 0x13):
-            return
+            return ()
+        source = 0x08 if profile.telemetry_layout is TelemetryLayout.FORMAT_04 else 0x13
+        return tuple(self._alarm_history[source])
+
+    def _record_alarm(self, address: int, value: int, now: int) -> None:
+        history = self._alarm_history[address]
         source = f"T{address:02X}"
         prior = self._sample_times.get(source)
         gap = prior is not None and (now - prior) / 1e9 >= self.stale_after
+        early = address == 0x08
         mask = self._format04_indicator_mask() if early else None
-        if self._alarm_history and not gap:
-            last = self._alarm_history[-1]
+        if history and not gap:
+            last = history[-1]
             unchanged = mask == last.indicator_mask if early else value == last.raw
             if unchanged:
                 return
-        self._alarm_history.append(
+        history.append(
             AlarmObservation(source, value, mask, self.last_observed_utc, now, gap)
         )
 
@@ -204,6 +229,8 @@ class MonitorState:
     ) -> None:
         """Apply one parsed frame without discarding its raw byte values."""
 
+        if not isinstance(frame, (AddressedResponse, TelemetryResponse, StatusResponse)):
+            raise TypeError(f"unsupported monitor frame: {type(frame).__name__}")
         observed_ns = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
         if (
             isinstance(observed_ns, bool)
@@ -258,7 +285,6 @@ class MonitorState:
             self.status[frame.kind] = frame.payload
             self._sample_times[frame.kind] = observed_ns
             return
-        raise TypeError(f"unsupported monitor frame: {type(frame).__name__}")
 
     def telemetry_observed_monotonic_ns(self, index: int) -> int | None:
         """Return when a specific telemetry byte was most recently observed.
@@ -279,6 +305,8 @@ class MonitorState:
         """Return a matching layout and whether the exact identity is known."""
 
         if self.profile is None and 0x08 not in self.controller:
+            return None, False
+        if self.profile is not None and PROFILES_BY_KEY.get(self.profile.key) != self.profile:
             return None, False
         candidates = (self.profile,) if self.profile is not None else PROFILES
         for profile in candidates:
@@ -334,6 +362,8 @@ class MonitorState:
             or now_ns < 0
         ):
             raise ValueError("now_monotonic_ns must be a nonnegative integer")
+        if self.last_monotonic_ns is not None and now_ns < self.last_monotonic_ns:
+            raise ValueError("snapshot clock precedes the latest observed frame")
         age_seconds, stale = self._freshness(now_ns)
         ages = {
             key: max(0, now_ns - observed) / 1_000_000_000
@@ -588,6 +618,8 @@ def format_monitor_summary(snapshot: Mapping[str, object]) -> str:
     candidate = candidate if isinstance(candidate, Mapping) else {}
     warnings = decoded.get("warning_flash_bits")
     warnings = warnings if isinstance(warnings, Mapping) else {}
+    alarm = decoded.get("alarm_status")
+    alarm = alarm if isinstance(alarm, Mapping) else {}
     fault = decoded.get("fault_indicators")
     fault = fault if isinstance(fault, Mapping) else {}
 
@@ -620,7 +652,7 @@ def format_monitor_summary(snapshot: Mapping[str, object]) -> str:
         parts.append(
             "thermostat=" + ("open" if format04["thermostat_open"] else "closed")
         )
-    if warnings.get("firebox_door"):
+    if warnings.get("firebox_door") or alarm.get("firebox_door_warning"):
         parts.append("door-warning=on")
     if warnings.get("ash_drawer"):
         parts.append("drawer-warning=on")
@@ -750,6 +782,10 @@ def replay_capture(
                 raise ValueError(f"invalid byte_count on line {line_number}")
             traffic_events += 1
             if direction == "tx":
+                # Unanswered requests advance the capture clock without
+                # refreshing any RX samples. TX-only files have no RX clock.
+                if last_monotonic_ns is not None and event_ns is not None:
+                    last_monotonic_ns = event_ns
                 continue
             rx_chunks += 1
             rx_bytes += len(data)

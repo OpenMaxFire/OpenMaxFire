@@ -188,6 +188,9 @@ class MaxFireClient:
                 # fail-closed guard.
                 pass
         self._raw_guard_state = state
+        self._discard_oversized = False
+        self._response_outstanding = False
+        self._in_observer = False
 
     def send_raw(self, command: bytes | bytearray | memoryview) -> CommandReceipt:
         """Transmit exact bytes without appending a line terminator.
@@ -202,6 +205,8 @@ class MaxFireClient:
         safety boundary.
         """
 
+        if self._in_observer:
+            raise SafetyInterlockError("cannot send a request from a response callback")
         payload = bytes(command)
         state = self._raw_guard_state
         with state.lock:
@@ -255,28 +260,45 @@ class MaxFireClient:
 
         return self.send_raw(encode_read_register(address, unit=unit))
 
-    def query_register(
-        self,
-        address: int,
-        *,
-        unit: str = "C",
-        max_frames: int | None = None,
-        on_frame: Callable[[ResponseFrame], None] | None = None,
-    ) -> AddressedResponse:
-        """Read one A/C/D register and ignore interleaved unsolicited frames.
-
-        By default, matching continues until the transport's configured read
-        timeout expires.  ``max_frames`` remains available to callers that need
-        an additional explicit bound.
-        """
-
+    @staticmethod
+    def _validate_query(max_frames: int | None, on_frame: Callable | None) -> None:
         if max_frames is not None and (
             isinstance(max_frames, bool)
             or not isinstance(max_frames, int)
             or max_frames < 1
         ):
             raise ValueError("max_frames must be a positive integer or None")
-        self.send_raw(encode_read_register(address, unit=unit))
+        if on_frame is not None and not callable(on_frame):
+            raise TypeError("on_frame must be callable")
+
+    def query_register(
+        self,
+        address: int,
+        *,
+        unit: str = "C",
+        max_frames: int | None = 128,
+        on_frame: Callable[[ResponseFrame], None] | None = None,
+    ) -> AddressedResponse:
+        """Read one A/C/D register and ignore interleaved unsolicited frames.
+
+        The default also bounds unsolicited traffic if a busy controller
+        never answers. Explicit None keeps the transport timeout alone.
+        """
+
+        self._validate_query(max_frames, on_frame)
+        request = encode_read_register(address, unit=unit)
+        if self._in_observer:
+            raise SafetyInterlockError("cannot query from a response callback")
+        if self._response_outstanding:
+            # A previous query exited early. A matching reply may already
+            # be buffered, especially after hitting the frame bound.
+            drain = getattr(self.transport, "read_available", None)
+            if drain is not None:
+                drain()
+            if self.on_stream_gap:
+                self.on_stream_gap()
+        self.send_raw(request)
+        self._response_outstanding = True
         frames_seen = 0
         while max_frames is None or frames_seen < max_frames:
             try:
@@ -300,18 +322,25 @@ class MaxFireClient:
                 frames_seen += 1
                 continue
             frames_seen += 1
-            if self.frame_observer is not None:
-                self.frame_observer(frame)
-            if on_frame is not None and on_frame != self.frame_observer:
-                on_frame(frame)
+            self._in_observer = True
+            try:
+                if self.frame_observer is not None:
+                    self.frame_observer(frame)
+                if on_frame is not None and on_frame != self.frame_observer:
+                    on_frame(frame)
+            finally:
+                self._in_observer = False
             if (
                 isinstance(frame, AddressedResponse)
                 and frame.unit == unit
                 and frame.opcode == READ_OPCODE
                 and frame.address == address
             ):
+                self._response_outstanding = False
                 return frame
         assert max_frames is not None
+        if self.on_stream_gap:
+            self.on_stream_gap()
         raise TimeoutError(
             f"no matching {unit}R{address:02X} response within {max_frames} frames"
         )
@@ -454,15 +483,23 @@ class MaxFireClient:
         ):
             raise ValueError("max_bytes must be a positive integer")
         line = bytearray()
+        skipped = 0
         while len(line) <= max_bytes:
             value = self.transport.read(1)
             if not value:
                 raise TimeoutError("serial response timed out")
-            if value in (b"\r", b"\n"):
-                if line:
-                    return parse_response_line(line)
+            delimiter = value in (b"\r", b"\n")
+            if delimiter and line:
+                return parse_response_line(line)
+            if delimiter or self._discard_oversized:
+                # A suffix of an oversized line can look exactly like a reply.
+                self._discard_oversized = not delimiter
+                skipped += 1
+                if skipped > 255:
+                    raise TimeoutError("no complete response after 256 discarded bytes")
                 continue
             line.extend(value)
+        self._discard_oversized = True
         raise ValueError("serial response exceeded receive limit")
 
     def write_register(
@@ -483,7 +520,7 @@ class MaxFireClient:
         *,
         unit: str = "C",
         settle_delay: float = 0.0,
-        max_frames: int | None = None,
+        max_frames: int | None = 128,
         on_frame: Callable[[ResponseFrame], None] | None = None,
     ) -> CommandReceipt:
         """Write a register, read it afresh, and compare the returned byte.
@@ -500,9 +537,14 @@ class MaxFireClient:
             or settle_delay < 0
         ):
             raise ValueError("settle_delay must be finite and nonnegative")
+        self._validate_query(max_frames, on_frame)
         receipt = self.write_register(address, value, unit=unit)
         if settle_delay:
             time.sleep(settle_delay)
+        # A buffered read reply predating this query cannot verify the write.
+        drain = getattr(self.transport, "read_available", None)
+        if drain is not None and drain() and self.on_stream_gap:
+            self.on_stream_gap()
         response = self.query_register(
             address,
             unit=unit,

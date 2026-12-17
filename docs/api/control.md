@@ -50,6 +50,13 @@ one. Startup substates and changes in operating heat never establish a
 selection. CR01 reads the physical buttons. A CW0E receipt or echo alone
 cannot confirm a change.
 
+The executor observes every frame during each simulated poll. Conflicting
+phase, selection or interlock samples can prevent a press or leave its
+outcome uncertain even if the last snapshot looks correct. A hidden
+selection jump stops further presses. Cancellation also applies to a
+pending no-op decision. Inspect the retained steps for any confirmed
+partial change.
+
 | Request | Precondition for a press | Confirmation |
 | --- | --- | --- |
 | ON | Off | Two consecutive observations of startup, operation or ramping. This does not confirm ignition. |
