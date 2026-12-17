@@ -1,10 +1,24 @@
 # BixCheck feature-parity target
 
-The cross-platform OpenMaxFire application is intended to replace essentially
-all documented and discovered BixCheck behavior. Windows and Linux are
-first-class targets; macOS is best effort. The permanent ESP32 controller has a
-much smaller scope; see
-[architecture](../ARCHITECTURE.md).
+The cross-platform OpenMaxFire application targets the behavior of
+[BixCheck 5.0.21, 5.5.00 and 5.5.01](../reverse-engineering/bixcheck-comparison.md)
+for the 2.x controllers. For 2.02, we rely on the firmware image and
+recorded sessions. Windows and Linux are first-class targets. Support for
+macOS is best effort. The [permanent ESP32 controller](../ARCHITECTURE.md)
+has a much smaller scope.
+
+### Compatibility boundary
+
+[BixCheck 6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00)
+is preserved with firmware 3.01 for the MaxFire 120 and UBB. Exclude it from
+the 2.x API and Checkout requirements. Its serial parser expects K/J replies
+for controller and EEPROM reads. In the PIC emulator, 2.02, 2.06, 2.70 and
+2.71 each answered `CR08`, `CR0B` and `AR02` and stayed silent for the
+corresponding `KR08`, `KR0B` and `JR02` requests. Even shared telemetry
+prefixes can mislead. BixCheck 6.1.00 assigns `T14` to the exhaust
+thermocouple, while [formats 05 and 07](../api/telemetry.md) use its low
+bits for selected heat. These findings come from static analysis and
+emulation, with no live stove test.
 
 ## Connection and identity
 
