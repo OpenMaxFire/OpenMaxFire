@@ -291,7 +291,8 @@ def decode_operating_state(raw: int) -> OperatingState:
 
     Later BixCheck software reads this layout at T09. The exact recovered 2.02
     firmware produces it at T0C. ``family`` is the high nibble; ``level``
-    retains the low-three-bit target even where the display says ``Ramping``.
+    retains the state bits during ``Ramping``. The independent selection is
+    transmitted at T0B on format 04 and T14 on later firmware.
     Values outside the six known families remain explicit.
     """
 

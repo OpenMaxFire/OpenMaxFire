@@ -108,7 +108,7 @@ Do not send a `CW`, `AW`, or raw loader byte during this sequence.
 | `CR01` | button byte | Physical front-panel button | Values in the button table below |
 | `CR02` | bit field | Switches, doors, fuel, feeder sensor | Bits below; two inputs still unnamed |
 | `CR03` | bit field | Internal/output status | Physical names remain partly unresolved |
-| `CR04` | signed byte | Control-board ambient temperature in °C | Same source as T00; not fire temperature |
+| `CR04` | signed byte | Control-board ambient temperature in °C | Same source as T01 on 2.02, T00 later |
 | `CR05` | raw byte | J10 exhaust-fan sensor pulse count | Raw counter, not proved RPM |
 | `CR06` | bit field | Controller flags and thermostat | Thermostat is bit 2 |
 | `CR07` | raw byte | J9 feeder-wheel cycle interval | Raw interval-like value; unit unproved |
@@ -314,9 +314,8 @@ lines, `T0a12\n` then `T0b34\n`. It does **not** arrive as `T0A1234` from the
 preserved firmware.
 
 The field table below is the later format-05/07 BixCheck layout. Firmware
-2.02/format 04 ends at T15 and is positionally different: its exact operating
-state source is T0C, not T09. See the
-[format-04 live report](../reverse-engineering/live-fw202-format04.md).
+2.02/format 04 ends at T15, with T0C for state and T0B for selection.
+See the [format-04 firmware trace](../reverse-engineering/format04-telemetry.md).
 
 | Slot(s) | Meaning | Conversion/notes |
 | --- | --- | --- |
@@ -325,7 +324,7 @@ state source is T0C, not T09. See the
 | `T02` | Fan potentiometer | Trim % = `raw * 60 / 255 - 30` for formats 05/07 |
 | `T03` | Feed potentiometer | Same trim conversion as T02 |
 | `T04` | Exhaust fan speed | Raw; BixCheck display RPM = `raw * 24`, not live calibrated |
-| `T05` | Exhaust fan phase | Raw; BixCheck display µs = `8.0 - raw * 0.0264` |
+| `T05` | Exhaust fan phase | BixCheck displays `8.0 - raw * 0.0264`. Physical unit unverified |
 | `T06` | Convection fan level | Raw percent |
 | `T07` | Display LEDs | Raw/decoded display byte |
 | `T08` | Igniter state | Low-three-bit decoder below |
@@ -335,8 +334,8 @@ state source is T0C, not T09. See the
 | `T0E-T0F` | Feed on time | Big-endian ticks; seconds = value / 120 |
 | `T10-T11` | Feed off time | Big-endian ticks; seconds = value / 120 |
 | `T12` | IIC status | Raw byte; named bit decode not recovered |
-| `T13` | Alarm status | Raw byte; named bit decode not recovered |
-| `T14` | Flag status | Raw; displayed mode = `(raw & 7) + 1` |
+| `T13` | Alarm status | Raw byte, door warning bit 3 on exact later firmware |
+| `T14` | Flag status | Selected level = `(raw & 7) + 1` |
 | `T15` | Igniter current | Raw byte/state display |
 | `T16` | Fire-door timer | Raw ticks; vendor says 1/3-second units |
 | `T17` | Ash-drawer timer | Raw ticks; vendor says 5 1/3-second units |
@@ -351,9 +350,9 @@ Additional non-periodic/table-only slots:
 | Slot | Meaning/status |
 | --- | --- |
 | `T20` | 2.06/2.70/2.71 event-only display path related to BixCheck `LED no-log`; live 2.06 `02`/`00` alternation matched flashing light 2 |
-| `TFD` | Vendor table name `Low temp count`; no recovered periodic producer |
-| `TFE` | Vendor table name `Sample maximum`; no recovered periodic producer |
-| `TFF` | Vendor table name `Recent sample`; no recovered periodic producer |
+| `TFD` | 5.5.01 log column `Low temp count` from DW07 |
+| `TFE` | 5.5.01 log column `Sample maximum` from DW06 |
+| `TFF` | 5.5.01 log column `Recent sample` from latest DW18–1F |
 
 ### T08 igniter state
 
@@ -383,7 +382,7 @@ First ignore bit 7. Use `state = T09 & 0x7F` on later formats and
 | `34`-`37` | Error |
 | `40`-`47` | Heat Level 1-8 |
 | `48`-`4F` | Thermostat Level 1-8 |
-| `5x` | Ramping; low three bits encode target level |
+| `5x` | Ramping. Read the independent selection from T0B or T14 |
 | `6x` | Ash dump |
 | other | Undefined |
 

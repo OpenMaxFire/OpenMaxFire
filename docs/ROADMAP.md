@@ -107,17 +107,21 @@ protocol or controller logic.
   explicit age/freshness fields.
 - [x] Map BixCheck T-stream indexes, physical slots, producer sources, widths,
   and core numeric conversions to the vendor telemetry fields.
-- [ ] Complete remaining status/flag meanings, physical calibration, table-only
-  TFD-TFF provenance, and M/I payload semantics.
+- [x] Reconstruct the 5.5.01 TFD–TFF log columns from DW samples.
+- [x] Separate heat state and selection on four firmware images, expire
+  individual samples and require matching byte sequences for word values.
+- [x] Recover the 16 vendor flue labels and the later ash countdown formula.
+- [ ] Verify remaining flag meanings, sensor calibration, flue history and M/I payloads.
 - [x] Expose profile-aware alarm state, including temporal format-04 flashing
   indicators and later-format raw BixCheck alarm status.
 - [x] Prove format-04 T09 is non-discriminating, trace exact 2.02 state RAM
   0x4C to T0C, reject T15 as a state source, and live-confirm T0C Off/Prefill.
-- [ ] Complete stove state, heat level, temperatures, fan values, door timers,
-  ash values, and remaining alarm semantics.
+- [ ] Compare running and selected heat during ramp and thermostat setback,
+  temperatures, fans, timers, ash estimates and alarms with physical observations.
 - [x] Add decoded JSONL snapshot logging and offline replay against preserved
   live serial-capture fixtures, including format-04 door/drawer/thermostat A/B cases.
-- [ ] Add a flattened CSV export after the stable monitor field set is validated live.
+- [x] Add [selectable CSV, JSON and JSONL logging](api/telemetry-logging.md),
+  pause and resume, alarm history and [recorded examples](api/telemetry.md).
 - [x] Validate three identical complete format-04 A00-AFF backups with matching
   stored/calculated checksum against serial 5215.
 - [ ] Publish checksummed standalone Windows, Linux, and macOS packages.
@@ -216,7 +220,7 @@ protocol or controller logic.
   [J3 flasher qualification plan](guides/j3-flasher-qualification.md).
 - [ ] Do not flash a production controller until recovery has been proven on spare hardware.
 
-## Phase 7 - minimal J3 service/loader cable (active first prototype)
+## Phase 7 - minimal J3 service/loader cable (on hold)
 
 - [x] Keep this as a distinct minimum product rather than reducing or replacing
   either larger hardware design.

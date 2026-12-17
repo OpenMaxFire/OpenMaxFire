@@ -7,6 +7,10 @@ machine-facing behavior. It deliberately excludes command-line syntax, GUI
 screens, Home Assistant entities, packaging, and other presentation concerns.
 Those are separate consumers of the API.
 
+See [Reading stove telemetry](telemetry.md) for the current API, recorded
+examples and validation limits. [Recording telemetry](telemetry-logging.md)
+covers field selection, pause and resume, and CSV, JSON and JSONL export.
+
 ## Boundary
 
 `src/openmaxfire/` is the authoritative implementation of controller behavior.
@@ -54,7 +58,7 @@ a fragmented loader-entry path.
 | Compatibility | Foundation complete | Shared exact-identity decisions, structured support metadata, contact-guided unknown/2.73 refusal, and state-changing CLI preflight | Add profiles only from authenticated firmware and bounded physical evidence |
 | Session facade | Foundation complete | Owned connection, identity/profile/capabilities, typed polling/iteration, configuration images, and backup documents | Add async subscriptions only when a client requires them |
 | EEPROM backup | Read path complete | Lossless A00-AFF read, identity metadata, checksum diagnostics, and shared import/validation model | Additional live fixtures from other formats/controllers |
-| Monitor | Typed foundation complete | Profile-aware immutable snapshots, raw preservation, freshness, temporal format-04 fault indicators, exact 2.02 T0C state-family decoding, raw later-format alarm status, format-05/07 conversions, and replay | Resolve remaining format-04 level behavior, flags, physical calibration, M/I payloads, and live-validate later formats |
+| Monitor | Offline telemetry and replay tested | Separate heat levels, per-field freshness, coherent words, raw diagnostics, alarm history, flue fields, ash estimate and selectable logging | Verify running levels, thermostat setback, sensor units, alarms, M/I payloads and 2.70/2.71 traffic |
 | Normal control | Low-level commands and 2.02 Off/Prefill state readback live-validated; verified service execution blocked | Typed plans plus authorization, idempotence, rate/door/drawer/profile/stale interlocks, simulated state transitions, exact audit spans, interruption receipts, preserved physical traffic, and retry-until-safe validation cleanup | Live-qualify format-04 level changes and bound startup UART recovery before enabling the high-level physical executor |
 | Configuration | Simulator workflow complete; general physical execution blocked. A checksum-only `CW0100` repair is live-validated on 2.06 | Schemas/plans plus fresh pre-write comparison, backup hash, authorized apply, firmware checksum persistence, complete A00-AFF verification, audit spans, and interruption receipts | Live-validate arbitrary A-unit write order/readback on recoverable hardware; reconstruct format-04 fields and expert formatting |
 | Checkout | Read-only runner and simulated cleanup complete | All 45 tests as data; automated tests 1-8, 11-14, 16, 33-34, and 36-37; bounded polling; audit spans; reports; simulator-only actuator executor with unconditional cleanup | Add remaining evidence-backed predicates and physically validate each actuator/cleanup pair |
@@ -224,9 +228,9 @@ improvements without weakening the physical-write gates:
    as replay fixtures.
 5. Exact recovered 2.02 code identifies T0C as the state-family byte; bounded
    live evidence confirms Off and Prefill. T09/T15 remain raw non-state data.
-6. A post-ON UART-silent interval can discard cleanup OFF requests, and global
-   snapshot freshness can retain a stale state byte. The validation harness
-   now retries OFF until two distinct post-command T09/T0C samples prove Off
+6. A post-ON UART-silent interval can discard cleanup OFF requests.
+   The API expires individual state and selection samples. The validation
+   harness retries OFF until two distinct post-command T09/T0C samples prove Off
    or Cooldown.
 
 See the [fault-state API contract](fault-model.md).

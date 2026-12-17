@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from openmaxfire.control import ControlAction, plan_control
 from openmaxfire.models import AlarmState, StoveSnapshot, TelemetryMeasurements
@@ -60,6 +61,31 @@ class ControlPlanningTests(unittest.TestCase):
         )
         self.assertFalse(plan.executable)
         self.assertIn("stale", " ".join(plan.blockers))
+
+    def test_stale_or_wrong_profile_cannot_establish_a_no_op(self):
+        for sample in (snapshot(fresh=False), replace(snapshot(), profile_key="fw206-format05")):
+            for action, target in (("on", None), ("set_level", 4)):
+                with self.subTest(action=action, fresh=sample.fresh):
+                    plan = plan_control(
+                        action, PROFILES_BY_KEY["fw271-format07"], sample, target_level=target
+                    )
+                    self.assertFalse(plan.executable)
+                    self.assertFalse(plan.already_satisfied)
+                    self.assertEqual(plan.operations, ())
+
+    def test_missing_selection_blocks_level_plans_even_with_a_current_level(self):
+        for action, target in (("up", None), ("down", None), ("set_level", 4)):
+            with self.subTest(action=action):
+                plan = plan_control(
+                    action,
+                    PROFILES_BY_KEY["fw271-format07"],
+                    replace(snapshot(), target_heat_level=None),
+                    target_level=target,
+                )
+                self.assertFalse(plan.already_satisfied)
+                self.assertFalse(plan.executable)
+                self.assertEqual(plan.operations, ())
+                self.assertIn("target heat level", " ".join(plan.blockers))
 
     def test_on_is_already_satisfied_during_each_startup_phase(self):
         for phase in ("prefill", "started", "starting", "ignited"):

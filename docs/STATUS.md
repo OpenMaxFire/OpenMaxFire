@@ -2,7 +2,7 @@
 
 Snapshot date: 2026-09-10
 
-OpenMaxFire separates evidence into five levels:
+OpenMaxFire separates the following kinds of evidence.
 
 - **Vendor-documented**: stated in recovered Bixby documentation.
 - **Direct photographic**: visibly established in a preserved photograph of
@@ -14,6 +14,15 @@ OpenMaxFire separates evidence into five levels:
   physical controller under the documented test condition.
 - **Owner-reported**: reported by the stove owner but not independently measured.
 
+## Current API work
+
+[Telemetry](api/telemetry.md) is the current priority. The offline sender
+tests cover all 256 combinations of running and selected heat across the
+four preserved firmware generations. The 2.02 recordings cover selection
+changes in Prefill and the 2.06 cooldown recording ends in Off. No preserved
+run establishes both levels independently under load. Physical control
+remains blocked. Firmware flashing is on hold.
+
 ## Executive checkpoint
 
 | Track | Status | Next gate |
@@ -22,7 +31,7 @@ OpenMaxFire separates evidence into five levels:
 | Python API/CLI | v0.11 offline/read foundation is green; compatibility and repository policy are centralized | More physical read fixtures and evidence-backed semantic coverage |
 | Physical control | Exact 2.02 button bytes worked, but high-level execution remains blocked | Prove level changes and bound post-ON UART recovery with machine-verifiable outcomes |
 | Physical J3 loader | Generic path remains disabled after the historical block-0 failure. A separate target-powered ADuM1201/manual-reset zero-write command and 100-cycle-gated prototype writer are implemented and simulator-tested for the current 2.06-to-2.70 transition | First physical zero-write rehearsal, 100/100 cycles, then reviewed expendable-target program/PICkit readback |
-| Minimal J3 cable | **Active hardware priority**; P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | One manual-reset zero-write rehearsal, then inspect the complete evidence before increasing the cycle count |
+| Minimal J3 cable | **On hold during API work.** P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | One manual-reset zero-write rehearsal, then inspect the complete evidence before increasing the cycle count |
 | Combined service adapter | Preserved protected J3/J5 fallback; design-input package exists | Promote only if P0 electrical/logic gates fail or direct ICSP is required |
 | Full replacement controller | Paused engineering reference; corrected source exists but no accepted route or fabrication release | Resume only after the portable adapter qualifies the shared J3/J5 boundary |
 
@@ -74,7 +83,7 @@ OpenMaxFire separates evidence into five levels:
 | EEPROM | Three independent A00-AFF reads agree; checksum EFCE matches; format 04, model `Bixby Model 115`, stored serial `2060`, date string `01102007` | Live-validated backup and two raw traffic logs |
 | 2.06 EEPROM | Two independent A00-AFF reads agree; format 05 and all vendor calibration/fuel bytes match, but modified identity bytes (`Unknown`, `08282026`) leave stored checksum `D168` unequal to calculated `576B`. `D168` exactly matches the intermediate serial-only edit, proving the date changed after checksum persistence | Live backups, checksum variants, vendor-byte comparison, and real-firmware checksum-path emulation |
 | 2.06 checksum repair | One audited `CW0100` changed only A00/A01 `D168`→`576B`; two immediate full reads and one after AC-off/USB-out cold boot were byte-identical and valid. Identity/calibration remained unchanged and monitors had zero timeouts | Exact TX capture, three complete post-write backups, raw-byte diff, and cold-boot validation |
-| Format-04 telemetry | ~3.58 s burst cycle; T03 fan trim, T04 feed trim, T06 firebox-related dynamic value, T08 flashing-light bitmap with lights 1/4/5/8 live-correlated to `01`/`08`/`10`/`80`, and T0C exact state family plus thermostat bit 08 | Exact 2.02 firmware, live A/B and state captures, control replay, and fault/start captures |
+| Format-04 telemetry | ~3.58 s burst cycle; T03 fan trim, T04 feed trim, [T06 exhaust feedback count](reverse-engineering/format04-telemetry.md), T08 flashing-light bitmap with lights 1/4/5/8 live-correlated to `01`/`08`/`10`/`80`, and T0C exact state family plus thermostat bit 08 | Exact 2.02 firmware, live A/B and state captures, control replay, and fault/start captures |
 | 2.06 power-up cooldown | T09 changed `10`→`20`, T06/T18 fell to zero, and T04/CR05 tracked the observed fan coast-down. The exact CCP1/Timer1 setup and `0x1518` event threshold yield 877.893 s (~14m38s), matching the live power-up/Off interval | Exact firmware path, raw traffic, decoded monitor, and owner observation |
 | 2.06 bounded start/cleanup | Physical ON produced checksum-valid T09=`30` Prefill, T07=`01`, T06=`19`, T18=`5C`, and live exhaust feedback. A first remote OFF was ignored; one retry produced repeated T09=`10` Cooldown. Passive monitoring then captured autonomous Off and fan coast-down; the exact 877.893-second prediction falls inside the preserved transition gap, and later T04/T05/T06/T18/CR05 were all zero with T07/T13 clear | Exact command traffic, decoded before/after captures, raw passive-transition traffic, and owner observation |
 | Firmware preservation | Original 2.02 plus the post-J3 full read are preserved. The latter retains EEPROM/User IDs/config and all but three program words. A historical tool constructed a 2.06-program/format-04-data hybrid, but it is explicitly quarantined as unqualified and must not be imported or programmed | Two complete PICkit exports, exact section hashes, J3 audit, and offline tooling |
@@ -89,8 +98,8 @@ OpenMaxFire separates evidence into five levels:
 | M/I families | Outer dispatch known; CW0D emits `I` plus LF, but general payload semantics remain unresolved | Deeper data-flow analysis or controlled capture |
 | Board routing | Full 9067-0604 marking and both PCB sides are photographed; J3 continuity is owner-measured, including the pin-3-to-VDD series path; some under-component routing remains unresolved | Additional protected net tracing only as needed |
 | Input wiring | Door/drawer/thermostat/fuel/buttons/pots and the J10 blower correlation are live-validated; J9 has partial start/stop support; CR02.1/CR02.7, J9 polarity, and J9 timing remain unresolved | Passive observation or a separately supervised bounded sensor test |
-| Telemetry conversions | Later format-05/07 map is statically decoded; live format 04 differs and only several fields, inputs, and fault indicators are correlated | Additional controlled operating captures and recovered 2.02 firmware/software |
-| Table-only telemetry | BixCheck 5.5.01 names TFD-TFF, but no producer is recovered in periodic 2.71 firmware; T20 is a separate 2.06/2.70/2.71 display-event path and live 2.06 `02`/`00` matched flashing light 2 | Passive capture or newly identified conditional producer |
+| Telemetry conversions | [Conversions](reverse-engineering/telemetry-conversions.md), [ash estimate](reverse-engineering/ash-estimate.md) and per-field freshness have offline tests | Calibrated reference readings, operating captures and a matching 2.02 vendor application |
+| Table-only telemetry | [5.5.01 formats TFD–TFF from DW data](reverse-engineering/auxiliary-telemetry.md). T20 is a display change event on later firmware | Check a 5.5.01 log and screen against simultaneous traffic |
 | EEPROM semantics | Live format-04 backup/checksum/identity are preserved; stored serial/date differ from the appliance nameplate and many calibration meanings rely on labels | Compare another format-04 unit or recovered 2.02 BixCheck/firmware |
 | Checkout thresholds | Buttons, pots, doors, thermostat, exhaust CR05, feeder CR07, and igniter result bits are mapped; several engineering units/state meanings remain unresolved | Trace remaining manual/no-op cases and conversions |
 | Downloader | First physical block returned `E7` then no `E4`; PICkit readback proved byte-swapped words. Original 2.02 has been restored and boots normally. The corrected frame has never been transmitted physically because later runs missed entry | Build a target-power-safe UART/hardware-reset fixture, prove 100/100 zero-write entries, then perform one corrected update and PICkit readback on expendable hardware |

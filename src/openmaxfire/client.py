@@ -174,6 +174,9 @@ class StoveIdentity:
 class MaxFireClient:
     def __init__(self, transport: Transport):
         self.transport = transport
+        # A session installs these once so unrelated reads cannot swallow telemetry.
+        self.frame_observer: Callable[[ResponseFrame], None] | None = None
+        self.on_stream_gap: Callable[[], None] | None = None
         state = getattr(transport, "_openmaxfire_raw_guard_state", None)
         if not isinstance(state, _RawGuardState):
             state = _RawGuardState()
@@ -278,12 +281,18 @@ class MaxFireClient:
         while max_frames is None or frames_seen < max_frames:
             try:
                 frame = self.receive_response()
-            except TimeoutError as exc:
+            except OSError as exc:
+                if self.on_stream_gap:
+                    self.on_stream_gap()
+                if not isinstance(exc, TimeoutError):
+                    raise
                 raise TimeoutError(
                     f"no matching {unit}R{address:02X} response before serial "
                     f"timeout after {frames_seen} frame(s)"
                 ) from exc
             except ValueError:
+                if self.on_stream_gap:
+                    self.on_stream_gap()
                 # A port can open in the middle of a periodic telemetry line.
                 # Discard that bounded malformed fragment and resynchronize at
                 # the next CR/LF delimiter while the traffic logger retains the
@@ -291,7 +300,9 @@ class MaxFireClient:
                 frames_seen += 1
                 continue
             frames_seen += 1
-            if on_frame is not None:
+            if self.frame_observer is not None:
+                self.frame_observer(frame)
+            if on_frame is not None and on_frame != self.frame_observer:
                 on_frame(frame)
             if (
                 isinstance(frame, AddressedResponse)

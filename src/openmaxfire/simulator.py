@@ -19,7 +19,7 @@ from .firmware import (
     loader_effective_word_address,
 )
 from .profiles import ControllerProfile, PROFILES_BY_KEY, TelemetryLayout
-from .protocol import ProtocolError, RegisterRequest, decode_register_request
+from .protocol import ProtocolError, RegisterRequest, RemoteButton, decode_register_request
 from .transport import SerialSettings
 
 
@@ -101,9 +101,9 @@ class SimulatedController:
             {("D", address): value for address, value in (d_space or {}).items()}
         )
         self.telemetry = (
-            {0x08: 0x00, 0x09: 0x07, 0x0C: 0x20, 0x14: 0x0F, 0x15: 0x0F}
+            {0x08: 0x00, 0x09: 0x07, 0x0A: 0, 0x0B: 0, 0x0C: 0x20, 0x14: 0x0F, 0x15: 0x0F}
             if self.profile.telemetry_layout is TelemetryLayout.FORMAT_04
-            else {0x08: 0x07, 0x09: 0x43}
+            else {0x08: 0x07, 0x09: 0x43, 0x14: 0x03}
         )
         if telemetry:
             self.telemetry.update(telemetry)
@@ -157,39 +157,36 @@ class SimulatedController:
             checksummed = ConfigurationImage(raw).with_checksum().raw
             self.registers[("A", 0x00)] = checksummed[0x00]
             self.registers[("A", 0x01)] = checksummed[0x01]
+        response = f"{request.unit}W{request.address:02x}{request.value:02x}\n".encode("ascii")
         if request.unit == "C" and request.address == 0x0E:
-            self._apply_remote_button(request.value)
-        state_index = (
-            0x0C
-            if self.profile.telemetry_layout is TelemetryLayout.FORMAT_04
-            else 0x09
-        )
-        return f"{request.unit}W{request.address:02x}{request.value:02x}\n".encode(
-            "ascii"
-        ) + (
-            f"T{state_index:02x}{self.telemetry[state_index]:02x}\n".encode("ascii")
-            if request.unit == "C" and request.address == 0x0E
-            else b""
-        )
+            index = self._apply_remote_button(request.value)
+            if index is not None:
+                response += f"T{index:02x}{self.telemetry[index]:02x}\n".encode("ascii")
+        return response
 
-    def _apply_remote_button(self, value: int) -> None:
-        state_index = (
-            0x0C
-            if self.profile.telemetry_layout is TelemetryLayout.FORMAT_04
-            else 0x09
-        )
-        state = self.telemetry.get(state_index, 0x43) & 0x7F
-        family = (state >> 4) & 0x07
-        level = (state & 0x07) + 1 if family in (4, 5) else 4
-        if value == 0x11:
-            self.telemetry[state_index] = 0x20
-        elif value == 0x12:
-            if family in (0, 1, 2):
-                self.telemetry[state_index] = 0x30
-        elif value == 0x14:
-            self.telemetry[state_index] = 0x40 | (min(8, level + 1) - 1)
-        elif value == 0x18:
-            self.telemetry[state_index] = 0x40 | (max(1, level - 1) - 1)
+    def _apply_remote_button(self, value: int) -> int | None:
+        """Return the changed slot without simulating a completed heat ramp."""
+        format04 = self.profile.telemetry_layout is TelemetryLayout.FORMAT_04
+        if value in (RemoteButton.UP, RemoteButton.DOWN):
+            index = 0x0B if format04 else 0x14
+            selected = self.telemetry.get(index)
+            if selected is None:
+                return None
+            step = 1 if value == RemoteButton.UP else -1
+            level = max(0, min(7, (selected & 7) + step))
+            self.telemetry[index] = (selected & 0xF8) | level
+            return index
+
+        index = 0x0C if format04 else 0x09
+        if value == RemoteButton.OFF:
+            self.telemetry[index] = 0x20
+        elif value == RemoteButton.ON and (self.telemetry.get(index, 0) & 0x70) <= 0x20:
+            self.telemetry[index] = 0x30
+        else:
+            return None
+        if format04:
+            self.telemetry[0x0A] = self.telemetry[index] & 7
+        return index
 
 
 class SimulatedTransport:

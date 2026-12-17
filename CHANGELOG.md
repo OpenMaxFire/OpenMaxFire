@@ -6,6 +6,18 @@ artifacts keep their original versions and are indexed separately in
 
 ## Unreleased — 0.11.0 candidate
 
+### Telemetry
+
+- Separate current heat from the selected level on all four firmware profiles.
+  Missing selections remain unknown. Simulated control verifies each step.
+- Expire readings independently and keep raw evidence. Combine multi-byte
+  measurements only within a continuous sequence. Limit 2.71 fields to
+  confirmed identities.
+- Add diagnostic bytes, alarm history, display events, documented timer units,
+  fractional trim readings, flue fields and a configuration-aware ash estimate.
+- Add [recorded examples](docs/api/telemetry.md) and selectable CSV, JSON
+  and JSONL export. Reject decoded snapshots as raw replay input.
+
 ### Added
 
 - One public compatibility decision for exact controller identities, including

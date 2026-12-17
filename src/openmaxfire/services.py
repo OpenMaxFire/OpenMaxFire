@@ -30,6 +30,9 @@ from .errors import (
     SafetyInterlockError,
     VerificationError,
 )
+from .models import StoveSnapshot
+from .profiles import TelemetryLayout
+from .protocol import RemoteButton
 from .session import ControllerSession
 from .transactions import TransactionPlan, execute_transaction
 
@@ -335,17 +338,45 @@ def execute_control(
     """Execute and verify normal control against the simulator only."""
 
     checkpoint = session.audit.checkpoint() if session.audit is not None else 0
+    started = time.monotonic_ns()
     before = session.poll_snapshot()
     plan = plan_control(action, session.profile, before, target_level=target_level)
-    if plan.already_satisfied:
+    requests: list[bytes] = []
+
+    def result(
+        outcome: ControlOutcome, message: str, after: StoveSnapshot | None = None
+    ) -> ControlResult:
         return ControlResult(
             action=plan.action,
-            outcome=ControlOutcome.ALREADY_SATISFIED,
-            requests=(),
+            outcome=outcome,
+            requests=tuple(requests),
             before=before,
-            after=before,
-            message="requested controller state is already satisfied",
+            after=after,
+            message=message,
             audit_span=_audit_span(session, checkpoint),
+        )
+
+    if not plan.operations and plan.blockers:
+        return result(ControlOutcome.INDETERMINATE, ", ".join(plan.blockers))
+
+    # An addressed reply can advance overall freshness while a control
+    # sample is still retained from a previous poll.
+    format04 = session.profile.telemetry_layout is TelemetryLayout.FORMAT_04
+    if plan.action in (ControlAction.OFF, ControlAction.ON):
+        index = 0x0C if format04 else 0x09
+    else:
+        index = 0x0B if format04 else 0x14
+    observed = session.monitor.telemetry_observed_monotonic_ns(index)
+    if observed is None or observed <= started or before.operating_state is None:
+        return result(
+            ControlOutcome.INDETERMINATE,
+            f"missing or stale operating state or T{index:02X} sample",
+        )
+    if plan.already_satisfied:
+        return result(
+            ControlOutcome.ALREADY_SATISFIED,
+            "requested controller state is already satisfied",
+            before,
         )
     if not authorize:
         raise PermissionError("normal control was not explicitly authorized")
@@ -353,75 +384,70 @@ def execute_control(
         raise CapabilityUnavailableError(
             "high-level physical normal-control verification remains incomplete and blocked"
         )
-    unsafe_blocker = any(
-        "stale" in blocker or "profile" in blocker for blocker in plan.blockers
-    )
-    if plan.blockers and unsafe_blocker:
-        raise SafetyInterlockError("; ".join(plan.blockers))
-    if plan.action is not ControlAction.OFF and before.physical_inputs is not None:
-        if before.physical_inputs.firebox_door_open:
-            raise SafetyInterlockError("firebox door is open")
-        if before.physical_inputs.ash_drawer_open:
-            raise SafetyInterlockError("ash drawer is open")
+    if plan.action is not ControlAction.OFF:
+        _check_control_inputs(before)
     session.claim_control_window(minimum_interval)
-    requests: list[bytes] = []
+    after = before
     try:
         for operation in plan.operations:
-            assert operation.address is not None and operation.value is not None
-            receipt = session.client.write_register(
-                operation.address,
-                operation.value,
-                unit=operation.unit or "C",
-            )
+            if requests:
+                _check_control_inputs(after)
+                session.claim_control_window(minimum_interval)
+            previous = after
+            button = RemoteButton(operation.value)
+            receipt = session.client.remote_button(button)
             requests.append(receipt.request)
-        after = session.poll_snapshot()
+            sent = time.monotonic_ns()
+            if len(requests) < len(plan.operations) and minimum_interval:
+                time.sleep(minimum_interval)
+            after = session.poll_snapshot()
+            observed = session.monitor.telemetry_observed_monotonic_ns(index)
+            if (
+                observed is None
+                or observed <= sent
+                or not _control_verified(button, previous, after)
+            ):
+                return result(
+                    ControlOutcome.INDETERMINATE,
+                    f"no fresh T{index:02X} evidence of the expected {button.name} result",
+                    after,
+                )
     except Exception as exc:
-        return ControlResult(
-            action=plan.action,
-            outcome=ControlOutcome.INDETERMINATE,
-            requests=tuple(requests),
-            before=before,
-            after=None,
-            message=f"control execution or verification was interrupted: {exc}",
-            audit_span=_audit_span(session, checkpoint),
+        return result(
+            ControlOutcome.INDETERMINATE,
+            f"control execution or verification was interrupted: {exc}",
         )
-    verified = _control_verified(plan.action, before, after, plan.target_level)
-    return ControlResult(
-        action=plan.action,
-        outcome=(ControlOutcome.VERIFIED if verified else ControlOutcome.INDETERMINATE),
-        requests=tuple(requests),
-        before=before,
-        after=after,
-        message=plan.verification,
-        audit_span=_audit_span(session, checkpoint),
-    )
+    return result(ControlOutcome.VERIFIED, plan.verification, after)
+
+
+def _check_control_inputs(snapshot: StoveSnapshot) -> None:
+    inputs = snapshot.physical_inputs
+    if inputs is None:
+        raise SafetyInterlockError("fresh physical inputs are required")
+    if inputs.firebox_door_open:
+        raise SafetyInterlockError("firebox door is open")
+    if inputs.ash_drawer_open:
+        raise SafetyInterlockError("ash drawer is open")
 
 
 def _control_verified(
-    action: ControlAction,
-    before: object,
-    after: object,
-    target_level: int | None,
+    button: RemoteButton,
+    before: StoveSnapshot,
+    after: StoveSnapshot,
 ) -> bool:
-    from .models import StoveSnapshot
-
-    assert isinstance(before, StoveSnapshot) and isinstance(after, StoveSnapshot)
     state = after.operating_state
-    if state is None or not after.fresh:
+    if state is None or not after.fresh or after.profile_key != before.profile_key:
         return False
-    if action is ControlAction.OFF:
+    if button is RemoteButton.OFF:
         return state.phase == "off"
-    if action is ControlAction.ON:
+    if button is RemoteButton.ON:
         return state.phase in (
             "prefill", "started", "starting", "ignited", "operating", "ramping"
         )
-    if action is ControlAction.SET_LEVEL:
-        return after.target_heat_level == target_level
     if before.target_heat_level is None or after.target_heat_level is None:
         return False
-    if action is ControlAction.UP:
-        return after.target_heat_level > before.target_heat_level
-    return after.target_heat_level < before.target_heat_level
+    step = 1 if button is RemoteButton.UP else -1
+    return after.target_heat_level == before.target_heat_level + step
 
 
 ObservationProvider = Callable[[int], bool | None]

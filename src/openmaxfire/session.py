@@ -70,6 +70,8 @@ class ControllerSession:
             format04_indicator_hold=format04_indicator_hold,
             profile=profile,
         )
+        self.client.frame_observer = self.monitor.observe
+        self.client.on_stream_gap = self.monitor.discard_incomplete_pairs
         self.audit = audit
         self._closed = False
         self._last_control_monotonic: float | None = None
@@ -257,7 +259,7 @@ class ControllerSession:
         ):
             raise ValueError("request_delay must be finite and nonnegative")
         for address in range(first, last + 1):
-            self.client.query_register(address, on_frame=self.monitor.observe)
+            self.client.query_register(address)
             if request_delay and address < last:
                 time.sleep(request_delay)
         return self.monitor.typed_snapshot()
@@ -334,6 +336,8 @@ class ControllerSession:
 
     def close(self) -> None:
         if not self._closed:
+            self.client.frame_observer = None
+            self.client.on_stream_gap = None
             self.client.close()
             self._closed = True
 

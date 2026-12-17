@@ -24,10 +24,15 @@ Snapshot: **2026-09-10**, Python package **0.11.0**.
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path remains simulator/planning-only. A separate cold-bench `loader-rehearsal` now supports manual-reset zero-write tests on the exact target-powered ADuM1201 cable; `bench-flash` exists but refuses `E3` until a matching 100-cycle corpus, fresh rehearsal, durable recovery state, and external-recovery interlocks pass. Physical J3 recovery remains disabled. |
-| Minimal J3 cable | **Active hardware priority.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked, the RTS/diode MCLR experiment is rejected, and the next gate is one manually reset zero-write rehearsal. |
+| Minimal J3 cable | **Flashing work is on hold.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked, the RTS/diode MCLR experiment is rejected, and the next gate is one manually reset zero-write rehearsal. |
 | Combined service adapter | Preserved as the protected J3/J5/PICkit option if P0 partial-power or logic-margin tests fail. It remains design-only. |
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
+
+The current priority is the Python monitoring API. Start with
+[reading stove telemetry](docs/api/telemetry.md) or run the
+[offline example](examples/replay_telemetry.py) to compare recorded heat
+selections, operating states and alarm indications.
 
 The detailed evidence and open-gate ledger is in
 [`docs/STATUS.md`](docs/STATUS.md). The implementation sequence is in

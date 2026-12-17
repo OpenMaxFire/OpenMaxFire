@@ -16,6 +16,10 @@ much smaller scope; see
 
 ## Monitor and normal control
 
+See the [telemetry API and evidence limits](../api/telemetry.md) and
+[recording API](../api/telemetry-logging.md). The following items describe
+the target. Physical outcomes still require verification.
+
 - Live current/target heat level and operating state.
 - Remote OFF, ON, UP, and DOWN with read-after-write verification.
 - Ambient/control-board temperature and exhaust thermocouple value.

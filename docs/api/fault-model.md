@@ -18,7 +18,7 @@ consumer to duplicate firmware-specific fault logic.
 | `indicator_lights` | One-based physical light numbers represented by the active mask |
 | `fault_code` / `fault_label` | Stable machine code and human description for a recognized exact pattern |
 | `fault_evidence` | Live-confirmed, factory-documented/inferred, or unknown-pattern boundary |
-| `firebox_door_warning` | Convenience boolean for format-04 light 4 |
+| `firebox_door_warning` | Format-04 light 4 or T13 bit 3 on confirmed later profiles |
 | `ash_drawer_warning` | Convenience boolean for format-04 light 5 |
 | `feeder_wheel_warning` | Convenience boolean for format-04 light 8 |
 
@@ -93,6 +93,27 @@ The legacy dictionary snapshot also exposes:
 Later format-05/07 snapshots instead preserve BixCheck's `T13` alarm byte as
 raw data. The API does not reuse the format-04 indicator decoder across that
 profile boundary.
+
+On a confirmed later profile, T13 bit 3 also exposes a fire-door warning.
+Bit 4 occurs in more than one firmware path. The later drawer warning
+therefore remains unknown. Read CR02 via `physical_inputs` for current
+door and drawer position. See [the firmware branches](../reverse-engineering/auxiliary-telemetry.md).
+
+## History
+
+`session.monitor.alarm_history` and `replay_capture(path).state.alarm_history`
+return up to 256 observations in chronological order. The monitor records
+the first value once the layout is known, changes to the held T08 mask
+or raw T13, and the next sample after the previous reading expires.
+`after_gap` distinguishes that last case. Each entry includes a source,
+raw value, optional held mask, monotonic time and recorded UTC if available.
+The history belongs to one session and resets on an identity change.
+
+Expiration alone produces no clearance event. If the input expires, the
+current typed alarm fields become unknown and raw readings stay available.
+A matching lamp pattern is a clue. For example, panel LEDs during startup
+can match a documented fault pattern. Keep the original traffic log for
+the full sequence.
 
 ## Safety boundary
 

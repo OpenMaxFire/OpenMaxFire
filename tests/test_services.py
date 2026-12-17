@@ -103,6 +103,85 @@ class SimulatedWorkflowTests(unittest.TestCase):
         self.assertEqual(off.after.operating_state.phase, "off")
         self.assertEqual(off.to_dict()["outcome"], "verified")
 
+    def test_set_level_uses_selection_and_verifies_each_press(self):
+        for key in ("fw206-format05", "fw270-format07", "fw271-format07"):
+            with self.subTest(profile=key):
+                controller = SimulatedController(
+                    key, allow_writes=True, telemetry={0x09: 0x43, 0x14: 0x85}
+                )
+                with ControllerSession.simulated(controller=controller) as session:
+                    same = execute_control(session, "set_level", target_level=6)
+                    self.assertEqual(same.outcome, ControlOutcome.ALREADY_SATISFIED)
+                    self.assertEqual(same.requests, ())
+                    result = execute_control(
+                        session, "set_level", target_level=4, authorize=True, minimum_interval=0
+                    )
+                self.assertEqual(result.outcome, ControlOutcome.VERIFIED)
+                self.assertEqual(result.requests, (b"CW0E18", b"CW0E18"))
+                self.assertEqual(result.before.current_heat_level, 4)
+                self.assertEqual(result.before.target_heat_level, 6)
+                self.assertEqual(result.after.target_heat_level, 4)
+                self.assertEqual(controller.telemetry[0x14], 0x83)
+
+    def test_format04_selection_changes_during_prefill_without_changing_phase(self):
+        controller = SimulatedController(
+            "fw202-format04", allow_writes=True, telemetry={0x0C: 0x30, 0x0B: 0x01}
+        )
+        with ControllerSession.simulated(controller=controller) as session:
+            result = execute_control(session, "down", authorize=True, minimum_interval=0)
+        self.assertEqual(result.outcome, ControlOutcome.VERIFIED)
+        self.assertEqual(result.before.target_heat_level, 2)
+        self.assertEqual(result.after.target_heat_level, 1)
+        self.assertEqual(result.after.operating_state.phase, "prefill")
+        self.assertIsNone(result.after.current_heat_level)
+
+    def test_selection_limits_are_no_ops(self):
+        for button, selected in (("up", 7), ("down", 0)):
+            with self.subTest(button=button):
+                controller = SimulatedController(allow_writes=True, telemetry={0x14: selected})
+                with ControllerSession.simulated(controller=controller) as session:
+                    result = execute_control(session, button, authorize=True)
+                self.assertEqual(result.outcome, ControlOutcome.ALREADY_SATISFIED)
+                self.assertFalse(controller.command_values)
+
+    def test_missing_or_retained_selection_cannot_authorize_or_verify_a_no_op(self):
+        for cached in (False, True):
+            with self.subTest(cached=cached):
+                controller = SimulatedController(allow_writes=True)
+                with ControllerSession.simulated(controller=controller) as session:
+                    if cached:
+                        session.poll_snapshot()
+                    del controller.telemetry[0x14]
+                    result = execute_control(session, "set_level", target_level=4, authorize=True)
+                self.assertEqual(result.outcome, ControlOutcome.INDETERMINATE)
+                self.assertFalse(controller.command_values)
+
+    def test_set_level_stops_after_an_unexpected_change_or_missing_sample(self):
+        class FaultyController(SimulatedController):
+            def _apply_remote_button(self, value):
+                if skip:
+                    self.telemetry[0x14] += 2
+                else:
+                    del self.telemetry[0x14]
+                return None
+
+        for skip in (False, True):
+            with self.subTest(skipped_level=skip):
+                controller = FaultyController(allow_writes=True)
+                with ControllerSession.simulated(controller=controller) as session:
+                    result = execute_control(
+                        session, "set_level", target_level=6, authorize=True, minimum_interval=0
+                    )
+                self.assertEqual(result.outcome, ControlOutcome.INDETERMINATE)
+                self.assertEqual(result.requests, (b"CW0E14",))
+
+    def test_physical_level_execution_remains_blocked(self):
+        with ControllerSession.simulated(allow_writes=True) as session:
+            session.connection = ConnectionInfo("COM1", 19200, 0.35, False)
+            with self.assertRaises(CapabilityUnavailableError):
+                execute_control(session, "up", authorize=True)
+            self.assertFalse(session.client.transport.controller.command_values)
+
     def test_control_disconnect_after_write_returns_indeterminate_audit_receipt(self):
         controller = SimulatedController("fw271-format07", allow_writes=True)
         audit = AuditTrail(session_id="control-fault")

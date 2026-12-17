@@ -55,7 +55,9 @@ class MonitorStateTests(unittest.TestCase):
         self.assertTrue(snapshot["fresh"])
         self.assertEqual(snapshot["controller_registers"]["CR02"], "52")
         self.assertEqual(snapshot["telemetry_bytes"]["T0B"], "34")
-        self.assertEqual(snapshot["telemetry_words"]["T0A/T0B"]["value"], 0x1234)
+        self.assertEqual(snapshot["telemetry_bytes"]["T0A"], "12")
+        self.assertNotIn("T0A/T0B", snapshot["telemetry_words"])
+        self.assertEqual(snapshot["decoded"]["target_heat_level"], 5)
 
         decoded = snapshot["decoded"]
         self.assertTrue(decoded["panel_buttons"]["up"])

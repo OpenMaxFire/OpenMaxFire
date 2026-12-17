@@ -111,6 +111,31 @@ def plan_control(
     elif target_level is not None:
         raise ValueError("target_level is valid only with set_level")
 
+    blockers: list[str] = []
+    if snapshot is not None:
+        if not snapshot.fresh:
+            blockers.append("controller snapshot is stale")
+        if snapshot.profile_key != profile.key:
+            blockers.append("snapshot profile does not match requested controller profile")
+
+    # The selected level can differ from the operating level during startup
+    # or ramping. Never infer a selection from the state byte.
+    selected = snapshot.target_heat_level if snapshot else None
+    if action in (ControlAction.UP, ControlAction.DOWN, ControlAction.SET_LEVEL):
+        if type(selected) is not int or not 1 <= selected <= 8:
+            blockers.append("a fresh target heat level between 1 and 8 is required")
+    if blockers:
+        return ControlPlan(
+            profile_key=profile.key,
+            action=action,
+            target_level=target_level,
+            operations=(),
+            already_satisfied=False,
+            executable=False,
+            blockers=tuple(blockers),
+            verification="obtain a fresh snapshot for the requested controller profile",
+        )
+
     already = False
     operations: list[TransactionOperation] = []
     verification = "observe a fresh operating-state transition"
@@ -130,28 +155,25 @@ def plan_control(
             operations.append(_operation(RemoteButton.ON))
         verification = "observe startup, operating, or ramping state"
     elif action is ControlAction.UP:
-        operations.append(_operation(RemoteButton.UP))
-        verification = "observe target heat level increase"
+        already = selected == 8
+        if not already:
+            operations.append(_operation(RemoteButton.UP))
+        verification = "observe target heat level increase by one"
     elif action is ControlAction.DOWN:
-        operations.append(_operation(RemoteButton.DOWN))
-        verification = "observe target heat level decrease"
+        already = selected == 1
+        if not already:
+            operations.append(_operation(RemoteButton.DOWN))
+        verification = "observe target heat level decrease by one"
     else:
-        current = snapshot.target_heat_level if snapshot else None
-        if current is None:
-            raise ValueError("set_level requires a snapshot with a known target heat level")
-        already = current == target_level
-        button = RemoteButton.UP if target_level > current else RemoteButton.DOWN
-        operations.extend(_operation(button) for _ in range(abs(target_level - current)))
+        assert selected is not None and target_level is not None
+        already = selected == target_level
+        button = RemoteButton.UP if target_level > selected else RemoteButton.DOWN
+        operations.extend(_operation(button) for _ in range(abs(target_level - selected)))
         verification = f"observe target heat level {target_level}"
 
-    blockers: list[str] = []
     state = profile.capabilities.state(Capability.NORMAL_CONTROL)
     if state is not CapabilityState.AVAILABLE and operations:
         blockers.append(f"normal control capability is {state.value}")
-    if snapshot is not None and not snapshot.fresh and operations:
-        blockers.append("controller snapshot is stale")
-    if snapshot is not None and snapshot.profile_key not in (None, profile.key):
-        blockers.append("snapshot profile does not match requested controller profile")
     return ControlPlan(
         profile_key=profile.key,
         action=action,

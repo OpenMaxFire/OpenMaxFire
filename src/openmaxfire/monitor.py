@@ -10,27 +10,19 @@ from __future__ import annotations
 import json
 import math
 import time
+from collections import deque
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Mapping, TextIO
+from typing import Callable, Mapping, TextIO
 
-from .client import StoveIdentity
+from .audit import AuditTrail
 from .faults import (
     FORMAT04_INDICATOR_HOLD_SECONDS,
     decode_format04_indicator_mask,
 )
-from .models import (
-    StoveSnapshot,
-    decode_format04_state_candidate,
-    decode_stove_snapshot,
-)
-from .profiles import (
-    ControllerProfile,
-    TelemetryLayout,
-    profile_for_data_format,
-    select_profile,
-)
+from .models import StoveSnapshot, decode_stove_snapshot
+from .profiles import PROFILES, ControllerProfile, TelemetryLayout
 from .protocol import (
     TELEMETRY_WORD_PAIRS,
     AddressedResponse,
@@ -38,10 +30,9 @@ from .protocol import (
     StatusResponse,
     TelemetryResponse,
     combine_telemetry_word,
-    decode_igniter_state,
-    decode_operating_state,
     parse_response_line,
 )
+from .transport import JsonlTrafficRecorder
 
 
 MONITOR_SNAPSHOT_SCHEMA = "openmaxfire.monitor-snapshot.v1"
@@ -57,6 +48,18 @@ def _hex_map(prefix: str, values: Mapping[int, int]) -> dict[str, str]:
 
 
 @dataclass(frozen=True, slots=True)
+class AlarmObservation:
+    """A change in the indicator mask or raw alarm byte, without a diagnosis."""
+
+    source: str
+    raw: int
+    indicator_mask: int | None
+    observed_utc: str | None
+    monotonic_ns: int
+    after_gap: bool
+
+
+@dataclass(frozen=True, slots=True)
 class ReplayResult:
     """Summary returned after replaying one serial-capture JSONL file."""
 
@@ -69,6 +72,22 @@ class ReplayResult:
     malformed_lines: int
     trailing_bytes: bytes
     last_monotonic_ns: int | None
+
+    def typed_snapshot(self) -> StoveSnapshot:
+        """Return the final view on the capture's own clock."""
+
+        return self.state.typed_snapshot(now_monotonic_ns=self.last_monotonic_ns or 0)
+
+
+# Identity is session metadata. A changing identity invalidates earlier samples.
+_IDENTITY = (0x00, 0x08, 0x0B, 0x0C, 0x0D, 0x0E)
+# A conservative gap cutoff. Median adjacent 2.06 cooldown samples are ~257 ms apart.
+_MAX_SLOT_GAP_NS = 1_000_000_000
+_FORMAT04_WORD_PAIRS = {
+    0x0D: "ash level",
+    0x10: "feed on raw",
+    0x12: "feed off raw",
+}
 
 
 class MonitorState:
@@ -103,15 +122,78 @@ class MonitorState:
         self.controller: dict[int, int] = {}
         self.telemetry: dict[int, int] = {}
         self.status: dict[str, bytes] = {}
+        self._alarm_history: deque[AlarmObservation] = deque(maxlen=256)
         self.frame_count = 0
         self.addressed_frame_count = 0
         self.telemetry_frame_count = 0
         self.status_frame_count = 0
         self.last_monotonic_ns: int | None = None
         self.last_observed_utc: str | None = None
-        self._telemetry_observed_ns: dict[int, int] = {}
+        self.diagnostic_bytes: dict[int, int] = {}
+        self._sample_times: dict[str, int] = {}
+        self._latest_sample_address: int | None = None
+        self._display_source: str | None = None
+        self._telemetry_sweeps: dict[int, int] = {}
+        self._sweep = 0
+        self._previous_slot: int | None = None
         self._t08_latest_sample_ns: int | None = None
         self._t08_bit_last_on_ns: list[int | None] = [None] * 8
+
+    def discard_incomplete_pairs(self) -> None:
+        """Start a new sequence after a receive error or stream interruption."""
+
+        self._previous_slot = None
+
+    def _clear_samples(self) -> None:
+        self.controller.clear()
+        self.telemetry.clear()
+        self.diagnostic_bytes.clear()
+        self.status.clear()
+        self._sample_times.clear()
+        self._alarm_history.clear()
+        self._telemetry_sweeps.clear()
+        self.discard_incomplete_pairs()
+        self._latest_sample_address = None
+        self._display_source = None
+        self._t08_latest_sample_ns = None
+        self._t08_bit_last_on_ns = [None] * 8
+
+    @property
+    def alarm_history(self) -> tuple[AlarmObservation, ...]:
+        """Up to 256 observed changes in this session, oldest first."""
+
+        return tuple(self._alarm_history)
+
+    def _record_alarm(self, address: int, value: int, now: int) -> None:
+        profile, _ = self._layout()
+        if profile is None:
+            return
+        early = profile.telemetry_layout is TelemetryLayout.FORMAT_04
+        if address != (0x08 if early else 0x13):
+            return
+        source = f"T{address:02X}"
+        prior = self._sample_times.get(source)
+        gap = prior is not None and (now - prior) / 1e9 >= self.stale_after
+        mask = self._format04_indicator_mask() if early else None
+        if self._alarm_history and not gap:
+            last = self._alarm_history[-1]
+            unchanged = mask == last.indicator_mask if early else value == last.raw
+            if unchanged:
+                return
+        self._alarm_history.append(
+            AlarmObservation(source, value, mask, self.last_observed_utc, now, gap)
+        )
+
+    def _record_slot(self, address: int, observed_ns: int) -> None:
+        previous = self._previous_slot
+        if (
+            previous is None
+            or address != previous + 1
+            or observed_ns - self._sample_times[f"T{previous:02X}"] >= _MAX_SLOT_GAP_NS
+        ):
+            self._sweep += 1
+        self._telemetry_sweeps[address] = self._sweep
+        self._previous_slot = address
 
     def observe(
         self,
@@ -129,14 +211,28 @@ class MonitorState:
             or observed_ns < 0
         ):
             raise ValueError("monotonic_ns must be a nonnegative integer")
+        if self.last_monotonic_ns is not None and observed_ns < self.last_monotonic_ns:
+            raise ValueError("monotonic_ns decreased during monitoring")
         self.last_monotonic_ns = observed_ns
-        self.last_observed_utc = created_utc or _utc_now()
+        self.last_observed_utc = _utc_now() if created_utc is None else created_utc or None
         self.frame_count += 1
 
         if isinstance(frame, AddressedResponse):
             self.addressed_frame_count += 1
             if frame.unit == "C" and frame.opcode == "R":
+                if (
+                    frame.address in _IDENTITY
+                    and frame.address in self.controller
+                    and self.controller[frame.address] != frame.value
+                ):
+                    self._clear_samples()
                 self.controller[frame.address] = frame.value
+                self._sample_times[f"CR{frame.address:02X}"] = observed_ns
+            elif frame.unit == "D" and frame.opcode == "W":
+                self.diagnostic_bytes[frame.address] = frame.value
+                if 0x18 <= frame.address <= 0x1F:
+                    self._latest_sample_address = frame.address
+                self._sample_times[f"DW{frame.address:02X}"] = observed_ns
             return
         if isinstance(frame, TelemetryResponse):
             self.telemetry_frame_count += 1
@@ -144,16 +240,23 @@ class MonitorState:
                 address = frame.index + offset
                 if address <= 0xFF:
                     self.telemetry[address] = value
-                    self._telemetry_observed_ns[address] = observed_ns
+                    if address <= 0x1E:
+                        self._record_slot(address, observed_ns)
+                    if address in (0x07, 0x20):
+                        self._display_source = f"T{address:02X}"
                     if address == 0x08:
                         self._t08_latest_sample_ns = observed_ns
                         for bit in range(8):
                             if value & (1 << bit):
                                 self._t08_bit_last_on_ns[bit] = observed_ns
+                    if address in (0x08, 0x13):
+                        self._record_alarm(address, value, observed_ns)
+                    self._sample_times[f"T{address:02X}"] = observed_ns
             return
         if isinstance(frame, StatusResponse):
             self.status_frame_count += 1
             self.status[frame.kind] = frame.payload
+            self._sample_times[frame.kind] = observed_ns
             return
         raise TypeError(f"unsupported monitor frame: {type(frame).__name__}")
 
@@ -162,7 +265,7 @@ class MonitorState:
 
         Overall snapshot freshness can be advanced by an addressed response or
         an unrelated telemetry field.  State-changing verification therefore
-        needs the timestamp for the exact T09/T0C state byte rather than the
+        needs the timestamp for the specific state or selection byte rather than the
         timestamp of the newest frame of any kind.
         """
 
@@ -170,35 +273,23 @@ class MonitorState:
             raise TypeError("telemetry index must be an integer")
         if not 0 <= index <= 0xFF:
             raise ValueError("telemetry index must be between 0x00 and 0xFF")
-        return self._telemetry_observed_ns.get(index)
+        return self._sample_times.get(f"T{index:02X}")
 
-    def _effective_profile(self) -> ControllerProfile | None:
-        required = (0x00, 0x08, 0x0B, 0x0C, 0x0D, 0x0E)
-        complete_identity = all(address in self.controller for address in required)
-        if complete_identity:
-            identity = StoveIdentity(
-                probe=self.controller[0x00],
-                data_format=self.controller[0x08],
-                firmware_major=self.controller[0x0B],
-                firmware_minor=self.controller[0x0C],
-                reserved=self.controller[0x0D],
-                version_readback=self.controller[0x0E],
+    def _layout(self) -> tuple[ControllerProfile | None, bool]:
+        """Return a matching layout and whether the exact identity is known."""
+
+        if self.profile is None and 0x08 not in self.controller:
+            return None, False
+        candidates = (self.profile,) if self.profile is not None else PROFILES
+        for profile in candidates:
+            expected = (
+                0, profile.data_format, profile.firmware_major, profile.firmware_minor,
+                profile.reserved, profile.version_readback,
             )
-            observed_profile = select_profile(identity)
-            if self.profile is not None:
-                # An explicitly supplied profile came from an earlier identity
-                # read. Revoke it if a complete identity observed in this state
-                # no longer matches instead of continuing to decode stale
-                # assumptions.
-                return self.profile if observed_profile == self.profile else None
-            # A complete but unknown identity must never fall through to a
-            # representative profile selected only by data-format byte.
-            return observed_profile
-        if self.profile is not None:
-            return self.profile
-        if (data_format := self.controller.get(0x08)) is not None:
-            return profile_for_data_format(data_format)
-        return None
+            if all(self.controller.get(k, v) == v for k, v in zip(_IDENTITY, expected)):
+                confirmed = self.profile is not None or all(k in self.controller for k in _IDENTITY)
+                return profile, confirmed
+        return None, False
 
     def _freshness(self, now_monotonic_ns: int) -> tuple[float | None, bool]:
         if self.last_monotonic_ns is None:
@@ -244,118 +335,116 @@ class MonitorState:
         ):
             raise ValueError("now_monotonic_ns must be a nonnegative integer")
         age_seconds, stale = self._freshness(now_ns)
+        ages = {
+            key: max(0, now_ns - observed) / 1_000_000_000
+            for key, observed in self._sample_times.items()
+        }
+        profile, confirmed = self._layout()
         return decode_stove_snapshot(
-            self._effective_profile(),
+            profile,
             self.controller,
             self.telemetry,
             self.status,
+            diagnostic_bytes=self.diagnostic_bytes,
+            sample_monotonic_ns=self._sample_times,
+            sample_age_seconds=ages,
+            stale_fields=tuple(key for key, age in ages.items() if age >= self.stale_after),
             fresh=not stale,
-            age_seconds=(
-                round(age_seconds, 6) if age_seconds is not None else None
-            ),
+            age_seconds=round(age_seconds, 6) if age_seconds is not None else None,
             observed_utc=self.last_observed_utc,
             format04_indicator_mask=self._format04_indicator_mask(),
             format04_indicator_hold_seconds=self.format04_indicator_hold,
+            telemetry_sweeps=self._telemetry_sweeps,
+            latest_sample_address=self._latest_sample_address,
+            profile_confirmed=confirmed,
+            display_led_source=self._display_source,
         )
 
-    def _decoded_inputs(self) -> dict[str, object]:
-        decoded: dict[str, object] = {}
-        if (value := self.controller.get(0x01)) is not None:
-            decoded["panel_buttons"] = {
-                "off": bool(value & 0x01),
-                "on": bool(value & 0x02),
-                "up": bool(value & 0x04),
-                "down": bool(value & 0x08),
-                "raw": f"{value:02X}",
-            }
-        if (value := self.controller.get(0x02)) is not None:
-            decoded["physical_inputs"] = {
-                "burn_drive_limit": bool(value & 0x01),
-                "bit_1_unresolved": bool(value & 0x02),
-                "fuel_a_corn": bool(value & 0x04),
-                "feeder_wheel_sensor": bool(value & 0x10),
-                "firebox_door_open": bool(value & 0x20),
-                "ash_drawer_open": bool(value & 0x40),
-                "bit_7_unresolved": bool(value & 0x80),
-                "raw": f"{value:02X}",
-            }
-        if (value := self.controller.get(0x06)) is not None:
-            decoded["thermostat_open"] = bool(value & 0x04)
-            decoded["thermostat_register_raw"] = f"{value:02X}"
-        return decoded
+    def _decoded(self, view: StoveSnapshot) -> dict[str, object]:
+        """Present the typed values using the monitor's historical JSON keys."""
 
-    def _decoded_telemetry(self) -> dict[str, object]:
-        decoded: dict[str, object] = {}
-        profile = self._effective_profile()
-        later_layout = bool(
-            profile and profile.telemetry_layout is TelemetryLayout.BIXCHECK_5
-        )
-        if (value := self.telemetry.get(0x08)) is not None:
-            if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04:
-                active_mask = self._format04_indicator_mask()
-                active_mask = value if active_mask is None else active_mask
-                indication = decode_format04_indicator_mask(active_mask)
-                decoded["fault_indicators"] = {
-                    "source": "T08",
-                    "instantaneous_raw": f"{value:02X}",
-                    "active_mask": f"{active_mask:02X}",
-                    "hold_seconds": self.format04_indicator_hold,
-                    "lights": list(indication.lights),
-                    "fault_code": indication.code,
-                    "fault_label": indication.label,
-                    "evidence": indication.evidence,
-                    "recognized": indication.recognized,
-                }
-                decoded["warning_flash_bits"] = {
-                    "firebox_door": bool(active_mask & 0x08),
-                    "ash_drawer": bool(active_mask & 0x10),
-                    "feeder_wheel": bool(active_mask & 0x80),
-                }
-            if later_layout:
-                decoded["bixcheck_55_igniter_display"] = asdict(
-                    decode_igniter_state(value)
-                )
-        if (value := self.telemetry.get(0x09)) is not None and later_layout:
-            decoded["operating_state"] = asdict(decode_operating_state(value))
-        if (value := self.telemetry.get(0x13)) is not None and later_layout:
-            decoded["alarm_status"] = {
-                "source": "T13",
-                "raw": f"{value:02X}",
+        decoded: dict[str, object] = {
+            "current_heat_level": view.current_heat_level,
+            "target_heat_level": view.target_heat_level,
+            "measurements": asdict(view.telemetry),
+            "thermostat_demand": view.thermostat_demand,
+            "thermostat_source": view.thermostat_source,
+        }
+        if view.flue_log_fields:
+            decoded["flue_log_fields"] = asdict(view.flue_log_fields)
+        if view.flue_monitor:
+            decoded["flue_monitor"] = asdict(view.flue_monitor)
+        for name, value in (
+            ("panel_buttons", view.panel_buttons),
+            ("physical_inputs", view.physical_inputs),
+        ):
+            if value is not None:
+                decoded[name] = {**asdict(value), "raw": f"{value.raw:02X}"}
+        if view.thermostat_open is not None:
+            decoded["thermostat_open"] = view.thermostat_open
+        if view.thermostat_source == "CR06":
+            decoded["thermostat_register_raw"] = f"{self.controller[0x06]:02X}"
+        if view.operating_state:
+            decoded["operating_state"] = asdict(view.operating_state)
+        if view.igniter_state:
+            decoded["bixcheck_55_igniter_display"] = asdict(view.igniter_state)
+        alarms = view.alarms
+        if alarms.raw is not None:
+            alarm_status: dict[str, object] = {
+                "source": alarms.raw_source,
+                "raw": f"{alarms.raw:02X}",
                 "decoded": False,
                 "evidence": "BixCheck displays Alarm mode as raw hexadecimal",
             }
-
-        # Format-04 keeps its distinct telemetry layout. State decoding below
-        # is backed by the exact recovered 2.02 image as well as live captures.
+            if alarms.firebox_door_warning is not None:
+                alarm_status.update(
+                    firebox_door_warning=alarms.firebox_door_warning,
+                    decoded_mask="08",
+                )
+            decoded["alarm_status"] = alarm_status
+        if alarms.indicator_active_mask is not None:
+            decoded["fault_indicators"] = {
+                "source": alarms.indicator_source,
+                "instantaneous_raw": f"{alarms.indicator_instantaneous_raw:02X}",
+                "active_mask": f"{alarms.indicator_active_mask:02X}",
+                "hold_seconds": alarms.indicator_hold_seconds,
+                "lights": list(alarms.indicator_lights),
+                "fault_code": alarms.fault_code,
+                "fault_label": alarms.fault_label,
+                "evidence": alarms.fault_evidence,
+                "recognized": decode_format04_indicator_mask(alarms.indicator_active_mask).recognized,
+            }
+            decoded["warning_flash_bits"] = {
+                "firebox_door": alarms.firebox_door_warning,
+                "ash_drawer": alarms.ash_drawer_warning,
+                "feeder_wheel": alarms.feeder_wheel_warning,
+            }
+        if view.format04_state_candidate:
+            decoded["format04_state_candidate"] = asdict(view.format04_state_candidate)
+        profile, _ = self._layout()
         if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04:
             format04: dict[str, object] = {}
-            names = {
-                0x03: "fan_trim_raw",
-                0x04: "feed_trim_raw",
-                0x06: "firebox_related_raw",
-            }
-            for index, name in names.items():
-                if index in self.telemetry:
+            for index, name in (
+                (0x03, "fan_trim_raw"),
+                (0x04, "feed_trim_raw"),
+                (0x06, "firebox_related_raw"),
+            ):
+                if index in self.telemetry and f"T{index:02X}" not in view.stale_fields:
                     format04[name] = self.telemetry[index]
-            if 0x0C in self.telemetry:
-                state_raw = self.telemetry[0x0C]
-                decoded["operating_state"] = asdict(decode_operating_state(state_raw))
-                format04["state_source"] = "T0C"
-                format04["state_raw"] = f"{state_raw:02X}"
-                format04["thermostat_open"] = bool(state_raw & 0x08)
-                format04["thermostat_telemetry_raw"] = f"{state_raw:02X}"
-            if 0x09 in self.telemetry:
-                format04["t09_nonstate_raw"] = self.telemetry[0x09]
-                # Retain the old key for saved-output consumers while making
-                # the exact non-state role explicit in new output.
-                format04["t09_meaning_unresolved_raw"] = self.telemetry[0x09]
-                format04["t09_discriminating"] = False
-            if (candidate := decode_format04_state_candidate(self.telemetry)) is not None:
-                decoded["format04_state_candidate"] = asdict(candidate)
-            if 0x09 in self.controller:
-                format04["fan_pot_raw"] = self.controller[0x09]
-            if 0x0A in self.controller:
-                format04["feed_pot_raw"] = self.controller[0x0A]
+            if (state_raw := view.telemetry.format04_state_raw) is not None:
+                format04.update(
+                    state_source="T0C",
+                    state_raw=f"{state_raw:02X}",
+                    thermostat_open=bool(state_raw & 0x08),
+                    thermostat_telemetry_raw=f"{state_raw:02X}",
+                )
+            if (t09 := view.telemetry.format04_t09_raw) is not None:
+                format04.update(
+                    t09_nonstate_raw=t09, t09_meaning_unresolved_raw=t09, t09_discriminating=False
+                )
+            for index, name in ((0x09, "fan_pot_raw"), (0x0A, "feed_pot_raw")):
+                if index in self.controller and f"CR{index:02X}" not in view.stale_fields:
+                    format04[name] = self.controller[index]
             if format04:
                 decoded["format04_live_correlations"] = format04
         return decoded
@@ -369,19 +458,16 @@ class MonitorState:
     ) -> dict[str, object]:
         """Return a lossless latest-value snapshot with freshness diagnostics."""
 
-        now_ns = time.monotonic_ns() if now_monotonic_ns is None else now_monotonic_ns
-        if (
-            isinstance(now_ns, bool)
-            or not isinstance(now_ns, int)
-            or now_ns < 0
-        ):
-            raise ValueError("now_monotonic_ns must be a nonnegative integer")
-        age_seconds, stale = self._freshness(now_ns)
-
+        view = self.typed_snapshot(now_monotonic_ns=now_monotonic_ns)
+        profile, confirmed = self._layout()
         words: dict[str, object] = {}
-        profile = self._effective_profile()
-        for high_index, label in TELEMETRY_WORD_PAIRS.items():
-            if high_index in self.telemetry and high_index + 1 in self.telemetry:
+        pairs = (
+            _FORMAT04_WORD_PAIRS
+            if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04
+            else TELEMETRY_WORD_PAIRS
+        )
+        for high_index, label in pairs.items():
+            if view.same_sweep(high_index, high_index + 1):
                 value = combine_telemetry_word(
                     self.telemetry[high_index], self.telemetry[high_index + 1]
                 )
@@ -389,24 +475,28 @@ class MonitorState:
                     "value": value,
                     "hex": f"{value:04X}",
                 }
-                if profile and profile.telemetry_layout is TelemetryLayout.BIXCHECK_5:
+                if profile:
                     word["label"] = label
                 else:
                     word["candidate_label_from_later_formats"] = label
                 words[f"T{high_index:02X}/T{high_index + 1:02X}"] = word
 
-        decoded = self._decoded_inputs()
-        decoded.update(self._decoded_telemetry())
         return {
             "schema": MONITOR_SNAPSHOT_SCHEMA,
             "source": source,
             "generated_utc": generated_utc or _utc_now(),
             "last_observed_utc": self.last_observed_utc,
-            "fresh": not stale,
-            "stale": stale,
-            "age_seconds": round(age_seconds, 6) if age_seconds is not None else None,
+            "fresh": view.fresh,
+            "stale": not view.fresh,
+            "age_seconds": view.age_seconds,
+            "sample_monotonic_ns": dict(view.sample_monotonic_ns),
+            "sample_age_seconds": dict(view.sample_age_seconds),
+            "stale_fields": list(view.stale_fields),
+            "diagnostic_bytes": _hex_map("DW", self.diagnostic_bytes),
+            "telemetry_sweeps": {f"T{k:02X}": v for k, v in view.telemetry_sweeps.items()},
             "stale_after_seconds": self.stale_after,
-            "profile": profile.to_dict() if profile else None,
+            "profile": profile.to_dict() if profile and confirmed else None,
+            "data_format": f"{view.data_format:02X}" if view.data_format is not None else None,
             "frame_counts": {
                 "total": self.frame_count,
                 "addressed": self.addressed_frame_count,
@@ -420,12 +510,11 @@ class MonitorState:
                 kind: payload.decode("ascii", errors="backslashreplace")
                 for kind, payload in sorted(self.status.items())
             },
-            "decoded": decoded,
+            "decoded": self._decoded(view),
             "evidence_boundary": (
-                "Raw values are preserved. Named format-04 telemetry fields are limited to "
-                "live correlations from serial 5215. Fault lights 1, 4, 5, and 8 are "
-                "live-confirmed; other named fault patterns come from the factory manual "
-                "with serial bit positions inferred from the confirmed bitmap."
+                "Raw values are preserved. Named format-04 fields use the recovered "
+                "2.02 firmware and observations on serial 5215. Light positions "
+                "1, 4, 5 and 8 have direct evidence. A pattern alone cannot prove a fault."
                 if profile and profile.telemetry_layout is TelemetryLayout.FORMAT_04
                 else (
                     "Raw values are preserved. Named format-05/07 telemetry fields and "
@@ -514,6 +603,9 @@ def format_monitor_summary(snapshot: Mapping[str, object]) -> str:
         parts.append(f"state={operating['label']}")
     elif candidate.get("code") and candidate.get("code") != "unclassified":
         parts.append(f"state-candidate={candidate['code']}")
+    for name in ("current", "target"):
+        if (level := decoded.get(f"{name}_heat_level")) is not None:
+            parts.append(f"{name}={level}")
     if physical:
         parts.extend(
             (
@@ -558,8 +650,15 @@ def replay_capture(
     *,
     stale_after: float = 10.0,
     format04_indicator_hold: float = FORMAT04_INDICATOR_HOLD_SECONDS,
+    on_snapshot: Callable[[StoveSnapshot], None] | None = None,
 ) -> ReplayResult:
-    """Replay exact RX chunks from an ``openmaxfire.serial-capture.v1`` log."""
+    """Replay RX chunks from one serial capture or audit, without opening a port.
+
+    Older captures may omit schema tags, timestamps or the session header.
+    Decoded snapshots cannot reconstruct the original byte stream.
+    When given, on_snapshot receives one typed view per parsed RX frame,
+    evaluated at its recorded timestamp. No sleeping or serial access occurs.
+    """
 
     source = Path(path)
     state = MonitorState(
@@ -574,6 +673,10 @@ def replay_capture(
     malformed_lines = 0
     buffer = bytearray()
     last_monotonic_ns: int | None = None
+    schema: str | None = None
+    has_session = False
+    previous_ns: int | None = None
+    previous_sequence: int | None = None
 
     with source.open("r", encoding="utf-8") as stream:
         for line_number, line in enumerate(stream, 1):
@@ -583,29 +686,72 @@ def replay_capture(
                 event = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"invalid JSON on line {line_number}") from exc
-            if event.get("event") == "session":
-                metadata = event.get("metadata")
-                if isinstance(metadata, Mapping):
-                    session_metadata = dict(metadata)
+            if not isinstance(event, dict):
+                raise ValueError(f"expected a JSON object on line {line_number}")
+            kind = event.get("event")
+            if kind == "snapshot" or event.get("schema") in (
+                MONITOR_LOG_SCHEMA, MONITOR_SNAPSHOT_SCHEMA
+            ):
+                raise ValueError(
+                    f"decoded monitor snapshot on line {line_number}: replay requires "
+                    "a raw serial capture (--traffic-log) or serial audit"
+                )
+            if "schema" in event:
+                declared = event["schema"]
+                if declared not in (JsonlTrafficRecorder.SCHEMA, AuditTrail.SCHEMA):
+                    raise ValueError(
+                        f"unsupported replay schema {declared!r} on line {line_number}"
+                    )
+                if schema is not None and declared != schema:
+                    raise ValueError(f"mixed serial schemas on line {line_number}")
+                schema = declared
+            if kind == "session":
+                if has_session or traffic_events:
+                    raise ValueError(f"unexpected session header on line {line_number}")
+                has_session = True
+                metadata = event.get("metadata", {})
+                if not isinstance(metadata, dict):
+                    raise ValueError(f"invalid session metadata on line {line_number}")
+                session_metadata = metadata
                 continue
-            if event.get("event") != "traffic":
-                continue
-            traffic_events += 1
-            if event.get("direction") != "rx":
-                continue
+            if kind != "traffic":
+                raise ValueError(f"expected serial traffic on line {line_number}")
+
+            direction = event.get("direction")
+            if direction not in ("rx", "tx"):
+                raise ValueError(f"invalid traffic direction on line {line_number}")
+            if "sequence" in event:
+                sequence = event["sequence"]
+                if type(sequence) is not int or sequence < 1:
+                    raise ValueError(f"invalid traffic sequence on line {line_number}")
+                if previous_sequence is not None and sequence != previous_sequence + 1:
+                    raise ValueError(f"discontinuous traffic sequence on line {line_number}")
+                previous_sequence = sequence
+            elif previous_sequence is not None:
+                previous_sequence += 1
+
+            event_ns = event.get("monotonic_ns")
+            if event_ns is not None:
+                if type(event_ns) is not int or event_ns < 0:
+                    raise ValueError(f"invalid monotonic_ns on line {line_number}")
+                if previous_ns is not None and event_ns < previous_ns:
+                    raise ValueError(f"monotonic_ns decreased on line {line_number}")
+                previous_ns = event_ns
             try:
-                data = bytes.fromhex(str(event["data_hex"]))
-            except (KeyError, ValueError) as exc:
-                raise ValueError(f"invalid RX data_hex on line {line_number}") from exc
+                data = bytes.fromhex(event["data_hex"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(
+                    f"invalid {direction.upper()} data_hex on line {line_number}"
+                ) from exc
+            byte_count = event.get("byte_count", len(data))
+            if type(byte_count) is not int or byte_count != len(data):
+                raise ValueError(f"invalid byte_count on line {line_number}")
+            traffic_events += 1
+            if direction == "tx":
+                continue
             rx_chunks += 1
             rx_bytes += len(data)
             buffer.extend(data)
-            value = event.get("monotonic_ns")
-            event_ns = (
-                value
-                if isinstance(value, int) and not isinstance(value, bool) and value >= 0
-                else None
-            )
             if event_ns is not None:
                 last_monotonic_ns = event_ns
             created_utc = event.get("created_utc")
@@ -630,9 +776,18 @@ def replay_capture(
                     frame = parse_response_line(raw)
                 except ValueError:
                     malformed_lines += 1
+                    state.discard_incomplete_pairs()
                     continue
-                state.observe(frame, monotonic_ns=event_ns, created_utc=created_text)
+                # An untimed capture must not depend on the host's replay speed.
+                state.observe(
+                    frame, monotonic_ns=last_monotonic_ns or 0, created_utc=created_text or ""
+                )
                 parsed_frames += 1
+                if on_snapshot is not None:
+                    on_snapshot(state.typed_snapshot(now_monotonic_ns=last_monotonic_ns or 0))
+
+    if not traffic_events and not has_session:
+        raise ValueError("empty replay input: expected a serial capture or audit")
 
     return ReplayResult(
         state=state,

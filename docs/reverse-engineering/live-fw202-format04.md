@@ -166,6 +166,13 @@ as real traffic but are not thermostat effects.
 
 ## Format-04 telemetry correlations
 
+The following table records the initial observations. The subsequent
+[exact firmware trace](format04-telemetry.md) identifies T06 as the
+exhaust feedback count, T07 as the convection command and T13 as part
+of a feed timer. T05 has no independent payload assignment. The
+[heat selections](../protocol/telemetry-fields.md#current-and-selected-heat)
+are now mapped separately from operating state.
+
 Format 04 repeatedly emitted `T00` through `T15`, with `T08` appearing twice
 per cycle, plus addressed `DW` auxiliary lines. Two long EEPROM-read logs
 contained about nine complete cycles each; median cycle period was about
@@ -352,7 +359,11 @@ timeout by default, retains an optional explicit frame bound, and discards a
 malformed opening fragment while the raw traffic logger preserves every byte.
 Regression tests cover 32 interleaved frames and `0f\n` resynchronization.
 
-## Remaining boundaries
+## Boundaries of the initial read-only session
+
+These notes describe the initial August 22 session. Subsequent work
+includes the [2.02 image recovery](firmware-2.02-recovery.md), the control
+addendum above and the [updated project status](../STATUS.md).
 
 - No firmware program-memory image was extracted; only internal data EEPROM was
   read over the normal application protocol.
@@ -361,8 +372,6 @@ Regression tests cover 32 interleaved frames and `0f\n` resynchronization.
 - J3-3 was subsequently passively traced to board VDD through approximately
   100 ohms and is provisionally nominal +5 V, but its powered voltage and
   source/load behavior remain unverified; it must stay disconnected.
-- `T06` scaling, `DW06`, the remaining format-04 slots, exact operating state,
-  and heat/target-level decoding remain unresolved.
-- Firmware 2.02 itself is not among the preserved HEX images. A non-destructive
-  in-circuit programming read remains future work and may be blocked by PIC
-  code-protection configuration.
+- At that point the 2.02 program image and its telemetry source map were
+  unavailable. Absolute fan speed, feed timing and level behavior under
+  load still need verification.

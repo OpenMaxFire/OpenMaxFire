@@ -248,6 +248,7 @@ def _run_replay(args: argparse.Namespace) -> int:
         "rx_chunks": result.rx_chunks,
         "rx_bytes": result.rx_bytes,
         "parsed_frames": result.parsed_frames,
+        "has_monotonic_time": result.last_monotonic_ns is not None,
         "malformed_lines": result.malformed_lines,
         "trailing_hex": result.trailing_bytes.hex(" ").upper(),
     }
@@ -269,6 +270,7 @@ def _run_replay(args: argparse.Namespace) -> int:
 def _run_monitor(client: MaxFireClient, args: argparse.Namespace) -> int:
     identity = _require_supported_controller(client, request_delay=args.request_delay)
     state = MonitorState(stale_after=args.stale_after, profile=identity.profile)
+    client.on_stream_gap = state.discard_incomplete_pairs
     recorder = None
     if args.output is not None:
         recorder = JsonlMonitorRecorder(

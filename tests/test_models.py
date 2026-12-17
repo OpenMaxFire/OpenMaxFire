@@ -44,7 +44,8 @@ class TypedSnapshotTests(unittest.TestCase):
         self.assertEqual(snapshot.telemetry.exhaust_fan_rpm, 240)
         self.assertEqual(snapshot.telemetry.ash_level, 0x1234)
         self.assertEqual(snapshot.telemetry.feed_cycle_seconds, 2.0)
-        self.assertEqual(snapshot.target_heat_level, 4)
+        self.assertEqual(snapshot.current_heat_level, 4)
+        self.assertIsNone(snapshot.target_heat_level)
         self.assertTrue(snapshot.operating_state.thermostat)
         self.assertEqual(snapshot.alarms.raw, 0xA5)
         self.assertEqual(snapshot.alarms.raw_source, "T13")
@@ -131,7 +132,7 @@ class TypedSnapshotTests(unittest.TestCase):
         typed = state.typed_snapshot(now_monotonic_ns=1)
         self.assertEqual(typed.operating_state.phase, "operating")
         self.assertEqual(typed.current_heat_level, 4)
-        self.assertEqual(typed.target_heat_level, 4)
+        self.assertIsNone(typed.target_heat_level)
         self.assertTrue(typed.operating_state.thermostat)
 
 

@@ -2,6 +2,7 @@
 
 from ._version import __version__
 
+from .ash import AshEstimate, estimate_time_to_ash_dump
 from .audit import AuditEvent, AuditSpan, AuditTrail
 
 from .checkout import (
@@ -59,6 +60,7 @@ from .errors import (
     UnsupportedFirmwareError,
     VerificationError,
 )
+from .flue import FlueLogFields, FlueMonitor, decode_flue_log_fields, decode_flue_monitor
 from .firmware import (
     FirmwareCompatibility,
     FirmwareImage,
@@ -177,7 +179,8 @@ from .pickit import (
     compose_pickit_image,
     serialize_intel_hex,
 )
-from .monitor import MonitorState, replay_capture
+from .monitor import AlarmObservation, MonitorState, ReplayResult, replay_capture
+from .telemetry_log import TelemetryRecorder
 from .profiles import (
     Capability,
     CapabilityState,
@@ -262,7 +265,10 @@ __all__ = [
     "VerificationError",
     "LoaderUnavailableError",
     "MaxFireClient",
+    "AlarmObservation",
+    "ReplayResult",
     "MonitorState",
+    "TelemetryRecorder",
     "StoveIdentity",
     "IgniterState",
     "OperatingState",
@@ -279,6 +285,12 @@ __all__ = [
     "parse_transaction_plan",
     "replay_capture",
     "AlarmState",
+    "AshEstimate",
+    "estimate_time_to_ash_dump",
+    "FlueMonitor",
+    "FlueLogFields",
+    "decode_flue_log_fields",
+    "decode_flue_monitor",
     "Format04StateCandidate",
     "FaultIndication",
     "FaultIndicatorPattern",

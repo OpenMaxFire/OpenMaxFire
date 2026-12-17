@@ -44,6 +44,20 @@ class SimulatorTests(unittest.TestCase):
         client.remote_button(RemoteButton.OFF)
         self.assertEqual(controller.telemetry[0x0C], 0x20)
 
+    def test_level_presses_preserve_flags_and_do_not_finish_a_ramp(self):
+        controller = SimulatedController(
+            allow_writes=True, telemetry={0x09: 0x52, 0x14: 0xA6}
+        )
+        client = MaxFireClient(SimulatedTransport(controller))
+        for button, expected in (
+            (RemoteButton.UP, 0xA7),
+            (RemoteButton.UP, 0xA7),
+            (RemoteButton.DOWN, 0xA6),
+        ):
+            client.remote_button(button)
+            self.assertEqual(controller.telemetry[0x14], expected)
+            self.assertEqual(controller.telemetry[0x09], 0x52)
+
 
 if __name__ == "__main__":
     unittest.main()
