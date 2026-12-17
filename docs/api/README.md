@@ -95,6 +95,10 @@ version-aware, and sufficient for BixCheck parity.
 
 ### Normal control
 
+The [normal control API](control.md) covers all five actions in simulation,
+per-button observations and replay of the archived 2.02 and 2.06 incidents.
+Physical execution remains blocked.
+
 - Provide OFF, ON, UP, DOWN, and explicit target-level operations.
 - Determine whether a requested operation is already satisfied.
 - Enforce profile support, controller-state prerequisites, rate limits, and

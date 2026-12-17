@@ -35,7 +35,9 @@ See the [telemetry API and evidence limits](../api/telemetry.md) and
 the target. Physical outcomes still require verification.
 
 - Live current/target heat level and operating state.
-- Remote OFF, ON, UP, and DOWN with read-after-write verification.
+- [Normal control](../api/control.md) verifies ON, OFF, UP, DOWN and a target
+  level in simulation. [Recorded evidence](../reverse-engineering/control-replay.md)
+  includes startup silence and separate Cooldown and Off observations.
 - Ambient/control-board temperature and exhaust thermocouple value.
 - Exhaust-fan measured/target values and phase control value.
 - Convection-fan level, igniter state/current, panel LEDs, alarms, flags, IIC status, feed timing, ash values, and door/drawer timers.

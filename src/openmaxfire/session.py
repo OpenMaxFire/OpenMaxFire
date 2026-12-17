@@ -8,6 +8,7 @@ clients can share this layer without reproducing connection or register logic.
 from __future__ import annotations
 
 import math
+import threading
 import time
 from dataclasses import dataclass
 from typing import Iterator
@@ -74,6 +75,7 @@ class ControllerSession:
         self.client.on_stream_gap = self.monitor.discard_incomplete_pairs
         self.audit = audit
         self._closed = False
+        self._control_lock = threading.Lock()
         self._last_control_monotonic: float | None = None
 
     @classmethod
@@ -260,7 +262,7 @@ class ControllerSession:
         ):
             raise ValueError("request_delay must be finite and nonnegative")
         for address in range(first, last + 1):
-            self.client.query_register(address)
+            self.read_register(address)
             if request_delay and address < last:
                 time.sleep(request_delay)
         return self.monitor.typed_snapshot()

@@ -58,8 +58,15 @@ class SimulationFaults:
     read_overrides: dict[tuple[str, int], int] = field(default_factory=dict)
     malformed_prefix_once: bytes = b""
     disconnect_after_requests: int | None = None
+    ignore_remote_buttons: int = 0
+    remote_button_delay_polls: int = 0
+    off_cooldown_polls: int = 0
 
     def __post_init__(self) -> None:
+        for name in ("ignore_remote_buttons", "remote_button_delay_polls", "off_cooldown_polls"):
+            value = getattr(self, name)
+            if type(value) is not int or value < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
         if (
             self.disconnect_after_requests is not None
             and self.disconnect_after_requests < 0
@@ -109,6 +116,10 @@ class SimulatedController:
             self.telemetry.update(telemetry)
         self.faults = faults or SimulationFaults()
         self.requests: list[RegisterRequest] = []
+        self._remote_buttons_seen = 0
+        self._control_polls = 0
+        self._pending_buttons: dict[int, list[RemoteButton]] = {}
+        self._off_due: int | None = None
 
     def handle(self, command: bytes) -> bytes:
         if (
@@ -130,6 +141,7 @@ class SimulatedController:
             self.faults.malformed_prefix_once = b""
             unsolicited = b""
             if request.unit == "C" and request.address == 0x00:
+                self._advance_control_poll()
                 unsolicited = b"".join(
                     f"T{index:02x}{item:02x}\n".encode("ascii")
                     for index, item in sorted(self.telemetry.items())
@@ -164,10 +176,47 @@ class SimulatedController:
             self.registers[("A", 0x01)] = checksummed[0x01]
         response = f"{request.unit}W{request.address:02x}{request.value:02x}\n".encode("ascii")
         if request.unit == "C" and request.address == 0x0E:
-            index = self._apply_remote_button(request.value)
+            index = self._receive_remote_button(request.value)
             if index is not None:
                 response += f"T{index:02x}{self.telemetry[index]:02x}\n".encode("ascii")
         return response
+
+    @property
+    def remote_button_pending(self) -> bool:
+        """A delayed simulated press can still change a subsequent observation."""
+        return bool(self._pending_buttons)
+
+    def _receive_remote_button(self, value: int) -> int | None:
+        """An echoed command can be ignored or take effect on a later poll."""
+        try:
+            button = RemoteButton(value)
+        except ValueError:
+            return None
+        self._remote_buttons_seen += 1
+        if self._remote_buttons_seen <= self.faults.ignore_remote_buttons:
+            return None
+        if self.faults.remote_button_delay_polls:
+            due = self._control_polls + self.faults.remote_button_delay_polls
+            self._pending_buttons.setdefault(due, []).append(button)
+            return None
+        return self._apply_remote_button(button)
+
+    def _advance_control_poll(self) -> None:
+        """Only CR00 replies advance the clock. Apply due changes before emission."""
+        if self._off_due == self._control_polls:
+            self._off_due = None
+            self._set_operating_state(0x20)
+        for button in self._pending_buttons.pop(self._control_polls, ()):
+            self._apply_remote_button(button)
+        self._control_polls += 1
+
+    def _set_operating_state(self, state: int) -> int:
+        format04 = self.profile.telemetry_layout is TelemetryLayout.FORMAT_04
+        index = 0x0C if format04 else 0x09
+        self.telemetry[index] = state
+        if format04:
+            self.telemetry[0x0A] = state & 7
+        return index
 
     def _apply_remote_button(self, value: int) -> int | None:
         """Return the changed slot without simulating a completed heat ramp."""
@@ -182,16 +231,18 @@ class SimulatedController:
             self.telemetry[index] = (selected & 0xF8) | level
             return index
 
-        index = 0x0C if format04 else 0x09
+        family = self.telemetry.get(0x0C if format04 else 0x09, 0) & 0x70
         if value == RemoteButton.OFF:
-            self.telemetry[index] = 0x20
-        elif value == RemoteButton.ON and (self.telemetry.get(index, 0) & 0x70) <= 0x20:
-            self.telemetry[index] = 0x30
-        else:
-            return None
-        if format04:
-            self.telemetry[0x0A] = self.telemetry[index] & 7
-        return index
+            if self._off_due is not None:
+                return None  # A repeated OFF must not shorten or restart Cooldown.
+            if self.faults.off_cooldown_polls and 0x30 <= family <= 0x60:
+                self._off_due = self._control_polls + self.faults.off_cooldown_polls
+                return self._set_operating_state(0x10)
+            return self._set_operating_state(0x20)
+        if value == RemoteButton.ON and family == 0x20:
+            self._off_due = None
+            return self._set_operating_state(0x30)
+        return None
 
 
 class SimulatedTransport:

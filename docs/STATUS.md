@@ -16,6 +16,13 @@ OpenMaxFire separates the following kinds of evidence.
 
 ## Current API work
 
+[Normal control](api/control.md) verifies power transitions and individual
+level steps in simulation across all four 2.x profiles. Tests cover all
+256 starting and requested selection pairs. The
+[archived command windows](reverse-engineering/control-replay.md) separate
+an unanswered 2.02 shutdown attempt from the 2.06 Prefill, Cooldown and
+eventual Off observations. Physical timing and recovery remain open.
+
 [Factory Checkout](api/checkout.md) now covers all 45 rows in offline
 reports. The three paired 5.x builds have full synthetic examples. Firmware
 2.02 lacks paired rules for six trim and eight automatic tests. Physical

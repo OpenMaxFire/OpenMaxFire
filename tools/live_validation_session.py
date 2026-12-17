@@ -21,10 +21,11 @@ from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
 import openmaxfire
-from openmaxfire import AuditTrail, ControllerSession, RemoteButton
+from openmaxfire import AuditTrail, ControllerSession, RemoteButton, StoveSnapshot
 from openmaxfire.compatibility import require_supported_profile
 from openmaxfire.discovery import DetectionStatus, detect_controller
 from openmaxfire.errors import OpenMaxFireError
+from openmaxfire.protocol import parse_response_line
 from openmaxfire.transport import RecordingTransport, SerialTransport
 
 
@@ -573,29 +574,69 @@ def _drain_pending_frames(
     *,
     max_frames: int = 1024,
 ) -> int:
-    """Ingest queued unsolicited frames until one serial read timeout.
+    """Consume the buffered bytes once, without waiting for telemetry to stop.
 
-    Interactive prompts can leave several periodic telemetry bursts waiting in
-    the host receive buffer.  A request sent into that backlog can be accepted
-    by the controller while the caller times out parsing only stale frames.
-    Draining through the recording transport preserves every byte and updates
-    the monitor rather than silently discarding the evidence.
+    Read through the recorder. The following poll must supply its own fresh
+    samples. A fragment at the boundary stays in the audit only.
     """
 
-    drained = 0
-    while drained < max_frames:
-        try:
-            frame = session.client.receive_response()
-        except TimeoutError:
-            return drained
-        except ValueError:
-            drained += 1
-            continue
-        session.monitor.observe(frame)
-        drained += 1
-    raise TimeoutError(
-        f"serial input did not become idle within {max_frames} queued frame(s)"
+    transport = session.client.transport
+    endpoint = transport
+    while isinstance(endpoint, RecordingTransport):
+        endpoint = endpoint.transport
+    if not callable(getattr(endpoint, "read_available", None)):
+        raise SessionAborted("cannot exclude buffered serial input")
+    pending = transport.read_available()
+    if len(pending) > max_frames * 256:
+        raise TimeoutError("queued serial data exceeds the drain limit")
+    lines = pending.splitlines(keepends=True)
+    if len(lines) > max_frames:
+        raise TimeoutError("too many queued serial frames")
+    for line in lines:
+        if line.endswith((b"\r", b"\n")):
+            try:
+                session.monitor.observe(parse_response_line(line))
+                continue
+            except ValueError:
+                pass
+        session.monitor.discard_incomplete_pairs()
+    return len(lines)
+
+
+def _control_snapshot(session: ControllerSession, *, starting: bool) -> StoveSnapshot:
+    """Recheck state and interlocks after the operator's last prompt."""
+
+    began = time.monotonic_ns()
+    snapshot = session.poll_snapshot(request_delay=0.10)
+    early = session.identity.data_format == 0x04
+    state = snapshot.operating_state
+    inputs = snapshot.physical_inputs
+    fields = (
+        "CR00", "CR01", "CR02", "CR08", "CR0B", "CR0C", "CR0D", "CR0E",
+        "T0C" if early else "T09",
     )
+    if not starting:
+        fields += ("T0B" if early else "T14",)
+    if (
+        not snapshot.fresh or snapshot.profile_key != session.profile.key
+        or any(
+            key in snapshot.stale_fields or snapshot.sample_monotonic_ns.get(key, 0) <= began
+            for key in fields
+        )
+        or state is None or inputs is None or snapshot.panel_buttons is None
+    ):
+        raise SessionAborted("control requires fresh inputs and state for the active profile")
+    if inputs.firebox_door_open or inputs.ash_drawer_open or snapshot.panel_buttons.raw:
+        raise SessionAborted("door or drawer open, or front-panel button active")
+    if starting:
+        if state.phase != "off":
+            raise SessionAborted("startup requires the controller to be Off")
+    elif (
+        state.phase not in ("prefill", "started", "starting", "ignited", "operating", "ramping")
+        or snapshot.target_heat_level is None
+    ):
+        raise SessionAborted("level adjustment requires an active state and known selection")
+    return snapshot
 
 
 def _send_remote_button(
@@ -607,7 +648,10 @@ def _send_remote_button(
     key: str,
     title: str,
     observation_prompt: str,
+    restore_level: int | None = None,
 ) -> dict[str, object]:
+    if button not in (RemoteButton.UP, RemoteButton.DOWN):
+        raise ValueError("expected a level adjustment")
     required = f"SEND {button.name}"
     if not console.phrase(
         f"Ready to transmit the reconstructed remote {button.name} command?",
@@ -623,35 +667,53 @@ def _send_remote_button(
     checkpoint = audit.checkpoint()
     try:
         drained_before = _drain_pending_frames(session)
+        before = _control_snapshot(session, starting=False)
+        selected = before.target_heat_level
+        if type(selected) is not int or not 1 <= selected <= 8:
+            raise SessionAborted("selection is out of range")
+        if button is RemoteButton.UP and selected == 8:
+            raise SessionAborted("already at maximum level")
+        if button is RemoteButton.DOWN and (
+            type(restore_level) is not int or not 1 <= restore_level < 8
+            or selected != restore_level + 1
+        ):
+            raise SessionAborted("selection no longer matches the verified UP result")
         receipt = session.client.remote_button(button)
         time.sleep(0.5)
         observed = console.observation(observation_prompt)
         after: dict[str, object] | None = None
         snapshot_error: str | None = None
         drained_after = 0
+        expected = selected + (1 if button is RemoteButton.UP else -1)
+        verified = False
         try:
             drained_after = _drain_pending_frames(session)
-            after = session.poll_snapshot(request_delay=0.10).to_dict()
+            current = _control_snapshot(session, starting=False)
+            after = current.to_dict()
+            verified = current.target_heat_level == expected
         except Exception as exc:
             snapshot_error = str(exc)
+        status = _operator_status(observed)
+        if status == "pass" and not verified:
+            status = "indeterminate"
         return _step(
             audit,
             key=key,
             title=title,
-            status=_operator_status(observed),
+            status=status,
             observations={
                 "request_ascii": receipt.request.decode("ascii"),
                 "request_hex": receipt.request.hex(" ").upper(),
                 "operator_observed_expected_effect": observed,
+                "selection_before": selected,
+                "expected_selection": expected,
+                "selection_verified": verified,
                 "queued_frames_ingested_before_command": drained_before,
                 "queued_frames_ingested_after_observation": drained_after,
                 "after": after,
                 "post_command_snapshot_error": snapshot_error,
             },
-            message=(
-                "operator observation retained; post-command snapshot "
-                + ("captured" if snapshot_error is None else "was unavailable")
-            ),
+            message="selection change confirmed" if verified else "selection change unverified",
             checkpoint=checkpoint,
         )
     except Exception as exc:
@@ -680,7 +742,8 @@ def _recover_remote_off(
     an addressed response can be new while the retained T09/T0C state byte is
     old. This loop requires distinct state samples observed after the first
     transmitted OFF and treats every write as unacknowledged until two such
-    samples report the safe OFF/cooldown family.
+    samples report Off or Cooldown. Cooldown confirms a shutdown in progress.
+    Only consecutive Off samples verify the Off state.
     """
 
     for value, name in (
@@ -707,9 +770,11 @@ def _recover_remote_off(
     verified = False
     final_phase: str | None = None
     first_off_sent_ns: int | None = None
+    excluded_frames: int | None = None
     last_state_sample_ns: int | None = None
     fresh_state_samples: list[dict[str, object]] = []
     consecutive_safe_samples = 0
+    consecutive_off_samples = 0
 
     while time.monotonic() < deadline:
         try:
@@ -720,15 +785,29 @@ def _recover_remote_off(
         except Exception as exc:
             errors.append(f"OFF transmission: {exc}")
 
+        # Send OFF immediately. A read timestamp alone cannot distinguish a
+        # queued pre-command response from a newly generated state sample.
+        if first_off_sent_ns is not None and excluded_frames is None:
+            try:
+                excluded_frames = _drain_pending_frames(session)
+            except Exception as exc:
+                errors.append(f"OFF input drain: {exc}")
+
         if retry_interval:
             remaining = deadline - time.monotonic()
             if remaining > 0:
                 time.sleep(min(retry_interval, remaining))
 
+        if time.monotonic() >= deadline:
+            break
         try:
+            poll_started_ns = time.monotonic_ns()
             snapshot = session.poll_snapshot(request_delay=0.10)
             document = snapshot.to_dict()
             snapshots.append(document)
+            if time.monotonic() >= deadline:
+                errors.append("OFF verification timed out during polling")
+                break
             state = snapshot.operating_state
             final_phase = state.phase if state is not None else None
             state_sample_ns = session.monitor.telemetry_observed_monotonic_ns(
@@ -736,8 +815,11 @@ def _recover_remote_off(
             )
             state_is_new = (
                 first_off_sent_ns is not None
+                and excluded_frames is not None
+                and snapshot.fresh
+                and snapshot.profile_key == session.profile.key
                 and state_sample_ns is not None
-                and state_sample_ns > first_off_sent_ns
+                and state_sample_ns > poll_started_ns
                 and state_sample_ns != last_state_sample_ns
             )
             if state_is_new:
@@ -754,14 +836,23 @@ def _recover_remote_off(
                 consecutive_safe_samples = (
                     consecutive_safe_samples + 1 if safe else 0
                 )
+                consecutive_off_samples = (
+                    consecutive_off_samples + 1 if final_phase == "off" else 0
+                )
                 if consecutive_safe_samples >= required_fresh_state_samples:
                     verified = True
                     break
+            else:
+                consecutive_safe_samples = consecutive_off_samples = 0
         except Exception as exc:
             errors.append(f"OFF verification: {exc}")
+            consecutive_safe_samples = consecutive_off_samples = 0
 
     return {
         "verified": verified,
+        "shutdown_accepted": verified,
+        "fully_off": verified and consecutive_off_samples >= required_fresh_state_samples,
+        "queued_frames_excluded": excluded_frames,
         "safe_state_phase": final_phase,
         "requests_hex": requests,
         "attempts": len(requests),
@@ -840,11 +931,6 @@ def _run_control_tests(
         )
     )
 
-    _drain_pending_frames(session)
-    before = session.poll_snapshot(request_delay=0.10)
-    inputs = before.physical_inputs
-    if inputs is None or inputs.firebox_door_open or inputs.ash_drawer_open:
-        raise SessionAborted("fresh input snapshot does not prove both door and drawer closed")
     if not console.phrase(
         (
             "This will send remote ON and may begin fuel feed, fans, and ignition. "
@@ -875,6 +961,7 @@ def _run_control_tests(
     off_recovery: dict[str, object] | None = None
     try:
         _drain_pending_frames(session)
+        _control_snapshot(session, starting=True)
         start_attempted = True
         start_receipt = session.client.remote_button(RemoteButton.ON)
         request_hex.append(start_receipt.request.hex(" ").upper())
@@ -895,18 +982,28 @@ def _run_control_tests(
                     "Did the displayed/selected heat level increase exactly once?"
                 ),
             )
-            down_result = _send_remote_button(
-                session,
-                audit,
-                console,
-                RemoteButton.DOWN,
-                key="remote-down-restore",
-                title="Remote DOWN and level restoration while running",
-                observation_prompt=(
-                    "Did the displayed/selected heat level decrease exactly once, "
-                    "restoring it?"
-                ),
-            )
+            if up_result["status"] == "pass":
+                down_result = _send_remote_button(
+                    session,
+                    audit,
+                    console,
+                    RemoteButton.DOWN,
+                    key="remote-down-restore",
+                    title="Remote DOWN and level restoration while running",
+                    observation_prompt=(
+                        "Did the displayed/selected heat level decrease exactly once, "
+                        "restoring it?"
+                    ),
+                    restore_level=up_result["observations"]["selection_before"],
+                )
+            else:
+                down_result = _step(
+                    audit,
+                    key="remote-down-restore",
+                    title="Remote DOWN and level restoration while running",
+                    status="skipped",
+                    message="UP was not verified by both operator and telemetry",
+                )
         else:
             reason = "startup was not positively observed; UP/DOWN were not sent"
             up_result = _step(
@@ -980,9 +1077,11 @@ def _run_control_tests(
                 "post_shutdown_snapshot_error": post_shutdown_snapshot_error,
             },
             message=(
-                "operator-observed startup; OFF recovery verified by fresh state"
-                if off_recovery is not None and off_recovery["verified"]
-                else "startup/recovery result is not fully verified; exact traffic preserved"
+                "operator observed startup and shutdown, Off confirmed by fresh state"
+                if status == "pass" and off_recovery["fully_off"]
+                else "shutdown accepted, fully Off remains unconfirmed"
+                if status == "pass"
+                else "startup or shutdown unverified, exact traffic preserved"
             ),
             checkpoint=checkpoint,
         )

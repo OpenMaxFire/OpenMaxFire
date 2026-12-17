@@ -29,7 +29,12 @@ Snapshot: **2026-09-10**, Python package **0.11.0**.
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
 
-The current priority is [factory Checkout](docs/api/checkout.md). Run the
+[Normal control](docs/api/control.md) covers power and selected heat levels.
+Run the [simulator](examples/simulate_control.py) to see delayed and ignored
+commands or [replay recorded sessions](examples/replay_control.py). The
+high-level API keeps physical execution disabled.
+
+For [factory Checkout](docs/api/checkout.md), run the
 [recording example](examples/replay_checkout.py) for diagnostics from saved
 traffic or the [synthetic example](examples/simulate_checkout.py) for all 45
 rows. [Reading stove telemetry](docs/api/telemetry.md) covers heat selections,

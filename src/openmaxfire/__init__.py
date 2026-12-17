@@ -49,6 +49,9 @@ from .control import (
     ControlOutcome,
     ControlPlan,
     ControlResult,
+    ControlSample,
+    ControlStep,
+    evaluate_control_step,
     plan_control,
 )
 from .discovery import (
@@ -324,6 +327,9 @@ __all__ = [
     "ControlOutcome",
     "ControlPlan",
     "ControlResult",
+    "ControlSample",
+    "ControlStep",
+    "evaluate_control_step",
     "plan_control",
     "CHECKOUT_TESTS",
     "CheckoutOutcome",

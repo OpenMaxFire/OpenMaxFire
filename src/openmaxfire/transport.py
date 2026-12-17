@@ -340,8 +340,11 @@ class RecordingTransport:
         return getattr(self.transport, "settings", None)
 
     def write(self, data: bytes) -> None:
+        endpoint = self.transport
         self._record("tx", data)
-        self.transport.write(data)
+        if self.transport is not endpoint:
+            raise OSError("recording transport changed during transmission")
+        endpoint.write(data)
 
     def read(self, size: int = 1) -> bytes:
         data = self.transport.read(size)

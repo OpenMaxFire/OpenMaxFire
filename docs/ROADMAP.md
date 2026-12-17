@@ -136,7 +136,11 @@ protocol or controller logic.
 - [x] Isolate known loader traffic from generic raw/transaction commands.
 - [x] Validate OFF, ON, UP, and DOWN individually on firmware 2.02 with exact
   traffic preservation and operator-observed physical response.
-- [ ] Read back state after every command.
+- [x] Verify each simulated button separately, stop on disagreement and
+  distinguish shutdown acceptance from two fully Off samples. See
+  [normal control](api/control.md) and the [replay](reverse-engineering/control-replay.md).
+- [ ] Confirm state, timing, interlocks and recovery after every command
+  under supervision for each physical profile.
 - [x] Demonstrate that one OFF can be ignored during the post-ON UART-silent
   interval; make the validation harness retry OFF until two distinct state
   samples timestamped after OFF prove Off or Cooldown.
