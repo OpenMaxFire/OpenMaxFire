@@ -25,6 +25,7 @@ controller behavior belongs in the `openmaxfire` package and its separate CLI.
 | `extract_stock_bootloader.py` | [Compare and preserve the resident stock regions](../docs/reverse-engineering/bootloader.md) | None |
 | `verify_omf_loader.py`, `omf_sweep.py`, `omf_fast.c` | [Run the prototype](../firmware/openmaxfire/README.md) in the Python and C interpreters | None |
 | `check_repository.py` | Validate worktree text/data structure, Python/TOML syntax, internal links, privacy-sensitive paths, package versioning, and preservation hashes | None |
+| `check_wiki.py` | [Validate the Wiki, reproduce the firmware size table and prepare a local publication copy](../docs/wiki-maintenance.md) | None |
 | `verify_archive.sh` | Verify preserved and derived archive hashes and inventory | None |
 
 `build_pickit_recovery_image.py` is not a recovery-image generator. Its hybrid

@@ -51,7 +51,12 @@ The image separates blue low-voltage circuits from red 120 V AC circuits. Its
 low-voltage labels include:
 
 - `J3 - Computer Port`;
-- `J2` communication cable between the motherboard and front panel;
+- main `J7` for the front-panel buttons and lamps,
+  confirmed in [Figure 37](../../preservation/original/manuals/7346103.pdf#page=33)
+  and visible in the [installed photos](installed-controller-photographs.md).
+- main `J2` for the inter-board communication ribbon to auxiliary `J3`
+  in Figure 37. An earlier summary confused this ribbon with the panel cable.
+  See [both ribbons](../../wiki/Panel-and-harnesses.md).
 - `J6` thermostat connection;
 - `J9` feeder-wheel sensor and `J10` exhaust-fan sensor;
 - burn-drive motor, fire-door, fuel, and ash-bin-door switches;
@@ -62,6 +67,15 @@ Its mains section labels igniters, burn/feeder motors, hopper snap switch, air
 compressor, exhaust fan, convection fan/capacitor, fuses, and 120 V input.
 Those red circuits are documentation only and are outside the read-only J3
 work. Power must be disconnected before opening or servicing the stove.
+
+## Differences between the drawings
+
+The main fuse is labeled 4 A in the Rev. A manual and 6 A in the related
+0404 drawing. The auxiliary fuses also have different labels. Neither
+establishes replacement specifications for a different board revision.
+[J9 is labeled on the related drawing](../../wiki/Main-board.md) but
+does not appear in Figure 37. Preserve this distinction when using the
+[connector directory](../../wiki/Connector-directory.md).
 
 ## Static firmware and BixCheck correlation
 

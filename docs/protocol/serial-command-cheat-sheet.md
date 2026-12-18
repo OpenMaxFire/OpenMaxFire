@@ -9,8 +9,9 @@ configuration bytes, telemetry fields, and loader controls in one place.
 > real PIC code, and a read-only live session on serial 5215's firmware
 > 2.02/data-format 04 controller. That board's J3 ground/TX/RX and 5 V TTL cable
 > are validated. J3-3 is passively traced through approximately 100 ohms to
-> board VDD and is provisionally nominal +5 V, but its powered voltage is not
-> yet measured; leave it and adapter VCC disconnected. Do not connect a generic
+> board VDD and is provisionally nominal +5 V, with a later [4.95 V reading on that board](../hardware/j3-interface.md).
+> Available current and partial-power behavior remain unqualified. Never supply
+> controller power through J3. Do not connect a generic
 > USB serial adapter or generalize this pinout to another board revision.
 
 ## Safety legend

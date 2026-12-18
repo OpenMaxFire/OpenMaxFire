@@ -5,6 +5,16 @@ MaxFire 110 and 115**. It brings the familiar BixCheck controls, diagnostics
 and logs to a native desktop window, a local browser interface and a terminal.
 You can try all three without a stove.
 
+**[Open the MaxFire Wiki](https://github.com/OpenMaxFire/OpenMaxFire/wiki)** ·
+[What plugs in where?](wiki/Connector-directory.md) ·
+[Flashing lights](wiki/Fault-lights.md) ·
+[Find a symptom](wiki/Troubleshooting.md) ·
+[Firmware and settings](wiki/Data-formats.md)
+
+[Browse the complete guide in this repository](wiki/Home.md). The original
+manuals, technical notes, program analysis and recorded sessions remain
+available from each topic.
+
 **[Download OpenMaxFire 0.14.0](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip)** ·
 [Getting started](docs/app/README.md) · [API guide](docs/api/README.md) ·
 [Documentation](docs/README.md) · [Research status](docs/STATUS.md)
@@ -79,8 +89,9 @@ operating states and alarm indications.
 
 The detailed evidence and open-gate ledger is in
 [`docs/STATUS.md`](docs/STATUS.md). The implementation sequence is in
-[`docs/ROADMAP.md`](docs/ROADMAP.md). The latest physical cable evidence is in
-the [2026-09-09 isolated-cable report](research/live/2026-09-09-isolated-cable/README.md).
+[`docs/ROADMAP.md`](docs/ROADMAP.md). The [bench history](wiki/Bench-results.md) separates the latest owner report
+of J5 programming and J3 loader entry from the archived
+[isolated-cable measurements](research/live/2026-09-09-isolated-cable/README.md).
 
 ## Preserved downloads
 

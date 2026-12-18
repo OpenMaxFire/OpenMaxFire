@@ -7,6 +7,10 @@ This guide helps owners and technicians avoid confusing two unrelated
 connectors named J5. It deliberately contains no erase, program, recovery,
 target-power, fuse-setting, or safety-lock-bypass procedure.
 
+The [owner’s later bench report](../../wiki/Bench-results.md) records
+a PICkit 3 read, write and verification. It provides no isolation test or
+repeatable in-circuit service procedure. The safety guidance below still applies.
+
 ## The one fact to remember
 
 “J5” is only a reference designator local to one circuit board.

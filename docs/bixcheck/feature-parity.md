@@ -81,8 +81,10 @@ See [offline reports and evidence requirements](../api/checkout.md).
 ## Firmware servicing
 
 Firmware servicing remains a parity target. The generic CLI supports
-authenticated offline planning. Only the [P0 manual-reset bench workflow](../guides/manual-reset-j3-flashing.md)
-has an experimental physical writer. Each `bench-flash` session verifies one
+authenticated offline planning. The [P0 manual-reset bench workflow](../guides/manual-reset-j3-flashing.md)
+has an experimental stock writer. The separate
+[disposable spare diagnostic](../guides/disposable-spare-write-test.md)
+can only write a fixed idle test program. Each `bench-flash` session verifies one
 fresh zero-write rehearsal before it can send `E3`. All expendable-hardware
 interlocks still apply. The repository has no verified P0 firmware update.
 

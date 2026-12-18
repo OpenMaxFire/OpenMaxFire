@@ -1,5 +1,10 @@
 # Documentation index
 
+[Start with the MaxFire Wiki](../wiki/Home.md) for a short answer,
+[identify a connector](../wiki/Connector-directory.md) or
+[look up a fault](../wiki/Fault-lights.md). This index keeps the detailed
+engineering notes and research records available alongside the guides.
+
 This directory contains interpreted OpenMaxFire documentation. Original vendor
 files remain under `preservation/original/`; raw live evidence remains under
 `research/live/`; generated disassemblies and tables remain under

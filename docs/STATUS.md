@@ -1,7 +1,11 @@
 # Research status
 
-Software checkpoint **0.14.0**. The latest physical cable evidence is from
-September 2026. Subsequent desktop, API and bootloader tests are offline.
+Software checkpoint **0.14.0**. The latest archived cable logs are from
+September 2026. A [later owner report](../wiki/Bench-results.md) describes
+a PICkit 3 read, write and verification on main J5, plus entry on J3 with
+both loaders. The owner clarified that the board used 120 V AC wall power.
+The report does not establish safe isolation, a reliable J3 update or
+independent readback. No date or raw logs for that session are available here.
 
 ## What an owner can use today
 

@@ -104,7 +104,7 @@ designator is reused for unrelated functions within this appliance family:
 
 | Identity | Board | Contacts/function | Treatment |
 | --- | --- | --- | --- |
-| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | Provisional mapping; offline validation only |
+| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | Owner-reported operation on one board. [Evidence and limits](../../wiki/Bench-results.md) |
 | **Auxiliary igniter J5** | Separate igniter/power board | Left igniter, shown as 120 V AC | Hazardous mains connection; never attach service electronics |
 
 Never identify a connector from `J5` silkscreen alone. A USB cable, PICkit,

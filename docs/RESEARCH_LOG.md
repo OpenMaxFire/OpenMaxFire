@@ -1,5 +1,24 @@
 # Research log
 
+## Owner follow-up on J5 and J3
+
+The owner clarified that the board was powered from the normal **120 V AC**
+input during this session. The prior description of a separate bench
+supply is superseded. The owner reports a PICkit 3 read, write and
+verification through main J5 with the supplied ribbon. The unused gray
+conductor is unidentified. The owner recalls roughly one stock and two
+OMF1 entries through J3. No completed J3 application write was reported.
+The [bench record](../wiki/Bench-results.md) separates this undated account
+from the archived trials. This is evidence of a reported result on one
+controller, with no electrical procedure inferred.
+
+## Correction to the panel ribbon reference
+
+The [two ribbon cables](../wiki/Panel-and-harnesses.md) have different
+functions. Manual Figure 37 routes the control panel to main J7 and the
+inter-board link from main J2 to auxiliary J3. The related 0404 drawing
+and the installed 0604 photographs agree on the panel location.
+
 ## Disposable spare write tests
 
 The [J3 diagnostic](guides/disposable-spare-write-test.md) tests actual
