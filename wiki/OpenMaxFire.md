@@ -4,6 +4,8 @@
 
 [Get the app](Getting-started.md) · [Find a BixCheck feature](BixCheck.md) · [Use the terminal](Command-line.md)
 
+**Interested in firmware updates?** The [OpenMaxFire Bootloader](OMF1.md) is an experimental part of OpenMaxFire designed to recover from interrupted updates. You can [try the recovery demo](OMF1.md#try-it-without-a-stove) without installing anything on your stove. The service app works with the original bootloader.
+
 ## Try this on the desktop
 
 ![OpenMaxFire desktop showing the simulator at heat level four with fuel B selected](../docs/app/images/desktop.png)

@@ -2,6 +2,12 @@
 
 Find a connector, read the lights or see how the controller works. These guides cover the **110 and 115**.
 
+![OpenMaxFire Bootloader v1 for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
+
+**[Meet the OpenMaxFire Bootloader](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
+
+Flashing means replacing the program that runs your stove. After struggling to get reliable updates with the factory bootloader, we built **OMF1**. It gives the computer longer to connect and checks the whole program before starting it. In simulation, it stayed ready for a fresh copy after every interrupted update we tested. We still need to verify a full update on a real board.
+
 | I want to… | Start here |
 | --- | --- |
 | Identify a loose plug | **[What plugs in where?](Connector-directory.md)** · [Main board photo](Main-board.md) · [Small board photo](Auxiliary-board.md) |
@@ -27,7 +33,7 @@ Find a connector, read the lights or see how the controller works. These guides 
 | **Bixby software** | [Firmware versions](Firmware.md) · [Memory and startup](Memory-and-startup.md) · [Operating states](Operating-states.md) · [BixCheck versions](BixCheck.md) |
 | **Settings and backups** | [Formats 04, 05 and 07](Data-formats.md) · [EEPROM map](Settings-map.md) · [Will my settings carry over?](Upgrades-and-migration.md) · [Calibration](Calibration.md) · [Backup and restore](Backups-and-restore.md) |
 | **Signals and diagnostics** | [Read a recording](Signals.md) · [Telemetry fields](Telemetry-fields.md) · [Serial messages](Serial-protocol.md) · [Control examples](Commands.md) · [Factory Checkout](Checkout.md) · [Flue monitor](Flue-monitor.md) |
-| **Bootloaders** | [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [OpenMaxFire v1](OMF1.md) · [Custom firmware](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
+| **Bootloaders** | [OpenMaxFire Bootloader v1](OMF1.md) · [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [Custom firmware](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
 | **OpenMaxFire** | [Choose an interface](OpenMaxFire.md) · [Install the app](Getting-started.md) · [Terminal guide](Command-line.md) · [Python API](Python-API.md) · [Logs and replay](Logging.md) · [Hardware projects](Project-hardware.md) |
 | **Research and records** | [Bench results](Bench-results.md) · [Simulator results](Simulator-results.md) · [Evidence guide](Evidence.md) · [Manuals and downloads](Archive.md) · [Help fill gaps](Contribute.md) · [Glossary](Glossary.md) |
 

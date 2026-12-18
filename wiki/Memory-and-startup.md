@@ -26,7 +26,7 @@ The update file treats the application's first four words as addresses `0000–0
 | --- | --- |
 | Reset | Begins at `0000` and jumps to the loader at `1E88`. |
 | Stock loader | Listens briefly on J3. With no update request it continues to the application, even if a previous transfer stopped partway. |
-| OMF1 prototype | Checks the complete application before starting its update window. A missing or incorrect integrity record keeps it in recovery. |
+| [OpenMaxFire Bootloader v1](OMF1.md) | Checks the complete application before starting its update window. A missing or incorrect integrity record keeps it in recovery. |
 | Handoff | Runs the four moved words. They jump to `1800` for 2.02, 2.06 and 2.70, or `1825` for 2.71. |
 
 ## Where are my settings?

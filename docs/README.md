@@ -23,6 +23,7 @@ files remain under `preservation/original/`; raw live evidence remains under
 ## Start here
 
 - [Use OpenMaxFire](app/README.md) in a native window, local browser or terminal.
+- [Meet the OpenMaxFire Bootloader](../wiki/OMF1.md) and [try an interrupted update in the emulator](../wiki/OMF1.md#try-it-without-a-stove).
 - [Download the portable app](../downloads/README.md) and verify the package.
 - [Explore the Python API](api/README.md) or [run the examples](api/verification.md).
 - [Read the BixCheck comparisons](reviews/README.md) and [preservation update](preservation/README.md).

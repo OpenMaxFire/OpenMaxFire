@@ -6,18 +6,41 @@ and logs to a native desktop window, a local browser interface and a terminal.
 You can try all three without a stove.
 
 **[Open the MaxFire Wiki](https://github.com/OpenMaxFire/OpenMaxFire/wiki)** ·
+[Get the app](#get-the-app) ·
 [What plugs in where?](wiki/Connector-directory.md) ·
 [Flashing lights](wiki/Fault-lights.md) ·
 [Find a symptom](wiki/Troubleshooting.md) ·
-[Firmware and settings](wiki/Data-formats.md)
+[Firmware and settings](wiki/Data-formats.md) ·
+[OpenMaxFire Bootloader](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
-[Browse the complete guide in this repository](wiki/Home.md). The original
-manuals, technical notes, program analysis and recorded sessions remain
-available from each topic.
+[![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+
+**What if the power goes out halfway through a firmware update?** The
+bootloader is the first program that runs when power returns. In our
+simulation, the factory bootloader tried to run a mix of old and new code.
+**OpenMaxFire Bootloader v1 (OMF1)** waited for a fresh copy.
+
+Our [early attempts to update the stove](wiki/Stock-loader.md) were hard
+to time and unreliable. We built OMF1 to make flashing easier and more
+reliable. It gives the computer longer to connect, checks each piece as it
+writes it and checks the whole program again at startup.
+
+In the emulator, OMF1 answered after **all 95,648 interruptions**.
+We tested a full resend at **588** of those points. **All 588 succeeded.**
+
+**Prototype status.** We still need to verify a complete update and restart
+on a real board through the J3 service port. The app has no flasher. Keep
+the factory bootloader for everyday use.
+
+**[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
+[Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
+[Compare with stock](wiki/Bootloaders.md) · [View the source](firmware/openmaxfire/)
+
+## Get the app
 
 **[Download OpenMaxFire 0.14.0](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip)** ·
 [Getting started](docs/app/README.md) · [API guide](docs/api/README.md) ·
-[Documentation](docs/README.md) · [Research status](docs/STATUS.md)
+[All guides](wiki/Home.md) · [Technical library](docs/README.md) · [Research status](docs/STATUS.md)
 
 > [!IMPORTANT]
 > The app starts with a simulated 2.06 controller. Start, stop, heat changes,
@@ -72,7 +95,7 @@ the same library.
 | Protocol | The A/C/D register grammar, identity reads, EEPROM access, normal front-panel commands, telemetry framing, configuration checksum, and major version differences are reconstructed. |
 | Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
 | Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
-| OpenMaxFire bootloader | [Emulator prototype](firmware/openmaxfire/README.md) with [interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
+| OpenMaxFire Bootloader v1 | [How OMF1 recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path is simulator/planning-only. The [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) runs one verified zero-write rehearsal internally. No earlier sessions are required. Physical recovery via J3 remains disabled. |

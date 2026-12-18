@@ -1,18 +1,23 @@
 # Why change the bootloader?
 
-**Recovery after an interrupted update** is the main reason to consider OpenMaxFire's OMF1 prototype. In simulation the stock loader could start a half-written program. OMF1 stayed available for another transfer. For routine monitoring and controls, the stock loader can stay in place.
+A **bootloader** is the first program to run when the controller powers up. It can accept a software update or start the main program that runs the stove. We built the [OpenMaxFire Bootloader (OMF1)](OMF1.md) to give owners another chance to send an update if the first attempt stops halfway through.
 
-This comparison covers MaxFire 110/115 controllers with the PIC16F877A. A complete J3 update and restart have yet to be verified on hardware for either path.
+**Do I need to change mine?** Keep the stock loader for everyday use. You can use OpenMaxFire for monitoring and diagnostics without replacing it. OMF1 is a prototype for MaxFire 110/115 controllers with the PIC16F877A. A complete J3 update and restart have yet to be verified on hardware for either path.
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
-| Question | [Stock Bixby loader](Stock-loader.md) | [OpenMaxFire v1](OMF1.md) |
+## What changes for an owner?
+
+| Question | [Stock Bixby loader](Stock-loader.md) | [OpenMaxFire Bootloader v1](OMF1.md) |
 | --- | --- | --- |
-| Which computer software speaks its protocol? | BixCheck Downloader and the separate OpenMaxFire stock bench tool | OpenMaxFire's experimental OMF1 tools |
+| How long does the computer have to connect on a normal start? | About 0.2 seconds after reset | About 1.68 seconds after checking the program. If the check fails, it keeps waiting. |
+| What happened when the same simulated update stopped early? | Tried to start a mix of old and new code. | Waited for the computer to resend the entire program. |
+| Can it restore the previous version automatically? | No | No |
+| Which computer software works with it? | BixCheck Downloader and the separate OpenMaxFire stock bench tool | OpenMaxFire's experimental OMF1 tools |
 | Who writes the chip? | The PIC, in blocks of up to 16 words | The PIC, in ordered rows of four words |
 | What does the PIC check? | Block checksum and local readback | Request checksum, row readback and the full application at completion and reset |
-| If power fails mid-update? | It can start an incomplete application. | With an intact loader and invalid application, it waits for a complete resend. |
-| Can it restore the previous version automatically? | No | No |
+
+Both time windows are estimates for a 10 MHz controller. The [side-by-side test](../docs/reverse-engineering/bootloader.md#what-happens-during-a-failed-transfer) interrupted a 2.02 to 2.06 update at the same point. [Try the OMF1 recovery demo](OMF1.md#try-it-without-a-stove) without connecting a stove.
 
 ## Which job needs a programmer?
 

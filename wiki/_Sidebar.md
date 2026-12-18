@@ -3,6 +3,7 @@
 - [What plugs in where?](Connector-directory.md)
 - [Flashing lights](Fault-lights.md)
 - [Troubleshooting](Troubleshooting.md)
+- **[OpenMaxFire Bootloader](OMF1.md)**
 - [Maintenance](Maintenance.md)
 - [Owner manual](../preservation/original/manuals/7346103.pdf)
 
@@ -15,7 +16,7 @@
 - [Firmware](Firmware.md) · [BixCheck](BixCheck.md)
 - [Settings formats](Data-formats.md)
 - [Telemetry](Signals.md) · [Checkout](Checkout.md)
-- [Bootloaders](Bootloaders.md)
+- [Compare bootloaders](Bootloaders.md)
 
 **OpenMaxFire**
 

@@ -1,4 +1,13 @@
-# OpenMaxFire bootloader v1
+# OpenMaxFire Bootloader v1
+
+**[Why we built OMF1](../../wiki/OMF1.md#why-we-built-it)** ·
+[Compare it with stock](../../wiki/Bootloaders.md) ·
+[Run the offline demo](#reproduce-offline)
+
+The goal is to make updates easier to start and easier to recover when
+they stop halfway. OMF1 checks the entire stove program before starting it.
+If an update is incomplete and the loader is intact, it waits for the
+computer to send the program again from the beginning.
 
 **Emulator prototype for the PIC16F877A in the MaxFire 110/115.**
 The [assembly](bootloader.asm) builds to a [partial Intel HEX](bootloader.hex).

@@ -6,6 +6,8 @@
 
 The code ran against seven starting layouts. Two came from full images, original 2.02 and factory 2.06. The other five reconstruct later updates over those two histories. The same release number can hide different old words in gaps.
 
+**Looking for the numbers on the home page?** [OpenMaxFire Bootloader v1](OMF1.md#how-far-did-the-tests-get) accounts for 95,648 recovery replies and 588 complete retries. The totals below include a second experimental build. You can [run a short recovery demo](OMF1.md#try-it-without-a-stove) with no hardware.
+
 | Experiment | Result in the model |
 | --- | --- |
 | First installation | All 14 normal conversions across both builds preserved the application and settings. Erasing the resident code eliminated J3 recovery. Eight partial failures gave apparently correct replies but missed application startup. |

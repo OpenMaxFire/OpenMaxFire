@@ -17,7 +17,7 @@
 | Term | Plain meaning |
 | --- | --- |
 | Application firmware | The program on the stove’s chip that manages daily operation. |
-| Bootloader | A small program that runs first and can accept application updates. OMF1 is OpenMaxFire’s experimental replacement. |
+| Bootloader | A small program that runs first and can accept updates. The [OpenMaxFire Bootloader (OMF1)](OMF1.md) is an experimental replacement that waits for a new copy if the update was interrupted. |
 | Checksum / CRC | Calculations that help detect changed data. A match alone cannot identify the correct stove or settings. |
 | EEPROM | Memory that retains the settings and identity after power is removed. The format determines what each byte means. |
 | Flash | Program memory. As a verb, to write a program into that memory. |

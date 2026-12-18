@@ -26,6 +26,8 @@ The old computer tool reversed the two bytes of each word. Adding the bytes give
 
 The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The archived physical sessions never tested the corrected frames. The ten recorded exits without a write are separate [bench results](Bench-results.md).
 
+Those early attempts inspired the **[OpenMaxFire Bootloader](OMF1.md)**. We wanted more time to connect at startup and a way to retry an interrupted update without relying on the main stove program to work.
+
 ## What happens if a transfer stops?
 
 Stock has no final check of the whole application. In a simulated 2.02 → 2.06 update interrupted after 1,024 words, the loader jumped into a mixed application with 932 changed words. That observation ends at entry. It says nothing about whether the stove could operate. [OMF1](OMF1.md) stayed in recovery at the same point.
