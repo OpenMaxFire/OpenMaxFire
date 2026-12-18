@@ -14,9 +14,8 @@ interfaces. It defaults to simulation. Connected controllers are read-only
 in the app. The separate low-level `maxfirectl` utility has different
 [restrictions](../SAFETY.md). A successful simulation does not unlock them.
 
-The [factory archive](preservation/README.md) includes the 3.01 / BixCheck
-6.1.00 package for the 120 / UBB family. The 110/115 supported identities
-remain 2.02, 2.06, 2.70 and 2.71. See the [scope comparison](bixcheck/feature-parity.md).
+The [MaxFire 110/115 archive](preservation/README.md) covers the supported
+firmware versions 2.02, 2.06, 2.70 and 2.71. See the [scope comparison](bixcheck/feature-parity.md).
 
 The checkout-only [spare write diagnostic](guides/disposable-spare-write-test.md)
 uses a fixed idle program for stock J3 or OMF1. It is destructive and

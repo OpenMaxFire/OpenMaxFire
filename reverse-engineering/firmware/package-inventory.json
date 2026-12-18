@@ -39,42 +39,5 @@
       "size": 6515,
       "sha256": "c0086fadd9ea2c11f3ae671c6c4062580a5e59b949e4dd08a2835650d2a3d49c"
     }
-  ],
-  "BixbyUBB_03010000_And_Manual.zip": [
-    {
-      "path": "tinybldWin.exe",
-      "size": 681472,
-      "sha256": "a31c4ad765d6ce62fced0948c37078dccb5ae7faa4d9d451435c06cc1a218564"
-    },
-    {
-      "path": "Bixby_03010000_Downloader.hex",
-      "size": 79977,
-      "sha256": "564a78902889b86f8ffd5fad5e306b354d740c35812b55bdb9c0c8c3ea1e7418"
-    },
-    {
-      "path": "Bixby_03010000_Notes.txt",
-      "size": 5257,
-      "sha256": "c080211e4a56df2d703a2303dffc53e6d757119c04c25278e1b6ca6e210b4349"
-    },
-    {
-      "path": "Bixby_03010000_PICkit.hex",
-      "size": 187351,
-      "sha256": "4c4d936d11a44c4ff9bbd9fa2ee557b68d4c9fd93d8e7e3d9457f110e93f230d"
-    },
-    {
-      "path": "BixCheck_6100.exe",
-      "size": 562201,
-      "sha256": "233cc378ba63c60a9fa8616e83a77ed5c13444313efeb37f4c374193678908da"
-    },
-    {
-      "path": "tinybld18F4620_20MHz_19200.hex",
-      "size": 670,
-      "sha256": "f7fa7b5b46df15179a8830c9c3b556da60bb2f70f82263a6a805b582ea9693e0"
-    },
-    {
-      "path": "2052116-A.pdf",
-      "size": 1817104,
-      "sha256": "1d1cdf1f10b72730df4f335625b066fce59f5716824a0d260db0b355aa0b6064"
-    }
   ]
 }

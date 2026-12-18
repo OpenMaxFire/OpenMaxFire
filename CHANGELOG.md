@@ -56,8 +56,7 @@ artifacts keep their original versions and are indexed separately in
 
 ### Preservation and recovery research
 
-- Preserve the [3.01 package](docs/preservation/README.md) and the original
-  2.x loader. The MaxFire 120 / UBB protocol stays outside the 110/115 API.
+- Preserve the [original MaxFire 110/115 bootloader](docs/preservation/README.md#maxfire-110115-stock-bootloader).
 - Add a [PIC16F877A loader prototype](firmware/openmaxfire/README.md),
   two offline interpreters and [fault simulations](research/bootloader/README.md).
   The optimized study is separate. No physical flashing feature is added

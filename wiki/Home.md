@@ -1,6 +1,6 @@
 # Bixby MaxFire 110 and 115
 
-Find a connector, read the lights or see how the controller works. These guides cover the **110 and 115**. For the 120 and UBB, go to the [separate software archive](Archive.md).
+Find a connector, read the lights or see how the controller works. These guides cover the **110 and 115**.
 
 | I want to… | Start here |
 | --- | --- |

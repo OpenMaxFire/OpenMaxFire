@@ -10,7 +10,7 @@ This proposed order uses [OpenMaxFire 0.11.0 candidate](https://github.com/OpenM
 
 ## 1. Map BixCheck features to the public API
 
-**Scope for 2.x.** Use BixCheck 5.0.21, 5.5.00 and 5.5.01 for feature comparisons. Keep [6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00) as a separate 3.01 preservation item. Its controller and EEPROM requests received no replies from any of the four emulated 2.x images. The 45-test Checkout target stays unchanged.
+**Scope for 2.x.** Use BixCheck 5.0.21, 5.5.00 and 5.5.01 for feature comparisons. The 45-test Checkout target stays unchanged.
 
 - [ ] Expand the [BixCheck feature inventory](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/docs/bixcheck/feature-parity.md) into a checklist for each supported firmware and data format. Start with 2.06/05, the last confirmed physical setup. Cover 2.02/04, 2.70/07 and 2.71/07 separately.
 - [ ] For each feature, record the vendor version, public Python call, expected result, known limitations, automated test and supporting capture. Distinguish implementation, offline testing and physical verification.

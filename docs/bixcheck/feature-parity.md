@@ -9,16 +9,11 @@ has a much smaller scope.
 
 ### Compatibility boundary
 
-[BixCheck 6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00)
-is preserved with firmware 3.01 for the MaxFire 120 and UBB. Exclude it from
-the 2.x API and Checkout requirements. Its serial parser expects K/J replies
-for controller and EEPROM reads. In the PIC emulator, 2.02, 2.06, 2.70 and
-2.71 each answered `CR08`, `CR0B` and `AR02` and stayed silent for the
-corresponding `KR08`, `KR0B` and `JR02` requests. Even shared telemetry
-prefixes can mislead. BixCheck 6.1.00 assigns `T14` to the exhaust
-thermocouple, while [formats 05 and 07](../api/telemetry.md) use its low
-bits for selected heat. These findings come from static analysis and
-emulation, with no live stove test.
+Compare the exact firmware version, build and data format with a supported
+profile before interpreting readings. The PIC emulator returned replies to
+`CR08`, `CR0B` and `AR02` on all four 2.x versions. The [recorded replies](../preservation/README.md#identity-checks)
+show why a format number alone cannot distinguish 2.70 from 2.71.
+The [telemetry map](../api/telemetry.md) also varies by firmware.
 
 ## Connection and identity
 

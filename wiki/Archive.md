@@ -20,7 +20,6 @@ This list covers the copies OpenMaxFire has recovered. Other Bixby releases exis
 | 110 / 115 | [2.70 and BixCheck 5.5.00](https://archive.org/details/bixby-maxfire-110-115-firmware-2.70-bixcheck-5.5.00) | The PC software contains an embedded application update. |
 | 110 / 115 | [2.71 and BixCheck 5.5.01](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) | Later format 07 release. |
 | 110 / 115 | [Stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader) | Extracted regions for comparison. **Incomplete chip image.** |
-| 120 / UBB | [3.01 and BixCheck 6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00) | Separate PIC18F4620 family, assembly 2051936. [Version notes](../docs/preservation/README.md). |
 
 ## Verify a file
 

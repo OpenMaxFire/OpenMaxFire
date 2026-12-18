@@ -27,7 +27,7 @@ Neither includes a physical installer or an application-triggered reset.
 The two original PICkit reads cover 2.02 and factory 2.06. Five derived
 layouts predict the gaps left by sparse updates to 2.06, 2.70 and 2.71.
 Even two chips showing the same version can have different program words.
-This evidence does not cover 3.01 or another controller family.
+These results apply only to the MaxFire 110/115 PIC16F877A layouts tested.
 
 ## Recovery depends on what failed
 

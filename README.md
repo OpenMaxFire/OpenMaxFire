@@ -68,7 +68,7 @@ the same library.
 
 | Area | Current state |
 | --- | --- |
-| Preservation | Four 2.x versions and three BixCheck 5.x releases. The [separate 3.01 archive](docs/preservation/README.md) covers MaxFire 120 and UBB history only. |
+| Preservation | [Four MaxFire 110/115 firmware versions and three BixCheck 5.x releases](docs/preservation/README.md). |
 | Protocol | The A/C/D register grammar, identity reads, EEPROM access, normal front-panel commands, telemetry framing, configuration checksum, and major version differences are reconstructed. |
 | Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
 | Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
@@ -115,8 +115,6 @@ of J5 programming and J3 loader entry from the archived
 
 The [stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader)
 is preserved separately from the [OpenMaxFire prototype](firmware/openmaxfire/README.md).
-The [3.01 package with BixCheck 6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00)
-uses another protocol and stays outside the 110/115 profiles.
 
 Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor

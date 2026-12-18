@@ -5,8 +5,7 @@
 - [x] Deliver the [desktop, local browser and command-line app](app/README.md)
   on the [non-flashing API baseline](api/verification.md). Preserve
   [BixCheck comparisons and verification records](reviews/README.md).
-- [x] Preserve the original bootloader and [3.01 package](preservation/README.md).
-  Keep 3.x separate from the 110/115 workflows.
+- [x] Preserve the [original bootloader](preservation/README.md#maxfire-110115-stock-bootloader).
 - [x] Rebuild the [384-word prototype](../firmware/openmaxfire/README.md)
   and compare both builds in [offline interruption tests](../research/bootloader/README.md).
 - [ ] Resolve shared startup memory and version the recovery response.

@@ -5,7 +5,7 @@ settings, switches, operator observations and outputs. The supported
 comparisons are BixCheck 5.0.21 with 2.06, 5.5.00 with 2.70 and 5.5.01
 with 2.71. Firmware 2.02 has no paired program. Its six trim comparisons
 and eight automatic results remain indeterminate even with synthetic
-inputs. [6.1.00 uses a different protocol](../bixcheck/feature-parity.md#compatibility-boundary).
+inputs. See the [profile limits](../bixcheck/feature-parity.md#compatibility-boundary).
 
 **No physical actuator test is enabled.** The simulator exercises command
 handling. A simulated pass cannot certify a stove, actual airflow, ignition

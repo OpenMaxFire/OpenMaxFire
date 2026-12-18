@@ -262,7 +262,7 @@ class ExecutionTests(unittest.TestCase):
             with ControllerSession.simulated(controller=device) as session:
                 view = session.poll_snapshot()
             for sample in (
-                None, replace(view, operating_state=None), replace(view, firmware_version="3.01"),
+                None, replace(view, operating_state=None), replace(view, firmware_version="9.99"),
                 replace(view, data_format=9), replace(view, stale_fields=(f"T{state:02X}",)),
                 replace(view, stale_fields=(f"T{selected:02X}",)),
                 replace(view, telemetry_bytes={state: 0x20, selected: 3}),

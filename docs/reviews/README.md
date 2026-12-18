@@ -37,8 +37,7 @@ The settings schema also includes five identity or format fields on each
 profile. This accounts for the 313 schema rows across versions. The original
 319 vendor records cover three hosts and include selectors and repeated fields.
 The two totals answer different questions. A format of 07 alone cannot separate
-2.70 from 2.71. [BixCheck 6.1.00](../bixcheck/feature-parity.md) uses a
-different protocol and is outside the 2.x comparison.
+2.70 from 2.71. See the [profile limits](../bixcheck/feature-parity.md#compatibility-boundary).
 
 ## Repeat the simulator comparison
 

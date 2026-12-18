@@ -133,7 +133,7 @@ fresh, including its own logs, Checkout results and control history.
 Choose a profile before the command, for example
 `openmaxfire --profile 2.71 desktop`. In the shell use `simulator 2.71`.
 Unsupported versions do not inherit a nearby profile. This application
-targets the 2.x family. The preserved 3.01 material is outside these tests.
+targets the four 2.x profiles listed above.
 
 ## Terminal walkthroughs
 

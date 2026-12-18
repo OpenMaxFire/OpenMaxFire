@@ -18,7 +18,7 @@ Two custom examples used entry formats accepted by the normal offline codec. The
 
 The archived catalog validated only the genuine 2.71 file among 17 test inputs. Ten failed generic parsing. Six parsed but failed authentication against the original catalog, including a modified file with a fresh line checksum. The parser also silently ignored a lone high byte and a record missing its initial colon. Each became an empty program. Treat successful parsing as an intermediate step. Check completeness, target identity and hashes before permitting an update.
 
-Ten malformed logical inputs failed the offline OMF codec. Two additional unsupported requests failed the stock image selector. The label “unsupported_but_unchanged_271” in results.json means that a genuine 2.71 image was presented as 2.06. All 17 synthetic image scenarios per loader failed the corresponding claimed 5215 stock identity check. We tested their behavior separately in memory, bypassing the stock selector in the test fixture. The device sees no host file name or release label.
+Ten malformed logical inputs failed the offline OMF codec. The stock image selector rejected a fictional release (9.99) and a request for 2.02 on the factory 2.06 base. The label “unsupported_but_unchanged_271” in results.json means that a genuine 2.71 image was presented as 2.06. All 17 synthetic image scenarios per loader failed the corresponding claimed 5215 stock identity check. We tested their behavior separately in memory, bypassing the stock selector in the test fixture. The device sees no host file name or release label.
 
 ## Scope
 

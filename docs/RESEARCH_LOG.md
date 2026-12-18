@@ -39,8 +39,7 @@ No physical write was performed for this change.
 
 ## 0.14.0 software and emulator checkpoint
 
-- Compared BixCheck 5.x behavior against the API and separated the
-  [3.01 / 6.1.00 archive](preservation/README.md) from the four 2.x profiles.
+- Compared BixCheck 5.x behavior against the API for the [four 2.x profiles](preservation/README.md).
 - Verified telemetry, normal control, Checkout, calibration, settings and
   [application workflows](api/verification.md) offline. Added the
   [command-line, browser and Tk clients](app/README.md).

@@ -15,13 +15,13 @@ Keep both serials in your notes. The difference alone cannot tell us whether a b
 ## Choose the right family
 
 - **110 or 115 with PIC16F877A** — OpenMaxFire recognizes [firmware](Firmware.md) 2.02, 2.06, 2.70 and 2.71. The older 9067-0404 diagram is useful for comparison. Check the [actual board revision](Main-board.md) before relying on a connector label.
-- **120 or UBB** — The [archived 3.01 package](Archive.md) with BixCheck 6.1.00 covers a different controller, assembly 2051936 with PIC18F4620. Its files are incompatible with the 110/115 controller.
+- **120 or UBB** — These models use a different controller family. Do not install 110/115 firmware on them.
 
 If the board label is hidden, use an existing service photo or have a technician record it. Leave the covers in place during operation.
 
 ## Sources
 
-[Model 115 manual, printed p. 29](../preservation/original/manuals/7346103.pdf#page=31) · [Stove 5215 records](../docs/hardware/stove-5215.md) · [Board comparison](../docs/hardware/maxfire-motherboard-pinout.md) · [Controller families and 3.01 release notes](../docs/preservation/README.md)
+[Model 115 manual, printed p. 29](../preservation/original/manuals/7346103.pdf#page=31) · [Stove 5215 records](../docs/hardware/stove-5215.md) · [Board comparison](../docs/hardware/maxfire-motherboard-pinout.md)
 
 ---
 

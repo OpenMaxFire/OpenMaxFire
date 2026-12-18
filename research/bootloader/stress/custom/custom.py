@@ -110,7 +110,7 @@ def rejected_host(a):
          "bit14":a[:4]+(0x4000,)+a[5:],"non_integer":a[:-1]+(0.0,),
          "boolean":a[:-1]+(True,)}
     out={k:blocked(wire.transfer,v) for k,v in bad.items()}
-    out["unsupported_stock_3.01"]=blocked(images.stock_application,"3.01")
+    out["unsupported_stock_version"]=blocked(images.stock_application,"9.99")
     out["unsupported_factory_2.02"]=blocked(images.factory_application,"2.02")
     return out
 

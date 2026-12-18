@@ -1,6 +1,6 @@
 # Which BixCheck do I need?
 
-BixCheck is Bixby’s Windows service program. **Match the program to the controller’s firmware.** The newest version in the archive is for a different stove family.
+BixCheck is Bixby’s Windows service program. **Match the program to the controller’s firmware.**
 
 | BixCheck | Application | What to know |
 | --- | --- | --- |
@@ -8,7 +8,6 @@ BixCheck is Bixby’s Windows service program. **Match the program to the contro
 | 5.0.21 | 2.06 | Format 05, 9,600 baud, 71 named fuel settings. The vendor package includes a separate Downloader image. |
 | 5.5.00 | 2.70 | Format 07, 82 settings. Selectable host speed. The application normally uses 19,200 baud. Includes the 2.70 payload. |
 | 5.5.01 | 2.71 | Same format number, four additional PC telemetry records and a Wheat choice in place of the 2% ash Biomass preset. Includes the 2.71 payload. |
-| 6.1.00 | 3.01 | MaxFire 120 and UBB with assembly 2051936. Different processor and protocol. Keep this package separate from 110/115 tools. |
 
 **Why four additional records but only one more T field?** BixCheck can log derived values and data from auxiliary messages. Its table sizes of 30, 30 and 34 include entries that have no matching T number. See [flue history](Flue-monitor.md).
 
@@ -33,7 +32,7 @@ The terminal examples refer to the [OpenMaxFire shell](Command-line.md). Real co
 
 ## Sources
 
-[BixCheck program comparison](../docs/reverse-engineering/bixcheck-comparison.md) · [Service packages](../docs/bixcheck/firmware-servicing.md) · [App navigation](../docs/app/README.md) · [120 and UBB](../docs/preservation/README.md)
+[BixCheck program comparison](../docs/reverse-engineering/bixcheck-comparison.md) · [Service packages](../docs/bixcheck/firmware-servicing.md) · [App navigation](../docs/app/README.md)
 
 ---
 

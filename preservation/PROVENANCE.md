@@ -1,17 +1,5 @@
 # Provenance and derivation graph
 
-## MaxFire 120 and UBB firmware 3.01
-
-The [March and May 2009 captures](../docs/preservation/README.md#source-and-integrity)
-of the Bixby Energy vendor download match byte for byte. OpenMaxFire keeps
-one unchanged ZIP as
-[`BixbyUBB_03010000_And_Manual.zip`](original/vendor-packages/BixbyUBB_03010000_And_Manual.zip).
-Its October 16, 2007 release notes specify software 2051952, assembly 2051936,
-MaxFire serial numbers from 9800 onward and all UBB stoves with that assembly.
-The [package inventory](../reverse-engineering/firmware/package-inventory.json)
-records all seven members. The PIC18F4620 software remains outside the
-PIC16F877A firmware catalog.
-
 ## BixCheck 5.5.01 line
 
 `BixCheck_080315.zip`

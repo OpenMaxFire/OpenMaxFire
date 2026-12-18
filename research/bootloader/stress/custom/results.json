@@ -98,7 +98,7 @@
     "bit14": "invalid 14-bit word at 0x0004",
     "non_integer": "invalid 14-bit word at 0x1E7F",
     "boolean": "invalid 14-bit word at 0x1E7F",
-    "unsupported_stock_3.01": "Unsupported application version '3.01' on the 2.02 base",
+    "unsupported_stock_version": "Unsupported application version '9.99' on the 2.02 base",
     "unsupported_factory_2.02": "Unsupported application version '2.02' on the 2.06 base"
   },
   "v1": {

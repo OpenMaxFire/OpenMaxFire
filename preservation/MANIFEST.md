@@ -14,7 +14,6 @@ Recovery dates are in UTC. The original archive was organized on 2026-08-20. Lat
 | `original/vendor-packages/BixCheck_080206.zip` | 155241 | `37137f99cb6090e7168ae91483a44dadea2ca2cebf5720495cbad186b271d8d5` | User-supplied factory package; contains BixCheck 5.5.00 / firmware 2.70 generation executable |
 | `original/vendor-packages/BixCheck_080315.zip` | 156146 | `ffbfbbc29b2ebd4bd6d6e2ebddb4b1c3e23358a120f7506588b2c03390b1c344` | User-supplied factory package; contains BixCheck 5.5.01 / firmware 2.71 generation executable |
 | `original/vendor-packages/Bixby110_115_02060021_and_manual.zip` | 1487366 | `140ca903bb23667f831a28a4b0f1966bc856a9584c5b897ffecec1890f5222ac` | User-supplied Bixby 2.06/BixCheck 5.0.21 release package |
-| `original/vendor-packages/BixbyUBB_03010000_And_Manual.zip` | 1984079 | `2f71b7d54ac9e760e093f3f4681f5207c44831470e663f56b63615b71601e024` | [MaxFire 120 / UBB release 3.01 with BixCheck 6.1.00](../docs/preservation/README.md) for PIC18F4620, preserved separately from 2.x |
 | `original/binaries/BixCheck_080315.exe` | 464650 | `b681f79d284bc5da6d087ce052f916853402144430d4adbceaa2ed2e911c2792` | Separately recovered executable; byte-identical to ZIP member |
 | `original/manuals/1394047.pdf` | 1729968 | `0e8918ed62ae34d0984957ba466f3cee0adb07c69539a5348f305ba0f2c40739` | BixCheck How-To Guide, 2023480 Rev. A; byte-identical to `2023480-A.pdf` in the 2.06 package |
 | `original/manuals/7346103.pdf` | 1595527 | `ed04d708590fa8bec0d0276463abd736409ddbdd8d8eee6c7a66fb0cd7fba33d` | User-supplied MaxFire Model 115 installation, operating, and maintenance instructions; document 2020866 Rev. A; 40-page PDF |
@@ -36,20 +35,6 @@ These files remain inside the original ZIP; hashes were recorded after non-destr
 | `BixCheck_5021.exe` | 441552 | `0f51f1b9ffe12011928c7821ecc07db92b2bf98a1d82e5fcf605d464316d52d4` |
 | `2023480-A.pdf` | 1729968 | `0e8918ed62ae34d0984957ba466f3cee0adb07c69539a5348f305ba0f2c40739` |
 | `Bixby_02060021_Notes.txt` | 6515 | `c0086fadd9ea2c11f3ae671c6c4062580a5e59b949e4dd08a2835650d2a3d49c` |
-
-## 3.01 package members
-
-The [vendor ZIP](original/vendor-packages/BixbyUBB_03010000_And_Manual.zip) retains all seven files. The [preservation notes](../docs/preservation/README.md) cover its provenance and compatibility limits.
-
-| Member | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `tinybldWin.exe` | 681472 | `a31c4ad765d6ce62fced0948c37078dccb5ae7faa4d9d451435c06cc1a218564` |
-| `Bixby_03010000_Downloader.hex` | 79977 | `564a78902889b86f8ffd5fad5e306b354d740c35812b55bdb9c0c8c3ea1e7418` |
-| `Bixby_03010000_Notes.txt` | 5257 | `c080211e4a56df2d703a2303dffc53e6d757119c04c25278e1b6ca6e210b4349` |
-| `Bixby_03010000_PICkit.hex` | 187351 | `4c4d936d11a44c4ff9bbd9fa2ee557b68d4c9fd93d8e7e3d9457f110e93f230d` |
-| `BixCheck_6100.exe` | 562201 | `233cc378ba63c60a9fa8616e83a77ed5c13444313efeb37f4c374193678908da` |
-| `tinybld18F4620_20MHz_19200.hex` | 670 | `f7fa7b5b46df15179a8830c9c3b556da60bb2f70f82263a6a805b582ea9693e0` |
-| `2052116-A.pdf` | 1817104 | `1d1cdf1f10b72730df4f335625b066fce59f5716824a0d260db0b355aa0b6064` |
 
 ## Photographs
 
@@ -124,8 +109,8 @@ cannot restore a controller by itself.
 ## External archive
 
 The 2.02 item is an archival read from an original controller. The three
-other 2.x items preserve vendor packages. The final two rows distinguish
-the separate 3.01 controller family and the stock 2.x loader extraction.
+other 2.x items preserve vendor packages. The final row links to the
+stock bootloader extraction.
 
 | Release | Archive.org item |
 | --- | --- |
@@ -133,5 +118,4 @@ the separate 3.01 controller family and the stock 2.x loader extraction.
 | Firmware 2.06 / BixCheck 5.0.21 | [Bixby MaxFire 110/115 Firmware 2.06 and BixCheck 5.0.21 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.06-bixcheck-5.0.21) |
 | Firmware 2.70 / BixCheck 5.5.00 | [Bixby MaxFire 110/115 Firmware 2.70 and BixCheck 5.5.00 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.70-bixcheck-5.5.00) |
 | Firmware 2.71 / BixCheck 5.5.01 | [Bixby MaxFire 110/115 Firmware 2.71 and BixCheck 5.5.01 Service Package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) |
-| Firmware 3.01 / BixCheck 6.1.00 | [Bixby MaxFire 120 and UBB service package](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00) |
 | Stock PIC16F877A bootloader | [Bixby MaxFire 110/115 stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader) |
