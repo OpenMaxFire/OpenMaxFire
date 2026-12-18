@@ -1,45 +1,26 @@
 # OpenMaxFire
 
-OpenMaxFire is an open-source service tool and Python library for the **Bixby
-MaxFire 110 and 115**. It brings the familiar BixCheck controls, diagnostics
-and logs to a native desktop window, a local browser interface and a terminal.
-You can try all three without a stove.
+[![OpenMaxFire Software for the Bixby MaxFire 110 and 115. Live readings, diagnostics and simulation.](docs/openmaxfire.svg)](#get-the-app)
+
+**Monitor your Bixby MaxFire 110 or 115 on Windows, macOS or Linux.**
+OpenMaxFire brings familiar BixCheck tools to the desktop, a local browser
+dashboard and the terminal. Watch temperatures and fan speeds, check fault
+lights and record a session to replay later.
+
+Try the heat controls in the built-in simulator without connecting a stove.
+All three interfaces use the same [open-source Python library](docs/api/README.md).
 
 **[Open the MaxFire Wiki](https://github.com/OpenMaxFire/OpenMaxFire/wiki)** ·
-[Get the app](#get-the-app) ·
 [What plugs in where?](wiki/Connector-directory.md) ·
 [Flashing lights](wiki/Fault-lights.md) ·
 [Find a symptom](wiki/Troubleshooting.md) ·
 [Firmware and settings](wiki/Data-formats.md) ·
 [OpenMaxFire Bootloader](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
-[![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
-
-**What if the power goes out halfway through a firmware update?** The
-bootloader is the first program that runs when power returns. In our
-simulation, the factory bootloader tried to run a mix of old and new code.
-**OpenMaxFire Bootloader v1 (OMF1)** waited for a fresh copy.
-
-Our [early attempts to update the stove](wiki/Stock-loader.md) were hard
-to time and unreliable. We built OMF1 to make flashing easier and more
-reliable. It gives the computer longer to connect, checks each piece as it
-writes it and checks the whole program again at startup.
-
-In the emulator, OMF1 answered after **all 95,648 interruptions**.
-We tested a full resend at **588** of those points. **All 588 succeeded.**
-
-**Prototype status.** We still need to verify a complete update and restart
-on a real board through the J3 service port. The app has no flasher. Keep
-the factory bootloader for everyday use.
-
-**[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
-[Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
-[Compare with stock](wiki/Bootloaders.md) · [View the source](firmware/openmaxfire/)
-
 ## Get the app
 
 **[Download OpenMaxFire 0.14.0](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip)** ·
-[Getting started](docs/app/README.md) · [API guide](docs/api/README.md) ·
+[Getting started](docs/app/README.md) · [Try the simulator](#try-it-without-hardware) ·
 [All guides](wiki/Home.md) · [Technical library](docs/README.md) · [Research status](docs/STATUS.md)
 
 > [!IMPORTANT]
@@ -80,6 +61,29 @@ current state. Try **Stop stove** and **Start stove**. In the shell,
 use `heat 6`, `overview`, `stop`, then `start`. A separate invocation creates
 a fresh session. The [app guide](docs/app/README.md) also covers logging,
 saved sessions, both fuel banks, backups and factory Checkout.
+
+[![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+
+**What if the power goes out halfway through a firmware update?** The
+bootloader is the first program that runs when power returns. In our
+simulation, the factory bootloader tried to run a mix of old and new code.
+**OpenMaxFire Bootloader v1 (OMF1)** waited for a fresh copy.
+
+Our [early attempts to update the stove](wiki/Stock-loader.md) were hard
+to time and unreliable. We built OMF1 to make flashing easier and more
+reliable. It gives the computer longer to connect, checks each piece as it
+writes it and checks the whole program again at startup.
+
+In the emulator, OMF1 answered after **all 95,648 interruptions**.
+We tested a full resend at **588** of those points. **All 588 succeeded.**
+
+**Prototype status.** We still need to verify a complete update and restart
+on a real board through the J3 service port. The app has no flasher. Keep
+the factory bootloader for everyday use.
+
+**[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
+[Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
+[Compare with stock](wiki/Bootloaders.md) · [View the source](firmware/openmaxfire/)
 
 ## Where the project stands
 

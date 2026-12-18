@@ -2,11 +2,11 @@
 
 Find a connector, read the lights or see how the controller works. These guides cover the **110 and 115**.
 
-![OpenMaxFire Bootloader v1 for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
+![OpenMaxFire Software for the MaxFire 110 and 115. Live readings, diagnostics and simulation.](../docs/openmaxfire.svg)
 
-**[Meet the OpenMaxFire Bootloader](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
+**[Get OpenMaxFire](Getting-started.md)** · [Explore the app](OpenMaxFire.md) · [Find a BixCheck feature](BixCheck.md) · [Record and replay](Logging.md)
 
-Flashing means replacing the program that runs your stove. After struggling to get reliable updates with the factory bootloader, we built **OMF1**. It gives the computer longer to connect and checks the whole program before starting it. In simulation, it stayed ready for a fresh copy after every interrupted update we tested. We still need to verify a full update on a real board.
+Monitor temperatures and fan speeds, check fault lights and replay a saved session on **Windows, macOS or Linux**. Use the desktop app, browser dashboard or terminal. Real stove connections are read-only. Try the heat and power controls in the simulator, even without a stove.
 
 | I want to… | Start here |
 | --- | --- |
@@ -22,6 +22,12 @@ Flashing means replacing the program that runs your stove. After struggling to g
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications.
 
 **Don’t see your firmware?** OpenMaxFire lacks copies of some Bixby releases, including 2.73. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and version to [request support](Contribute.md#report-unsupported-firmware).
+
+![OpenMaxFire Bootloader v1 for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
+
+**[Meet the OpenMaxFire Bootloader](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
+
+Flashing means replacing the program that runs your stove. After struggling to get reliable updates with the factory bootloader, we built **OMF1**. It gives the computer longer to connect and checks the whole program before starting it. In simulation, it stayed ready for a fresh copy after every interrupted update we tested. We still need to verify a full update on a real board.
 
 ## Browse the guides
 
