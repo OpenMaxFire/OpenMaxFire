@@ -23,7 +23,7 @@ plan.
 | Exact-request exchange | `exchange_raw()` | `raw` | Outgoing bytes must be one complete A/C/D request; response is uninterpreted |
 | Ordered register plan | `execute_transaction()` | `transaction` | Validated, fail-fast, optional per-write readback |
 | Controller/EEPROM backup | `identify()` / `read_eeprom()` | `backup` | Live-validated read-only workflow |
-| Firmware-loader state machine | `flashing` plus fixture-specific `manual_flash` | `flash --plan-only`, `loader-rehearsal`, `bench-flash` | Generic/raw loader bytes stay blocked. The P0 command retains one handle, requires manual reset, makes rehearsal structurally incapable of `E3`, and requires an intact 100-cycle evidence corpus before the prototype writer can arm |
+| Firmware-loader state machine | `flashing` plus fixture-specific `manual_flash` | `flash --plan-only`, `loader-rehearsal`, `bench-flash` | Generic/raw loader bytes stay blocked. The P0 workflow retains one serial handle and requires manual reset. Each `bench-flash` session verifies one fresh rehearsal before arming. The rehearsal cannot send `E3`. Optional prior evidence cannot replace that check. |
 | PIC program-memory dump | — | — | No J3 read command has been discovered |
 
 The same serial transport can carry all currently known BixCheck traffic, but
@@ -162,10 +162,10 @@ for each operation depends on the profile and connection type.
    [simulated Checkout reports](../api/checkout.md).
 6. Keep the authenticated loader planner, exact-type simulator, and named P0
    manual-reset workflow separate from normal register traffic.
-7. Prove ordinary communication on P0, then run one zero-write rehearsal,
-   100/100 consecutive evidence-preserving rehearsals, and one complete
-   expendable-target program/PICkit readback. Do not generalize the executor or
-   approve production use from that single prototype result.
+7. Validate the [P0 bench workflow](../guides/manual-reset-j3-flashing.md)
+   on a recoverable spare, including its fresh zero-write rehearsal, a
+   complete transfer and independent whole-chip PICkit readback. A successful
+   bench update alone cannot establish production readiness.
 
 The generic layer therefore closes the software-mechanics gap for register
 traffic. It does not close the protocol-meaning, physical-safety, or firmware-

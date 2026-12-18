@@ -7,13 +7,21 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from openmaxfire.cli import _connect, main
+from openmaxfire.cli import _connect, build_parser, main
 from openmaxfire.client import CommandReceipt, StoveIdentity
 from openmaxfire.protocol import AddressedResponse, TelemetryResponse
 from openmaxfire.transport import SerialPortInfo
 
 
 class CliTests(unittest.TestCase):
+    def test_bench_flash_accepts_optional_previous_qualification(self):
+        parser = build_parser()
+        args = ["bench-flash", "target.hex", "--session-dir", "test-session",
+                "--cable-id", "P0-001", "--j3-pin3-voltage", "4.95"]
+        self.assertIsNone(parser.parse_args(args).qualification)
+        prior = parser.parse_args(args + ["--qualification", "qualification.json"])
+        self.assertEqual(prior.qualification, Path("qualification.json"))
+
     def test_connection_log_records_inactive_requested_control_lines(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "traffic.jsonl"

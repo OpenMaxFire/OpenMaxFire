@@ -237,8 +237,8 @@ protocol or controller logic.
   retries, durable state, phase-matched delayed replies, target identity, and
   EEPROM comparison. Keep generic physical loader traffic hard-locked.
 - [x] Add separate target-powered ADuM1201/manual-reset prototype executors: a
-  structurally zero-write rehearsal and a full writer that requires 100 cycle
-  artifacts, a fresh rehearsal, durable recovery state, and exact physical
+  structurally zero-write rehearsal and a full writer that verifies one
+  fresh in-session rehearsal, durable recovery state, and exact physical
   interlocks. Do not revive bare-FTDI/BREAK or direct RTS/diode reset.
 - [x] Document a PICkit 3 original-chip read procedure with a hard code-
   protection stop and offline repeated-read/clone authentication commands.
@@ -278,9 +278,9 @@ protocol or controller logic.
   2.06/05/21 identity, ten monitor cycles, and two matching checksum-valid
   backups are preserved in the September 9 evidence set.
 - [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
-- [ ] Complete 100/100 `EA/EB -> ED/E4` zero-write loader cycles with zero `E3`
-  frames on expendable hardware.
-- [ ] Only after those gates, capture and review a bare-chip schematic and tiny
+- [ ] Study entry reliability across repeated cycles as an independent
+  hardware study. The bench writer needs no previous sessions.
+- [ ] After electrical review, capture and review a bare-chip schematic and tiny
   two-layer PCB using a frozen orderable ADuM1201 suffix; consider an isolated
   armed optocoupler reset only as a separately qualified later variant.
 

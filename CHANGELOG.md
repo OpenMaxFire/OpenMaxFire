@@ -4,6 +4,14 @@ Notable OpenMaxFire-authored changes are recorded here. Preserved vendor
 artifacts keep their original versions and are indexed separately in
 [`preservation/MANIFEST.md`](preservation/MANIFEST.md).
 
+## Unreleased
+
+- The stock J3 `bench-flash` command now performs one verified zero-write
+  rehearsal in its own session. The old 100-run prerequisite is removed.
+  Older logs supplied via `--qualification` are checked as additional
+  evidence. Missing, changed or failed evidence stops the operation.
+- `loader-rehearsal` remains available for optional repeatability tests.
+
 ## 0.14.0 development snapshot
 
 ### Windows compatibility
@@ -72,7 +80,7 @@ artifacts keep their original versions and are indexed separately in
 - A fixture-specific `loader-rehearsal` command for the target-powered
   ADuM1201 P0 cable. It keeps one handle through manual reset and cannot send
   an `E3` command.
-- A prototype `bench-flash` command gated by 100 consecutive zero-write cycle
+- The original `bench-flash` prototype initially required 100 zero-write cycle
   records, independent raw-audit revalidation, a fresh rehearsal, exact image
   consent, durable recovery state, and post-write verification.
 

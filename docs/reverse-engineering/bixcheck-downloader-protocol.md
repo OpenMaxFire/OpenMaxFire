@@ -328,8 +328,9 @@ The implementation keeps these boundaries explicit:
 ## Remaining validation work
 
 - Prove a 2.02 clone and full PICkit recovery on a spare PIC.
-- Qualify target-power-safe UART gating and hardware-reset entry for 100/100
-  zero-write cycles on that spare.
+- Verify UART isolation and manual-reset entry on that spare. A fresh
+  zero-write rehearsal inside `bench-flash` checks entry and return before
+  programming. Repeated trials can measure reliability separately.
 - Capture an actual BixCheck update of expendable hardware for comparison.
 - Confirm real loader timing, every response byte, interruption boundaries,
   post-transfer startup, and full-memory results.
@@ -346,6 +347,7 @@ hard-reject physical loader traffic; the bare-FTDI/manual-AC and direct
 RTS/diode reset paths are retired. The separate P0 implementation admits only
 the target-powered ADuM1201 cable, manual target reset, durable evidence, and
 an externally recoverable cold spare controller. Its rehearsal cannot call the
-`E3` executor; its prototype writer requires an intact 100-cycle zero-write
-corpus and a fresh rehearsal. Production use remains locked until the complete
+`E3` executor. The prototype writer verifies one fresh zero-write rehearsal
+in the current session. Earlier evidence is optional and checked if supplied.
+Production use remains locked until the complete
 multi-specimen, forced-interruption, and cross-host qualification plan passes.

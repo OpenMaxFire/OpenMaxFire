@@ -69,10 +69,10 @@ The generic CLI/API loader path remains unavailable on physical transports:
 `flash` is planning-only, and generic raw/register paths reject loader bytes
 and `CW0FC4`. A separate prototype implementation is tied specifically to the
 target-powered ADuM1201/manual-reset cable. `loader-rehearsal` can send only
-`EA` and `ED`. `bench-flash` cannot send `E3` unless a matching intact
-100-cycle zero-write corpus, fresh rehearsal, exact image/identity/EEPROM
-preflight, tested external recovery, host sleep inhibitor, and durable recovery
-state all pass. Physical J3 recovery remains disabled.
+`EA` and `ED`. `bench-flash` now performs and verifies one fresh rehearsal
+in the programming session. A standalone rehearsal and prior logs are optional.
+The writer still requires exact image, identity and EEPROM checks, tested
+external recovery, host sleep inhibition and durable recovery state. Physical J3 recovery remains disabled.
 
 The bare-FTDI/manual-AC/BREAK method remains retired. The later direct FTDI
 green RTS# through a diode to J5-1/MCLR experiment is also rejected: it reset
@@ -94,10 +94,10 @@ qualified process. Do not assert that merely owning a PICkit, spare chip, or
 known-good file proves recovery: authenticate the image, program it, read the
 whole chip back, and exercise it on a spare PIC/controller first.
 
-The prototype executor does not constitute a production release. Preliminary
-100/100 zero-write entries and one spare-target update admit this cable only to
-the complete multi-specimen, cross-host, forced-interruption qualification
-plan; they do not authorize a production-stove write.
+Repetition is optional for studying reliability on the bench. Production
+qualification still requires multiple specimens, different hosts, controlled
+interruption tests and independent readback. Bench results alone cannot
+authorize a production-stove write.
 
 The resident loader always uses 9,600 baud. A target 2.70/2.71 application uses
 19,200 only after handoff. Do not reconnect igniters or operate the stove after

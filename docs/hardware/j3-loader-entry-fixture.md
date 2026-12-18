@@ -220,8 +220,9 @@ electrical and loader-entry gate:
 - non-inverted 5 V UART idle and transitions, with no first-byte framing error;
 - P0 has no host-controlled reset path and physically parks RTS#/CTS#; any
   future automatic control must default released;
-- 100 consecutive `EA/EB`, `ED/E4` reset cycles on the current spare 2.06
-  target;
+- one fresh `EA/EB`, `ED/E4` rehearsal within `bench-flash` on the current
+  spare 2.06 target, with verified return to the application, unchanged
+  identity and EEPROM, and no `E3` in the rehearsal log;
 - captured VDD/RX/TX and, where safely accessible, MCLR waveforms for
   representative cycles, with measured values compared against every recorded
   numeric limit.

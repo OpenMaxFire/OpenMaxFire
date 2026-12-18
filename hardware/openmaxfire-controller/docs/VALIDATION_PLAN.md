@@ -109,7 +109,9 @@ On a spare 9067-0604 controller with actuators/igniters disconnected:
   target-off leakage. Do not record the stove-to-controller input as an ideal
   high-impedance conductor;
 - run read-only J3 identity/telemetry in NORMAL and FTDI modes;
-- qualify 100/100 deterministic zero-write loader entries before any write;
+- require a verified zero-write loader entry and application return before any
+  prototype write. Collect repeated measurements for release qualification.
+  The separate P0 `bench-flash` workflow applies only to its own fixture.
 - use PICkit read-only first and follow the preservation boundary;
 - test forced interruptions on sacrificial targets before any production use.
 

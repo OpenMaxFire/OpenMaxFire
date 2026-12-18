@@ -146,8 +146,9 @@ These changes remove one source of missed windows in the tested state machine.
 The generic physical-loader path remains hard-disabled so it cannot reuse the
 retired bare-FTDI boundary. A separate fixture-specific path now exists for the
 target-powered ADuM1201 P0 cable. It retains one serial handle, requires manual
-target reset, limits rehearsal TX to `EA` and `ED`, and keeps `E3` locked behind
-100 independently revalidated zero-write cycles.
+target reset, limits rehearsal TX to `EA` and `ED`, and validates one fresh
+zero-write rehearsal inside `bench-flash` before it permits `E3`. The current
+bench command needs no prior series of rehearsals.
 
 ## Reconstructed reset-time behavior
 
@@ -394,9 +395,10 @@ requirements.
    present and host power absent or ramping, PIC RX must stay idle-high or
    high-impedance without a low/glitch; and the fixture output toward FTDI RX
    must be high-impedance whenever host power is absent.
-4. On the exact spare 2.02 fixture, first prove ordinary application
-   communication, then pass 100/100 manual-reset `EA/EB` followed by zero-write
-   `ED/E4` cycles, with zero `E3` frames and captured waveforms.
+4. On the exact spare 2.02 fixture, prove ordinary application communication
+   and independent external recovery. Verify one fresh manual-reset rehearsal
+   in the bench session with captured waveforms, `EA/EB` followed by `ED/E4`,
+   zero `E3` frames and unchanged application identity and EEPROM.
 5. Perform one complete corrected 2.02 -> 2.06 flash on the spare, then use a
    PICkit whole-chip readback to compare program memory, the four expected
    relocated reset words, all remaining loader words, EEPROM, configuration,

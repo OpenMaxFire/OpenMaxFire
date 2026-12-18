@@ -530,13 +530,10 @@ def run_manual_reset_rehearsals(
         )
         _save(settings.session_dir / "qualification.json", qualification.to_dict())
         successful = len(hashes) == cycles and not anomalies
-        message = (
-            f"{len(hashes)}/{cycles} zero-write rehearsal cycles passed; "
-            + (
-                "the 100-cycle prototype E3 gate is satisfied"
-                if qualification.qualified_for_e3
-                else "full E3 flashing remains locked until 100 consecutive cycles pass"
-            )
+        message = f"{len(hashes)}/{cycles} zero-write rehearsal cycles passed. "
+        message += (
+            "No firmware was written. bench-flash runs its own fresh rehearsal."
+            if successful else "Rehearsal failed. " + "; ".join(anomalies)
         )
         final = {
             "schema": "openmaxfire.manual-reset-session-result.v1",
@@ -586,22 +583,25 @@ def run_manual_reset_rehearsals(
 
 def run_manual_reset_flash(
     image_path: str | Path,
-    qualification_path: str | Path,
-    settings: ManualFlashSettings,
+    qualification_path: str | Path | None = None,
+    settings: ManualFlashSettings | None = None,
     *,
     confirm: OperatorConfirmation = exact_operator_confirmation,
     write_console: ConsoleWriter = console_writer,
     transport_factory: Callable[[SerialSettings], SerialTransport] = SerialTransport,
     sleep_inhibitor_factory: Callable[[], SleepInhibitor] = SleepInhibitor,
 ) -> ManualFlashOutcome:
-    """Execute a qualification-gated prototype flash with a fresh rehearsal."""
+    """Rehearse once and verify the resulting evidence before programming.
 
-    qualification_file = Path(qualification_path)
-    qualification = load_manual_reset_qualification(qualification_file)
-    validate_manual_reset_qualification_artifacts(
-        qualification_file,
-        qualification,
-    )
+    Pass settings by keyword when omitting the optional previous qualification.
+    A supplied record is checked independently and never replaces this run.
+    """
+    if settings is None:
+        raise TypeError("manual flash settings are required")
+    previous = None
+    if qualification_path is not None:
+        previous = load_manual_reset_qualification(qualification_path)
+        validate_manual_reset_qualification_artifacts(qualification_path, previous)
     prepared = _begin_session(
         image_path,
         settings,
@@ -610,16 +610,24 @@ def run_manual_reset_flash(
     programming_armed = False
     audit: AuditTrail | None = None
     try:
-        qualification.validate_for(
-            prepared.preparation,
-            cable_id=settings.cable_id,
-        )
-        _run_rehearsal_cycle(
+        if previous is not None:
+            previous.validate_for(prepared.preparation, cable_id=settings.cable_id)
+        _, digest = _run_rehearsal_cycle(
             prepared,
             cycle=1,
             confirm=confirm,
             write_console=write_console,
         )
+        # Use this session's verified return for the writer's independent
+        # on-disk check. A saved rehearsal from another run is never sufficient.
+        qualification = build_manual_reset_qualification(
+            prepared.preparation,
+            cable_id=settings.cable_id,
+            evidence_sha256s=(digest,),
+        )
+        qualification_file = settings.session_dir / "qualification.json"
+        _save(qualification_file, qualification.to_dict())
+        validate_manual_reset_qualification_artifacts(qualification_file, qualification)
         consent = (
             f"FLASH {prepared.preparation.approved.firmware_version} "
             f"{prepared.image.sha256[:12]}"

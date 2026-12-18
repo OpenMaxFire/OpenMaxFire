@@ -27,7 +27,7 @@ files remain under `preservation/original/`; raw live evidence remains under
 | [Full-controller hardware checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) | Rev A scope, corrected routing metrics, export safeguards, and remaining fabrication gates |
 | [Safety policy](../SAFETY.md) | Non-negotiable electrical, combustion, actuator, and firmware boundaries |
 | [Guarded J3 flashing](guides/safe-j3-firmware-flashing.md) | Generic loader lock, named P0 prototype exception, historical evidence, and qualification gates |
-| [P0 manual-reset procedure](guides/manual-reset-j3-flashing.md) | Exact communication, zero-write rehearsal, 100-cycle gate, prototype flash, evidence, and recovery procedure |
+| [P0 manual-reset procedure](guides/manual-reset-j3-flashing.md) | Exact communication, one fresh zero-write rehearsal, prototype flash, evidence, and recovery procedure |
 | [J3 flasher qualification](guides/j3-flasher-qualification.md) | Sacrificial-hardware fault matrix and consumer-release gate |
 | [Physical flash-session forensics](reverse-engineering/physical-flash-session-forensics.md) | Corpus-wide traffic results, root causes, electrical hypothesis, and next qualification gates |
 | [Loader-entry fixture](hardware/j3-loader-entry-fixture.md) | Target-power, UART, MCLR, instrumentation, and acceptance requirements |

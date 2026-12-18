@@ -1,5 +1,14 @@
 # Research log
 
+## Stock J3 bench policy update
+
+The [manual-reset guide](guides/manual-reset-j3-flashing.md) supersedes the
+older cycle counts below. The bench writer uses one verified rehearsal in
+the current session. Standalone rehearsal logs are optional. In simulation
+the 2.06 to 2.70 update completed all 481 blocks without any previous runs.
+The host still requires a fresh programming handshake and operator approval.
+No physical write was performed for this change.
+
 ## 0.14.0 software and emulator checkpoint
 
 - Compared BixCheck 5.x behavior against the API and separated the
@@ -36,11 +45,11 @@
 - Added a fixture-specific manual-reset software path. The zero-write command
   can transmit only `EA` probes and final `ED`; it preserves preflight,
   identity, EEPROM, traffic, application-return, and per-cycle evidence. The
-  prototype writer independently revalidates 100 adjacent raw/cycle evidence
-  pairs, performs a fresh rehearsal, records durable recovery state before the
-  first possible `E3`, and verifies identity plus EEPROM after handoff.
+  original prototype writer independently revalidated 100 adjacent raw/cycle evidence
+  pairs, performed a fresh rehearsal, recorded durable recovery state before the
+  first possible `E3`, and verified identity plus EEPROM after handoff.
 - No P0 loader or programming byte was sent while implementing this path. The
-  next physical step is one `EA/EB -> ED/E4` rehearsal against the authenticated
+  proposed next physical step at the time was one `EA/EB -> ED/E4` rehearsal against the authenticated
   2.70 Downloader image, followed by evidence review and only then the
   100-cycle qualification. Integration tests cover the complete current
   2.06-to-2.70 481-block transfer and 19,200-baud post-flash handoff in

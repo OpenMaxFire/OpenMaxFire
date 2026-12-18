@@ -1,12 +1,12 @@
 # Minimal J3 manual-reset cable validation plan
 
-Status: active P0 bench plan; isolated 2.06 application communication passed,
-but no physical loader cycle has been attempted
+The September 10, 2026 P0 snapshot confirms isolated 2.06 application
+communication. The preserved session contains no physical loader cycle.
 
-Snapshot: 2026-09-10
-
-Passing a stage permits only the next stage. It does not approve installed
-stove use or production release.
+Stages 3 and 4 are optional diagnostics. A bench update requires the electrical
+and communication checks, external recovery readiness and one fresh rehearsal
+in Stage 6. None of these checks approves installed stove use or production
+release.
 
 ## Global conditions
 
@@ -70,11 +70,13 @@ No reset and no loader byte are used.
 **Gate:** stable read-only application communication with no reset anomaly.
 The completed evidence is indexed in the
 [2026-09-09 isolated-cable report](../../../research/live/2026-09-09-isolated-cable/README.md);
-the remaining 100-`CR00` item is intentionally still open.
+the remaining `CR00` item checks ordinary application traffic only.
+These read requests involve no resets or loader rehearsals.
 
-## Stage 3 — one zero-write manual-reset rehearsal
+## Stage 3 — optional standalone rehearsal
 
-The `loader-rehearsal` executor is structurally unable to send `E3`.
+Use `loader-rehearsal` to investigate manual reset separately from an update.
+Its executor is structurally unable to send `E3`.
 
 1. Run exactly one cycle into a new session directory.
 2. Allow preflight to complete while the application is running.
@@ -92,25 +94,21 @@ The `loader-rehearsal` executor is structurally unable to send `E3`.
 - [ ] Identity and EEPROM are unchanged.
 - [ ] No unexpected reset, rail movement, or UART anomaly occurred.
 
-**Gate:** one fully inspected clean cycle. Do not jump directly from this result
-to physical flashing.
+A successful test documents entry and return. A failed test requires
+investigation before further work.
 
-## Stage 4 — 100 consecutive zero-write cycles
+## Stage 4 — optional reliability measurements
 
-After Stage 3 review, run `loader-rehearsal --cycles 100` with the same labeled
-cable and controller. Any failure or unexplained observation resets the
-consecutive count.
+To measure repeatability, choose a sample size with `loader-rehearsal --cycles`
+and record all outcomes on the same labeled cable and controller. This study
+is independent of the first bench update.
 
-- [ ] 100/100 cycle JSON artifacts pass.
-- [ ] Every referenced loader traffic file matches its SHA-256.
-- [ ] Every TX payload is `EA` or `ED` and no `E3` exists.
-- [ ] All application identities and EEPROM hashes match the baseline.
-- [ ] No DTR/RTS/BREAK or software-reset action appears in metadata.
-- [ ] `qualification.json` reports `qualified_for_e3: true`.
-- [ ] Representative early, middle, and late VDD/TX/RX traces are reviewed.
-
-**Gate:** the repository-generated qualification corpus is intact and an
-independent reviewer accepts the physical observations.
+- [ ] Record successful and failed cycles individually.
+- [ ] Verify each loader traffic file against its SHA-256.
+- [ ] Require only `EA` and `ED` in rehearsal TX and verify the matching replies.
+- [ ] Compare application identities and EEPROM hashes with the baseline.
+- [ ] Check that no DTR/RTS/BREAK or software-reset action occurred.
+- [ ] Review representative VDD/TX/RX traces.
 
 ## Stage 5 — external recovery readiness
 
@@ -134,23 +132,25 @@ Use only the next sequential authenticated transition for the current target:
 | --- | --- | --- | ---: |
 | 2.06 / format 05 | `Bixby_0270_070206.hex` | 2.70 / format 07 | 481 |
 
-The `bench-flash` command must:
+The `bench-flash` command must complete these checks before and during transfer.
 
-- validate the adjacent 100-cycle corpus and match cable ID, controller
-  identity, EEPROM hash, and firmware image;
-- rerun a fresh zero-write rehearsal;
-- preserve the exact image and preflight backup;
-- acquire a host sleep inhibitor;
-- require exact version/hash consent, target-held confirmation, and final E3
-  release phrases;
-- fsync `RECOVERY_REQUIRED.txt`, state, journal, and first-E3 intent before
-  programming;
-- accept each block only after `E7` then `E4`;
-- send `ED` and require `E4`;
-- remain transmit-silent until passive application telemetry;
-- switch to 19,200 baud, read the 2.70 identity three times and EEPROM twice;
-  and
-- retain the recovery marker on any incomplete verification.
+- Validate any optional prior `--qualification` evidence against the cable
+  ID, controller identity, EEPROM hash and firmware image.
+- Perform and verify one fresh zero-write rehearsal in this session, with a
+  clean `EA/EB -> ED/E4` exchange, no `E3`, passive application return and
+  unchanged identity and EEPROM. Check this session's `qualification.json`
+  and raw cycle evidence even when the operator supplies earlier evidence.
+- Preserve the exact image and preflight backup.
+- Acquire a host sleep inhibitor.
+- Require exact version/hash consent, target-held confirmation, and final E3
+  release phrases.
+- Sync `RECOVERY_REQUIRED.txt`, state, journal and the first `E3` intent to
+  disk before programming.
+- Accept each block only after `E7` then `E4`.
+- Send `ED` and require `E4`.
+- Remain transmit-silent until passive application telemetry.
+- Switch to 19,200 baud, read the 2.70 identity three times and EEPROM twice.
+- Retain the recovery marker on any incomplete verification.
 
 After apparent success:
 

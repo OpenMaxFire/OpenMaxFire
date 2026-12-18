@@ -97,9 +97,10 @@ Physical disconnection is the safety boundary.
 **Decision:** the initial test sends only `EA`, requires `EB`, sends `ED`, and
 requires `E4`. The rehearsal executor has no `E3` call site.
 
-**Gate:** 100 consecutive cycles must preserve exact loader traffic, passive
-application return, unchanged identity, and unchanged EEPROM before the
-prototype writer will accept the resulting qualification.
+The prototype writer verifies one fresh rehearsal in its own session.
+It requires the expected loader traffic, passive application return, unchanged
+identity and unchanged EEPROM. Repeated entries measure reliability but do
+not test programming or eliminate the need for independent recovery.
 
 ## D-011 — make full flashing a separate prototype command
 
@@ -110,9 +111,9 @@ It requires:
 
 - exact image authentication and a legal one-version forward transition;
 - stable identity and two equal full-EEPROM reads;
-- a matching intact 100-cycle qualification corpus for this cable, target, and
-  image;
-- a fresh zero-write rehearsal in the new session;
+- one verified zero-write rehearsal in the new session;
+- validation of earlier evidence against the same cable, target and image if
+  the operator supplies `--qualification`;
 - tested external PICkit recovery;
 - an active host sleep inhibitor;
 - exact version/hash, target-held, and final E3 release phrases; and

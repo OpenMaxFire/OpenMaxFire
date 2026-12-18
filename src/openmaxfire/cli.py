@@ -65,7 +65,7 @@ _LIVE_E3_CLI_DISABLED_MESSAGE = (
     "Refusing generic physical loader traffic: the bare-FTDI AC/BREAK path is "
     "retired and flash remains planning-only. Use loader-rehearsal only with the "
     "documented target-powered ADuM1201/manual-reset bench cable; bench-flash "
-    "additionally requires its intact 100-cycle qualification evidence."
+    "runs its own single zero-write rehearsal before programming."
 )
 
 
@@ -731,28 +731,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--cycles",
         type=_positive_int,
         default=1,
-        help=(
-            "consecutive verified cycles (default: 1; 100 are required before "
-            "the prototype writer can send E3)"
-        ),
+        help="number of diagnostic cycles (default: 1, maximum: 500)",
     )
 
     bench_flash = sub.add_parser(
         "bench-flash",
-        help="qualification-gated manual-reset E3 writer for an expendable controller",
+        help="rehearse once, then program an expendable bench controller",
         description=(
             "Experimental, attended J3 programming path for the exact target-powered "
-            "ADuM1201/manual-reset cable. It requires an adjacent, intact 100-cycle "
-            "qualification corpus, performs a fresh zero-write rehearsal, preserves "
-            "a recovery bundle, and arms a recovery marker before E3."
+            "ADuM1201/manual-reset cable. Runs one fresh zero-write rehearsal, "
+            "verifies the controller's return, preserves a recovery bundle and "
+            "arms a recovery marker before E3. No prior rehearsal is required."
         ),
     )
     _add_manual_loader_arguments(bench_flash)
     bench_flash.add_argument(
         "--qualification",
-        required=True,
         type=Path,
-        help="qualification.json from 100 consecutive loader-rehearsal cycles",
+        help="optionally check prior qualification.json and its logs in addition to the fresh rehearsal",
     )
 
     return parser

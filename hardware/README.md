@@ -46,16 +46,17 @@ PICkit access through main-board J5 is required.
 
 ## Current sequence
 
-1. finish identification and continuity review of the received breakout/cable;
-2. repeat the 4.95 V J3-3 measurement under module load;
-3. retain the passed 9,600-baud 2.06 identity/monitor/EEPROM evidence as the
-   application baseline;
-4. inspect one manual-reset `EA/EB -> ED/E4` rehearsal;
-5. qualify partial-power behavior and prove 100/100 zero-write loader entries;
-6. choose the minimal bare-chip PCB or promote the buffered combined adapter;
-7. consider physical program/write qualification only after that separate gate;
-   and
-8. return to the full controller only after the service boundary is proven.
+1. Finish identification and continuity review of the received breakout/cable.
+2. Repeat the 4.95 V J3-3 measurement under module load.
+3. Retain the passed 9,600-baud 2.06 identity/monitor/EEPROM evidence as the
+   application baseline.
+4. Verify partial-power behavior and independent PICkit recovery on a cold spare
+   with hazardous loads disconnected.
+5. Require one verified manual-reset `EA/EB -> ED/E4` rehearsal within
+   `bench-flash` before programming. A standalone rehearsal is optional.
+6. Review whole-chip readback and repeated reliability measurements before
+   choosing the minimal bare-chip PCB or the buffered combined adapter.
+7. Return to the full controller only after the service boundary is proven.
 
 No hardware option in this directory is released for fabrication,
 installation, energized-stove connection, or physical firmware programming.

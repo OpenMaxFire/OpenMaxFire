@@ -134,9 +134,9 @@ executors. Its historical bare-FTDI zero-write CLI path and flags are removed.
 Failed physical first-block attempts provided adverse evidence, not a validated
 updater; the corrected frame has never been sent. Generic/raw loader traffic
 remains blocked. A separately named P0 path now implements manual-reset
-zero-write rehearsal and a qualification-gated prototype writer for the
-target-powered ADuM1201 cable. That implementation does not satisfy the
-following still-open physical gates:
+zero-write rehearsal and a prototype writer for the target-powered ADuM1201
+cable. Each `bench-flash` session verifies one fresh rehearsal before writing.
+The implementation alone cannot satisfy the remaining physical checks.
 
 - the sole pre-write 2.02 program/EEPROM/configuration/User-ID read is preserved
   immutably and a spare readback is matched against it;

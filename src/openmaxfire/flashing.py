@@ -7,7 +7,7 @@ never sends the application's ``CW0FC4`` reset command. The general rehearsal,
 programming, and recovery executors accept only exact in-process simulator
 transports. A separate prototype path accepts the exact built-in serial
 transport for the measured target-powered ADuM1201 cable, leaves reset entirely
-manual, and requires durable evidence plus 100 consecutive zero-write cycles
+manual, and requires durable evidence of one fresh zero-write rehearsal
 before an ``E3`` frame can be transmitted.
 
 That prototype path is not a consumer updater or a production qualification.
@@ -90,7 +90,7 @@ UNSUPPORTED_FIRMWARE_MESSAGE = (
     f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}"
 )
 MANUAL_RESET_FIXTURE = "target-powered-adum1201-manual-reset.v1"
-MANUAL_RESET_MINIMUM_REHEARSALS = 100
+MANUAL_RESET_MINIMUM_REHEARSALS = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -969,8 +969,8 @@ class FlashPreparation:
             "physical_e3_enabled": False,
             "safety_boundary": (
                 "this preparation cannot authorize physical E3; the separate "
-                "manual-reset prototype executor additionally requires a matching "
-                "100-cycle qualification and armed recovery session"
+                "manual-reset prototype executor additionally requires a fresh "
+                "verified zero-write rehearsal and armed recovery session"
             ),
         }
 
@@ -1060,11 +1060,18 @@ class ManualResetQualification:
     def qualified_for_e3(self) -> bool:
         return (
             self.total_cycles >= MANUAL_RESET_MINIMUM_REHEARSALS
-            and self.consecutive_successes >= MANUAL_RESET_MINIMUM_REHEARSALS
+            and self.consecutive_successes == self.total_cycles
             and self.flash_write_commands_sent == 0
             and self.unexpected_tx_events == 0
             and not self.anomalies
         )
+
+    def require_clean_rehearsal(self) -> None:
+        if not self.qualified_for_e3:
+            raise SafetyInterlockError(
+                "manual-reset qualification requires at least one clean zero-write "
+                "EA/EB then ED/E4 cycle, with every recorded cycle successful"
+            )
 
     def validate_for(
         self,
@@ -1072,11 +1079,7 @@ class ManualResetQualification:
         *,
         cable_id: str,
     ) -> None:
-        if not self.qualified_for_e3:
-            raise SafetyInterlockError(
-                "manual-reset qualification has not passed 100 consecutive zero-write "
-                "EA/EB then ED/E4 cycles with no anomaly"
-            )
+        self.require_clean_rehearsal()
         if self.cable_id != cable_id:
             raise SafetyInterlockError(
                 "manual-reset qualification was recorded for a different cable"
@@ -1309,11 +1312,7 @@ def validate_manual_reset_qualification_artifacts(
 ) -> None:
     """Re-read all cycle summaries and exact-byte traffic before physical E3."""
 
-    if not qualification.qualified_for_e3:
-        raise SafetyInterlockError(
-            "manual-reset qualification has not passed 100 consecutive zero-write "
-            "EA/EB then ED/E4 cycles with no anomaly"
-        )
+    qualification.require_clean_rehearsal()
     source = Path(qualification_path)
     cycles_dir = source.parent / "cycles"
     for cycle, expected_digest in enumerate(qualification.evidence_sha256s, start=1):
@@ -2555,8 +2554,8 @@ def execute_manual_reset_live_loader_plan(
     """Run the prototype E3 writer after the complete manual-reset gate.
 
     This is deliberately narrower than general live flashing: it accepts only
-    the exact target-powered ADuM1201/manual-reset fixture, a matching 100-cycle
-    qualification, and a session already carrying a durable recovery marker.
+    the exact target-powered ADuM1201/manual-reset fixture, a verified rehearsal
+    in this session, and a session already carrying a durable recovery marker.
     """
 
     qualification = load_manual_reset_qualification(qualification_path)
@@ -2574,6 +2573,10 @@ def execute_manual_reset_live_loader_plan(
         audit=audit,
         journal=journal,
     )
+    if Path(qualification_path).resolve().parent != session_state.directory.resolve():
+        raise SafetyInterlockError(
+            "physical programming requires fresh rehearsal evidence in this session"
+        )
     selected = policy or LiveLoaderPolicy()
     arm_phrase = f"ARM E3 {preparation.approved.entry.sha256[:12]}"
     journal.record(

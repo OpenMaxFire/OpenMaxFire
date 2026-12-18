@@ -1,11 +1,16 @@
 # J3 flasher qualification plan
 
-Status: required future physical release gate; **not yet passed**. Initial
-zero-write sessions proved loader identify/completion on one controller but
-also exposed a host handoff defect and inconsistent loader entry; they are
-diagnostic evidence, not qualifying repetitions. A separate target-powered
-ADuM1201/manual-reset prototype executor now exists, but its first physical
-identity and zero-write cycle have not run. Generic physical loader APIs and
+**Production release remains closed.** This plan describes the evidence
+needed before distributing a consumer updater. For an expendable bench
+target, follow the [manual-reset guide](manual-reset-j3-flashing.md).
+The prototype `bench-flash` command performs one verified zero-write
+rehearsal in each programming session. No separate rehearsal history is
+required. Electrical isolation, proven external recovery and the other
+bench checks still apply.
+
+Historical zero-write sessions showed loader entry and exit on one controller
+and exposed inconsistent entry and a host handoff defect. The archived P0
+tests cover application communication. Generic physical loader APIs and
 physical J3 recovery remain locked.
 
 The retained offline planner and simulator host are not a consumer updater.
@@ -103,8 +108,6 @@ Before a loader command is enabled:
    physically parked. For any later automatic fixture, prove reset defaults
    released on USB removal, process exit, floating control input, and fixture
    power loss; never drive MCLR high.
-7. On the exact current spare 2.06 target, complete 100 consecutive manual-reset
-   `EA/EB`, `ED/E4` cycles with zero `E3` and no framing/overrun anomaly.
 
 An upstream USB isolator or an isolator with an always-powered stove-side
 output does not pass this stage merely because it provides galvanic isolation.
@@ -136,13 +139,15 @@ J3 tests.
 
 ## Stage 2: non-writing path
 
-After Stage 0's 100/100 gate, use the reviewed fixture-specific
-`loader-rehearsal` executor for the target-powered ADuM/manual-reset cable. The
+For the production study, use `loader-rehearsal` with the target-powered
+ADuM/manual-reset cable after the electrical and recovery checks. The
 historical bare-FTDI manual-AC/BREAK path and direct RTS#/diode reset are
-removed; their saved sessions are evidence only and do not satisfy this stage.
-Run the fixture-specific rehearsal at least ten times
-for each additional host/adapter/controller combination selected for the
-matrix, capturing J3, VDD, and MCLR on the analyzer.
+retired. Their saved sessions do not satisfy this stage.
+For the release matrix, run at least ten rehearsals for each
+host/adapter/controller combination and capture J3, VDD and MCLR on the
+analyzer. Longer runs can help characterize intermittent faults. These
+release measurements are separate from the single rehearsal built into
+each prototype bench update.
 
 Each run must prove:
 
@@ -178,10 +183,9 @@ current CLI and physical recovery executor.
 
 ## Stage 3: future successful programming sequence
 
-This stage begins only after Stages 0-2 pass and the qualification-gated
-`bench-flash` prototype executor receives a separate pre-E3 review. On each
-representative specimen, use
-only exact preserved Downloader images and execute this qualification sequence:
+For production qualification, complete Stages 0–2 and a separate pre-E3
+review of the `bench-flash` prototype. Use only exact preserved Downloader
+images and run this sequence on each representative specimen.
 
 | Current profile | Target image | Expected target | Blocks | Loader baud |
 | --- | --- | --- | ---: | ---: |
@@ -192,7 +196,7 @@ only exact preserved Downloader images and execute this qualification sequence:
 For every transition:
 
 1. Save the PICkit before-state and complete J3 EEPROM backup.
-2. Run the mandatory non-writing rehearsal.
+2. Verify the mandatory non-writing rehearsal inside `bench-flash`.
 3. Run the newly reviewed fixture-specific transfer and retain all session
    artifacts.
 4. Confirm three target identities and two identical EEPROM reads through J3.

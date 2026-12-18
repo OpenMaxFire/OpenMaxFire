@@ -68,9 +68,10 @@ The repository contains a fixture-specific manual-reset workflow:
 - `loader-rehearsal` can transmit only `EA`, and then `ED` after `EB`;
 - every cycle records a durable byte audit, passive application return, three
   stable identities, and two identical full EEPROM reads;
-- 100 consecutive clean cycles generate the qualification needed by
-  `bench-flash`;
-- `bench-flash` repeats a fresh rehearsal, authenticates the exact firmware,
+- `bench-flash` validates one fresh rehearsal in the same session without
+  requiring separate qualification runs. Any optional prior evidence
+  supplied via `--qualification` must also pass validation.
+- `bench-flash` authenticates the exact firmware,
   preserves the recovery image, and creates `RECOVERY_REQUIRED.txt` before the
   first possible `E3`; and
 - generic flashing and physical recovery remain disabled.
@@ -78,22 +79,21 @@ The repository contains a fixture-specific manual-reset workflow:
 The full workflow has been exercised in the exact in-process session simulator
 for both the preserved 476-block 2.02-to-2.06 path and the current 481-block
 2.06-to-2.70 path, including the 19,200-baud post-flash handoff and verification.
-Physical application reads/backups have passed on P0; no physical loader byte
-or firmware write has been sent through this cable.
+The September P0 evidence confirms physical application reads and backups.
+It contains no physical loader transaction or firmware write.
 
 ## Next live sequence
 
 1. Reconfirm the exact 2.06/format-05/build-21 identity and checksum-valid
    EEPROM baseline with green/brown and every J5 lead absent.
-2. Run **one** `loader-rehearsal` cycle against the authenticated 2.70
-   Downloader image using manual target reset. Confirm the
-   saved loader traffic contains only one or more `EA` requests followed by
-   exactly one `ED`; it must contain no `E3`.
-3. Inspect the application-return and EEPROM evidence before increasing the
-   cycle count.
-4. Complete 100 consecutive cycles only after the first cycle is clean.
-5. Review the PICkit recovery image and recovery bench before invoking
-   `bench-flash`.
+2. Complete the electrical checks and prove independent PICkit recovery
+   on the expendable target before invoking `bench-flash`.
+3. Verify one fresh rehearsal against the authenticated 2.70 Downloader
+   image inside `bench-flash`. Its rehearsal log must show only `EA` probes
+   and a final `ED` from the host, with no `E3`. Check passive application
+   return, identity and EEPROM.
+4. Use standalone `loader-rehearsal` only if additional diagnostic or
+   reliability measurements are useful.
 
 Stop immediately on a malformed identity, timeout after previously stable
 communication, unexpected reset, unexpected byte, rail movement, heat, smell,
@@ -106,8 +106,7 @@ or any nonzero `E3` count in a rehearsal artifact.
 - measured current drawn from J3-3;
 - host-only and target-only reverse-power measurements;
 - UART idle/high/low margins and power-transition waveforms;
-- first physical manual-reset `EA/EB -> ED/E4` result;
-- 100-cycle qualification; and
+- archived physical manual-reset `EA/EB -> ED/E4` evidence and
 - independent PICkit whole-chip readback after the first successful J3 write.
 
 The controlling wiring is in [ELECTRICAL_DESIGN.md](docs/ELECTRICAL_DESIGN.md),

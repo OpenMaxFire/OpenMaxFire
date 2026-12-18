@@ -80,11 +80,11 @@ See [offline reports and evidence requirements](../api/checkout.md).
 
 ## Firmware servicing
 
-This remains a parity target, not a production claim. Version 0.11 keeps the
-generic CLI at authenticated offline planning. Its only physical exception is
-the named P0 manual-reset cold-bench path: zero-write rehearsal is implemented,
-while `E3` remains gated by 100 consecutive rehearsals and expendable-hardware
-interlocks. No P0 loader traffic has yet been run.
+Firmware servicing remains a parity target. The generic CLI supports
+authenticated offline planning. Only the [P0 manual-reset bench workflow](../guides/manual-reset-j3-flashing.md)
+has an experimental physical writer. Each `bench-flash` session verifies one
+fresh zero-write rehearsal before it can send `E3`. All expendable-hardware
+interlocks still apply. The repository has no verified P0 firmware update.
 
 - Identify installed firmware and expected database format.
 - Load embedded or external firmware.

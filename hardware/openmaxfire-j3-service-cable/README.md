@@ -1,9 +1,8 @@
 # OpenMaxFire minimal J3 service/loader cable
 
-Status: **P0 cable assembled; target supply and isolated 2.06 application
-communication proven; loader rehearsal not yet run**
-
-Snapshot: 2026-09-10
+**September 10, 2026 bench snapshot.** P0 was assembled and the team
+confirmed target supply voltage and isolated 2.06 application communication.
+The archived session includes no physical loader rehearsal.
 
 This is the smallest OpenMaxFire service cable: the genuine external FTDI cable,
 one ADuM1201 breakout, and a four-position J3 connector. It provides isolated
@@ -103,9 +102,10 @@ Two fixture-specific commands now exist:
   `EA/EB -> ED/E4` cycles. Its executor has no code path that can send `E3`.
 - `bench-flash` uses the same manual-reset cable but refuses `E3` unless it can
   authenticate the exact image, match the controller and EEPROM baseline,
-  validate 100 consecutive zero-write cycle artifacts, complete a fresh
-  rehearsal, acquire a host sleep inhibitor, and durably arm the recovery
-  marker and byte audit.
+  verify one fresh zero-write rehearsal in this session, acquire a host
+  sleep inhibitor, and durably arm the recovery marker and byte audit.
+  No prior run is required. If supplied, `--qualification` must match the
+  setup and pass the evidence checks.
 
 The generic `flash` command remains planning-only. The simulator-only public
 executor remains locked against physical transports. The prototype writer is
@@ -148,21 +148,19 @@ target power-good gating and a protected buffer.
 
 Ordinary 9,600-baud communication has passed on the exact 2.06/05/21 target:
 ten monitor cycles completed 150 CR reads without timeout, and two complete
-EEPROM backups matched and passed checksum validation. The next test is one
-zero-write manual-reset rehearsal against the authenticated 2.70 Downloader
-image. Full prototype flashing stays locked until all of the following are
-true:
+EEPROM backups matched and passed checksum validation. See the
+[September 9 isolated-cable report](../../research/live/2026-09-09-isolated-cable/README.md)
+for the raw captures and evidence limits.
 
-The raw captures and evidence limits are in the
-[September 9 isolated-cable report](../../research/live/2026-09-09-isolated-cable/README.md).
+For an expendable bench update to 2.70, the following checks remain essential.
 
-- ordinary identity and complete EEPROM preflight are stable;
-- partial-power and UART behavior have no unexplained anomaly;
-- 100 consecutive `EA/EB -> ED/E4` cycles pass with zero `E3`;
-- the exact PICkit recovery image and external recovery procedure are proven on
-  the expendable target;
-- a fresh rehearsal passes in the intended flash session; and
-- the operator accepts the recovery and calibration plan.
+- Confirm stable identity and complete EEPROM preflight.
+- Resolve any partial-power and UART anomalies.
+- Prove the exact PICkit recovery image and external recovery procedure on
+  the expendable target.
+- Verify one fresh `EA/EB -> ED/E4` rehearsal with zero `E3` frames inside
+  the flash session. Standalone cycles are optional.
+- Confirm the recovery and calibration plan with the operator.
 
 ## Design package
 

@@ -1,9 +1,13 @@
 # Manual-reset J3 rehearsal and prototype flashing
 
-Status: software implemented and simulator-tested; physical P0 application
-communication passed, but no physical loader rehearsal or write has run
+**Bench prototype only.** Each `bench-flash` session runs one fresh
+rehearsal that sends no programming commands. A separate `loader-rehearsal`
+run and a prior `--qualification` file are optional. After the rehearsal,
+the program still needs a second loader entry to write the firmware.
 
-Snapshot: 2026-09-10
+The archived P0 tests establish application communication. A successful
+rehearsal checks entry and return to the application. It cannot prove the
+PIC will accept a firmware write or that recovery will work.
 
 This guide is only for the target-powered ADuM1201 P0 cable documented in
 [the hardware package](../../hardware/openmaxfire-j3-service-cable/README.md).
@@ -59,9 +63,10 @@ fresh value to the command.
   and
 - rechecks identity three times and EEPROM twice.
 
-`bench-flash` adds authenticated `E3` frames, but only after an intact 100-cycle
-qualification corpus and a fresh rehearsal. It creates a durable recovery
-marker before the first possible write.
+`bench-flash` performs these same checks in its own session. It verifies
+the recorded exchange and requires a separate programming confirmation.
+The program creates a durable recovery marker before the first possible
+`E3` write. A failed rehearsal stops the session before any write.
 
 Neither command toggles DTR, RTS, UART BREAK, or `CW0FC4`. Physical green/brown
 disconnection is still mandatory because a USB driver can transition modem
@@ -105,11 +110,17 @@ matched byte-for-byte. Repeating it immediately before a loader rehearsal is
 still required. See the
 [preserved isolated-cable report](../../research/live/2026-09-09-isolated-cable/README.md).
 
-## 5. One zero-write rehearsal
+## 5. Optional standalone rehearsal
+
+To check the connection without writing, use `loader-rehearsal`. For a bench
+update after the safety and recovery checks, go directly to
+[section 8](#8-full-prototype-flash). Both commands use the rehearsal
+prompt described below.
 
 Use the exact next sequential Downloader image. For the current 2.06 target,
-that is `Bixby_0270_070206.hex`. Create a new session directory; never reuse an
-old one.
+that is `Bixby_0270_070206.hex`. Create a new session directory for each run.
+Replace the example voltage and cable ID with the measured value and actual
+cable label. Only confirm conditions you have checked on the bench.
 
 ```powershell
 maxfirectl --port COM7 --baud 9600 loader-rehearsal reverse-engineering\firmware\2.70\extracted\Bixby_0270_070206.hex `
@@ -149,7 +160,7 @@ only MCLR to target ground and must have no FTDI-side electrical path.
 The command stops safely without `E3` if `EB` or final `E4` is absent or if any
 unexpected byte is observed.
 
-## 6. Review the one-cycle evidence
+## 6. Review the standalone rehearsal
 
 Do not proceed merely because the terminal printed “passed.” Review:
 
@@ -160,50 +171,40 @@ Do not proceed merely because the terminal printed “passed.” Review:
 | `cycles/loader-001.jsonl` | TX payloads only `EA` and final `ED`; no `E3` |
 | `cycles/application-001.jsonl` | passive telemetry before identity requests |
 | `cycles/eeprom-001.json` | same EEPROM bytes/checksum as preflight |
-| `qualification.json` | one passed cycle and `qualified_for_e3: false` |
+| `qualification.json` | one clean cycle and `qualified_for_e3: true` |
 
 Also confirm physically that no unintended reset, rail movement, heat, smell,
 or cable movement occurred.
 
-## 7. Build the 100-cycle qualification
+The qualification flag covers the rehearsal evidence only. The standalone
+command never writes firmware. Every `bench-flash` run still requires the
+operator’s hardware and recovery checks, image verification and a new
+rehearsal.
 
-Only after the first artifact set is clean, run a new session with
-`--cycles 100`. Every cycle prompts for the same manual reset. One failure ends
-the run and does not produce a qualifying record.
+## 7. Optional repeat testing and prior evidence
 
-Use the same command as Section 5 with:
+To study repeatability, choose `--cycles N` on `loader-rehearsal` and use a
+new session directory. Each cycle needs a manual reset. The first failed
+cycle stops the run. Keep all files from failed runs for diagnosis.
 
-```text
---session-dir evidence\p0-qualification-100
---cycles 100
-```
-
-The final `qualification.json` must report:
-
-```json
-{
-  "consecutive_successes": 100,
-  "flash_write_commands_sent": 0,
-  "qualified_for_e3": true,
-  "unexpected_tx_events": 0
-}
-```
-
-The qualification is bound to the cable ID, current controller identity,
-EEPROM SHA-256, and target image SHA-256. Editing or moving only
-`qualification.json` is insufficient: `bench-flash` rereads all adjacent
-`cycles/cycle-NNN.json` and `cycles/loader-NNN.jsonl` files and verifies their
-hashes and the exact raw `EA/EB` then `ED/E4` exchange. Every cycle must contain
-at least one fresh `EA`; a stale buffered `EB` cannot satisfy the gate.
+If you supply `--qualification PATH` to `bench-flash`, point it at the
+standalone session's `qualification.json` with its adjacent `cycles/`
+directory intact. The program checks every recorded cycle and its raw
+loader traffic. It requires a clean exchange with a fresh `EA` probe,
+`EB` reply and `ED/E4` handoff. A buffered `EB` cannot establish entry.
+The cable ID, controller profile and identity, EEPROM hash and image hash
+must match. Invalid or mismatched evidence stops the command. Passing this
+option never replaces the fresh in-session check.
 
 ## 8. Full prototype flash
 
 Do not run this phase until the project-wide pre-E3 review is complete and the
 external PICkit recovery has been proven on this exact expendable target.
+Use a new session directory. Check every confirmation, the port, cable ID
+and fresh voltage measurement against your actual setup.
 
 ```powershell
 maxfirectl --port COM7 --baud 9600 bench-flash reverse-engineering\firmware\2.70\extracted\Bixby_0270_070206.hex `
-  --qualification evidence\p0-qualification-100\qualification.json `
   --session-dir evidence\p0-flash-270 `
   --cable-id P0-001 `
   --j3-pin3-voltage 4.95 `
@@ -222,14 +223,18 @@ maxfirectl --port COM7 --baud 9600 bench-flash reverse-engineering\firmware\2.70
   --confirm-calibration-plan
 ```
 
-The command first repeats a fresh zero-write rehearsal, then requires exact
-image consent. Read every prompt; do not pretype or paste through them. At
-`TARGET HELD <hash>`, put the target in manual reset/off and type the phrase
-while it remains held. The program creates the durable recovery marker and byte
-audit, then revalidates all 100 raw rehearsal logs while the target stays held.
-Only at the subsequent `ARM E3 <hash>` prompt should you type the phrase and
-immediately restore target power/release reset. Do not then touch power, USB,
-J3, or the computer.
+Read each prompt and enter each confirmation individually.
+
+1. At `ARM REHEARSAL 1`, follow the manual reset procedure in
+   [section 5](#5-optional-standalone-rehearsal). The program checks entry,
+   exit, passive application return, unchanged identity and unchanged EEPROM.
+2. Review the exact image version and hash before confirming programming.
+3. At `TARGET HELD <hash>`, hold the target in manual reset or power it off.
+   Enter the phrase while it stays held. The program creates the recovery
+   marker and byte audit and checks the rehearsal evidence before release.
+4. Only at `ARM E3 <hash>` enter the requested phrase and immediately restore
+   target power or release reset. The program must identify the loader again.
+   Leave power, USB, J3 and the computer undisturbed through verification.
 
 Expected first transition:
 

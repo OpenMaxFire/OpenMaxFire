@@ -2,6 +2,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from openmaxfire.audit import AuditTrail
@@ -151,7 +152,7 @@ class ManualResetFlashingTests(unittest.TestCase):
         finally:
             client.close()
 
-    def _qualification(self, cycles=100):
+    def _qualification(self, cycles=1):
         hashes = tuple(f"{index:064x}" for index in range(1, cycles + 1))
         return build_manual_reset_qualification(
             self.preparation,
@@ -220,10 +221,10 @@ class ManualResetFlashingTests(unittest.TestCase):
             )
         self.assertEqual(session.writes, [])
 
-    def test_programming_rejects_short_qualification_before_loader_traffic(self):
+    def test_programming_rejects_zero_cycles_before_loader_traffic(self):
         session = SimulatedLoaderTransport()
         transport = exact_serial_transport(session)
-        qualification = self._qualification(cycles=99)
+        qualification = self._qualification(cycles=0)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             qualification_path = root / "qualification.json"
@@ -251,7 +252,7 @@ class ManualResetFlashingTests(unittest.TestCase):
                 recovery_required=True,
             )
             try:
-                with self.assertRaisesRegex(SafetyInterlockError, "100 consecutive"):
+                with self.assertRaisesRegex(SafetyInterlockError, "at least one clean"):
                     execute_manual_reset_live_loader_plan(
                         transport,
                         self.preparation,
@@ -356,7 +357,19 @@ class ManualResetFlashingTests(unittest.TestCase):
                 journal.close()
         self.assertEqual(session.writes, [])
 
-    def test_one_cycle_runner_creates_nonqualifying_zero_write_evidence(self):
+    def test_qualification_requires_every_recorded_cycle_to_pass(self):
+        pair = self._qualification(cycles=2)
+        self.assertTrue(pair.qualified_for_e3)
+        for changes in (
+            {"consecutive_successes": 1},
+            {"flash_write_commands_sent": 1},
+            {"unexpected_tx_events": 1},
+            {"anomalies": ("failed return",)},
+        ):
+            with self.subTest(changes=changes):
+                self.assertFalse(replace(pair, **changes).qualified_for_e3)
+
+    def test_one_cycle_runner_creates_verified_zero_write_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             simulated = SimulatedFlashSessionTransport(
@@ -393,18 +406,20 @@ class ManualResetFlashingTests(unittest.TestCase):
                 (root / "run/cycles/cycle-001.json").read_text(encoding="utf-8")
             )
         self.assertTrue(outcome.successful)
-        self.assertFalse(outcome.qualification.qualified_for_e3)
-        self.assertFalse(document["qualified_for_e3"])
+        self.assertTrue(outcome.qualification.qualified_for_e3)
+        self.assertTrue(document["qualified_for_e3"])
+        self.assertEqual(document["minimum_consecutive_successes"], 1)
+        self.assertFalse(document["production_release_qualified"])
         self.assertEqual(cycle["loader_tx_payloads"], ["EA", "ED"])
         self.assertEqual(cycle["flash_write_commands_sent"], 0)
 
-    def _write_qualification_corpus(self, root, *, image=None, preparation=None):
-        image = self.image if image is None else image
-        preparation = self.preparation if preparation is None else preparation
+    def _write_qualification_corpus(self, root, *, cycles=1):
+        image = self.image
+        preparation = self.preparation
         cycles_dir = root / "cycles"
         cycles_dir.mkdir(parents=True)
         hashes = []
-        for cycle in range(1, 101):
+        for cycle in range(1, cycles + 1):
             traffic = cycles_dir / f"loader-{cycle:03d}.jsonl"
             audit_documents = [
                 {
@@ -496,8 +511,8 @@ class ManualResetFlashingTests(unittest.TestCase):
             eeprom_sha256=hashlib.sha256(
                 bytes(preparation.eeprom_before[index] for index in range(256))
             ).hexdigest(),
-            total_cycles=100,
-            consecutive_successes=100,
+            total_cycles=cycles,
+            consecutive_successes=cycles,
             flash_write_commands_sent=0,
             unexpected_tx_events=0,
             evidence_sha256s=tuple(hashes),
@@ -512,7 +527,7 @@ class ManualResetFlashingTests(unittest.TestCase):
     def test_full_runner_rehearses_then_programs_and_verifies_one_handle(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            qualification_path = self._write_qualification_corpus(root / "qualified")
+            qualification_path = self._write_qualification_corpus(root / "qualified", cycles=2)
             simulated = SimulatedFlashSessionTransport(
                 "fw202-format04", "fw206-format05"
             )
@@ -551,6 +566,7 @@ class ManualResetFlashingTests(unittest.TestCase):
             )
         program_frames = [item for item in simulated.writes if item.startswith(b"\xE3")]
         self.assertTrue(outcome.successful)
+        self.assertEqual(outcome.qualification.total_cycles, 1)
         self.assertEqual(len(program_frames), 476)
         self.assertEqual(simulated.writes.count(b"\xED"), 2)
         self.assertEqual(prompts[0], "ARM REHEARSAL 1")
@@ -562,30 +578,9 @@ class ManualResetFlashingTests(unittest.TestCase):
         self.assertFalse(state["recovery_required"])
         self.assertFalse((root / "flash/RECOVERY_REQUIRED.txt").exists())
 
-    def test_current_206_to_270_runner_programs_481_blocks_and_switches_baud(self):
-        image = FirmwareImage.load(FW270)
-        client = MaxFireClient(
-            SimulatedTransport(SimulatedController("fw206-format05"))
-        )
-        try:
-            preparation = prepare_live_flash(
-                client,
-                image,
-                port="SIM0",
-                current_baudrate=9600,
-                interlocks=self.safety,
-                request_delay=0,
-            )
-        finally:
-            client.close()
-
+    def test_206_to_270_uses_one_fresh_rehearsal_without_prior_artifacts(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            qualification_path = self._write_qualification_corpus(
-                root / "qualified",
-                image=image,
-                preparation=preparation,
-            )
             simulated = SimulatedFlashSessionTransport(
                 "fw206-format05", "fw270-format07"
             )
@@ -594,8 +589,7 @@ class ManualResetFlashingTests(unittest.TestCase):
 
             outcome = run_manual_reset_flash(
                 FW270,
-                qualification_path,
-                ManualFlashSettings(
+                settings=ManualFlashSettings(
                     port="SIM0",
                     current_baudrate=9600,
                     cable_id="P0-001",
@@ -614,6 +608,15 @@ class ManualResetFlashingTests(unittest.TestCase):
                 transport_factory=lambda _settings: physical,
                 sleep_inhibitor_factory=_FakeSleepInhibitor,
             )
+            evidence = json.loads(
+                (root / "flash/qualification.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(evidence["total_cycles"], 1)
+            self.assertEqual(evidence["consecutive_successes"], 1)
+            self.assertTrue(evidence["qualified_for_e3"])
+            self.assertEqual([p for p in prompts if p.startswith("ARM REHEARSAL")],
+                             ["ARM REHEARSAL 1"])
+            self.assertEqual(simulated.writes.count(b"\xED"), 2)
             state = json.loads(
                 (root / "flash/state.json").read_text(encoding="utf-8")
             )
@@ -765,6 +768,35 @@ class ManualResetFlashingTests(unittest.TestCase):
                     transport_factory=transport_factory,
                 )
             self.assertFalse(opened)
+
+    def test_missing_fresh_rehearsal_log_stops_programming_even_with_prior_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prior = self._write_qualification_corpus(root / "prior")
+            simulated = SimulatedFlashSessionTransport("fw202-format04", "fw206-format05")
+            physical = exact_serial_transport(simulated)
+
+            def confirm(_instruction, expected):
+                if expected.startswith("FLASH "):
+                    (root / "flash/cycles/loader-001.jsonl").unlink()
+                return True
+
+            with self.assertRaisesRegex(VerificationError, "cycle 1"):
+                run_manual_reset_flash(
+                    FW206, prior,
+                    ManualFlashSettings(
+                        port="SIM0", current_baudrate=9600, cable_id="P0-001",
+                        session_dir=root / "flash", interlocks=self.safety,
+                        timeout=0.01, request_delay=0, handoff_delay=0,
+                        application_ready_timeout=0.1,
+                    ),
+                    confirm=confirm,
+                    write_console=lambda _message, _error: None,
+                    transport_factory=lambda _settings: physical,
+                    sleep_inhibitor_factory=_FakeSleepInhibitor,
+                )
+            self.assertFalse(any(frame.startswith(b"\xE3") for frame in simulated.writes))
+            self.assertFalse((root / "flash/RECOVERY_REQUIRED.txt").exists())
 
     def test_declining_final_release_clears_marker_without_e3(self):
         with tempfile.TemporaryDirectory() as directory:

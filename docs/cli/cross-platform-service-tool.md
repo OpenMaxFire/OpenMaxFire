@@ -16,9 +16,10 @@ composition, and exact-simulator rehearsal/write executors. Failed
 2026-08-29/30 physical attempts exposed a byte-order defect and nondeterministic
 loader entry. The corrected frame was never sent. The historical physical
 bare-FTDI path is retired. A separate experimental command path now exists only
-for the target-powered ADuM1201 P0 cable with manual target reset. Ordinary P0
-communication, its first zero-write rehearsal, and all physical `E3` traffic
-remain unperformed as of 2026-09-10.
+for the target-powered ADuM1201 P0 cable with manual target reset. The
+[September bench evidence](../../research/live/2026-09-09-isolated-cable/README.md)
+shows ordinary communication, monitoring and EEPROM backup. That session
+included no loader traffic.
 
 Firmware work is not part of the generic live-I/O gate below. `flash` remains
 offline planning only, while `loader-rehearsal` and `bench-flash` are the named
@@ -108,8 +109,11 @@ interface have been inspected and proven suitable.
 The two P0 loader commands do not accept this generic acknowledgement. They
 instead require a new session directory, measured J3-3 voltage, cable identity,
 the complete cold-bench hardware checklist, and per-reset typed confirmation.
-`bench-flash` additionally requires an intact adjacent 100-cycle zero-write
-evidence corpus and a fresh rehearsal.
+`bench-flash` runs one fresh zero-write rehearsal on the same serial connection.
+It checks the raw loader exchange, application return, identity and unchanged
+EEPROM before asking for permission to program. No separate `loader-rehearsal`
+session is required. If you supply `--qualification`, the tool also checks
+that earlier evidence against the current setup. The fresh rehearsal still runs.
 
 ## Timestamped traffic capture
 

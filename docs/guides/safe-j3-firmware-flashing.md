@@ -1,10 +1,8 @@
 # Guarded J3 firmware flashing
 
-Status: **prototype manual-reset path implemented; isolated P0 application
-communication passed, physical rehearsal not yet run, and production J3
-programming remains unqualified**
-
-Snapshot: 2026-09-10
+**Bench prototype only.** `bench-flash` verifies one fresh rehearsal
+in the same session before programming. Production J3 programming remains
+unqualified.
 
 This page records why OpenMaxFire treats J3 firmware work as a recovery-critical
 operation and how the current paths are separated. The exact operator commands
@@ -16,8 +14,8 @@ The first physical `E3` attempt on 2026-08-29 exposed a host/simulator word-byte
 order defect. The resident loader accepted the order-insensitive checksum and
 returned `E7`, but PICkit readback showed three byte-swapped relocated
 reset-vector words. BixCheck assembly and the strict simulator establish the
-correct high-byte-first wire encoding. That corrected physical frame has never
-been sent.
+correct high-byte-first wire encoding. The preserved physical logs contain
+no confirmed transfer of the corrected first block.
 
 The original 2.02 controller was externally restored and later returned its
 normal J3 identity/EEPROM, but no saved post-restore whole-chip readback exists.
@@ -52,8 +50,8 @@ measured gates.
 
 With J5 absent, P0 has completed stable 2.06/format-05/build-21 identity,
 ten monitor cycles, and two byte-identical checksum-valid EEPROM backups. That
-is application-UART evidence only; no physical `EA`, `ED`, or `E3` loader byte
-has been sent through P0.
+[September record](../../research/live/2026-09-09-isolated-cable/README.md)
+covers application communication only.
 
 ## The unavoidable firmware boundary
 
@@ -83,7 +81,7 @@ verification. A PICkit read after the first prototype write is mandatory.
 | --- | --- | --- |
 | `flash --plan-only` | none | authenticate image/transition and print the frame plan |
 | Generic loader API | simulator only | fault-inject framing, retries, recovery states |
-| `loader-rehearsal` | `EA` probes, then `ED` only | manual-reset zero-write qualification |
+| `loader-rehearsal` | `EA` probes, then `ED` only | optional standalone entry and return test |
 | `bench-flash` | authenticated `EA/E3/ED` sequence | gated expendable-target prototype write |
 | Physical J3 recovery | disabled | use external programmer |
 
@@ -92,26 +90,29 @@ that turns the generic physical path on.
 
 ## Zero-write gate
 
-The rehearsal command:
+Both `loader-rehearsal` and the mandatory rehearsal inside `bench-flash`
+follow this sequence.
 
-1. authenticates the exact next sequential Downloader image;
-2. reads application identity three times;
-3. reads all EEPROM twice and requires checksum/data-format consistency;
-4. retains one serial handle and changes it to the fixed 9,600 loader baud;
-5. waits for manual target reset/power cycling;
-6. sends bounded complete `EA` probes and requires exactly `EB`;
-7. sends `ED` and requires exactly `E4`;
-8. waits transmit-silent for unsolicited `T` or `DW` telemetry;
-9. repeats three identities and two full EEPROM reads; and
-10. records hashes of the byte audit and cycle evidence.
+1. Authenticate the exact next sequential Downloader image.
+2. Read application identity three times.
+3. Read all EEPROM twice and require checksum and data-format consistency.
+4. Retain one serial handle and change it to the fixed 9,600 loader baud.
+5. Wait for manual target reset or power cycling.
+6. Send bounded complete `EA` probes and require exactly `EB`.
+7. Send `ED` and require exactly `E4`.
+8. Wait without transmitting for unsolicited `T` or `DW` telemetry.
+9. Repeat three identity checks and two full EEPROM reads.
+10. Record hashes of the byte audit and cycle evidence.
 
-Its executor contains no program-block call and rejects every TX payload other
-than `EA`/`ED` when creating qualification evidence.
+The rehearsal code cannot call the program-block writer. Its evidence
+checks reject every loader transmission other than `EA` and `ED`.
 
-One success is only a diagnostic. `bench-flash` requires 100 consecutive clean
-cycle artifacts bound to the same cable ID, target identity, EEPROM hash, and
-target image. It rereads the adjacent artifacts and hashes rather than trusting
-the summary file alone.
+For an optional standalone test, `loader-rehearsal` defaults to one cycle.
+Use additional cycles to study reliability. The bench writer checks its
+own fresh cycle even if you also provide a previous `--qualification`
+file. When supplied, the file must have clean supporting logs and hashes
+that match the cable, controller, EEPROM and target image. A successful
+rehearsal cannot demonstrate programming or recovery.
 
 ## Prototype write gate
 
@@ -124,8 +125,8 @@ Before `bench-flash` can emit `E3`, all of these must pass:
 - PICkit disconnected during J3 use but its recovery proven on the spare;
 - stable host and target power plus calibration plan;
 - exact legal one-generation upgrade and authenticated wire-frame SHA-256;
-- matching 100-cycle qualification corpus;
-- fresh zero-write rehearsal in the new session;
+- one verified zero-write rehearsal in the current session;
+- validation of any optional prior evidence supplied with `--qualification`;
 - active host sleep inhibitor;
 - exact version/hash consent, target-held confirmation, and final E3 release
   phrase;
@@ -190,11 +191,11 @@ replay remains disabled in this revision.
 
 ## Production release remains closed
 
-The manual-reset writer is an expendable-target research tool. A successful
-simulator run, 100 rehearsals, or one physical update does not make it a
-consumer updater. Multiple specimens, forced interruptions, multiple hosts and
-adapter chipsets, numeric electrical limits, and independent whole-chip
-comparisons remain in the
+The manual-reset writer is an expendable-target research tool. Rehearsals
+and successful individual updates cannot establish consumer readiness.
+Multiple specimens, forced interruptions, multiple hosts and adapter
+chipsets, numeric electrical limits and independent whole-chip comparisons
+remain in the
 [project-wide qualification plan](j3-flasher-qualification.md).
 
 Accordingly, `live_flashing_supported()` remains false.
