@@ -226,7 +226,9 @@ class Desktop:
                 page = cls(self.book, self)
             self.pages[key] = page
             self.book.add(page, text=title)
-        self.book.select(self.pages["overview"])
+        # A new notebook can already have its first tab selected before
+        # Tk delivers a change event. Activate it before the first reading.
+        self.show("overview")
         self.note("Simulator only. Changes stay in this session." if self.simulated else
                   "Serial connection is read-only." if self.connected else "Disconnected.")
         self._update_header()

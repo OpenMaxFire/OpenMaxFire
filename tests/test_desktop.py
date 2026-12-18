@@ -167,6 +167,20 @@ class DesktopTests(unittest.TestCase):
             dialog.destroy()
             self.assertTrue(all(cmd[1:2] == b"R" for port in transport.transports for cmd in port.writes))
 
+    def test_overview_receives_readings_without_a_tab_change_event(self):
+        self.app.book.unbind("<<NotebookTabChanged>>")
+        self.app.switch("connect", profile="2.71")
+        self.wait()
+        self.assertEqual(self.app.active, "overview")
+        panel = self.app.pages["overview"]
+        self.assertEqual(panel.level, 4)
+        self.assertTrue(panel.off.instate(["!disabled"]))
+        self.app.toggle_pause()
+        self.assertTrue(panel.off.instate(["disabled"]))
+        self.app.toggle_pause()
+        self.wait()
+        self.assertTrue(panel.off.instate(["!disabled"]))
+
     def test_read_failure_halts_controls_until_recovery(self):
         with patch.object(self.ws, "run", side_effect=OSError("Lost connection")):
             self.app.refresh()

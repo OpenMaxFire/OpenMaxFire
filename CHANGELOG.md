@@ -15,6 +15,8 @@ artifacts keep their original versions and are indexed separately in
 
 ### Service application
 
+- Activate the desktop Overview immediately on connection so fresh readings
+  update the controls even when Tk delays the first tab event.
 - Open [the desktop, local browser or terminal app](docs/app/README.md)
   using the same simulation, telemetry, settings and Checkout workflows.
   The [portable ZIP](downloads/README.md) includes pySerial and an example
