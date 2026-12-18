@@ -31,7 +31,7 @@ The first command uses a **simulator**. Seeing 2.06 here says nothing about whic
 | --- | ---: | --- |
 | Application 2.02 / 2.06 | 9,600 | Text replies and periodic readings |
 | Application 2.70 / 2.71 | 19,200 | Text replies and periodic readings |
-| Stock loader or OMF1 | 9,600 | Short binary exchanges during loader entry |
+| Stock loader or OMF-BL v1.0 | 9,600 | Short binary exchanges during loader entry |
 
 OpenMaxFire normally detects application speed. A valid loader reply at 9,600 followed by silence can mean a later application took over at 19,200. An incomplete update can produce similar symptoms. [Check what happened after the update](After-an-update.md) before drawing a conclusion.
 

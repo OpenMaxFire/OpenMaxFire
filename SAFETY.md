@@ -74,8 +74,8 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 
 The source-only [J3 write test](docs/guides/disposable-spare-write-test.md)
 overwrites a labeled spare with a fixed idle loop, without application
-preflight or a rehearsal. It requires a known stock or OMF1 loader, a cold
-load-free isolated bench with no mains connection, stable power and explicit
+preflight or a rehearsal. It requires a known stock loader or OMF-BL v1.0,
+a cold, load-free isolated bench with no mains connection, stable power and explicit
 operator consent. No recovery history or calibration plan is needed for a
 spare designated for destruction.
 Keep the original chip out of the fixture. Treat the spare as unusable

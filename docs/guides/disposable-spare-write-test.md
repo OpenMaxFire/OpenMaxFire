@@ -25,7 +25,7 @@ make the spare eligible for use in an appliance.
 | Install a supported factory update | `maxfirectl bench-flash` | Checks the application, saves its data, rehearses once in this session and requests separate write confirmation |
 | Test one stock write on a disposable chip | `tools.bench_write_test --loader stock` | Replaces the four relocated startup words with a loop. It leaves the application body in place but unreachable on normal boot |
 | Test a full stock transfer | `tools.bench_write_test --loader stock --full` | Installs the idle loop first, then overwrites the rest of the application with a test pattern. All 7,808 application words are covered in 489 blocks |
-| Test OpenMaxFire v1 on a disposable chip | `tools.bench_write_test --loader omf1` | Replaces the entire logical application with a fixed idle image and commits its CRC. OMF1 cannot commit one test row alone |
+| Test OMF-BL v1.0 on a disposable chip | `tools.bench_write_test --loader omf1` | Replaces the entire logical application with a fixed idle image and commits its CRC. OMF-BL v1.0 cannot commit one test row alone |
 
 The idle tests need **no rehearsal, prior qualification file, working
 application, recognized application version or calibration data**. They
@@ -40,7 +40,7 @@ When the operator designates any spare as expendable and requests a real
 test, select a labeled spare and record which one is in the fixture.
 There is no required count of spares, successful runs or recovery attempts.
 A stock test defaults to one startup row. Choose `--full` for a sustained
-transfer. Either can be the first test. OMF1 always writes the entire
+transfer. Either can be the first test. OMF-BL v1.0 always writes the entire
 application. This consent does not extend to the original chip or to
 running the stove. Confirm the physical setup and protocol for this session.
 
@@ -74,7 +74,7 @@ python -m tools.bench_write_test --help
 The following is a template for a **physical stock write**. Replace the
 placeholders with the actual port, spare label, new session directory and
 fresh voltage measurement. Add `--full` for a full stock test. For a
-spare already running OMF1 v1, select
+spare already running OMF-BL v1.0, select
 `omf1` only if overwriting the entire application is intended.
 
 ```text
@@ -95,7 +95,7 @@ session. No automatic retries of programming commands are made.
   `no_write`. Before the first destructive frame, the tool persists
   `restore_required`. Treat an interrupted or uncertain write as incomplete.
 - `acknowledged_restore_required` means the loader replied as expected.
-  Stock must return both E7 and E4 for each block and E4 for exit. OMF1 must
+  Stock must return both E7 and E4 for each block and E4 for exit. OMF-BL v1.0 must
   confirm every next address and return DONE. The idle loop produces no
   normal stove telemetry. The spare remains out of service.
 - Run the independent comparison offline. Use the same loader selection
@@ -117,7 +117,8 @@ it independently. Keep the diagnostic spare labeled and out of any stove.
 Run `python -m tools.verify_bench_write_emulator` without a serial device.
 The instruction emulator tested one relocated row and a full transfer
 of 1,952 rows separately on both stock 2.02 and 2.06. It also exercised
-1,954 row commits on OpenMaxFire v1 including its validity record. Each matched all 8,192 expected program words, preserved all 256
+1,954 row commits on OMF-BL v1.0 including its validity record. Each
+test matched all 8,192 expected program words, preserved all 256
 EEPROM bytes, entered the idle loop after handoff and cold reset, and
 answered identification on a subsequent reset. Physical timing, outputs
 and power behavior are unverified.

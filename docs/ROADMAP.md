@@ -6,7 +6,7 @@
   on the [non-flashing API baseline](api/verification.md). Preserve
   [BixCheck comparisons and verification records](reviews/README.md).
 - [x] Preserve the [original bootloader](preservation/README.md#maxfire-110115-stock-bootloader).
-- [x] Rebuild the [384-word prototype](../firmware/openmaxfire/README.md)
+- [x] Rebuild the [384-word OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md)
   and compare both builds in [offline interruption tests](../research/bootloader/README.md).
 - [ ] Resolve shared startup memory and version the recovery response.
   Recheck all handoffs and serial error paths after integrating any change.
@@ -19,6 +19,10 @@
 - [ ] Qualify first installation, complete readback, restoration and interrupted
   updates on isolated, load-free spare hardware. Keep the original chip intact.
   Retain the independent stock-loader track and manual recovery.
+
+[OMF-CFW v1.0](../wiki/Custom-firmware.md) is the planned OpenMaxFire
+stove application. It has no release yet. OMF-BL v1.0 handles startup
+and firmware updates independently of the application.
 
 The numbered phases below track the longer project history. The software
 milestone does not close any physical qualification gate.
@@ -277,7 +281,7 @@ protocol or controller logic.
   2.06/05/21 identity, ten monitor cycles, and two matching checksum-valid
   backups are preserved in the September 9 evidence set.
 - [x] Exercise [disposable spare writes](guides/disposable-spare-write-test.md)
-  on both stock loaders and OMF1 in the instruction emulator.
+  on both stock loaders and OMF-BL v1.0 in the instruction emulator.
 - [ ] Capture an independently verified physical write on an isolated spare.
 - [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
 - [ ] Study entry reliability across repeated cycles as an independent

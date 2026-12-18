@@ -66,7 +66,7 @@ For example, the 2.06 input recording went from `CR02=12` to `32` when the door 
 
 ## Recognize a bootloader recording
 
-Both [bootloaders](Bootloaders.md) use binary messages at 9,600 baud. Stock identification shows a single reply byte `EB` after `EA`. An idle OMF1 v1 identification reply is `B1 49 FF FF`. These are hexadecimal byte values. Two printed letters `EB` have a different encoding. Silence alone cannot identify a loader. See [connection problems](Connection-problems.md).
+Both [bootloaders](Bootloaders.md) use binary messages at 9,600 baud. Stock identification shows a single reply byte `EB` after `EA`. When idle, OMF-BL v1.0 replies to identification requests with `B1 49 FF FF`. These are hexadecimal byte values. Two printed letters `EB` have a different encoding. Silence alone cannot identify a loader. See [connection problems](Connection-problems.md).
 
 ## Sources
 
@@ -75,7 +75,7 @@ Both [bootloaders](Bootloaders.md) use binary messages at 9,600 baud. Stock iden
 - [Register map and hardware observations](../docs/protocol/register-map.md)
 - [2.06 input and cooldown session](../research/live/2026-08-30-fw206-compatibility/live-qualification/README.md)
 - [Response parser](../src/openmaxfire/protocol.py) and [profile matching](../src/openmaxfire/profiles.py)
-- [Stock identification](../docs/reverse-engineering/bixcheck-downloader-protocol.md) and [OMF1 replies](../firmware/openmaxfire/README.md)
+- [Stock identification](../docs/reverse-engineering/bixcheck-downloader-protocol.md) and [OMF-BL v1.0 replies](../firmware/openmaxfire/README.md)
 
 ---
 

@@ -7,7 +7,7 @@ controller behavior belongs in the `openmaxfire` package and its separate CLI.
 | --- | --- | --- |
 | [`bench_write_test.py`](../docs/guides/disposable-spare-write-test.md) | **Destructive** fixed idle program on a labeled spare | Real isolated J3 after operator confirmation |
 | `verify_bench_readback.py` | Compare two complete PICkit images with the expected idle test | None |
-| `verify_bench_write_emulator.py` | Verify stock and OMF1 idle programs, cold restart and reentry | None |
+| `verify_bench_write_emulator.py` | Verify stock and OMF-BL v1.0 idle programs, cold restart and reentry | None |
 | `analyze_bixcheck.py` | Deterministically recover symbols, tables, call graphs, and focused assembly from preserved BixCheck executables | None |
 | `firmware_pipeline.py` | Extract, authenticate, map, compare, and disassemble preserved PIC16F877A firmware | None |
 | `pic14_emulator.py` | Experimental instruction/peripheral harness for controlled execution of all four preserved application generations and the resident loader identify path | None |

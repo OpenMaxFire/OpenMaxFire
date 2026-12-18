@@ -94,7 +94,7 @@ require separate evidence. Use the [verification guide](verification.md)
 to reproduce the offline checks.
 
 **Firmware boundaries.** The loader row covers the stock protocol. The
-[OpenMaxFire prototype](../../firmware/openmaxfire/README.md) uses its own
+[OMF-BL v1.0 prototype](../../firmware/openmaxfire/README.md) uses its own
 emulator-only protocol and has no application flashing command.
 Parsing a file or obtaining matching normalized hashes alone cannot establish
 that an external programmer read every part of the device. Check explicit

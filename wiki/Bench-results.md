@@ -10,7 +10,7 @@ This account comes from memory. No session date, programmer logs or independent 
 | --- | --- |
 | How was the loose controller powered? | **120 V AC wall power** through the board’s usual input, with the appliance loads disconnected. There was no separate bench supply. |
 | What worked on J5? | With the board powered, a PICkit 3 and its supplied ribbon could read, program and verify the chip in place. The gray wire was unused. Its pin number and function remain unconfirmed. |
-| What worked on J3? | Roughly one entry into the stock bootloader and two into OMF1. These counts are estimates. The total number of attempts, complete responses and transfer results are unknown. |
+| What worked on J3? | Roughly one entry into the stock bootloader and two into OMF-BL v1.0. These counts are estimates. The total number of attempts, complete responses and transfer results are unknown. |
 
 This report does **not** establish safe electrical isolation, a universal cable orientation, a specific power requirement or compatibility with another programmer. A fuse and insulating tape do not establish protection against electric shock or a safe path to a USB-connected computer.
 
@@ -30,7 +30,7 @@ This report does **not** establish safe electrical isolation, a universal cable 
 
 - **Entry** means a loader replied. A **rehearsal** checks the return to the application without writing.
 - **Acknowledged** means the expected protocol replies arrived. Independent **readback** compares actual chip contents. **Restart** checks the handoff.
-- The stock bench writer runs one internal rehearsal. Prior repetitions are optional. The separate disposable test has no rehearsal and writes a fixed idle program. The stock test can replace the startup row or the whole application. OMF1 replaces the whole application.
+- The stock bench writer runs one internal rehearsal. Prior repetitions are optional. The separate disposable test has no rehearsal and writes a fixed idle program. The stock test can replace the startup row or the whole application. OMF-BL v1.0 replaces the whole application.
 - The idle program cannot run a stove. The [offline results](Simulator-results.md) do not qualify this procedure on mains-powered hardware.
 
 [How evidence is classified](Evidence.md) · [What to save next time](Contribute.md) · [Research safety policy](../SAFETY.md)

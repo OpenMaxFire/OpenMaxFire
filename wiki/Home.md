@@ -23,11 +23,11 @@ OpenMaxFire is an open-source alternative to BixCheck for **Windows, macOS and L
 
 **Don’t see your firmware?** Some Bixby releases, including 2.73, are missing from the archive. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and version to [request support](Contribute.md#report-unsupported-firmware).
 
-![OpenMaxFire Bootloader v1 for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
+![OMF-BL v1.0, the OpenMaxFire bootloader for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
 
-**[Meet the OpenMaxFire Bootloader](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
+**[Meet OMF-BL v1.0](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
 
-Flashing replaces the program that runs the stove. The factory bootloader gives the computer about a fifth of a second to connect. **OMF1** extends that window to about 1.7 seconds after checking a valid program. In simulation, it waited for a fresh copy after every interrupted update. A full update on a real board remains unverified.
+Flashing replaces the program that runs the stove. The factory bootloader gives the computer about a fifth of a second to connect. The OpenMaxFire bootloader extends that window to about 1.7 seconds after checking a valid program. In simulation, it waited for a fresh copy after every interrupted update. A full update on a real board remains unverified.
 
 ## Browse the guides
 
@@ -39,7 +39,7 @@ Flashing replaces the program that runs the stove. The factory bootloader gives 
 | **Bixby software** | [Firmware versions](Firmware.md) · [Memory and startup](Memory-and-startup.md) · [Operating states](Operating-states.md) · [BixCheck versions](BixCheck.md) |
 | **Settings and backups** | [Formats 04, 05 and 07](Data-formats.md) · [EEPROM map](Settings-map.md) · [Will my settings carry over?](Upgrades-and-migration.md) · [Calibration](Calibration.md) · [Backup and restore](Backups-and-restore.md) |
 | **Signals and diagnostics** | [Read a recording](Signals.md) · [Telemetry fields](Telemetry-fields.md) · [Serial messages](Serial-protocol.md) · [Control examples](Commands.md) · [Factory Checkout](Checkout.md) · [Flue monitor](Flue-monitor.md) |
-| **Bootloaders** | [OpenMaxFire Bootloader v1](OMF1.md) · [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [Custom firmware](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
+| **Bootloaders** | [OMF-BL v1.0](OMF1.md) · [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [Custom firmware and the planned OMF-CFW v1.0](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
 | **OpenMaxFire** | [Choose an interface](OpenMaxFire.md) · [Install the app](Getting-started.md) · [Terminal guide](Command-line.md) · [Python API](Python-API.md) · [Logs and replay](Logging.md) · [Hardware projects](Project-hardware.md) |
 | **Research and records** | [Bench results](Bench-results.md) · [Simulator results](Simulator-results.md) · [Evidence guide](Evidence.md) · [Manuals and downloads](Archive.md) · [Help fill gaps](Contribute.md) · [Glossary](Glossary.md) |
 

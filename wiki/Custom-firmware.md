@@ -1,6 +1,8 @@
-# Can OMF1 run custom firmware?
+# Can OMF-BL v1.0 run custom firmware?
 
-**Yes, in the emulator.** The MaxFire 110/115 OMF1 prototype has no list of permitted firmware versions. A custom program can pass its checks, start and then hang. A successful update tells you that the program matches the supplied checksum. It cannot tell you who wrote the code or whether it will control the stove correctly.
+**Yes, in the emulator.** The prototype bootloader for the MaxFire 110/115 has no list of permitted firmware versions. A custom program can pass its checks, start and then hang. A successful update tells you that the program matches the supplied checksum. It cannot tell you who wrote the code or whether it will control the stove correctly.
+
+**OMF-CFW v1.0** is the name reserved for OpenMaxFire’s planned stove control firmware. No release is available. This name excludes third-party programs and [patches to stock firmware](Patches-and-recovery.md).
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
@@ -9,8 +11,8 @@
 | Layer | What it checks |
 | --- | --- |
 | Stock file selector on the computer | Compares the chosen image to known release files and hashes. A renamed or edited file can fail here. |
-| Offline OMF1 encoder | Expects 7,808 words, each 14 bits wide, and one of two recognized four-word startup sequences. These jump to `1800` or `1825`. |
-| OMF1 on the PIC | Checks request integrity, address order, word width, readback and the final application CRC. It has no digital signature or release check. |
+| Offline OMF-BL v1.0 encoder | Expects 7,808 words, each 14 bits wide, and one of two recognized four-word startup sequences. These jump to `1800` or `1825`. |
+| OMF-BL v1.0 on the PIC | Checks request integrity, address order, word width, readback and the final application CRC. It has no digital signature or release check. |
 | OpenMaxFire controls and diagnostics | Depend on the running application's commands, telemetry and [settings format](Data-formats.md). A custom program can change all three. |
 
 ## What happened with a bad image?
@@ -23,7 +25,7 @@ Both experimental builds gave the same results in the [simulator](Simulator-resu
 
 ## Can the spare-test tool install my file?
 
-No. The separate **Bench write** diagnostic only sends fixed idle programs. Stock can replace the first four application words alone or cover all 7,808 words with a test pattern. OMF1 always receives a complete idle image. Each case leaves the spare unable to run the stove application. The diagnostic never replaces the [bootloader](Bootloaders.md).
+No. The separate **Bench write** diagnostic only sends fixed idle programs. Stock can replace the first four application words alone or cover all 7,808 words with a test pattern. OMF-BL v1.0 always receives a complete idle image. Each case leaves the spare unable to run the stove application. The diagnostic never replaces the [bootloader](Bootloaders.md).
 
 ## Sources
 
@@ -34,4 +36,4 @@ No. The separate **Bench write** diagnostic only sends fixed idle programs. Stoc
 
 ---
 
-[All guides](Home.md)  /  **Bootloaders**  /  Previous • [OpenMaxFire v1](OMF1.md)  /  Next • [Patches and recovery](Patches-and-recovery.md)
+[All guides](Home.md)  /  **Bootloaders**  /  Previous • [OMF-BL v1.0](OMF1.md)  /  Next • [Patches and recovery](Patches-and-recovery.md)

@@ -256,7 +256,7 @@ or an unidentified controller requires investigation.
 
 [The separate maxfirectl research CLI](../cli/cross-platform-service-tool.md)
 has its own command syntax and hardware policy. The portable ZIP excludes
-that entry point. [OpenMaxFire bootloader experiments](../../firmware/openmaxfire/README.md)
+that entry point. [OMF-BL v1.0 bootloader experiments](../../firmware/openmaxfire/README.md)
 run offline, separately from the application.
 
 ## Build and verify the portable app

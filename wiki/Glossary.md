@@ -17,12 +17,13 @@
 | Term | Plain meaning |
 | --- | --- |
 | Application firmware | The program on the stove’s chip that manages daily operation. |
-| Bootloader | A small program that runs first and can accept updates. The [OpenMaxFire Bootloader (OMF1)](OMF1.md) is an experimental replacement that waits for a new copy if the update was interrupted. |
+| Bootloader | A small program that runs first and can accept updates. The [OpenMaxFire Bootloader (OMF-BL v1.0)](OMF1.md) is an experimental replacement that waits for a new copy if the update was interrupted. |
 | Checksum / CRC | Calculations that help detect changed data. A match alone cannot identify the correct stove or settings. |
 | EEPROM | Memory that retains the settings and identity after power is removed. The format determines what each byte means. |
 | Flash | Program memory. As a verb, to write a program into that memory. |
 | HEX file | A text file that records bytes and addresses. Different files can contain different parts of the chip. |
 | ICSP / PICkit | In-circuit serial programming and a family of external PIC programmers. A different interface from normal stove communication. |
+| [OMF-CFW v1.0](Custom-firmware.md) | Planned OpenMaxFire custom firmware for running the stove. No release is available. |
 | Profile | The known combination of firmware, build and layout used to interpret a controller. |
 | Register | A numbered place where the service software can ask for a value or send an instruction. |
 | Telemetry | Readings the controller sends over time, such as a fan speed or operating state. |

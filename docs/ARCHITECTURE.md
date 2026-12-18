@@ -41,7 +41,7 @@ adapter, not part of the portable protocol core.
 The [portable bundle](../downloads/README.md) requires a Python interpreter
 and carries the app resources and serial library. The [bootloader study](../research/bootloader/README.md)
 has its own offline frame codec and emulator. It has no route to the service
-app's serial transport. The factory update protocol and OMF1 are distinct.
+app's serial transport. OMF-BL v1.0 uses its own update protocol (`OMF1`).
 
 Fault and state decoding follow the same boundary. Firmware-2.02/data-format-04
 uses a temporal `T08` flashing-indicator bitmap and T0C operating state, while

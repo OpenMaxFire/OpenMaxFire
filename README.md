@@ -15,7 +15,7 @@ All three interfaces use the same [open-source Python library](docs/api/README.m
 [Flashing lights](wiki/Fault-lights.md) ·
 [Find a symptom](wiki/Troubleshooting.md) ·
 [Firmware and settings](wiki/Data-formats.md) ·
-[OpenMaxFire Bootloader](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+[Bootloader · OMF-BL v1.0](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
 ## Get the app
 
@@ -61,19 +61,19 @@ use `heat 6`, `overview`, `stop`, then `start`. A separate invocation creates
 a fresh session. The [app guide](docs/app/README.md) also covers logging,
 saved sessions, both fuel banks, backups and factory Checkout.
 
-[![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+[![OpenMaxFire Bootloader (OMF-BL v1.0) prototype for the MaxFire 110 and 115.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
 **What happens if a firmware update stops halfway through?** The bootloader
 runs first when power returns. In a simulated interruption, the factory
-bootloader tried to run a mix of old and new code. **OpenMaxFire Bootloader
-v1 (OMF1)** detected the incomplete update and waited for a fresh copy.
+bootloader tried to run a mix of old and new code. **OMF-BL v1.0**, the OpenMaxFire
+bootloader, detected the incomplete update and waited for a fresh copy.
 
 [Early tests with the factory bootloader](wiki/Stock-loader.md) exposed a
 short connection window and a byte-order error in the original flashing
-tool. OMF1 gives the computer more time to connect, checks each block
+tool. OMF-BL v1.0 gives the computer more time to connect, checks each block
 after writing it and checks the whole program again at startup.
 
-OMF1 responded after **all 95,648 simulated interruptions**. At **588** of
+OMF-BL v1.0 responded after **all 95,648 simulated interruptions**. At **588** of
 those points, the tests also retried the full transfer. **All 588 succeeded.**
 
 **Prototype status.** A complete update through J3 and a successful restart
@@ -98,7 +98,8 @@ the same library.
 | Protocol | The A/C/D register grammar, identity reads, EEPROM access, normal front-panel commands, telemetry framing, configuration checksum, and major version differences are reconstructed. |
 | Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
 | Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
-| OpenMaxFire Bootloader v1 | [How OMF1 recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
+| OMF-BL v1.0 | [How the bootloader recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
+| OMF-CFW v1.0 | Planned [OpenMaxFire custom firmware](wiki/Custom-firmware.md) to run the stove. No firmware image is available yet. |
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path is simulator/planning-only. The [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) runs one verified zero-write rehearsal internally. No earlier sessions are required. Physical recovery via J3 remains disabled. |
@@ -139,7 +140,7 @@ distinguish reported J5 programming and J3 loader entry from the archived
 | Firmware 2.71 / BixCheck 5.5.01 | [Service package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) |
 
 The [stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader)
-is preserved separately from the [OpenMaxFire prototype](firmware/openmaxfire/README.md).
+is preserved separately from the [OMF-BL v1.0 prototype](firmware/openmaxfire/README.md).
 
 Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor

@@ -6,6 +6,10 @@ artifacts keep their original versions and are indexed separately in
 
 ## Unreleased
 
+- The OpenMaxFire bootloader is now called [OMF-BL v1.0](wiki/OMF1.md).
+  Its protocol and the `omf1` command-line option are unchanged.
+  [OMF-CFW v1.0](wiki/Custom-firmware.md) is reserved for the planned
+  OpenMaxFire custom firmware.
 - Added a [MaxFire owner and service Wiki](wiki/Home.md) with a two-way
   connector directory, troubleshooting, format comparisons and software guides.
 - Corrected the panel cable to main J7. Main J2 runs to auxiliary J3.
@@ -18,7 +22,7 @@ artifacts keep their original versions and are indexed separately in
   evidence. Missing, changed or failed evidence stops the operation.
 - `loader-rehearsal` remains available for optional repeatability tests.
 - Add a separate [destructive J3 test](docs/guides/disposable-spare-write-test.md)
-  for a labeled spare running a known stock or OMF1 loader. It writes a
+  for a labeled spare running a known stock loader or OMF-BL v1.0. It writes a
   fixed idle program with no rehearsal. Includes an offline emulator test
   and a separate whole-chip comparison.
 

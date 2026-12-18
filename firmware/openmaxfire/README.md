@@ -1,10 +1,10 @@
-# OpenMaxFire Bootloader v1
+# OpenMaxFire Bootloader (OMF-BL v1.0)
 
 **[Why change the bootloader?](../../wiki/OMF1.md#why-change-the-bootloader)** ·
 [Compare it with stock](../../wiki/Bootloaders.md) ·
 [Run the offline demo](#reproduce-offline)
 
-OMF1 gives the computer more time to connect at startup and checks
+OMF-BL v1.0 gives the computer more time to connect at startup and checks
 the entire stove program before it runs.
 If an update is incomplete and the loader is intact, it waits for the
 computer to send the program again from the beginning.
@@ -29,10 +29,10 @@ alone over a stock controller would leave it in recovery.
 For the archived [stock loader](../../docs/reverse-engineering/bootloader.md)
 and the later [two-build stress tests](../../research/bootloader/README.md),
 see the separate evidence pages. The optimized study is a temporary experiment.
-The source, HEX and figures below refer only to v1.
+The source, HEX and figures below refer only to OMF-BL v1.0.
 
 The separate [disposable spare test](../../docs/guides/disposable-spare-write-test.md)
-can send a fixed idle image to an already installed v1 loader. This
+can send a fixed idle image to an installed copy of OMF-BL v1.0. This
 destructive diagnostic has only been tested in software.
 
 ## What passed
@@ -127,9 +127,11 @@ readback, including all program words and EEPROM bytes.
 
 ## OMF1 wire format
 
-OMF1 uses a custom stop-and-wait protocol at 9,600 baud, 8N1. Stock BixCheck
-and the existing vendor flashing tools do not speak OMF1. The Python codec
-is offline only. Every request is 16 bytes.
+OMF-BL v1.0 retains the `OMF1` protocol name used in earlier reports and
+the `omf1` command-line value. It uses a stop-and-wait protocol at 9,600
+baud, 8N1. Stock BixCheck and the existing vendor flashing tools do not
+support this protocol. The Python codec is offline only. Every request
+is 16 bytes.
 
 | Bytes | Content |
 | --- | --- |

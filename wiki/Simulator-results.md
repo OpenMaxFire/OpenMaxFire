@@ -6,7 +6,7 @@
 
 The code ran against seven starting layouts. Two came from full images, original 2.02 and factory 2.06. The other five reconstruct later updates over those two histories. The same release number can hide different old words in gaps.
 
-**Looking for the numbers on the home page?** [OpenMaxFire Bootloader v1](OMF1.md#how-far-did-the-tests-get) accounts for 95,648 recovery replies and 588 complete retries. The totals below include a second experimental build. You can [run a short recovery demo](OMF1.md#try-it-without-a-stove) with no hardware.
+**Looking for the numbers on the home page?** [OMF-BL v1.0](OMF1.md#how-far-did-the-tests-get) accounts for 95,648 recovery replies and 588 complete retries. The totals below include a second experimental build. You can [run a short recovery demo](OMF1.md#try-it-without-a-stove) with no hardware.
 
 | Experiment | Result in the model |
 | --- | --- |
@@ -19,7 +19,7 @@ The code ran against seven starting layouts. Two came from full images, original
 
 ## Five additional disposable-spare cases
 
-The diagnostic sent its actual planned packets to emulated chips. Stock 2.02 and 2.06 each received a one-row test and a full pattern. OMF1 received one full idle image. All five matched **8,192 program words**, left all **256 EEPROM bytes** unchanged, entered the idle loop after reset and identified again on another reset.
+The diagnostic sent its actual planned packets to emulated chips. Stock 2.02 and 2.06 each received a one-row test and a full pattern. OMF-BL v1.0 received one full idle image. All five matched **8,192 program words**, left all **256 EEPROM bytes** unchanged, entered the idle loop after reset and identified again on another reset.
 
 ## The 2.02 asterisk
 
@@ -27,7 +27,7 @@ The program reached the application entry point. For later application queries, 
 
 ## What remains unknown
 
-The chip model can interrupt a completed row. A physical power failure can occur *during* an erase or programming pulse. Power rails, real serial timing, chip wear, output behavior and safe combustion remain separate questions. See [bench notes](Bench-results.md) and [the difference between v1 and the experimental build](Patches-and-recovery.md).
+The chip model can interrupt a completed row. A physical power failure can occur *during* an erase or programming pulse. Power rails, real serial timing, chip wear, output behavior and safe combustion remain separate questions. See [bench notes](Bench-results.md) and [the difference between OMF-BL v1.0 and the smaller test build](Patches-and-recovery.md).
 
 ## Reproduce the small test
 

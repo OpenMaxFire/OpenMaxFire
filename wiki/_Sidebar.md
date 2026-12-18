@@ -3,7 +3,7 @@
 - [What plugs in where?](Connector-directory.md)
 - [Flashing lights](Fault-lights.md)
 - [Troubleshooting](Troubleshooting.md)
-- **[OpenMaxFire Bootloader](OMF1.md)**
+- **[Bootloader · OMF-BL v1.0](OMF1.md)**
 - [Maintenance](Maintenance.md)
 - [Owner manual](../preservation/original/manuals/7346103.pdf)
 

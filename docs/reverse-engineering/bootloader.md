@@ -1,7 +1,7 @@
-# Stock MaxFire bootloader and OpenMaxFire prototype
+# Stock MaxFire bootloader and OMF-BL v1.0
 
 **Preservation and emulator work only.** Neither the stock extract nor the
-OpenMaxFire HEX is a complete chip image. Programming one by itself would
+OMF-BL v1.0 HEX is a complete chip image. Programming one by itself would
 discard essential parts of the controller. The
 [service safety policy](../../SAFETY.md) and
 [hardware qualification plan](../guides/j3-flasher-qualification.md) apply.
@@ -95,8 +95,8 @@ The physical logs cannot directly reveal the PIC's program counter.
 Five corrected stock transfers matched the expected program in simulation.
 At an interruption after 1,024 logical words in a 2.02 to 2.06 transfer,
 the stock loader entered the application with 932 changed words. The
-[OpenMaxFire prototype](../../firmware/openmaxfire/README.md) stayed in recovery
-at the same cut. Its independent OMF1 protocol cannot replace a stock loader
+[OMF-BL v1.0 prototype](../../firmware/openmaxfire/README.md) stayed in recovery
+at the same cut. Its independent `OMF1` protocol cannot replace a stock loader
 over J3. Initial installation and loader repair remain external-programmer
 work. [Audit and stress evidence](../../research/bootloader/README.md)
 covers both the advantage and the remaining failure modes.

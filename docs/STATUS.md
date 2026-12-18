@@ -18,20 +18,21 @@ The [MaxFire 110/115 archive](preservation/README.md) covers the supported
 firmware versions 2.02, 2.06, 2.70 and 2.71. See the [scope comparison](bixcheck/feature-parity.md).
 
 The checkout-only [spare write diagnostic](guides/disposable-spare-write-test.md)
-uses a fixed idle program for stock J3 or OMF1. It is destructive and
-requires a matching loader response. Only offline results are available.
+uses a fixed idle program for the stock loader or OMF-BL v1.0. It is
+destructive and requires a matching loader response. Only offline results
+are available.
 
 ## Bootloader evidence
 
 The [stock loader](reverse-engineering/bootloader.md) and the
-[OpenMaxFire prototype](../firmware/openmaxfire/README.md) use different
+[OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md) use different
 protocols. Neither provides a supported serial replacement of its own code.
 The prototype occupies the existing 384-word reservation and requires a
 separate external installation. Its partial HEX lacks the application and
 the other device sections. **Do not program that file.**
 
-The [stress study](../research/bootloader/README.md) ran both v1 and a
-separate, optimized study across 49 source/target pairs each. All 191,296
+The [stress study](../research/bootloader/README.md) tested OMF-BL v1.0
+and a separate optimized build across 49 source/target pairs each. All 191,296
 row-boundary resets answered recovery. All 1,176 sampled complete resends
 matched the program and reached application entry twice. Full resident
 erasure eliminated J3 recovery. Eight intentionally damaged loaders
@@ -40,7 +41,7 @@ A complete backup, independent full-device readback and restart checks
 are separate requirements. A CRC can match an unusable application.
 
 The optimized study addresses startup RAM affecting 2.71 sensor setup
-and reports recovery explicitly. It remains separate from v1. No test
+and reports recovery explicitly. It remains separate from OMF-BL v1.0. No test
 here establishes safe outputs, verified settings migration or behavior
 during a physical programming pulse. No installed-stove flashing path,
 running-stove recovery command or panel indication has been released.

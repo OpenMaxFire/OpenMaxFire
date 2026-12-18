@@ -50,7 +50,7 @@ release. Bixby's bootloader version remains unknown.
 
 The 5,721-byte public ZIP contains the five files in the extraction folder.
 Its SHA-256 is `2a784d9ef5263b64305e028bf80142ade3073da4a83cc3b7fb6aadbeac7d745e`.
-The [OpenMaxFire bootloader](../../firmware/openmaxfire/README.md) is a separate
+The [OpenMaxFire bootloader (OMF-BL v1.0)](../../firmware/openmaxfire/README.md) is a separate
 emulator prototype. **Neither partial archive is a complete recovery image.**
 
 ## Verification

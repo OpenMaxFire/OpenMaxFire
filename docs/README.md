@@ -23,11 +23,11 @@ files remain under `preservation/original/`; raw live evidence remains under
 ## Start here
 
 - [Use OpenMaxFire](app/README.md) in a native window, local browser or terminal.
-- [Meet the OpenMaxFire Bootloader](../wiki/OMF1.md) and [try an interrupted update in the emulator](../wiki/OMF1.md#try-it-without-a-stove).
+- [Meet the OpenMaxFire bootloader (OMF-BL v1.0)](../wiki/OMF1.md) and [try an interrupted update in the emulator](../wiki/OMF1.md#try-it-without-a-stove).
 - [Download the portable app](../downloads/README.md) and verify the package.
 - [Explore the Python API](api/README.md) or [run the examples](api/verification.md).
 - [Read the BixCheck comparisons](reviews/README.md) and [preservation update](preservation/README.md).
-- [Compare the stock and OpenMaxFire bootloaders](reverse-engineering/bootloader.md),
+- [Compare the stock bootloader with OMF-BL v1.0](reverse-engineering/bootloader.md),
   [inspect the prototype](../firmware/openmaxfire/README.md) or
   [review the simulations](../research/bootloader/README.md).
 
@@ -43,7 +43,7 @@ files remain under `preservation/original/`; raw live evidence remains under
 | [Full-controller hardware checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) | Rev A scope, corrected routing metrics, export safeguards, and remaining fabrication gates |
 | [Safety policy](../SAFETY.md) | Non-negotiable electrical, combustion, actuator, and firmware boundaries |
 | [Guarded J3 flashing](guides/safe-j3-firmware-flashing.md) | Generic loader lock, named P0 prototype exception, historical evidence, and qualification gates |
-| [Disposable spare write test](guides/disposable-spare-write-test.md) | Destructive, fixed idle test for stock or OpenMaxFire v1 and an independent PICkit readback check |
+| [Disposable spare write test](guides/disposable-spare-write-test.md) | Destructive, fixed idle test for stock or OMF-BL v1.0 and an independent PICkit readback check |
 | [P0 manual-reset procedure](guides/manual-reset-j3-flashing.md) | Exact communication, one fresh zero-write rehearsal, prototype flash, evidence, and recovery procedure |
 | [J3 flasher qualification](guides/j3-flasher-qualification.md) | Sacrificial-hardware fault matrix and consumer-release gate |
 | [Physical flash-session forensics](reverse-engineering/physical-flash-session-forensics.md) | Corpus-wide traffic results, root causes, electrical hypothesis, and next qualification gates |

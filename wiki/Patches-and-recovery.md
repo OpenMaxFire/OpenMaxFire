@@ -1,6 +1,6 @@
 # Can I enter recovery while the stove software is running?
 
-**There is no verified software command for this on the MaxFire 110/115.** The current OpenMaxFire loader runs at reset. Once the application starts, it owns the serial port. The loader cannot listen in the background.
+**There is no verified software command for this on the MaxFire 110/115.** OMF-BL v1.0 runs at reset. Once the application starts, it owns the serial port. The loader cannot listen in the background.
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
@@ -8,8 +8,8 @@
 
 | Work | Status | What it does |
 | --- | --- | --- |
-| [OMF1 v1](OMF1.md) | Assembly and partial HEX in the repository | Checks the application at reset. Uses 376 instructions, four validity words and four relocated startup words. All 384 positions are occupied. |
-| Smaller test build | Temporary emulator experiment | Uses 375 instructions, leaving one spare word. Clears three shared RAM bytes before handoff and changes the identification reply to distinguish recovery. The v1 tools expect the original reply. |
+| [OMF-BL v1.0](OMF1.md) | Assembly and partial HEX in the repository | Checks the application at reset. Uses 376 instructions, four validity words and four relocated startup words. All 384 positions are occupied. |
+| Smaller test build | Temporary emulator experiment | Uses 375 instructions, leaving one spare word. Clears three shared RAM bytes before handoff and changes the identification reply to distinguish recovery. The OMF-BL v1.0 tools expect the original reply. |
 | Off-and-cool request | Proposal only | Would let a running application request recovery once shutdown and cooling are complete. Neither loader includes this patch. |
 
 Both builds keep the four physical reset instructions separate. Neither has a documented recovery light pattern.
@@ -34,7 +34,7 @@ See [firmware versions](Firmware.md) and [what happens at reset](Memory-and-star
 ## Sources
 
 - [Stock handler traces for all four versions](../docs/reverse-engineering/bootloader.md)
-- [v1 limits and fan rundown](../firmware/openmaxfire/README.md)
+- [OMF-BL v1.0 limits and fan rundown](../firmware/openmaxfire/README.md)
 - [Smaller experimental build](../research/bootloader/audit/README.md)
 - [2.71 address coverage](../docs/reverse-engineering/firmware-2.71.md) and [reconstruction of both update histories](../tools/omf_images.py)
 

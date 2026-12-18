@@ -2,7 +2,7 @@
 
 The MaxFire 110/115 PIC16F877A can run the
 [original Bixby loader](../../docs/reverse-engineering/bootloader.md)
-or the [OpenMaxFire v1 prototype](../../firmware/openmaxfire/README.md).
+or the [OMF-BL v1.0 prototype](../../firmware/openmaxfire/README.md).
 These reports describe offline experiments. **Do not flash individual
 extracts, connect a PICkit to an installed stove or treat the simulations
 as a hardware release.** See the [safety policy](../../SAFETY.md).
@@ -16,11 +16,12 @@ as a hardware release.** See the [safety policy](../../SAFETY.md).
 
 ## Which build was tested
 
-The original v1 assembly takes 376 instructions plus eight words for validity
+The original build, labeled `v1` or `OMF1` in the archived results, is
+**OMF-BL v1.0**. It uses 376 instructions plus eight words for validity
 and relocated startup. The separate 375-instruction study clears three RAM
 bytes on handoff and distinguishes recovery from a valid image in its status
 reply. Its [test fixture](audit/recovery_trials.py) builds a temporary variant.
-The v1 source and host codec retain the original reply format. Both versions
+The OMF-BL v1.0 source and host codec retain the original reply format. Both versions
 use the same 384-word reservation and separate four-word reset stub.
 Neither includes a physical installer or an application-triggered reset.
 
