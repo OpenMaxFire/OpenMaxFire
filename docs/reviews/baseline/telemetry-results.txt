@@ -1,0 +1,38 @@
+5.0.21 telemetry rows 30 {'T': 24, 'C': 5, 'V': 1}
+5.5.00 telemetry rows 30 {'T': 24, 'C': 5, 'V': 1}
+5.5.01 telemetry rows 34 {'T': 28, 'C': 5, 'V': 1}
+fw202-format04 periodic slots 22
+fw206-format05 periodic slots 30
+fw270-format07 periodic slots 30
+fw271-format07 periodic slots 31
+2.06 replay 10595 frames, 0 malformed, 0 trailing bytes, fw206-format05 OperatingState(raw=32, normalized=32, family=2, phase='off', label='Off', level=None, thermostat=False)
+b'T' 4757 frames, by index {'T00': 159, 'T01': 159, 'T02': 159, 'T03': 159, 'T04': 159, 'T05': 159, 'T06': 159, 'T07': 159, 'T08': 159, 'T09': 159, 'T0A': 159, 'T0B': 159, 'T0C': 159, 'T0D': 158, 'T0E': 158, 'T0F': 158, 'T10': 158, 'T11': 158, 'T12': 158, 'T13': 158, 'T14': 158, 'T15': 158, 'T16': 158, 'T17': 158, 'T18': 158, 'T19': 158, 'T1A': 159, 'T1B': 159, 'T1C': 159, 'T1D': 159}
+b'DW' 3012 frames, by index {'DW00': 159, 'DW01': 159, 'DW02': 159, 'DW03': 159, 'DW04': 159, 'DW05': 159, 'DW06': 159, 'DW07': 159, 'DW08': 159, 'DW0C': 159, 'DW0F': 158, 'DW28': 158, 'DW2A': 158, 'DW2C': 158, 'DW2E': 158, 'DW30': 158, 'DW32': 158, 'DW34': 158, 'DW36': 158}
+T14 samples Counter({'T1480': 158})
+T09 samples Counter({'T0910': 145, 'T0920': 14})
+Separate physical capture of display events
+T20 samples Counter({'T2002': 496, 'T2000': 494})
+Synthetic samples below do not come from the stove.
+fw206-format05 T1E synthetic value 10
+fw270-format07 T1E synthetic value 10
+fw271-format07 T1E synthetic value 10
+2.06 view after DW0501 {'total': 4, 'addressed': 1, 'telemetry': 3, 'status': 0} {} {}
+mixed word after T0A13 0x13ff fresh True state OperatingState(raw=67, normalized=67, family=4, phase='operating', label='Level 4', level=4, thermostat=False) last T09 ns 0
+complete word after T0B00 0x1300
+Static vendor package checks. No executable is launched.
+5.5.00 LED redirect comparison references row 29 LED No Log 0x20
+5.5.00 30 table labels and addresses checked. Row 0,11,19 address bytes ['0x440169', '0x440531', '0x4407f1'] trim factors (60.0, 255.0, 30.0) preserved assembly bytes checked 14624
+BixCheck_080206.exe signed one-decimal trim formats 1 1
+5.5.01 LED redirect comparison references row 33 Recent sample 0xff
+5.5.01 34 table labels and addresses checked. Row 0,11,19 address bytes ['0x440169', '0x440531', '0x4407f1'] trim factors (60.0, 255.0, 30.0) preserved assembly bytes checked 15120
+BixCheck_080315.exe signed one-decimal trim formats 1 1
+5.0.21 LED redirect comparison references row 29 LED No Log 0x20
+5.0.21 30 table labels and addresses checked. Row 0,11,19 address bytes ['0x43cda9', '0x43d171', '0x43d431'] trim factors (60.0, 255.0, 30.0) preserved assembly bytes checked 14320
+BixCheck_5021.exe signed one-decimal trim formats 1 1
+Synthetic samples below do not come from the stove.
+fw206-format05 current, target, flag_mode 4 4 7 fan/feed trims -1 0 display, event 0 2
+integer differences from vendor one-decimal trim 240
+fw270-format07 current, target, flag_mode 4 4 7 fan/feed trims -1 0 display, event 0 2
+integer differences from vendor one-decimal trim 240
+fw271-format07 current, target, flag_mode 4 4 7 fan/feed trims -1 0 display, event 0 2
+integer differences from vendor one-decimal trim 240

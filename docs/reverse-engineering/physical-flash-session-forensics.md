@@ -83,16 +83,18 @@ PICkit readback localized the change to three relocated reset words:
 | `0x1E85` | `0x008A` | `0x0A00` |
 | `0x1E86` | `0x2800` | `0x0028` |
 
-Those are exact byte swaps. Resident-loader code outside its four mutable
-reset-trampoline slots, configuration, User IDs, and EEPROM remained intact;
-the only changed locations were three of those slots. The invalid trampoline
-explains why the application could not boot after handoff, but it does not
-explain the missing per-block `E4`, which should precede `ED`; that silence
-remains unresolved. The operator reported
-restoring the sole hash-pinned pre-write 2.02 PICkit image. The controller then
-showed a normal boot and matching read-only J3 identity/EEPROM. No post-program
-whole-chip readback or retained IPE Program/Verify log independently proves the
-programmed bytes.
+The only changed locations were three of the four relocated startup words.
+Resident loader code, configuration, user IDs and EEPROM remained intact.
+The byte swaps explain the failure to boot after handoff. The missing
+per-block `E4` occurred earlier, before `ED`. An [instruction replay](bootloader.md)
+repeated the failed row write beyond two attempts and matched the pre-recovery
+PICkit readback. That gives a plausible explanation for the silence. No
+physical trace identifies the CPU's exact execution path.
+
+The operator reported restoring the sole hash-pinned pre-write 2.02 PICkit
+image. The controller then showed a normal boot and matching read-only J3
+identity and EEPROM. No post-program whole-chip readback or retained IPE
+Program/Verify log independently proves the programmed bytes.
 
 After the host conversion was corrected:
 
@@ -174,17 +176,15 @@ iterations immediately, leaving two real overflows from `TMR1H=0x0B` at a
 ## Why `CW0FC4` cannot bootstrap this controller
 
 BixCheck 5.5.01 contains `AttemptStoveReset()`, which sends `CW0FC4`, and its
-identify routine then sends `EA` in a tight loop. That software reset is useful
-only when the installed application implements it.
+identify routine then sends `EA` in a tight loop. That sequence assumes the
+application can return control to the loader.
 
-The exact original 2.02 image does not. Its computed C-write table has only 15
-GOTOs, for `CW00` through `CW0E`; `CW0F` lands on three NOPs, and the image has
-no `SUBLW 0xC4` keyed handler. In 2.06, the sixteenth entry dispatches to
-`0x110B`, tests `0xC4`, and eventually jumps to reset vector `0x0000`.
-
-Consequently, the initial 2.02 -> 2.06 update needs a genuine hardware reset.
-After 2.06 is installed, the software reset can make later servicing much less
-dependent on AC timing.
+Original 2.02 has only 15 C-write entries, `CW00` through `CW0E`.
+`CW0F` falls into three NOPs. The keyed handler is absent. Firmware 2.06
+dispatches to `0x110B` but loops at `0x1137` with interrupts disabled.
+The adjacent jump to zero is unreachable on this path. The
+[offline handler check](bootloader.md) found equivalent loops in 2.70 and
+2.71. All four remain dependent on a separate reset for reliable entry.
 
 ## BixCheck and the missing cable behavior
 

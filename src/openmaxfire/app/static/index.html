@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17232d">
+<title>OpenMaxFire</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="checkout.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="logs.css">
+<link rel="stylesheet" href="instruments.css">
+<link rel="stylesheet" href="controls.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<aside id="rail">
+  <div class="brand"><img src="mark.svg" alt="" width="30" height="36">OpenMaxFire</div>
+  <nav id="navigation" aria-label="Workspace"></nav>
+  <div id="railBottom"></div>
+</aside>
+<div id="shade"></div>
+<div class="workspace">
+  <header id="top"></header>
+  <main id="content" tabindex="-1">
+    <div id="banner" role="alert"></div>
+    <div id="heading"></div>
+    <div id="view"><p class="muted">Opening the controller session…</p></div>
+    <noscript>Enable JavaScript for the local interface, or use the openmaxfire shell command.</noscript>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

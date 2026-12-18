@@ -1,13 +1,33 @@
 # Roadmap
 
-**Application milestone.** Use the [non-flashing verification baseline](api/verification.md)
-to build the desktop replacement against recordings and simulated controllers.
-Keep the physical validation backlog separate and safety limits in the API.
+## Current priorities
+
+- [x] Deliver the [desktop, local browser and command-line app](app/README.md)
+  on the [non-flashing API baseline](api/verification.md). Preserve
+  [BixCheck comparisons and verification records](reviews/README.md).
+- [x] Preserve the original bootloader and [3.01 package](preservation/README.md).
+  Keep 3.x separate from the 110/115 workflows.
+- [x] Rebuild the [384-word prototype](../firmware/openmaxfire/README.md)
+  and compare both builds in [offline interruption tests](../research/bootloader/README.md).
+- [ ] Resolve shared startup memory and version the recovery response.
+  Recheck all handoffs and serial error paths after integrating any change.
+- [ ] Reject incomplete or duplicated programmer reads before accepting a
+  backup. Require a compatible settings and calibration plan **before** an update.
+- [ ] Develop a separate offline update and recovery workflow. Distinguish
+  the installed loader explicitly, verify the target image and show incomplete,
+  verified, restarted and settings-required outcomes independently.
+  Keep unknown application controls disabled. Evaluate custom images separately.
+- [ ] Qualify first installation, complete readback, restoration and interrupted
+  updates on isolated, load-free spare hardware. Keep the original chip intact.
+  Retain the independent stock-loader track and manual recovery.
+
+The numbered phases below track the longer project history. The software
+milestone does not close any physical qualification gate.
 
 This file tracks project-wide research, preservation, validation, packaging,
 and hardware work. The reusable Python implementation has its own
-[API architecture and completion roadmap](api/README.md). CLI, future GUI, and
-Home Assistant work are separate clients of that API and must not duplicate
+[API architecture and completion roadmap](api/README.md). CLI, desktop, browser and
+planned Home Assistant work are separate clients of that API and must not duplicate
 protocol or controller logic.
 
 ## Phase 0 - preservation foundation

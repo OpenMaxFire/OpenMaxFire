@@ -17,6 +17,10 @@ controller behavior belongs in the `openmaxfire` package and its separate CLI.
 | `compose_pickit_image.py` | Apply resident-loader address/remap rules over a complete PICkit base and generate deterministic post-J3/pre-calibration full-chip predictions | None; reads and writes HEX files only |
 | `build_pickit_recovery_image.py` | Retired, analysis-only constructor for the unqualified 2.06-program/format-04-data hybrid; emits explicit do-not-program metadata and requires an acknowledgement flag | None; reads/writes HEX files only and cannot access a programmer |
 | `analyze_flash_sessions.py` | Deterministic loader-frame counts, E3 byte-order checks, EEPROM hashes, journal/result summaries, and per-log EA timing from preserved flash sessions | None; opens session evidence and firmware references read-only |
+| `build_app.py` | [Package a wheel as a portable app](../downloads/README.md) with assets, license notices and example data | None |
+| `verify_api.py` | Check the non-flashing workflows and public examples | Simulators, replay and virtual ports only |
+| `extract_stock_bootloader.py` | [Compare and preserve the resident stock regions](../docs/reverse-engineering/bootloader.md) | None |
+| `verify_omf_loader.py`, `omf_sweep.py`, `omf_fast.c` | [Run the prototype](../firmware/openmaxfire/README.md) in the Python and C interpreters | None |
 | `check_repository.py` | Validate worktree text/data structure, Python/TOML syntax, internal links, privacy-sensitive paths, package versioning, and preservation hashes | None |
 | `verify_archive.sh` | Verify preserved and derived archive hashes and inventory | None |
 

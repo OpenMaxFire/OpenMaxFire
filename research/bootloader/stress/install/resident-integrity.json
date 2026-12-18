@@ -1,0 +1,178 @@
+{
+  "v1": {
+    "case": "2.02 to 2.71, original lineage",
+    "erased_rows": 94,
+    "unexpected_commit_details": [
+      {
+        "reset": 0,
+        "application_body": 0,
+        "validity": 4,
+        "startup": 0,
+        "new_loader_changes": false,
+        "cold_reset_outcome": "no_expected_entry"
+      }
+    ],
+    "groups": [
+      {
+        "no_host": "entry_2_02",
+        "hello": "model_limit",
+        "transfer": "not_attempted",
+        "count": 2
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 17
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "commit_app_correct_loader_still_damaged_entry_2_71",
+        "count": 6
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "commit_different_memory",
+        "count": 1
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "final_success_but_earlier_reply_failed",
+        "count": 1
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "model_limit",
+        "count": 6
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "no_final_success",
+        "count": 24
+      },
+      {
+        "no_host": "model_limit",
+        "hello": "model_limit",
+        "transfer": "not_attempted",
+        "count": 11
+      },
+      {
+        "no_host": "model_limit",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 1
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 14
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "normal_identification",
+        "transfer": "commit_app_correct_loader_still_damaged_no_expected_entry",
+        "count": 3
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "normal_identification",
+        "transfer": "model_limit",
+        "count": 1
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "normal_identification",
+        "transfer": "no_final_success",
+        "count": 7
+      }
+    ]
+  },
+  "study": {
+    "case": "2.02 to 2.71, original lineage",
+    "erased_rows": 94,
+    "unexpected_commit_details": [
+      {
+        "reset": 0,
+        "application_body": 0,
+        "validity": 4,
+        "startup": 0,
+        "new_loader_changes": false,
+        "cold_reset_outcome": "no_expected_entry"
+      }
+    ],
+    "groups": [
+      {
+        "no_host": "entry_2_02",
+        "hello": "model_limit",
+        "transfer": "not_attempted",
+        "count": 1
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 19
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "commit_app_correct_loader_still_damaged_entry_2_71",
+        "count": 10
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "commit_different_memory",
+        "count": 1
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "final_success_but_earlier_reply_failed",
+        "count": 1
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "model_limit",
+        "count": 6
+      },
+      {
+        "no_host": "entry_2_02",
+        "hello": "normal_identification",
+        "transfer": "no_final_success",
+        "count": 22
+      },
+      {
+        "no_host": "model_limit",
+        "hello": "model_limit",
+        "transfer": "not_attempted",
+        "count": 10
+      },
+      {
+        "no_host": "model_limit",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 1
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "no_normal_identification",
+        "transfer": "not_attempted",
+        "count": 20
+      },
+      {
+        "no_host": "no_handoff",
+        "hello": "normal_identification",
+        "transfer": "commit_app_correct_loader_still_damaged_no_expected_entry",
+        "count": 3
+      }
+    ]
+  }
+}

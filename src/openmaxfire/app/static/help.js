@@ -1,0 +1,78 @@
+import {S,$,modal,toast,esc} from './ui.js';
+
+const guides={
+  overview:['Stove controls',
+    'Choose Start or Stop. While running, tap a heat level from 1 to 8 or use − and +. The thermostat can lower the current heat while keeping your selection.',
+    'Under Fuel & airflow, adjust one level at a time. Switch fuel or change the simulated thermostat in Stove status.'],
+  settings:['Fuel settings','Choose Fuel A or B. Set fan, feed and ash values for each heat level. Review the changes together before applying them.',
+    'An automatic backup lets you restore the previous settings. Switching tables leaves the stove’s fuel switch alone.'],
+  calibration:['Fuel presets','Choose the setup that matches the stove. Calculate a preset and inspect the differences before applying it to one or both fuels.'],
+  telemetry:['All readings','Search for a reading by name. Open individual values to see the details, or save the current snapshot.'],
+  flue:['Flue monitor','Compare current readings with normal and warning history. Missing values depend on the firmware and the available samples.'],
+  faults:['Fault history','Check current warnings first. A past warning can stay in the history after the condition clears.'],
+  logs:['Data logging','Choose a set of readings and start logging. Leave the app open. Stop and save to keep a copy. Pausing readings also pauses new samples.'],
+  replay:['Replay','Open a saved recording to step through readings without changing the stove. Use Data logging for a saved table.'],
+  diagnostics:['Diagnostics','Run the checks and save the results. A missing reading can mean the firmware does not report it.'],
+  checkout:['Checkout','Follow the guided checks or choose a single test. Save the report before changing sources. Simulated results cannot confirm hardware performance.'],
+  backups:['Backups & reports','Save a backup before making changes. Use a report to compare settings, or load a backup to review a restore.']
+};
+const rates=[1,2,5,10];
+S.sound=sessionStorage.getItem('omf-sound')==='true';
+S.review=sessionStorage.getItem('omf-review')==='true';
+if(sessionStorage.getItem('omf-unit')==='F')S.unit='F';
+const savedRate=Number(sessionStorage.getItem('omf-rate'));
+if(rates.includes(savedRate))S.interval=savedRate*1000;
+
+let audio;
+export function enableAudio(){
+  if(!S.sound)return;
+  try{
+    audio??=new AudioContext();
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+  }catch{S.sound=false;toast('This browser does not support sound.');}
+}
+S.notify=(ok,action)=>{
+  if(audio?.state!=='running' || ok && !['status','control','edit','demo'].includes(action))return;
+  const t=audio.currentTime, tone=audio.createOscillator(), volume=audio.createGain();
+  tone.frequency.value=!ok?240:action==='status'?660:880;
+  volume.gain.setValueAtTime(0,t);
+  volume.gain.linearRampToValueAtTime(action==='status'&&ok?0.013:0.04,t+0.006);
+  const end=t+(ok?0.065:0.18);
+  volume.gain.exponentialRampToValueAtTime(0.0001,end);
+  tone.connect(volume).connect(audio.destination);tone.start(t);tone.stop(end);
+};
+
+export function help(){
+  document.body.classList.remove('expanded');
+  const [title,...tips]=guides[S.page];
+  modal(title+' · Help',`<div id="helpPage" class="stack">
+    <ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    <b>Preferences</b><div class="help-grid">
+    <label class="field">Board temperature<select id="unit"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option></select></label>
+    <label class="field">Read every<select id="interval">${rates.map(n=>`<option value="${n}">${n} second${n===1?'':'s'}</option>`).join('')}</select></label>
+    <label><input type="checkbox" id="review">Review simulator commands first</label>
+    <label><input type="checkbox" id="sound">Sound on readings and controls</label></div>
+    <details><summary>Keyboard shortcuts</summary>
+      <p>On Overview, use 1–8 for heat or + and − for one step in the simulator.</p>
+      <p>P pauses or resumes readings. Press ? for help and Esc to dismiss a dialog.</p></details>
+    <details><summary>About OpenMaxFire ${esc(S.version)}</summary>
+      <p>For Bixby MaxFire 110 and 115. Real serial connections are read-only. Simulated readings and timing are illustrative. Save files before changing sources.</p>
+      <p>Firmware 2.06 corresponds to BixCheck 5.0.21, 2.70 to 5.5.00 and 2.71 to 5.5.01. Version 2.02 has limited support and no matching preset calculator.</p></details>
+    </div>`);
+  const bind=(key,selector,initial,apply)=>{
+    const input=$(selector), prop=input.type==='checkbox'?'checked':'value';
+    input[prop]=initial;
+    input.onchange=()=>{
+      apply(input[prop]);
+      sessionStorage.setItem('omf-'+key,String(input[prop]));
+      if(S.connection.connected && S.status)S.update();
+    };
+  };
+  bind('unit','#unit',S.unit,v=>{S.unit=v;});
+  bind('rate','#interval',S.interval/1000,v=>{S.interval=Number(v)*1000;});
+  bind('review','#review',S.review,v=>{S.review=v;});
+  bind('sound','#sound',S.sound,v=>{
+    S.sound=v;
+    if(v){enableAudio();$('#sound').checked=S.sound;if(S.sound)S.notify(true,'control');}
+  });
+}

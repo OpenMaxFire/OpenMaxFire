@@ -14,6 +14,14 @@ from pathlib import Path
 from typing import Any, Mapping, Protocol, TextIO
 
 
+try:
+    import termios
+except ImportError:  # Windows
+    _DRAIN_ERRORS = ()
+else:
+    _DRAIN_ERRORS = (termios.error,)
+
+
 class Transport(Protocol):
     def write(self, data: bytes) -> None: ...
     def read(self, size: int = 1) -> bytes: ...
@@ -174,7 +182,12 @@ class SerialTransport:
             raise OSError(
                 f"serial write was incomplete: {written!r} of {len(payload)} bytes"
             )
-        self._serial.flush()
+        try:
+            self._serial.flush()
+        except _DRAIN_ERRORS as exc:
+            # A POSIX hangup can race tcdrain after write returned success.
+            # Report uncertain delivery via the existing session I/O path.
+            raise OSError(*exc.args) from exc
 
     def read(self, size: int = 1) -> bytes:
         return self._serial.read(size)

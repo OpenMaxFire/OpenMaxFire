@@ -37,23 +37,15 @@ phase-control timebase and is strongly consistent with AC zero crossing, but
 that physical role and the resulting CR05/CR07 engineering units remain
 unmeasured.
 
-These are firmware-level facts, not a complete physical schematic. The
-9067-0404 diagram provides related-family labels. New installed-board
-photographs show the component side, confirm connector placement, and expose a
-`-0604` suffix consistent with the owner-reported 9067-0604 board. The complete
-prefix, revision-specific continuity, solder-side routing, and electrical
-polarity remain unverified.
+## Board identification
 
-## Installed-board evidence
+The [installed photographs](installed-controller-photographs.md) show the
+controller in stove 5215, the harness, auxiliary board and four-contact J3.
+The [bare-board photographs](bare-controller-photographs.md) confirm the
+full `9067-0604` marking, both PCB sides, U3 and the `10.000` oscillator.
+The owner reports manufacture in December 2005 and assembly mark `12/15`.
 
-The [installed-controller photographs](installed-controller-photographs.md)
-directly show the main-PCB `-0604` suffix, component side, harness routing,
-auxiliary output board, and black four-contact main-board J3. The full
-`9067-0604` part number, manufacture in December 2005, and internal assembly
-mark `12/15` remain owner-reported. The solder side and oscillator marking are
-still needed.
-
-The preserved `MaxFire Mother Board Pin Out` image visibly shows the earlier or
-related PCB part number `9067-0404`. It strongly corroborates the controller
-family, connector roles, and input names, but it is not an exact-revision
-schematic for serial 5215.
+The [9067-0404 diagram](maxfire-motherboard-pinout.md) provides family
+context. Pin order, routing and polarity require evidence for the exact
+revision. See the [J5 identification guide](../guides/j5-service-safety.md)
+before interpreting repeated connector labels on separate boards.

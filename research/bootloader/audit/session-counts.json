@@ -1,0 +1,24 @@
+{
+  "sessions": 21,
+  "logs": 18,
+  "protocol_counts": {
+    "E3": 12,
+    "E4": 10,
+    "E5": 0,
+    "E7": 3,
+    "E8": 0,
+    "EA": 13879,
+    "EB": 13,
+    "ED": 10
+  },
+  "e3_byte_order": {
+    "ambiguous_equal_byte_pairs": 0,
+    "high_byte_first": 0,
+    "low_byte_first": 12,
+    "malformed": 0,
+    "no_reference_image": 0,
+    "payload_mismatch": 0
+  },
+  "eeprom_backups": 24,
+  "distinct_eeprom_contents": 1
+}

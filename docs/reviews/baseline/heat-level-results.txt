@@ -1,0 +1,13 @@
+2.06 T0943 + T1405, BixCheck display 4/6, API 4 4 flag_mode 6 planned presses to request 6 2 executable False
+2.06 24 isolated branch checks passed. Display mismatches 56 of 64 synthetic pairs
+2.70 T0943 + T1405, BixCheck display 4/6, API 4 4 flag_mode 6 planned presses to request 6 2 executable False
+2.70 24 isolated branch checks passed. Display mismatches 56 of 64 synthetic pairs
+2.71 T0943 + T1405, BixCheck display 4/6, API 4 4 flag_mode 6 planned presses to request 6 2 executable False
+2.71 24 isolated branch checks passed. Display mismatches 56 of 64 synthetic pairs
+2.02 synthetic. 24 branch checks and 64 telemetry triples passed. T0A follows low state bits, T0B follows the independent selection, T0C carries full state.
+2.02 historical receive counts between host actions. Arrival order cannot resolve internal event timing.
+before ON {'T0A00': 14, 'T0B00': 14, 'T0C20': 14}
+after ON {}
+after UP {'T0A00': 11, 'T0B01': 11, 'T0C30': 11}
+after DOWN {'T0A00': 5, 'T0B00': 5, 'T0C30': 5}
+after OFF {'T0A00': 1, 'T0B00': 1, 'T0C20': 1}

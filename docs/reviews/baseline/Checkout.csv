@@ -1,0 +1,46 @@
+ID,Factory test,API path,5.0.21,5.5.00,5.5.01,Review or verification,Vendor location
+1,Front panel buttons off,Read,Documented,Documented,Documented,A C00 probe checks communication. Confirm the full configuration upload and recovery from failures.,5.5.01/checkout-tests.csv#11
+2,Front panel ON button,Read,Documented,Documented,Documented,"Test 2 uses general validation, so a format mismatch can also fail the checksum row. Separate the two diagnoses. Cover checksum-valid but incompatible images.",5.5.01/checkout-tests.csv#12
+3,Front panel OFF button,Read,Documented,Documented,Documented,"Test 2 uses general validation, so a format mismatch can also fail the checksum row. Separate the two diagnoses. Cover checksum-valid but incompatible images.",5.5.01/checkout-tests.csv#13
+4,Front panel UP button,Read,Documented,Documented,Documented,"Match the five C01 states. Earlier 2.02 passive captures cover released, OFF, UP and DOWN. Confirm local ON separately from remote control and test multiple simultaneous keys.",5.5.01/checkout-tests.csv#14
+5,Front panel DOWN button,Read,Documented,Documented,Documented,"Match the five C01 states. Earlier 2.02 passive captures cover released, OFF, UP and DOWN. Confirm local ON separately from remote control and test multiple simultaneous keys.",5.5.01/checkout-tests.csv#15
+6,Front panel LEDs on,Read,Documented,Documented,Documented,"Match the five C01 states. Earlier 2.02 passive captures cover released, OFF, UP and DOWN. Confirm local ON separately from remote control and test multiple simultaneous keys.",5.5.01/checkout-tests.csv#16
+7,Front panel LEDs off,Read,Documented,Documented,Documented,"Match the five C01 states. Earlier 2.02 passive captures cover released, OFF, UP and DOWN. Confirm local ON separately from remote control and test multiple simultaneous keys.",5.5.01/checkout-tests.csv#17
+8,Door switch open,Read,Documented,Documented,Documented,"Match the five C01 states. Earlier 2.02 passive captures cover released, OFF, UP and DOWN. Confirm local ON separately from remote control and test multiple simultaneous keys.",5.5.01/checkout-tests.csv#18
+9,Door switch closed,Sim,Documented,Documented,Documented,Capture operator confirmation and verify the final state after success and interruption.,5.5.01/checkout-tests.csv#19
+10,Ash drawer switch open,Sim,Documented,Documented,Documented,Capture operator confirmation and verify the final state after success and interruption.,5.5.01/checkout-tests.csv#20
+11,Ash drawer switch closed,Read,Documented,Documented,Documented,"Individual transitions captured on 2.02 and 2.06. Test missing, bouncing and stale reads and validate later profiles.",5.5.01/checkout-tests.csv#21
+12,Plate motor on,Read,Documented,Documented,Documented,"Individual transitions captured on 2.02 and 2.06. Test missing, bouncing and stale reads and validate later profiles.",5.5.01/checkout-tests.csv#22
+13,Plate motor off,Read,Documented,Documented,Documented,"Individual transitions captured on 2.02 and 2.06. Test missing, bouncing and stale reads and validate later profiles.",5.5.01/checkout-tests.csv#23
+14,Plates in burn position,Read,Documented,Documented,Documented,"Individual transitions captured on 2.02 and 2.06. Test missing, bouncing and stale reads and validate later profiles.",5.5.01/checkout-tests.csv#24
+15,Air pump on,Blocked,Documented,Documented,Documented,Missing proven cleanup and sequence evidence.,5.5.01/checkout-tests.csv#25
+16,Air pump off,"Read, disputed",C02.0 and C03.1 clear,C02.0 and C03.1 clear,C02.0 and C03.1 clear,Resolve the polarity error above. Require fresh paired observations.,5.5.01/checkout-tests.csv#26
+17,Convection fan level 1,Manual,Documented,Documented,Documented,Preserve an operator verdict independently of the stop signal.,5.5.01/checkout-tests.csv#27
+18,Convection fan level 2,Sim,Documented,Documented,Documented,BixCheck uses C03 bit 2 as a cross-check. Python relies on the observer. Include both kinds of evidence and reconcile conflicts.,5.5.01/checkout-tests.csv#28
+19,Convection fan level 3,Sim,Documented,Documented,Documented,BixCheck uses C03 bit 2 as a cross-check. Python relies on the observer. Include both kinds of evidence and reconcile conflicts.,5.5.01/checkout-tests.csv#29
+20,Convection fan level 4,"Sim, disputed",25–100 on formats above 03,25–100 on formats above 03,25–100 on formats above 03,Resolve format selection above. Verify each output and termination separately.,5.5.01/checkout-tests.csv#30
+21,Convection fan off,"Sim, disputed",25–100 on formats above 03,25–100 on formats above 03,25–100 on formats above 03,Resolve format selection above. Verify each output and termination separately.,5.5.01/checkout-tests.csv#31
+22,Thermometer,"Sim, disputed",25–100 on formats above 03,25–100 on formats above 03,25–100 on formats above 03,Resolve format selection above. Verify each output and termination separately.,5.5.01/checkout-tests.csv#32
+23,Fan potentiometer low,"Sim, disputed",25–100 on formats above 03,25–100 on formats above 03,25–100 on formats above 03,Resolve format selection above. Verify each output and termination separately.,5.5.01/checkout-tests.csv#33
+24,Fan potentiometer high,Sim,Documented,Documented,Documented,Verify actual stop independently of the request.,5.5.01/checkout-tests.csv#34
+25,Fan potentiometer detent,Manual,Documented,Documented,Documented,BixCheck reads signed C04 and displays temperature. Include raw and converted readings plus operator plausibility check.,5.5.01/checkout-tests.csv#35
+26,Feed potentiometer low,Manual,0–3,0–3,0–3,Add C09 predicates and boundary tests above.,5.5.01/checkout-tests.csv#36
+27,Feed potentiometer high,Manual,252–255,252–255,252–255,Add C09 predicates and boundary tests above.,5.5.01/checkout-tests.csv#37
+28,Feed potentiometer detent,Manual,121–134,121–134,121–134,Add C09 predicates and boundary tests above.,5.5.01/checkout-tests.csv#38
+29,Thermocouple,Manual,0–3,0–3,0–3,Add C0A predicates and boundary tests above.,5.5.01/checkout-tests.csv#39
+30,Thermostat open,Manual,252–255,252–255,252–255,Add C0A predicates and boundary tests above.,5.5.01/checkout-tests.csv#40
+31,Thermostat closed,Manual,121–134,121–134,121–134,Add C0A predicates and boundary tests above.,5.5.01/checkout-tests.csv#41
+32,Power plug wiring,Manual,Documented,Documented,Documented,Record visual observation and relevant sensor evidence separately.,5.5.01/checkout-tests.csv#42
+33,Fuel select switch wood / B,Read,Documented,Documented,Documented,"C06 bit 2 has live support. Distinguish switch state from actual heat response, especially on format 07.",5.5.01/checkout-tests.csv#43
+34,Fuel select switch corn / A,Read,Documented,Documented,Documented,"C06 bit 2 has live support. Distinguish switch state from actual heat response, especially on format 07.",5.5.01/checkout-tests.csv#44
+35,Data communication link,Manual,Documented,Documented,Documented,Preserve qualified operator observation. Do not infer wiring from software.,5.5.01/checkout-tests.csv#45
+36,Checksum verified,Read,Documented,Documented,Documented,"Python checks C02 bit 2, supported by captures. All three EXEs leave these interactive indices to the operator. Record the source of each verdict.",5.5.01/checkout-tests.csv#46
+37,Data format matched,Read,Documented,Documented,Documented,"Python checks C02 bit 2, supported by captures. All three EXEs leave these interactive indices to the operator. Record the source of each verdict.",5.5.01/checkout-tests.csv#47
+38,Exhaust fan full power,Sim,≥120,≥120 with repeated sampling,≥120 with repeated sampling,"Raw C05 thresholds agree at ≥120 and 56–72. A single simulated read does not reproduce vendor settling, repeated sampling or timeout handling.",5.5.01/checkout-tests.csv#2
+39,Exhaust fan 1/2 power,Sim,56–72,56–72 with repeated sampling,56–72 with repeated sampling,"Raw C05 thresholds agree at ≥120 and 56–72. A single simulated read does not reproduce vendor settling, repeated sampling or timeout handling.",5.5.01/checkout-tests.csv#3
+40,Exhaust fan off,"Sim, disputed",0–3,Zero only,Zero only,Apply the selected host tolerance and verify coast-down and missing data.,5.5.01/checkout-tests.csv#4
+41,'1' side igniter test,Blocked,Documented,Documented,Documented,"First action incomplete. Both lack proven cleanup. Reconstruct the paired, timed sequence and evidence for each side.",5.5.01/checkout-tests.csv#5
+42,'2' side igniter test,Blocked,Documented,Documented,Documented,"First action incomplete. Both lack proven cleanup. Reconstruct the paired, timed sequence and evidence for each side.",5.5.01/checkout-tests.csv#6
+43,'1' side igniter check,Blocked,Documented,Documented,Documented,Model paired C06 result bits and cleanup. The manual's prose duplicates side 2. Its sample report and all three tables identify 43 as side 1 and 44 as side 2.,5.5.01/checkout-tests.csv#7
+44,'2' side igniter check,Blocked,Documented,Documented,Documented,Model paired C06 result bits and cleanup. The manual's prose duplicates side 2. Its sample report and all three tables identify 43 as side 1 and 44 as side 2.,5.5.01/checkout-tests.csv#8
+45,Feed motor / sensor,Blocked,16–104,16–104,16–104,Raw C07 window 16–104 is represented. Cleanup and real timing/sensor evidence remain incomplete.,5.5.01/checkout-tests.csv#9

@@ -1,0 +1,139 @@
+.cfg {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+}
+.cfg .stack, .cfg .card, .cfg .card-body, .cfg .grid2 > *, .cfg .field { min-width: 0; }
+.cfg .stack { grid-template-columns: minmax(0, 1fr); }
+.cfg-meta, .cfg-hint, .cfg-check { font-size: 13px; }
+.cfg-meta .mono { font-weight: 600; }
+.cfg-hint { max-width: 35rem; }
+.cfg-end { justify-content: flex-end; }
+.cfg-wrap { overflow-wrap: anywhere; white-space: normal; }
+.cfg .grid2 { align-items: start; }
+.cfg-search { display: flex; align-items: center; position: relative; color: var(--muted); }
+.cfg-search input { padding-left: 34px; width: 252px; }
+.cfg-search .icon { position: absolute; left: 11px; pointer-events: none; }
+.cfg-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  line-height: 1.4;
+}
+.cfg-setting + .cfg-setting { border-top: 1px solid var(--line); }
+.cfg-setting:first-child { padding-top: 0; }
+.cfg-setting:last-child { padding-bottom: 0; }
+.cfg-setting strong, .cfg-matrix strong { font-size: 13px; font-weight: 540; }
+.cfg-setting small, .cfg-matrix small {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.cfg [data-setting] { width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.cfg [data-setting].cfg-dirty {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, white);
+}
+.cfg [data-setting][aria-invalid="true"] { border-color: var(--red); }
+.cfg-matrix .table-scroll { margin: 0; padding: 0; overflow-x: auto; }
+.cfg-matrix table { width: 100%; min-width: 670px; table-layout: fixed; }
+.cfg-matrix th:first-child, .cfg-matrix td:first-child {
+  width: 112px;
+  text-align: left;
+  padding-left: 4px;
+  white-space: normal;
+}
+.cfg-matrix td, .cfg-matrix th { padding: 10px 4px; text-align: center; }
+.cfg-matrix small { font-size: 10px; color: var(--muted); margin-top: 5px; white-space: nowrap; }
+.cfg-matrix input { padding: 7px 4px; text-align: center; max-width: 100px; }
+.cfg-footer {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 28px #17232d20;
+  font-size: 13px;
+  font-weight: 550;
+  background: white;
+}
+#cfg-scope { max-width: min(100%, 280px); font-size: 13px; }
+.cfg [hidden] { display: none; }
+.cfg-diff { max-height: 43vh; overflow: auto; min-width: 0; }
+.cfg-diff .table-scroll { margin: 0; padding: 0; }
+.cfg-selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cfg select, .cfg input { max-width: 100%; }
+.cfg-check { display: flex; align-items: center; gap: 9px; }
+.cfg .cfg-check input { flex: none; width: 16px; height: 16px; accent-color: var(--accent); }
+.cfg input[type=file] { box-sizing: border-box; width: 100%; min-width: 0; }
+.cfg details { min-width: 0; }
+.cfg-details { border-top: 1px solid var(--line); padding-top: 14px; }
+.cfg summary { font-size: 13px; font-weight: 550; cursor: pointer; }
+.cfg details[open] > summary { margin-bottom: 15px; }
+.cfg details .table-scroll { margin: 0; padding: 0; }
+.cfg .card-body > .table-scroll + details { margin-top: 16px; }
+@container (max-width: 740px) {
+  .cfg-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cfg-hint { flex: 1 1 220px; }
+  .cfg-matrix th:first-child, .cfg-matrix td:first-child {
+    width: 86px;
+    position: sticky;
+    left: 0;
+    background: white;
+    box-shadow: 1px 0 0 var(--line);
+  }
+}
+@container (max-width: 600px) {
+  .cfg-search, .cfg-search input, .cfg-tools .tabs { width: 100%; }
+  .cfg-tools .tabs button { flex: 1; white-space: nowrap; }
+  .cfg-footer { bottom: 6px; padding: 12px; font-size: 12px; }
+  .cfg-footer .row { width: 100%; justify-content: flex-end; }
+  .cfg .grid2, .cfg-selects { grid-template-columns: minmax(0, 1fr); }
+  .cfg .card-head { flex-wrap: wrap; gap: 10px; }
+}
+
+.cfg-steps, .cfg-quick, .cfg-adjust { display: grid; gap: 8px; }
+.cfg-steps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.cfg-steps button {
+  background: white; border: 1px solid var(--line); color: inherit;
+  border-radius: 9px; min-height: 40px; text-align: center; font-size: 15px; font-weight: 600;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.cfg-steps button:hover { border-color: var(--accent); }
+.cfg-steps button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+.cfg-quick { gap: clamp(12px, 3cqi, 36px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cfg-quick strong { font-size: 14px; font-weight: 560; }
+.cfg-adjust { grid-template-columns: 38px minmax(0, 1fr) 38px; align-items: center; margin: 8px 0 4px; }
+.cfg-adjust .btn { width: 38px; height: 38px; }
+.cfg-adjust input { width: 100%; min-width: 0; height: 40px; padding: 6px; font-size: 17px; text-align: center; font-variant-numeric: tabular-nums; }
+.cfg-adjust input.cfg-dirty { border-color: var(--accent); }
+.cfg-adjust input[aria-invalid="true"] { border-color: var(--red); }
+.cfg-readback { padding: 16px; }
+.cfg-readback .cfg-service { margin-top: 12px; }
+.cfg-service .table-scroll { max-width: 100%; }
+.cfg-service summary { color: var(--muted); }
+.cfg li { font-size: 14px; line-height: 1.55; margin-bottom: 5px; }
+@container (max-width: 630px) {
+  .cfg-steps { gap: 4px; }
+  .cfg-steps button { padding: 0; }
+  .cfg-quick { grid-template-columns: minmax(0, 1fr); }
+}
+#cfg-print-area { display: none; }
+@media print {
+  body:has(#cfg-print-area) > :not(#cfg-print-area) { display: none !important; }
+  body:has(#cfg-print-area), html:has(#cfg-print-area) { display: block !important; overflow: visible !important; height: auto !important; background: white; }
+  #cfg-print-area, #cfg-print-area .grid2, #cfg-print-area .table-scroll, #cfg-print-area .card {
+    display: block !important; width: 100%; max-height: none; overflow: visible; margin: 0;
+    padding: 0; border: 0; box-shadow: none; background: white; color: black;
+  }
+  #cfg-print-area h1 { font-size: 18pt; }
+  #cfg-print-area pre { white-space: pre-wrap; font-size: 9pt; }
+  #cfg-print-area tr, #cfg-print-area h2 { break-inside: avoid; }
+  #cfg-print-area td, #cfg-print-area th {
+    color: black; padding: 4px; font-size: 9pt; white-space: normal; overflow-wrap: anywhere;
+  }
+}

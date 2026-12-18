@@ -1,0 +1,40 @@
+Recorded observations only. Unknown means missing, stale or inapplicable.
+A matching light pattern alone cannot establish a fault.
+
+validation/traffic.jsonl
+  2026-08-23T22:04:09.569093+00:00  firmware=2.02  format=04  state=unknown  current=unknown  target=1  alarm=recent lights none
+  2026-08-23T22:04:10.092627+00:00  state=Off
+  2026-08-23T22:04:33.272014+00:00  state=unknown  target=unknown  alarm=unknown
+  2026-08-23T22:04:33.273480+00:00  alarm=recent lights none
+  2026-08-23T22:04:33.279513+00:00  target=1
+  2026-08-23T22:04:33.280161+00:00  state=Off
+  2026-08-23T22:05:31.852438+00:00  state=unknown  target=unknown  alarm=unknown
+  2026-08-23T22:05:31.855978+00:00  alarm=recent lights 1, 2
+  2026-08-23T22:05:31.858048+00:00  target=2
+  2026-08-23T22:05:31.858655+00:00  state=Prefill
+  2026-08-23T22:06:14.907947+00:00  target=1
+  2026-08-23T22:06:17.374937+00:00  alarm=recent lights 1 (matches Power interruption during operation)
+  2026-08-23T22:07:02.416827+00:00  state=unknown  target=unknown  alarm=unknown
+  2026-08-23T22:07:02.420692+00:00  alarm=recent lights none
+  2026-08-23T22:07:02.423007+00:00  target=1
+  2026-08-23T22:07:02.423712+00:00  state=Off
+  1296 parsed frames, 0 malformed lines
+
+captures/fw202-fault8-traffic.jsonl
+  2026-08-23T22:18:17.675445+00:00  firmware=2.02  format=04  state=Off  current=unknown  target=1  alarm=recent lights 8 (matches Feeder-wheel failure)
+  351 parsed frames, 0 malformed lines
+
+live-qualification/accidental-on-off-monitor-traffic.jsonl
+  2026-08-30T23:26:30.620020+00:00  firmware=2.06  format=05  state=Prefill  current=unknown  target=unknown  alarm=unknown
+  2026-08-30T23:26:31.735163+00:00  alarm=T13 0x00
+  2026-08-30T23:26:32.050995+00:00  target=1
+  206 parsed frames, 0 malformed lines
+
+live-qualification/checksum-valid-cooldown-traffic.jsonl
+  2026-08-30T23:29:40.779217+00:00  firmware=2.06  format=05  state=Cooldown  current=unknown  target=unknown  alarm=T13 0x00
+  2026-08-30T23:29:41.055062+00:00  target=1
+  2026-08-30T23:41:54.454979+00:00  state=unknown  target=unknown  alarm=unknown
+  2026-08-30T23:41:54.722898+00:00  state=Off
+  2026-08-30T23:41:56.374821+00:00  alarm=T13 0x00
+  2026-08-30T23:41:56.374967+00:00  target=1
+  10595 parsed frames, 0 malformed lines

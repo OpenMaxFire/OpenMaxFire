@@ -1,0 +1,61 @@
+BixCheck,Table,Index,Vendor label,API equivalent,Assessment,Next check,Vendor location
+5.0.21,utility,0,Flue Monitor,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.0.21/data-elements.csv#2
+5.0.21,utility,1,Fuel A Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.0.21/data-elements.csv#3
+5.0.21,utility,2,Fuel B Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.0.21/data-elements.csv#4
+5.0.21,utility,3,Telemetry,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.0.21/data-elements.csv#5
+5.0.21,remote_buttons,0,Off,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.0.21/data-elements.csv#6
+5.0.21,remote_buttons,1,On,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.0.21/data-elements.csv#7
+5.0.21,remote_buttons,2,Up,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.0.21/data-elements.csv#8
+5.0.21,remote_buttons,3,Down,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.0.21/data-elements.csv#9
+5.0.21,test_settings,0,Data Out,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.0.21/data-elements.csv#29
+5.0.21,test_settings,1,Data In,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.0.21/data-elements.csv#30
+5.0.21,test_settings,2,Status,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.0.21/data-elements.csv#31
+5.0.21,adjustment_descriptions,0,Fan,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#41
+5.0.21,adjustment_descriptions,1,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#42
+5.0.21,adjustment_descriptions,2,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#43
+5.0.21,adjustment_descriptions,3,Feed,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#44
+5.0.21,adjustment_descriptions,4,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#45
+5.0.21,adjustment_descriptions,5,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#46
+5.0.21,adjustment_descriptions,6,Ash,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#47
+5.0.21,adjustment_descriptions,7,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#48
+5.0.21,adjustment_descriptions,8,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.0.21/data-elements.csv#49
+5.5.00,utility,0,Flue Monitor,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.00/data-elements.csv#2
+5.5.00,utility,1,Fuel A Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.00/data-elements.csv#3
+5.5.00,utility,2,Fuel B Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.00/data-elements.csv#4
+5.5.00,utility,3,Telemetry,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.00/data-elements.csv#5
+5.5.00,remote_buttons,0,Off,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.00/data-elements.csv#6
+5.5.00,remote_buttons,1,On,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.00/data-elements.csv#7
+5.5.00,remote_buttons,2,Up,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.00/data-elements.csv#8
+5.5.00,remote_buttons,3,Down,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.00/data-elements.csv#9
+5.5.00,test_settings,0,Data Out,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.00/data-elements.csv#29
+5.5.00,test_settings,1,Data In,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.00/data-elements.csv#30
+5.5.00,test_settings,2,Status,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.00/data-elements.csv#31
+5.5.00,adjustment_descriptions,0,Fan,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#41
+5.5.00,adjustment_descriptions,1,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#42
+5.5.00,adjustment_descriptions,2,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#43
+5.5.00,adjustment_descriptions,3,Feed,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#44
+5.5.00,adjustment_descriptions,4,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#45
+5.5.00,adjustment_descriptions,5,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#46
+5.5.00,adjustment_descriptions,6,Ash,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#47
+5.5.00,adjustment_descriptions,7,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#48
+5.5.00,adjustment_descriptions,8,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.00/data-elements.csv#49
+5.5.01,utility,0,Flue Monitor,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.01/data-elements.csv#2
+5.5.01,utility,1,Fuel A Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.01/data-elements.csv#3
+5.5.01,utility,2,Fuel B Data,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.01/data-elements.csv#4
+5.5.01,utility,3,Telemetry,MonitorState or ConfigurationImage,Partial,UI layout later. Validate monitor and settings workflows independently.,5.5.01/data-elements.csv#5
+5.5.01,remote_buttons,0,Off,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.01/data-elements.csv#6
+5.5.01,remote_buttons,1,On,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.01/data-elements.csv#7
+5.5.01,remote_buttons,2,Up,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.01/data-elements.csv#8
+5.5.01,remote_buttons,3,Down,RemoteButton and plan_control,Partial,Verify fresh command outcomes separately. See Control appendix.,5.5.01/data-elements.csv#9
+5.5.01,test_settings,0,Data Out,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.01/data-elements.csv#29
+5.5.01,test_settings,1,Data In,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.01/data-elements.csv#30
+5.5.01,test_settings,2,Status,AuditTrail and raw response records,Partial,"Test decoded status, timestamps, missing data and operator feedback.",5.5.01/data-elements.csv#31
+5.5.01,adjustment_descriptions,0,Fan,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#41
+5.5.01,adjustment_descriptions,1,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#42
+5.5.01,adjustment_descriptions,2,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#43
+5.5.01,adjustment_descriptions,3,Feed,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#44
+5.5.01,adjustment_descriptions,4,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#45
+5.5.01,adjustment_descriptions,5,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#46
+5.5.01,adjustment_descriptions,6,Ash,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#47
+5.5.01,adjustment_descriptions,7,Fuel A,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#48
+5.5.01,adjustment_descriptions,8,Fuel B,ConfigurationSchema grouping,Client later,Preserve units and fuel-bank association in reports and UI.,5.5.01/data-elements.csv#49

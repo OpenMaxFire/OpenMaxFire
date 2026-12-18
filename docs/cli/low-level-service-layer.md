@@ -1,19 +1,16 @@
 # Low-level service layer
 
-Snapshot date: 2026-09-10
+The `maxfirectl` syntax here applies to the research client. For basic
+controls, read-only diagnostics and simulator workflows, see the
+[openmaxfire application](../app/README.md).
 
-This is the CLI-facing guide to the register-level service primitives. The
-authoritative separation of the reusable Python package from the CLI, future
-GUI, and Home Assistant clients is defined in the
-[Python API roadmap](../api/README.md).
-
-OpenMaxFire 0.11 retains the register-level foundation beneath Monitor,
-Checkout, configuration, and future GUI workflows. Generic writes remain
-research primitives: the four remote-button bytes and one narrowly scoped 2.06
-checksum-repair command have physical evidence, but arbitrary A/C/D writes
-remain unqualified. Generic firmware-loader access is blocked; the only
-physical-loader candidate is the separately documented P0 manual-reset
-cold-bench workflow.
+The [API roadmap](../api/README.md) describes the services behind the
+command line, native Tk desktop and browser. Generic writes remain
+research primitives. The four remote-button bytes and one narrowly scoped
+2.06 checksum-repair command have physical evidence. Arbitrary A/C/D writes
+remain unqualified. Generic firmware-loader access stays blocked.
+The stock P0 manual-reset experiment has its own cold-bench qualification
+plan.
 
 ## Capability boundary
 
@@ -142,9 +139,8 @@ Exact TX/RX traffic can be preserved with the global `--traffic-log` option.
 
 ## What this enables
 
-Once the remaining register meanings and safe sequences are verified, the
-high-level features can all call this layer rather than implementing their own
-serial behavior:
+The application uses shared services for these workflows. The evidence
+for each operation depends on the profile and connection type.
 
 - Monitor and diagnostics: named reads and telemetry subscriptions.
 - Normal control: guarded commands followed by state readback.
@@ -160,10 +156,10 @@ serial behavior:
 2. Determine which C writes are readable state, command latches, timed actions,
    or actuator controls; same-address readback is not universally meaningful.
 3. Resolve D-space host semantics and remaining format-04 telemetry fields.
-4. Build EEPROM diff/restore above transactions with controller/data-format
-   compatibility, checksum ordering, pre-write backup, and final verification.
-5. Build Checkout profiles with actuator timeouts, cleanup, interlocks, and
-   durable reports.
+4. Verify the [configuration workflow](../api/configuration.md) on recoverable
+   hardware, including persistence, restoration and interruption handling.
+5. Qualify each physical output and cleanup independently of the
+   [simulated Checkout reports](../api/checkout.md).
 6. Keep the authenticated loader planner, exact-type simulator, and named P0
    manual-reset workflow separate from normal register traffic.
 7. Prove ordinary communication on P0, then run one zero-write rehearsal,

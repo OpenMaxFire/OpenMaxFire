@@ -1,0 +1,15 @@
+stock handoff PC=1825, bank=0, RAM[2C]=00, RAM[70]=00, RAM[71]=00
+  First 2C access: read 00 at PC=02F6, direct
+  ADCON0 writes PC:value 0223:81 02FF:81 02FF:89 030B:8D 02FF:91 0314:95 02FF:99 0342:9D 02FF:A1 034B:A5 02FF:A9 02FF:81
+  Final ADCON0=81 ADCON1=09
+  First 70 accesses 18A5:read/00 18D5:read/00 18A5:read/00 18D5:read/00 18A5:read/00 18D5:read/00
+OMF handoff PC=1825, bank=0, RAM[2C]=49, RAM[70]=FF, RAM[71]=FF
+  First 2C access: read 49 at PC=02F6, direct
+  ADCON0 writes PC:value 0223:81 02FF:C9 02FF:C1 02FF:C9 030B:CD 02FF:D1 0314:D5 02FF:D9 0342:DD 02FF:E1 034B:E5 02FF:E9
+  Final ADCON0=E9 ADCON1=09
+  First 70 accesses 18A5:read/FF 18A7:read/FF 18A7:write/00 18D5:read/00 18A5:read/00 18D5:read/00
+OMF, clear 2C handoff PC=1825, bank=0, RAM[2C]=00, RAM[70]=FF, RAM[71]=FF
+  First 2C access: read 00 at PC=02F6, direct
+  ADCON0 writes PC:value 0223:81 02FF:81 02FF:89 030B:8D 02FF:91 0314:95 02FF:99 0342:9D 02FF:A1 034B:A5 02FF:A9 02FF:81
+  Final ADCON0=81 ADCON1=09
+  First 70 accesses 18A5:read/FF 18A7:read/FF 18A7:write/00 18D5:read/00 18A5:read/00 18D5:read/00

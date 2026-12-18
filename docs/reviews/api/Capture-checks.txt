@@ -1,0 +1,7 @@
+Recordings 79
+Exact profile {'unknown': 28, 'fw202-format04': 25, 'fw206-format05': 26}
+frames 36735
+malformed 7
+trailing 0
+rx_bytes 241383
+Matched 256-byte transfers 11

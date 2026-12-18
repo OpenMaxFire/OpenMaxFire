@@ -37,6 +37,9 @@ jobs:
           maxfirectl encode read 0x03 --unit A
           maxfirectl ports --json
           maxfirectl --version
+          openmaxfire --version
+          openmaxfire status --brief
+          openmaxfire checkout simulate --apply
 
   package:
     name: Build and install package
@@ -55,8 +58,16 @@ jobs:
           python -m pip install dist/*.whl
           python -m pip check
           maxfirectl --version
+          openmaxfire --version
+          openmaxfire status --brief
+          openmaxfire checkout simulate --apply
           maxfirectl encode button off
           python -c "import openmaxfire; assert openmaxfire.__version__"
+      - name: Build and check the portable app without site packages
+        run: |
+          python tools/build_app.py dist/*.whl
+          python -I -S dist/OpenMaxFire.pyz status --brief
+          python -I -S dist/OpenMaxFire.pyz checkout simulate --apply
 
   hardware-source:
     name: Full-controller source gates

@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "file": "2026-08-22-fw202-format04/maxfire-fw202-format04-eeprom.json",
+      "profile": "fw202-format04",
+      "sha256": "5ceb73151c785a4561f37abe5f379bd1f94d3b6833fc83636453d82124174f0e",
+      "checksum": "EFCE",
+      "valid": true
+    },
+    {
+      "file": "2026-08-30-fw202-compatibility/fw202-format04-baseline-backup.json",
+      "profile": "fw202-format04",
+      "sha256": "5ceb73151c785a4561f37abe5f379bd1f94d3b6833fc83636453d82124174f0e",
+      "checksum": "EFCE",
+      "valid": true
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/initial-identification/eeprom-01.json",
+      "profile": "fw206-format05",
+      "sha256": "c1b8da891e94357f1d3bb23004d44aa663943f1d28fb734bef56dfa3e5bd0cfd",
+      "checksum": "D168",
+      "valid": false
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/initial-identification/eeprom-02.json",
+      "profile": "fw206-format05",
+      "sha256": "c1b8da891e94357f1d3bb23004d44aa663943f1d28fb734bef56dfa3e5bd0cfd",
+      "checksum": "D168",
+      "valid": false
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/checksum-repair/prewrite-eeprom.json",
+      "profile": "fw206-format05",
+      "sha256": "c1b8da891e94357f1d3bb23004d44aa663943f1d28fb734bef56dfa3e5bd0cfd",
+      "checksum": "D168",
+      "valid": false
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/checksum-repair/postwrite-eeprom.json",
+      "profile": "fw206-format05",
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2",
+      "checksum": "576B",
+      "valid": true
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/checksum-repair/postwrite-eeprom-02.json",
+      "profile": "fw206-format05",
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2",
+      "checksum": "576B",
+      "valid": true
+    },
+    {
+      "file": "2026-08-30-fw206-compatibility/checksum-repair/post-coldboot-eeprom.json",
+      "profile": "fw206-format05",
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2",
+      "checksum": "576B",
+      "valid": true
+    },
+    {
+      "file": "2026-09-09-isolated-cable/eeprom-01.json",
+      "profile": "fw206-format05",
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2",
+      "checksum": "576B",
+      "valid": true
+    },
+    {
+      "file": "2026-09-09-isolated-cable/eeprom-02.json",
+      "profile": "fw206-format05",
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2",
+      "checksum": "576B",
+      "valid": true
+    }
+  ],
+  "fw202_same_bytes": true,
+  "fw206_initial_same_bytes": true,
+  "fw206_repair_diff": [
+    {
+      "address": "A00",
+      "before": "D1",
+      "after": "57",
+      "fields": [
+        "stored_checksum"
+      ]
+    },
+    {
+      "address": "A01",
+      "before": "68",
+      "after": "6B",
+      "fields": [
+        "stored_checksum"
+      ]
+    }
+  ],
+  "fw206_after_matches": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "fw206_settings_unchanged": true
+}

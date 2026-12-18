@@ -1,0 +1,268 @@
+[
+  {
+    "build": "v1",
+    "source": "factory/2.06",
+    "target": "5215/2.02",
+    "cut_after_rows": 1,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0804",
+      "CR0b02",
+      "CR0c02"
+    ],
+    "previous_format": 5,
+    "required_format": 4,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": true
+  },
+  {
+    "build": "study",
+    "source": "factory/2.06",
+    "target": "5215/2.02",
+    "cut_after_rows": 1,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0804",
+      "CR0b02",
+      "CR0c02"
+    ],
+    "previous_format": 5,
+    "required_format": 4,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": true
+  },
+  {
+    "build": "v1",
+    "source": "5215/2.02",
+    "target": "5215/2.06",
+    "cut_after_rows": 312,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0805",
+      "CR0b02",
+      "CR0c06"
+    ],
+    "previous_format": 4,
+    "required_format": 5,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "5215/2.02",
+    "target": "5215/2.06",
+    "cut_after_rows": 312,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0805",
+      "CR0b02",
+      "CR0c06"
+    ],
+    "previous_format": 4,
+    "required_format": 5,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "v1",
+    "source": "5215/2.02",
+    "target": "5215/2.70",
+    "cut_after_rows": 623,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c70"
+    ],
+    "previous_format": 4,
+    "required_format": 7,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "5215/2.02",
+    "target": "5215/2.70",
+    "cut_after_rows": 623,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c70"
+    ],
+    "previous_format": 4,
+    "required_format": 7,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "v1",
+    "source": "5215/2.02",
+    "target": "5215/2.71",
+    "cut_after_rows": 934,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c71"
+    ],
+    "previous_format": 4,
+    "required_format": 7,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "5215/2.02",
+    "target": "5215/2.71",
+    "cut_after_rows": 934,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c71"
+    ],
+    "previous_format": 4,
+    "required_format": 7,
+    "stored_response": "AR0204",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "v1",
+    "source": "factory/2.06",
+    "target": "factory/2.06",
+    "cut_after_rows": 1245,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0805",
+      "CR0b02",
+      "CR0c06"
+    ],
+    "previous_format": 5,
+    "required_format": 5,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "factory/2.06",
+    "target": "factory/2.06",
+    "cut_after_rows": 1245,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0805",
+      "CR0b02",
+      "CR0c06"
+    ],
+    "previous_format": 5,
+    "required_format": 5,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "v1",
+    "source": "factory/2.06",
+    "target": "factory/2.70",
+    "cut_after_rows": 1556,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c70"
+    ],
+    "previous_format": 5,
+    "required_format": 7,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "factory/2.06",
+    "target": "factory/2.70",
+    "cut_after_rows": 1556,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c70"
+    ],
+    "previous_format": 5,
+    "required_format": 7,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "v1",
+    "source": "factory/2.06",
+    "target": "factory/2.71",
+    "cut_after_rows": 1867,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c71"
+    ],
+    "previous_format": 5,
+    "required_format": 7,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  },
+  {
+    "build": "study",
+    "source": "factory/2.06",
+    "target": "factory/2.71",
+    "cut_after_rows": 1867,
+    "exact_recovery": true,
+    "application_reads": [
+      "CR0000",
+      "CR0807",
+      "CR0b02",
+      "CR0c71"
+    ],
+    "previous_format": 5,
+    "required_format": 7,
+    "stored_response": "AR0205",
+    "read_error": null,
+    "application_test_eeprom_unchanged": true,
+    "off_seed_after_entry": false
+  }
+]

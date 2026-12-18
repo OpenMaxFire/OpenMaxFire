@@ -1,0 +1,17 @@
+Synthetic offline checks only. No hardware commands or recommended settings.
+fw202-format04
+  2 settings bytes changed
+  Edit, full restore, interrupted edit, recovery verified verified cancelled verified
+  Original, restored and recovered images share SHA-256 ebdc0a949fd2f19b1db9cedb270e7d1d21e16018caffac6e6413547bddcb1b4a
+fw206-format05
+  38 settings bytes changed
+  Edit, full restore, interrupted edit, recovery verified verified cancelled verified
+  Original, restored and recovered images share SHA-256 497d2e20a2859c6ecd550313ff8ce31c709e0a24f1b7efad7c352c948a290e9f
+fw270-format07
+  38 settings bytes changed
+  Edit, full restore, interrupted edit, recovery verified verified cancelled verified
+  Original, restored and recovered images share SHA-256 97e6d68dd880ca60ee073da66ddd4b79beab8dcbd3a04cd754ab1f5f4e7c97ce
+fw271-format07
+  38 settings bytes changed
+  Edit, full restore, interrupted edit, recovery verified verified cancelled verified
+  Original, restored and recovered images share SHA-256 4d8f05ee93414cada2005fd9c8a8de3834b38be0b2f46bae27419eb08abdb7bc

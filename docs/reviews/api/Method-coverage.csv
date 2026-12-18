@@ -1,0 +1,247 @@
+module,entry_point,statements,executed,missing_lines
+ash,AshEstimate.to_dict,1,1,
+ash,estimate_time_to_ash_dump,34,34,
+audit,AuditEvent.to_dict,1,1,
+audit,AuditSpan.to_dict,1,1,
+audit,AuditTrail.events,1,1,
+audit,AuditTrail.closed,1,1,
+audit,AuditTrail.session_document,1,1,
+audit,AuditTrail.sync_durable,6,5,161
+audit,AuditTrail.record,10,8,169 171
+audit,AuditTrail.checkpoint,1,1,
+audit,AuditTrail.span,12,10,192 194
+audit,AuditTrail.to_dict,1,1,
+audit,AuditTrail.write_jsonl,7,7,
+audit,AuditTrail.close,7,6,234
+backup,build_eeprom_backup,2,2,
+backup,EepromBackup.sha256,1,1,
+backup,EepromBackup.to_dict,1,1,
+backup,parse_eeprom_backup,1,1,
+backup,load_eeprom_backup,2,2,
+backup,save_json_document,23,21,244 245
+calibration,calibration_choices,5,5,
+calibration,CalibrationSelection.defaults,2,2,
+calibration,CalibrationPreview.to_dict,4,4,
+calibration,calculate_fuel_preset,13,11,201 203
+checkout,checkout_host,3,3,
+checkout,RegisterExpectation.evaluate,11,11,
+checkout,RegisterExpectation.to_dict,1,1,
+checkout,CheckoutTestDefinition.state_changing,1,1,
+checkout,CheckoutTestDefinition.command_for,3,3,
+checkout,CheckoutTestDefinition.for_profile,7,7,
+checkout,CheckoutTestDefinition.evaluate,9,9,
+checkout,CheckoutTestDefinition.to_dict,1,1,
+checkout,CheckoutPlan.to_dict,1,1,
+checkout,checkout_test,6,6,
+checkout,plan_checkout_test,23,21,340 348
+checkout,CheckoutResult.to_dict,2,2,
+checkout,evaluate_checkout_verification,42,42,
+checkout,CheckoutReport.counts,6,6,
+checkout,CheckoutReport.cancelled,1,1,
+checkout,CheckoutReport.complete,1,1,
+checkout,CheckoutReport.passed,1,1,
+checkout,CheckoutReport.to_dict,1,1,
+checkout,build_checkout_report,17,17,
+checkout,evaluate_checkout_output,26,25,662
+checkout_inputs,checkout_input_register,9,9,
+checkout_inputs,evaluate_checkout_input,55,54,82
+checkout_runner,ReadOnlyCheckoutRunner.run_test,4,4,
+checkout_runner,ReadOnlyCheckoutRunner.run_tests,10,10,
+checkout_runner,ReadOnlyCheckoutRunner.report,4,4,
+checkout_runner,ReadOnlyCheckoutRunner.run_report,5,5,
+checkout_sequences,exhaust_window,5,4,46
+checkout_sequences,evaluate_checkout_sequence,40,40,
+client,contains_loader_traffic,2,2,
+client,validate_generic_raw_payload,10,9,87
+client,StoveIdentity.firmware_version,1,1,
+client,StoveIdentity.recognized,1,1,
+client,StoveIdentity.profile,1,1,
+client,StoveIdentity.support,1,1,
+client,StoveIdentity.to_dict,2,2,
+client,MaxFireClient.send_raw,16,15,209
+client,MaxFireClient.exchange_raw,5,2,250 251 256
+client,MaxFireClient.read_register,1,1,
+client,MaxFireClient.query_register,42,42,
+client,MaxFireClient.identify,9,8,390
+client,MaxFireClient.identify_profile,2,2,
+client,MaxFireClient.read_eeprom,10,9,447
+client,MaxFireClient.capture_receive_only,9,4,470 471 472 473 474
+client,MaxFireClient.receive_response,20,20,
+client,MaxFireClient.write_register,1,1,
+client,MaxFireClient.write_register_verified,11,10,543
+client,MaxFireClient.remote_button,1,1,
+client,MaxFireClient.close,1,1,
+compatibility,ControllerSupportDecision.supported,1,1,
+compatibility,ControllerSupportDecision.to_dict,1,1,
+compatibility,firmware_version_is_known_unsupported,10,8,71 72
+compatibility,assess_controller_support,8,8,
+compatibility,require_supported_profile,6,6,
+configuration,ConfigurationField.decode,8,8,
+configuration,ConfigurationField.encode_into,36,29,85 88 89 91 93 100 122
+configuration,ConfigurationSchema.by_name,1,1,
+configuration,ConfigurationSchema.fields_at,1,1,
+configuration,configuration_schema,4,2,327 328
+configuration,ConfigurationValidation.valid,1,1,
+configuration,ConfigurationValidation.to_dict,1,1,
+configuration,ConfigurationChange.to_dict,1,1,
+configuration,ConfigurationImage.from_bytes,1,1,
+configuration,ConfigurationImage.from_mapping,12,10,394 399
+configuration,ConfigurationImage.from_backup_document,4,4,
+configuration,ConfigurationImage.sha256,1,1,
+configuration,ConfigurationImage.data_format,1,1,
+configuration,ConfigurationImage.stored_checksum,1,1,
+configuration,ConfigurationImage.calculated_checksum,1,1,
+configuration,ConfigurationImage.checksum_valid,1,1,
+configuration,ConfigurationImage.decoded,2,2,
+configuration,ConfigurationImage.validate,16,14,470 471
+configuration,ConfigurationImage.with_checksum,5,5,
+configuration,ConfigurationImage.with_edits,23,22,528
+configuration,ConfigurationImage.diff,10,10,
+configuration,ConfigurationPlan.has_writes,1,1,
+configuration,ConfigurationPlan.to_dict,1,1,
+configuration,preflight_configuration_restore,11,10,656
+configuration,plan_configuration_update,1,1,
+configuration,plan_configuration_restore,9,8,753
+configuration,plan_checksum_repair,1,1,
+configuration,plan_configuration_recovery,4,3,780
+configuration,plan_saved_recovery,12,10,845 852
+configuration_report,ConfigurationReport.is_lossless,1,1,
+configuration_report,ConfigurationReport.omitted_adjustments,2,2,
+configuration_report,ConfigurationReport.to_dict,2,2,
+configuration_report,format_configuration_report,19,18,195
+configuration_report,parse_configuration_report,55,53,222 280
+configuration_report,compare_configuration_report,15,14,309
+configuration_report,read_configuration_report,2,2,
+configuration_report,write_configuration_report,5,5,
+configuration_runner,ConfigurationExecutionResult.verified,1,1,
+configuration_runner,ConfigurationExecutionResult.to_dict,1,1,
+configuration_runner,execute_configuration_plan,10,8,277 279
+control,ControlSample.to_dict,1,1,
+control,ControlStep.to_dict,1,1,
+control,evaluate_control_step,66,61,112 114 119 139 154
+control,ControlPlan.to_dict,1,1,
+control,ControlResult.transmitted,1,1,
+control,ControlResult.to_dict,1,1,
+control,plan_control,75,74,280
+control_runner,execute_control,13,12,332
+diagnostics,SessionFeatures.calibration_previews,1,1,
+diagnostics,SessionFeatures.to_dict,1,1,
+diagnostics,session_features,20,20,
+diagnostics,DiagnosticReport.to_dict,4,4,
+diagnostics,collect_diagnostics,6,6,
+discovery,ProbeAttempt.to_dict,1,1,
+discovery,DetectionResult.detected,1,1,
+discovery,DetectionResult.support,1,1,
+discovery,DetectionResult.to_dict,1,1,
+discovery,DiscoveryReport.detected,1,1,
+discovery,DiscoveryReport.to_dict,1,1,
+discovery,detect_controller,23,20,118 125 132
+discovery,detect_controllers,7,7,
+faults,indicator_lights,3,3,
+faults,decode_format04_indicator_mask,5,5,
+flue,decode_flue_log_fields,11,11,
+flue,decode_flue_monitor,6,6,
+individualization,IndividualizationPreview.to_dict,1,1,
+individualization,preview_individualization,25,25,
+individualization,FormatImpact.to_dict,1,1,
+individualization,preview_format_impact,12,12,
+individualization,quickcal_settings,1,1,
+individualization,QuickCalPreview.to_dict,1,1,
+individualization,preview_quickcal,10,9,232
+models,decode_format04_state_candidate,17,17,
+models,StoveSnapshot.same_sweep,4,4,
+models,StoveSnapshot.to_dict,1,1,
+models,decode_stove_snapshot,161,161,
+monitor,AlarmObservation.to_dict,1,1,
+monitor,ReplayResult.typed_snapshot,1,1,
+monitor,ReplayResult.to_dict,1,1,
+monitor,MonitorState.discard_incomplete_pairs,1,1,
+monitor,MonitorState.alarm_history,5,5,
+monitor,MonitorState.observe,47,46,240
+monitor,MonitorState.telemetry_observed_monotonic_ns,5,5,
+monitor,MonitorState.typed_snapshot,9,8,364
+monitor,MonitorState.snapshot,13,12,511
+monitor,JsonlMonitorRecorder.record,2,2,
+monitor,JsonlMonitorRecorder.close,2,2,
+monitor,format_monitor_summary,56,50,637 652 660 662 669 673
+monitor,replay_capture,109,105,718 721 722 760
+profiles,ControllerCapabilities.state,1,1,
+profiles,ControllerCapabilities.available,1,1,
+profiles,ControllerCapabilities.to_dict,1,1,
+profiles,ControllerProfile.firmware_version,1,1,
+profiles,ControllerProfile.matches,1,1,
+profiles,ControllerProfile.to_dict,1,1,
+profiles,select_profile,1,1,
+profiles,profile_for_data_format,2,2,
+protocol,encode_read_register,3,3,
+protocol,encode_write_register,4,4,
+protocol,encode_remote_button,5,3,167 168
+protocol,decode_register_request,18,14,193 194 198 201
+protocol,parse_response_line,36,30,219 220 227 229 237 261
+protocol,combine_telemetry_word,1,1,
+protocol,decode_igniter_state,4,4,
+protocol,decode_operating_state,22,22,
+protocol,ResponseLineParser.feed,25,25,
+protocol,ResponseLineParser.pending,1,1,
+protocol,stove_multiply_parameter_to_percentage,9,8,413
+protocol,percentage_to_stove_multiply_parameter,11,9,434 443
+protocol,calculate_configuration_checksum,24,23,485
+services,execute_simulated_checkout,5,4,103
+session,ConnectionInfo.to_dict,1,1,
+session,ControllerSession.from_client,14,12,185 186
+session,ControllerSession.connect,24,21,219 220 221
+session,ControllerSession.simulated,8,7,270
+session,ControllerSession.capabilities,1,1,
+session,ControllerSession.simulated_backend,1,1,
+session,ControllerSession.closed,1,1,
+session,ControllerSession.link_status,1,1,
+session,ControllerSession.refresh_identity,4,3,321
+session,ControllerSession.read_register,1,1,
+session,ControllerSession.poll_snapshot,9,7,347 354
+session,ControllerSession.iter_snapshots,10,8,376 386
+session,ControllerSession.read_configuration_image,2,2,
+session,ControllerSession.configuration_backup_document,3,3,
+session,ControllerSession.claim_control_window,6,5,426
+session,ControllerSession.close,6,6,
+simulator,default_eeprom,6,6,
+simulator,default_controller_registers,1,1,
+simulator,SimulatedController.handle,41,39,134 135
+simulator,SimulatedController.remote_button_pending,1,1,
+simulator,SimulatedTransport.write,6,5,262
+simulator,SimulatedTransport.read,9,7,270 272
+simulator,SimulatedTransport.read_available,1,1,
+simulator,SimulatedTransport.queue_incoming,1,1,
+simulator,SimulatedTransport.close,1,1,
+telemetry_log,TelemetryRecorder.available_fields,1,1,
+telemetry_log,TelemetryRecorder.fields,1,1,
+telemetry_log,TelemetryRecorder.paused,1,1,
+telemetry_log,TelemetryRecorder.pause,2,2,
+telemetry_log,TelemetryRecorder.resume,2,2,
+telemetry_log,TelemetryRecorder.record,22,22,
+telemetry_log,TelemetryRecorder.close,5,5,
+transactions,TransactionOperation.to_dict,6,6,
+transactions,TransactionPlan.has_writes,1,1,
+transactions,TransactionPlan.to_dict,1,1,
+transactions,parse_transaction_plan,15,10,159 166 169 174 176
+transactions,load_transaction_plan,2,2,
+transactions,execute_transaction,31,27,238 239 242 271
+transport,SerialPortInfo.usb_id,3,2,47
+transport,SerialPortInfo.to_dict,3,3,
+transport,list_serial_ports,2,2,
+transport,SerialTransport.write,5,4,174
+transport,SerialTransport.read,1,1,
+transport,SerialTransport.read_available,2,2,
+transport,SerialTransport.set_timeout,4,4,
+transport,SerialTransport.set_baudrate,7,6,220
+transport,SerialTransport.set_break,3,2,236
+transport,SerialTransport.close,1,1,
+transport,JsonlTrafficRecorder.record,6,4,289 291
+transport,JsonlTrafficRecorder.close,2,2,
+transport,RecordingTransport.settings,1,1,
+transport,RecordingTransport.write,5,4,346
+transport,RecordingTransport.read,3,3,
+transport,RecordingTransport.read_available,4,4,
+transport,RecordingTransport.set_timeout,4,3,363
+transport,RecordingTransport.set_baudrate,4,3,369
+transport,RecordingTransport.set_break,4,3,375
+transport,RecordingTransport.close,11,5,385 386 387 388 389 393

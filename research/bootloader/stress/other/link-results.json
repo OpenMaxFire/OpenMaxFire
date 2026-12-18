@@ -1,0 +1,834 @@
+[
+  {
+    "build": "v1",
+    "mutated_requests": [
+      {
+        "phase": "hello",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 7
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "begin",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 14
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "first",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 13
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "second",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "middle",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "last",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "commit",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      }
+    ],
+    "duplicates": 1953,
+    "duplicated_begin": "progress reset, stale row rejected, full restart successful",
+    "repeated_hello": "held for 16 polls, launched after silence",
+    "cold_boot_ram_and_serial_noise": [
+      {
+        "image": "5215/2.02",
+        "ram_2c_observed": [
+          164,
+          164,
+          164,
+          164,
+          164,
+          37
+        ]
+      },
+      {
+        "image": "5215/2.06",
+        "ram_2c_observed": [
+          103,
+          103,
+          103,
+          103,
+          103,
+          37
+        ]
+      },
+      {
+        "image": "5215/2.70",
+        "ram_2c_observed": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          37
+        ]
+      },
+      {
+        "image": "5215/2.71",
+        "ram_2c_observed": [
+          73,
+          73,
+          73,
+          73,
+          73,
+          37
+        ]
+      },
+      {
+        "image": "factory/2.06",
+        "ram_2c_observed": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ]
+      },
+      {
+        "image": "factory/2.70",
+        "ram_2c_observed": [
+          223,
+          223,
+          223,
+          223,
+          223,
+          37
+        ]
+      },
+      {
+        "image": "factory/2.71",
+        "ram_2c_observed": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          37
+        ]
+      }
+    ],
+    "chained_interruptions": [
+      [
+        "5215/2.70",
+        20
+      ],
+      [
+        "factory/2.70",
+        1580
+      ],
+      [
+        "5215/2.70",
+        288
+      ],
+      [
+        "5215/2.06",
+        1949
+      ],
+      [
+        "factory/2.70",
+        1430
+      ],
+      [
+        "5215/2.06",
+        1732
+      ],
+      [
+        "factory/2.70",
+        1094
+      ],
+      [
+        "5215/2.06",
+        985
+      ],
+      [
+        "factory/2.06",
+        1460
+      ],
+      [
+        "5215/2.70",
+        281
+      ],
+      [
+        "factory/2.06",
+        1105
+      ],
+      [
+        "factory/2.71",
+        1272
+      ],
+      [
+        "factory/2.70",
+        1550
+      ],
+      [
+        "factory/2.06",
+        1188
+      ],
+      [
+        "factory/2.06",
+        803
+      ],
+      [
+        "5215/2.71",
+        1619
+      ],
+      [
+        "factory/2.06",
+        110
+      ],
+      [
+        "5215/2.02",
+        1252
+      ],
+      [
+        "5215/2.06",
+        904
+      ],
+      [
+        "5215/2.70",
+        1366
+      ],
+      [
+        "5215/2.06",
+        1622
+      ],
+      [
+        "5215/2.02",
+        951
+      ],
+      [
+        "factory/2.71",
+        881
+      ],
+      [
+        "5215/2.71",
+        873
+      ],
+      [
+        "5215/2.71",
+        1804
+      ],
+      [
+        "5215/2.06",
+        1098
+      ],
+      [
+        "5215/2.06",
+        1856
+      ],
+      [
+        "5215/2.71",
+        779
+      ],
+      [
+        "5215/2.70",
+        808
+      ],
+      [
+        "factory/2.71",
+        1450
+      ],
+      [
+        "5215/2.70",
+        942
+      ],
+      [
+        "factory/2.71",
+        93
+      ],
+      [
+        "factory/2.70",
+        239
+      ],
+      [
+        "5215/2.70",
+        1469
+      ],
+      [
+        "factory/2.70",
+        1523
+      ],
+      [
+        "factory/2.06",
+        1685
+      ],
+      [
+        "5215/2.70",
+        936
+      ],
+      [
+        "factory/2.06",
+        1870
+      ],
+      [
+        "factory/2.70",
+        1811
+      ],
+      [
+        "factory/2.70",
+        294
+      ],
+      [
+        "5215/2.71",
+        1344
+      ],
+      [
+        "factory/2.71",
+        1521
+      ],
+      [
+        "factory/2.71",
+        1423
+      ],
+      [
+        "factory/2.70",
+        1388
+      ],
+      [
+        "factory/2.06",
+        1484
+      ],
+      [
+        "5215/2.02",
+        1457
+      ],
+      [
+        "factory/2.71",
+        736
+      ],
+      [
+        "5215/2.71",
+        1883
+      ],
+      [
+        "5215/2.02",
+        1666
+      ],
+      [
+        "5215/2.70",
+        602
+      ],
+      [
+        "factory/2.71",
+        1522
+      ],
+      [
+        "5215/2.02",
+        770
+      ],
+      [
+        "factory/2.06",
+        1613
+      ],
+      [
+        "5215/2.02",
+        1541
+      ],
+      [
+        "factory/2.06",
+        989
+      ],
+      [
+        "factory/2.70",
+        44
+      ],
+      [
+        "5215/2.71",
+        1811
+      ],
+      [
+        "5215/2.71",
+        370
+      ],
+      [
+        "5215/2.71",
+        257
+      ],
+      [
+        "factory/2.70",
+        893
+      ],
+      [
+        "5215/2.06",
+        1872
+      ],
+      [
+        "5215/2.71",
+        366
+      ],
+      [
+        "5215/2.70",
+        1384
+      ],
+      [
+        "factory/2.70",
+        340
+      ]
+    ],
+    "full_recovery_after_chain": "factory/2.70"
+  },
+  {
+    "build": "study",
+    "mutated_requests": [
+      {
+        "phase": "hello",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 7
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "begin",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 14
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "first",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 13
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "second",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "middle",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "last",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      },
+      {
+        "phase": "commit",
+        "mutations": {
+          "single_bit": 128,
+          "truncated": 16,
+          "deleted": 16,
+          "adjacent_swap": 15
+        },
+        "valid_retry_after_each": true
+      }
+    ],
+    "duplicates": 1953,
+    "duplicated_begin": "progress reset, stale row rejected, full restart successful",
+    "repeated_hello": "held for 16 polls, launched after silence",
+    "cold_boot_ram_and_serial_noise": [
+      {
+        "image": "5215/2.02",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "5215/2.06",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "5215/2.70",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "5215/2.71",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "factory/2.06",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "factory/2.70",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "image": "factory/2.71",
+        "ram_2c_observed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "chained_interruptions": [
+      [
+        "5215/2.70",
+        20
+      ],
+      [
+        "factory/2.70",
+        1580
+      ],
+      [
+        "5215/2.70",
+        288
+      ],
+      [
+        "5215/2.06",
+        1949
+      ],
+      [
+        "factory/2.70",
+        1430
+      ],
+      [
+        "5215/2.06",
+        1732
+      ],
+      [
+        "factory/2.70",
+        1094
+      ],
+      [
+        "5215/2.06",
+        985
+      ],
+      [
+        "factory/2.06",
+        1460
+      ],
+      [
+        "5215/2.70",
+        281
+      ],
+      [
+        "factory/2.06",
+        1105
+      ],
+      [
+        "factory/2.71",
+        1272
+      ],
+      [
+        "factory/2.70",
+        1550
+      ],
+      [
+        "factory/2.06",
+        1188
+      ],
+      [
+        "factory/2.06",
+        803
+      ],
+      [
+        "5215/2.71",
+        1619
+      ],
+      [
+        "factory/2.06",
+        110
+      ],
+      [
+        "5215/2.02",
+        1252
+      ],
+      [
+        "5215/2.06",
+        904
+      ],
+      [
+        "5215/2.70",
+        1366
+      ],
+      [
+        "5215/2.06",
+        1622
+      ],
+      [
+        "5215/2.02",
+        951
+      ],
+      [
+        "factory/2.71",
+        881
+      ],
+      [
+        "5215/2.71",
+        873
+      ],
+      [
+        "5215/2.71",
+        1804
+      ],
+      [
+        "5215/2.06",
+        1098
+      ],
+      [
+        "5215/2.06",
+        1856
+      ],
+      [
+        "5215/2.71",
+        779
+      ],
+      [
+        "5215/2.70",
+        808
+      ],
+      [
+        "factory/2.71",
+        1450
+      ],
+      [
+        "5215/2.70",
+        942
+      ],
+      [
+        "factory/2.71",
+        93
+      ],
+      [
+        "factory/2.70",
+        239
+      ],
+      [
+        "5215/2.70",
+        1469
+      ],
+      [
+        "factory/2.70",
+        1523
+      ],
+      [
+        "factory/2.06",
+        1685
+      ],
+      [
+        "5215/2.70",
+        936
+      ],
+      [
+        "factory/2.06",
+        1870
+      ],
+      [
+        "factory/2.70",
+        1811
+      ],
+      [
+        "factory/2.70",
+        294
+      ],
+      [
+        "5215/2.71",
+        1344
+      ],
+      [
+        "factory/2.71",
+        1521
+      ],
+      [
+        "factory/2.71",
+        1423
+      ],
+      [
+        "factory/2.70",
+        1388
+      ],
+      [
+        "factory/2.06",
+        1484
+      ],
+      [
+        "5215/2.02",
+        1457
+      ],
+      [
+        "factory/2.71",
+        736
+      ],
+      [
+        "5215/2.71",
+        1883
+      ],
+      [
+        "5215/2.02",
+        1666
+      ],
+      [
+        "5215/2.70",
+        602
+      ],
+      [
+        "factory/2.71",
+        1522
+      ],
+      [
+        "5215/2.02",
+        770
+      ],
+      [
+        "factory/2.06",
+        1613
+      ],
+      [
+        "5215/2.02",
+        1541
+      ],
+      [
+        "factory/2.06",
+        989
+      ],
+      [
+        "factory/2.70",
+        44
+      ],
+      [
+        "5215/2.71",
+        1811
+      ],
+      [
+        "5215/2.71",
+        370
+      ],
+      [
+        "5215/2.71",
+        257
+      ],
+      [
+        "factory/2.70",
+        893
+      ],
+      [
+        "5215/2.06",
+        1872
+      ],
+      [
+        "5215/2.71",
+        366
+      ],
+      [
+        "5215/2.70",
+        1384
+      ],
+      [
+        "factory/2.70",
+        340
+      ]
+    ],
+    "full_recovery_after_chain": "factory/2.70"
+  }
+]

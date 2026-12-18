@@ -1,0 +1,12 @@
+test_bad_crc_address_and_word_width_leave_first_row_pending (tests.test_omf_loader.LoaderTests.test_bad_crc_address_and_word_width_leave_first_row_pending) ... ok
+test_failed_readback_disarms_and_rejects_late_frames (tests.test_omf_loader.LoaderTests.test_failed_readback_disarms_and_rejects_late_frames) ... ok
+test_idle_frames_cannot_modify_memory_or_arm_a_transfer (tests.test_omf_loader.LoaderTests.test_idle_frames_cannot_modify_memory_or_arm_a_transfer) ... ok
+test_invalidation_relocation_and_replay_preserve_progress (tests.test_omf_loader.LoaderTests.test_invalidation_relocation_and_replay_preserve_progress) ... ok
+test_receiver_discards_framing_error_and_toggles_receive_on_overrun (tests.test_omf_loader.LoaderTests.test_receiver_discards_framing_error_and_toggles_receive_on_overrun) ... ok
+test_silence_discards_partial_frame_but_not_the_expected_address (tests.test_omf_loader.LoaderTests.test_silence_discards_partial_frame_but_not_the_expected_address) ... ok
+test_paced_io_and_receiver_recovery (tests.test_omf_timing.PacedTests.test_paced_io_and_receiver_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.520s
+
+OK

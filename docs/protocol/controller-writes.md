@@ -30,7 +30,7 @@ enter its loader.
 | `CW0C` | Controller service | Calls a service routine and rewrites RAM `0x43` mode bits; exact purpose remains unresolved | `1133` | `10DF` | `11E1` | `11B7` |
 | `CW0D` | Igniter workflow | Enters the workflow, loads countdown `0x82`, and emits `I` plus LF | `1142` | `10ED` | `11ED` | `11C3` |
 | `CW0E` | Remote front-panel button | Stores the byte as a synthetic panel-button code | `1155` | `1104` | `11FE` | `11D8` |
-| `CW0F` | Reset/loader request | Absent in 2.02; later, only value `C4` enters reset/loader | — | `110B` | `1205` | `11DF` |
+| `CW0F` | Reset/loader request | Absent in 2.02. Later, `C4` reaches a self-loop in simulation | — | `110B` | `1205` | `11DF` |
 
 ## Known service values
 
@@ -44,11 +44,12 @@ The retained BixCheck tables and action paths establish these values:
 | Exhaust full / half / off | `CW0980`, `CW0940`, `CW0900` |
 | LEDs on / off | `CW04FF`, `CW0400` |
 | Feed test | `CW0B20` |
-| Reset 2.06/2.70/2.71 into firmware servicing | `CW0FC4` |
+| BixCheck reset attempt on 2.06/2.70/2.71 | `CW0FC4` |
 
 `CW0FC4` is intentionally absent from the emulator sweep. The sweep sends only
 `CW0F00`, which reaches the handler and returns without taking the keyed reset
-branch.
+branch. A [separate in-memory handler check](../reverse-engineering/bootloader.md)
+found that the keyed path loops with interrupts disabled. Do not send it.
 
 ## Offline execution result
 

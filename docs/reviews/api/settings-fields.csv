@@ -1,0 +1,314 @@
+Profile,BixCheck,Address,Mask hex,Length,Field,Type,Editable in simulation,Edit minimum,Edit maximum,Additional condition,Evidence
+fw202-format04,unpaired,A02,,1,data_format,uint8,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw202-format04,unpaired,A03,,8,serial_number,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw202-format04,unpaired,A0B,,8,production_date,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw202-format04,unpaired,A13,,16,model_name,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw202-format04,unpaired,A23,,13,individualization_spare,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw202-format04,unpaired,A30,,1,fuel_a.fan.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A31,,1,fuel_a.fan.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A32,,1,fuel_a.fan.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A33,,1,fuel_a.fan.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A34,,1,fuel_a.fan.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A35,,1,fuel_a.fan.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A36,,1,fuel_a.fan.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A37,,1,fuel_a.fan.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A38,,1,fuel_a.feed.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A39,,1,fuel_a.feed.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3A,,1,fuel_a.feed.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3B,,1,fuel_a.feed.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3C,,1,fuel_a.feed.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3D,,1,fuel_a.feed.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3E,,1,fuel_a.feed.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A3F,,1,fuel_a.feed.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A40,,1,fuel_a.ash_increment.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A41,,1,fuel_a.ash_increment.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A42,,1,fuel_a.ash_increment.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A43,,1,fuel_a.ash_increment.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A44,,1,fuel_a.ash_increment.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A45,,1,fuel_a.ash_increment.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A46,,1,fuel_a.ash_increment.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A47,,1,fuel_a.ash_increment.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A48,,1,fuel_a.startup_fan,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 14BB via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A49,,1,fuel_a.startup_feed,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1A6C via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4A,,1,fuel_a.ash_dump_fan,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1702 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4B,,1,fuel_a.ash_dump_feed,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1D69 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4C,,1,fuel_a.startup_time_percent,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1AA4 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4D,,1,fuel_b.fan.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4E,,1,fuel_b.fan.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A4F,,1,fuel_b.fan.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A50,,1,fuel_b.fan.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A51,,1,fuel_b.fan.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A52,,1,fuel_b.fan.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A53,,1,fuel_b.fan.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A54,,1,fuel_b.fan.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 06E2 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A55,,1,fuel_b.feed.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A56,,1,fuel_b.feed.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A57,,1,fuel_b.feed.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A58,,1,fuel_b.feed.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A59,,1,fuel_b.feed.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5A,,1,fuel_b.feed.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5B,,1,fuel_b.feed.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5C,,1,fuel_b.feed.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1C51 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5D,,1,fuel_b.ash_increment.level_1,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5E,,1,fuel_b.ash_increment.level_2,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A5F,,1,fuel_b.ash_increment.level_3,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A60,,1,fuel_b.ash_increment.level_4,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A61,,1,fuel_b.ash_increment.level_5,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A62,,1,fuel_b.ash_increment.level_6,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A63,,1,fuel_b.ash_increment.level_7,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A64,,1,fuel_b.ash_increment.level_8,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 0D0B via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A65,,1,fuel_b.startup_fan,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 14BB via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A66,,1,fuel_b.startup_feed,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1A6C via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A67,,1,fuel_b.ash_dump_fan,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1702 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A68,,1,fuel_b.ash_dump_feed,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1D69 via 04B8, offline emulator address trace"
+fw202-format04,unpaired,A69,,1,fuel_b.startup_time_percent,uint8,yes,0,255,Raw storage range. Vendor editor limits unknown.,"2.02 PIC 1AA4 via 04B8, offline emulator address trace"
+fw206-format05,5.0.21,A02,,1,data_format,uint8,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw206-format05,5.0.21,A03,,8,serial_number,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw206-format05,5.0.21,A0B,,8,production_date,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw206-format05,5.0.21,A13,,16,model_name,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw206-format05,5.0.21,A23,,13,individualization_spare,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw206-format05,5.0.21,A40,,1,fuel_a.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A41,,1,fuel_a.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A42,,1,fuel_a.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A43,,1,fuel_a.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A44,,1,fuel_a.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A45,,1,fuel_a.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A46,,1,fuel_a.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A47,,1,fuel_a.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A48,,1,fuel_a.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A49,,1,fuel_a.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4A,,1,fuel_a.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4B,,1,fuel_a.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4C,,1,fuel_a.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4D,,1,fuel_a.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4E,,1,fuel_a.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A4F,,1,fuel_a.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A50,,1,fuel_a.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A51,,1,fuel_a.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A52,,1,fuel_a.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A53,,1,fuel_a.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A54,,1,fuel_a.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A55,,1,fuel_a.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A56,,1,fuel_a.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A57,,1,fuel_a.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A58,,1,fuel_a.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A59,,1,fuel_a.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A5A,,1,fuel_a.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A5B,,1,fuel_a.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A60,,1,fuel_a.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A61,,1,fuel_a.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A62,,1,fuel_a.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A63,,1,fuel_a.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw206-format05,5.0.21,A64,,1,fuel_a.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw206-format05,5.0.21,A68,,1,fuel_a.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw206-format05,5.0.21,A69,,1,fuel_a.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw206-format05,5.0.21,A70,,1,fuel_b.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A71,,1,fuel_b.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A72,,1,fuel_b.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A73,,1,fuel_b.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A74,,1,fuel_b.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A75,,1,fuel_b.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A76,,1,fuel_b.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A77,,1,fuel_b.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A78,,1,fuel_b.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A79,,1,fuel_b.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7A,,1,fuel_b.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7B,,1,fuel_b.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7C,,1,fuel_b.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7D,,1,fuel_b.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7E,,1,fuel_b.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A7F,,1,fuel_b.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A80,,1,fuel_b.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A81,,1,fuel_b.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A82,,1,fuel_b.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A83,,1,fuel_b.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A84,,1,fuel_b.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A85,,1,fuel_b.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A86,,1,fuel_b.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A87,,1,fuel_b.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A88,,1,fuel_b.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A89,,1,fuel_b.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A8A,,1,fuel_b.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A8B,,1,fuel_b.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A90,,1,fuel_b.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A91,,1,fuel_b.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A92,,1,fuel_b.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw206-format05,5.0.21,A93,,1,fuel_b.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw206-format05,5.0.21,A94,,1,fuel_b.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw206-format05,5.0.21,A98,,1,fuel_b.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw206-format05,5.0.21,A99,,1,fuel_b.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw206-format05,5.0.21,A9A,,1,fuel_b.thermostat_heat_level,uint8,no,,,Protected during edits and ordinary restores.,"BixCheck 5.0.21 displays A9A, controller use unproven"
+fw270-format07,5.5.00,A02,,1,data_format,uint8,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw270-format07,5.5.00,A03,,8,serial_number,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw270-format07,5.5.00,A0B,,8,production_date,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw270-format07,5.5.00,A13,,16,model_name,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw270-format07,5.5.00,A23,,13,individualization_spare,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw270-format07,5.5.00,A40,,1,fuel_a.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A41,,1,fuel_a.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A42,,1,fuel_a.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A43,,1,fuel_a.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A44,,1,fuel_a.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A45,,1,fuel_a.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A46,,1,fuel_a.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A47,,1,fuel_a.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A48,,1,fuel_a.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A49,,1,fuel_a.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4A,,1,fuel_a.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4B,,1,fuel_a.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4C,,1,fuel_a.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4D,,1,fuel_a.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4E,,1,fuel_a.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A4F,,1,fuel_a.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A50,,1,fuel_a.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A51,,1,fuel_a.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A52,,1,fuel_a.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A53,,1,fuel_a.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A54,,1,fuel_a.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A55,,1,fuel_a.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A56,,1,fuel_a.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A57,,1,fuel_a.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A58,,1,fuel_a.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A59,,1,fuel_a.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A5A,,1,fuel_a.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A5B,,1,fuel_a.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A60,,1,fuel_a.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A61,,1,fuel_a.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A62,,1,fuel_a.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A63,,1,fuel_a.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw270-format07,5.5.00,A64,,1,fuel_a.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw270-format07,5.5.00,A68,,1,fuel_a.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw270-format07,5.5.00,A69,,1,fuel_a.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw270-format07,5.5.00,A6A,,1,fuel_a.thermostat_heat_level,uint8,yes,0,8,,BixCheck 5.5 table
+fw270-format07,5.5.00,A6B,,1,fuel_a.lean_burn_threshold_percent,lean_threshold,yes,0,100,,static BixCheck table
+fw270-format07,5.5.00,A6C,,1,fuel_a.lean_burn_fan_percent,lean_fan,yes,-30,30,,static BixCheck table
+fw270-format07,5.5.00,A6D,,1,fuel_a.lean_burn_feed_percent,lean_feed,yes,-30,30,,static BixCheck table
+fw270-format07,5.5.00,A6E,0x01,1,fuel_a.ratio_ash_trimpot_mode,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw270-format07,5.5.00,A6E,0x02,1,fuel_a.disable_auto_restart,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw270-format07,5.5.00,A70,,1,fuel_b.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A71,,1,fuel_b.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A72,,1,fuel_b.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A73,,1,fuel_b.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A74,,1,fuel_b.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A75,,1,fuel_b.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A76,,1,fuel_b.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A77,,1,fuel_b.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A78,,1,fuel_b.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A79,,1,fuel_b.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7A,,1,fuel_b.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7B,,1,fuel_b.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7C,,1,fuel_b.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7D,,1,fuel_b.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7E,,1,fuel_b.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A7F,,1,fuel_b.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A80,,1,fuel_b.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A81,,1,fuel_b.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A82,,1,fuel_b.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A83,,1,fuel_b.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A84,,1,fuel_b.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A85,,1,fuel_b.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A86,,1,fuel_b.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A87,,1,fuel_b.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A88,,1,fuel_b.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A89,,1,fuel_b.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A8A,,1,fuel_b.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A8B,,1,fuel_b.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A90,,1,fuel_b.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A91,,1,fuel_b.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A92,,1,fuel_b.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw270-format07,5.5.00,A93,,1,fuel_b.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw270-format07,5.5.00,A94,,1,fuel_b.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw270-format07,5.5.00,A98,,1,fuel_b.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw270-format07,5.5.00,A99,,1,fuel_b.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw270-format07,5.5.00,A9A,,1,fuel_b.thermostat_heat_level,uint8,yes,0,8,,BixCheck 5.5 table
+fw270-format07,5.5.00,A9B,,1,fuel_b.lean_burn_threshold_percent,lean_threshold,yes,0,100,,static BixCheck table
+fw270-format07,5.5.00,A9C,,1,fuel_b.lean_burn_fan_percent,lean_fan,yes,-30,30,,static BixCheck table
+fw270-format07,5.5.00,A9D,,1,fuel_b.lean_burn_feed_percent,lean_feed,yes,-30,30,,static BixCheck table
+fw270-format07,5.5.00,A9E,0x01,1,fuel_b.ratio_ash_trimpot_mode,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw270-format07,5.5.00,A9E,0x02,1,fuel_b.disable_auto_restart,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw271-format07,5.5.01,A02,,1,data_format,uint8,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw271-format07,5.5.01,A03,,8,serial_number,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw271-format07,5.5.01,A0B,,8,production_date,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw271-format07,5.5.01,A13,,16,model_name,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw271-format07,5.5.01,A23,,13,individualization_spare,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
+fw271-format07,5.5.01,A40,,1,fuel_a.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A41,,1,fuel_a.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A42,,1,fuel_a.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A43,,1,fuel_a.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A44,,1,fuel_a.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A45,,1,fuel_a.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A46,,1,fuel_a.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A47,,1,fuel_a.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A48,,1,fuel_a.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A49,,1,fuel_a.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4A,,1,fuel_a.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4B,,1,fuel_a.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4C,,1,fuel_a.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4D,,1,fuel_a.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4E,,1,fuel_a.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A4F,,1,fuel_a.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A50,,1,fuel_a.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A51,,1,fuel_a.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A52,,1,fuel_a.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A53,,1,fuel_a.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A54,,1,fuel_a.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A55,,1,fuel_a.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A56,,1,fuel_a.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A57,,1,fuel_a.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A58,,1,fuel_a.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A59,,1,fuel_a.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A5A,,1,fuel_a.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A5B,,1,fuel_a.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A60,,1,fuel_a.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A61,,1,fuel_a.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A62,,1,fuel_a.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A63,,1,fuel_a.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw271-format07,5.5.01,A64,,1,fuel_a.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw271-format07,5.5.01,A68,,1,fuel_a.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw271-format07,5.5.01,A69,,1,fuel_a.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw271-format07,5.5.01,A6A,,1,fuel_a.thermostat_heat_level,uint8,yes,0,8,,BixCheck 5.5 table
+fw271-format07,5.5.01,A6B,,1,fuel_a.lean_burn_threshold_percent,lean_threshold,yes,0,100,,static BixCheck table
+fw271-format07,5.5.01,A6C,,1,fuel_a.lean_burn_fan_percent,lean_fan,yes,-30,30,,static BixCheck table
+fw271-format07,5.5.01,A6D,,1,fuel_a.lean_burn_feed_percent,lean_feed,yes,-30,30,,static BixCheck table
+fw271-format07,5.5.01,A6E,0x01,1,fuel_a.ratio_ash_trimpot_mode,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw271-format07,5.5.01,A6E,0x02,1,fuel_a.disable_auto_restart,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw271-format07,5.5.01,A70,,1,fuel_b.fan.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A71,,1,fuel_b.fan.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A72,,1,fuel_b.fan.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A73,,1,fuel_b.fan.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A74,,1,fuel_b.fan.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A75,,1,fuel_b.fan.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A76,,1,fuel_b.fan.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A77,,1,fuel_b.fan.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A78,,1,fuel_b.feed.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A79,,1,fuel_b.feed.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7A,,1,fuel_b.feed.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7B,,1,fuel_b.feed.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7C,,1,fuel_b.feed.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7D,,1,fuel_b.feed.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7E,,1,fuel_b.feed.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A7F,,1,fuel_b.feed.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A80,,1,fuel_b.ash_increment.level_1,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A81,,1,fuel_b.ash_increment.level_2,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A82,,1,fuel_b.ash_increment.level_3,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A83,,1,fuel_b.ash_increment.level_4,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A84,,1,fuel_b.ash_increment.level_5,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A85,,1,fuel_b.ash_increment.level_6,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A86,,1,fuel_b.ash_increment.level_7,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A87,,1,fuel_b.ash_increment.level_8,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A88,,1,fuel_b.startup_fan,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A89,,1,fuel_b.startup_feed,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A8A,,1,fuel_b.startup_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A8B,,1,fuel_b.igniter_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A90,,1,fuel_b.ash_dump_fan,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A91,,1,fuel_b.ash_dump_feed,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A92,,1,fuel_b.ash_dump_time_percent,uint8,yes,0,255,,static BixCheck table
+fw271-format07,5.5.01,A93,,1,fuel_b.ash_dump_heat_level,uint8,yes,0,8,,static BixCheck table
+fw271-format07,5.5.01,A94,,1,fuel_b.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
+fw271-format07,5.5.01,A98,,1,fuel_b.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
+fw271-format07,5.5.01,A99,,1,fuel_b.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
+fw271-format07,5.5.01,A9A,,1,fuel_b.thermostat_heat_level,uint8,yes,0,8,,BixCheck 5.5 table
+fw271-format07,5.5.01,A9B,,1,fuel_b.lean_burn_threshold_percent,lean_threshold,yes,0,100,,static BixCheck table
+fw271-format07,5.5.01,A9C,,1,fuel_b.lean_burn_fan_percent,lean_fan,yes,-30,30,,static BixCheck table
+fw271-format07,5.5.01,A9D,,1,fuel_b.lean_burn_feed_percent,lean_feed,yes,-30,30,,static BixCheck table
+fw271-format07,5.5.01,A9E,0x01,1,fuel_b.ratio_ash_trimpot_mode,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table
+fw271-format07,5.5.01,A9E,0x02,1,fuel_b.disable_auto_restart,bit,yes,,,Boolean. Preserve other bits.,static BixCheck table

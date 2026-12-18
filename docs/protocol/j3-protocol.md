@@ -160,10 +160,10 @@ the excluded loader key, is in [controller-writes.md](controller-writes.md).
 ## Downloader is a different protocol
 
 Firmware servicing uses raw binary control bytes and program blocks after a
-hardware or application-requested reset. Firmware 2.06/2.70/2.71 implement the
-state-changing `CW0FC4` reset request; the exact original 2.02 image does not
-have a `CW0F` table entry or keyed reset handler, so its first update requires a
-hardware reset. The binary protocol is not an extension of the ASCII register
+hardware reset. Original 2.02 has no keyed `CW0F` handler. The 2.06, 2.70 and
+2.71 [handler paths](../reverse-engineering/bootloader.md) for `CW0FC4` loop
+with interrupts disabled in emulation. Do not rely on a software reset.
+The binary protocol is not an extension of the ASCII register
 grammar and is intentionally excluded from normal OpenMaxFire APIs. See
 [the downloader analysis](../reverse-engineering/bixcheck-downloader-protocol.md).
 

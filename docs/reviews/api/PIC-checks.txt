@@ -1,0 +1,7 @@
+2.02 uses 32-read batches from each post-checksum snapshot and a fresh emulator for restore.
+2.06, 2.70 and 2.71 use a continuous emulated session for edit and restore.
+2.02 verified 58 settings in 58 bytes, two full 256-byte reads, restored SHA-256 5ceb73151c785a4561f37abe5f379bd1f94d3b6833fc83636453d82124174f0e
+2.06 verified 70 settings in 70 bytes, two full 256-byte reads, restored SHA-256 5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2
+2.70 verified 82 settings in 80 bytes, two full 256-byte reads, restored SHA-256 97e6d68dd880ca60ee073da66ddd4b79beab8dcbd3a04cd754ab1f5f4e7c97ce
+2.71 verified 82 settings in 80 bytes, two full 256-byte reads, restored SHA-256 4d8f05ee93414cada2005fd9c8a8de3834b38be0b2f46bae27419eb08abdb7bc
+2.06 checksum-only repair verified against all 256 archived bytes.

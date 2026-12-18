@@ -4,7 +4,39 @@ Notable OpenMaxFire-authored changes are recorded here. Preserved vendor
 artifacts keep their original versions and are indexed separately in
 [`preservation/MANIFEST.md`](preservation/MANIFEST.md).
 
-## Unreleased — 0.11.0 candidate
+## 0.14.0 development snapshot
+
+### Service application
+
+- Open [the desktop, local browser or terminal app](docs/app/README.md)
+  using the same simulation, telemetry, settings and Checkout workflows.
+  The [portable ZIP](downloads/README.md) includes pySerial and an example
+  recording. Desktop mode uses Tk. The app has read-only live access.
+- Put heat selection, operating state, power, fuel, thermostat and alarms on
+  Overview. Add trend charts, log presets, diagnostics, reports and replay.
+  Preview and verify simulated edits, restore and calibration.
+- Package the `openmaxfire` entry point alongside the existing `maxfirectl`
+  research CLI. Include desktop images and local web assets in the wheel.
+
+### API and verification
+
+- Exercise selected heat 1 through 8, control outcomes, 45 Checkout rows,
+  configuration integrity, fuel calculations, interrupted restores and
+  four-profile diagnostics. See [verification](docs/api/verification.md).
+- Add historical [coverage and feature reviews](docs/reviews/README.md).
+  Keep 2.02 limitations explicit. Test the installed package across the
+  Python 3.11–3.13 CI matrix.
+
+### Preservation and recovery research
+
+- Preserve the [3.01 package](docs/preservation/README.md) and the original
+  2.x loader. The MaxFire 120 / UBB protocol stays outside the 110/115 API.
+- Add a [PIC16F877A loader prototype](firmware/openmaxfire/README.md),
+  two offline interpreters and [fault simulations](research/bootloader/README.md).
+  The optimized study is separate. No physical flashing feature is added
+  to the service app.
+
+## 0.11 foundation and subsequent API work
 
 ### Telemetry
 

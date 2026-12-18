@@ -2,9 +2,16 @@
 
 Start with the [non-flashing API verification guide](verification.md).
 It covers public entry points, connection state, simulator permissions,
-read-only reports and replay for the desktop client.
+read-only reports and replay for the [0.14.0 application](../app/README.md).
+The terminal, browser and native Tk clients share a
+[workspace](../../src/openmaxfire/app/workspace.py). It owns the controller
+session, serializes requests and restricts physical connections to register
+reads. Changes to heat, settings and Checkout outputs run in the simulator.
+The application's command and window behavior belongs in the application
+guide.
 
-Snapshot date: 2026-09-10
+The source guides below include historical milestones. Use the capability
+matrix and the [research status](../STATUS.md) for present limitations.
 
 This document tracks the reusable Python API required to reproduce BixCheck's
 machine-facing behavior. It deliberately excludes command-line syntax, GUI
@@ -63,17 +70,26 @@ a fragmented loader-entry path.
 | Session facade | Foundation complete | Owned connection, identity/profile/capabilities, typed polling/iteration, configuration images, and backup documents | Add async subscriptions only when a client requires them |
 | EEPROM backup | Read path complete | Lossless A00-AFF read, identity metadata, checksum diagnostics, and shared import/validation model | Additional live fixtures from other formats/controllers |
 | Monitor | Offline telemetry and replay tested | Separate heat levels, per-field freshness, coherent words, raw diagnostics, alarm history, flue fields, ash estimate and selectable logging | Verify running levels, thermostat setback, sensor units, alarms, M/I payloads and 2.70/2.71 traffic |
-| Normal control | Low-level commands and 2.02 Off/Prefill state readback live-validated; verified service execution blocked | Typed plans plus authorization, idempotence, rate/door/drawer/profile/stale interlocks, simulated state transitions, exact audit spans, interruption receipts, preserved physical traffic, and retry-until-safe validation cleanup | Live-qualify format-04 level changes and bound startup UART recovery before enabling the high-level physical executor |
+| Normal control | Low-level commands and 2.02 Off/Prefill state readback live-validated; high-level physical execution blocked | Typed plans plus authorization, idempotence, rate/door/drawer/profile/stale interlocks, simulated state transitions, exact audit spans, interruption receipts, preserved physical traffic, and retry-until-safe validation cleanup | Live-qualify format-04 level changes and bound startup UART recovery before enabling the high-level physical executor |
 | [Configuration](configuration.md) | Offline edits, restore and recovery verified | Formats 04, 05 and 07, fuel calculators and report comparisons on three 5.x builds, exclusive backups, complete readback and separate identity and Format previews | Resolve unpaired 2.02 calculator, 2.06 thermostat value and physical timing, persistence and recovery |
 | [Checkout](checkout.md) | Offline workflows covered | 45-row reports, separate operator evidence, signed thermometer, measured trims, paired igniters, timed fan and feed decisions, simulated cleanup and cancellation | Obtain the missing 2.02 host and validate each output and stop independently |
-| Firmware images | Sole pre-write 2.02 read preserved; offline validation toolkit complete | Strict Intel HEX/PIC14 parsing, five-image hash-pinned corpus, delivery-layout classification, compatibility/migration reports, E3 block construction, and read-export/clone section hashes with CP/CPD fail-closed checks; later reads cannot retroactively become independent pre-write captures after the original's emergency restore | Add a complete post-program readback and spare-clone proof; add calibration-preservation policy for any future physical programming |
+| Firmware images | Sole pre-write 2.02 read preserved; offline validation toolkit complete | Intel HEX/PIC14 parsing, separate complete-image checks for composition, five-image hash-pinned corpus, delivery-layout classification, compatibility/migration reports, E3 block construction, and read-export/clone section hashes with CP/CPD fail-closed checks; later reads cannot retroactively become independent pre-write captures after the original's emergency restore | Add a complete post-program readback and spare-clone proof; add calibration-preservation policy for any future physical programming |
 | Firmware loader | Generic physical path hard-disabled; experimental P0 manual-reset path implemented, with application UART proven but loader entry still untested | Exact file/wire allowlist; historical physical evidence; fixed 9,600-baud loader; exact-simulator executors; target-powered ADuM1201/manual-reset wrapper; one-handle preflight; structurally zero-write rehearsal; raw-evidence-validated 100-cycle gate; durable pre-`E3` recovery marker; post-write identity/EEPROM verification | Complete one rehearsal and 100/100 consecutive cycles, perform one reviewed expendable 2.06-to-2.70 flash, and verify the whole chip independently with PICkit before any broader qualification |
 | Error/result model | Foundation complete | Stable exceptions plus typed detection, control, Checkout, transaction, configuration, firmware, audit, and loader results; interrupted simulator workflows fail indeterminate/failed | Use the common taxonomy in future physically validated executors |
 | Simulation | Broad offline workflow complete | Register and isolated loader transports, writes-disabled default, command/read register separation, telemetry/state transitions, checksum behavior, retries, corruption, disconnects, and cleanup faults | Add only evidence-backed timing/peripheral behavior |
 
-The register-level mechanics are close to complete. Most remaining work is the
-controller-aware semantic and workflow layer that makes those mechanics safe,
-version-aware, and sufficient for BixCheck parity.
+The library now supports the four simulated 2.x profiles end to end for
+non-flashing workflows. Physical control, output tests and persistence still
+require separate evidence. Use the [verification guide](verification.md)
+to reproduce the offline checks.
+
+**Firmware boundaries.** The loader row covers the stock protocol. The
+[OpenMaxFire prototype](../../firmware/openmaxfire/README.md) uses its own
+emulator-only protocol and has no application flashing command.
+Parsing a file or obtaining matching normalized hashes alone cannot establish
+that an external programmer read every part of the device. Check explicit
+coverage and independent read provenance before relying on a backup. A
+settings backup from the application contains EEPROM data only.
 
 ## Required service APIs
 
@@ -139,8 +155,8 @@ report semantics and the remaining physical checks.
 
 - Parse and validate both recovered firmware delivery layouts.
 - Identify the controller and loader, then reject incompatible images before programming.
-- Keep loader entry as a dedicated future live state transition; it is not in
-  the normal register client or the current loader simulator.
+- Keep stock loader entry separate from the register client. Hardware
+  experiments belong to the [P0 qualification plan](../guides/j3-flasher-qualification.md).
 - Model proven block programming, acknowledgements, retry limits, and progress.
   There is no host-side erase exchange; the PIC erases and writes each four-word
   Flash row inside its self-programming routine.
@@ -227,7 +243,7 @@ See [v0.7 audit, firmware corpus, and loader laboratory](v0.7-audit-loader-lab.m
 
 ## Post-v0.8 live-evidence additions
 
-The live firmware-2.02 control/fault session adds two evidence-backed API
+The live firmware-2.02 control/fault session adds evidence-backed API
 improvements without weakening the physical-write gates:
 
 1. `AlarmState` separates format-04 `T08` flashing indicators from later
@@ -259,7 +275,7 @@ See the [fault-state API contract](fault-model.md).
 4. Preserve the sole pre-write 2.02 read, prove a spare clone and external
    recovery with complete readback, then validate physical
    loader timing and interruption recovery on sacrificial hardware before
-   creating a live loader transport.
+   considering broader physical access.
 5. Fill remaining telemetry/configuration semantics only as new evidence lands.
 
 Physical validation remains an evidence gate for declaring an API operation
@@ -270,7 +286,8 @@ part of this roadmap.
 
 Version 0.8 completes the currently evidence-backed loader simulator details,
 corrects format-04 T09 interpretation from the preserved live control traffic,
-and adds fail-closed PIC16F877A dump/clone comparison. See
+and adds PIC16F877A dump/clone comparison. The comparison requires
+separate completeness checks. See
 [v0.8 offline loader fidelity and firmware preservation](v0.8-offline-preservation.md).
 
 ## Implemented v0.10 derived-image milestone

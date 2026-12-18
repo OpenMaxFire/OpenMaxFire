@@ -1,0 +1,320 @@
+{
+  "v1": {
+    "build": {
+      "asm_sha256": "b78261d91c1b7e2e9e62520299a92b2835a4976952e9b435f2decf7635b4ad0a",
+      "hex_sha256": "28401c5c06f49fe3df383926455c6e6dc0fa37680d3061432b95289a67137711",
+      "resident_code_words": 376,
+      "transaction_words": 8,
+      "reserved_words": 384,
+      "reset_words_outside_region": 4
+    },
+    "applications": [
+      {
+        "source": "5215",
+        "version": "2.02",
+        "derived_precalibration": false,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0804",
+          "CR0b02",
+          "CR0c02"
+        ],
+        "fixture_Off_after_handoff": true,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 4,
+        "format_match": true,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.06",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0805",
+          "CR0b02",
+          "CR0c06"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 5,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.70",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c70"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.71",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1825",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c71"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.06",
+        "derived_precalibration": false,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0805",
+          "CR0b02",
+          "CR0c06"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 5,
+        "format_match": true,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.70",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c70"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.71",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1825",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c71"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      }
+    ]
+  },
+  "study": {
+    "build": {
+      "asm_sha256": "0511b26bc3b183186d0750d459934ae5b8b58d92a7ed840dee55becfd113b30e",
+      "hex_sha256": "1916a3458a3285ac173c7562807c9a25e628965a4ea2057d419b76473eccf18f",
+      "resident_code_words": 375,
+      "transaction_words": 8,
+      "reserved_words": 384,
+      "reset_words_outside_region": 4
+    },
+    "applications": [
+      {
+        "source": "5215",
+        "version": "2.02",
+        "derived_precalibration": false,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0804",
+          "CR0b02",
+          "CR0c02"
+        ],
+        "fixture_Off_after_handoff": true,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 4,
+        "format_match": true,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.06",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0805",
+          "CR0b02",
+          "CR0c06"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 5,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.70",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c70"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "5215",
+        "version": "2.71",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1825",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c71"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0204",
+        "stored_format": 4,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.06",
+        "derived_precalibration": false,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0805",
+          "CR0b02",
+          "CR0c06"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 5,
+        "format_match": true,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.70",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1800",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c70"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      },
+      {
+        "source": "factory",
+        "version": "2.71",
+        "derived_precalibration": true,
+        "difference_in_loader_words": 378,
+        "application_words_unchanged": 7808,
+        "other_sections_preserved_in_composition": true,
+        "application_entry": "1825",
+        "reads": [
+          "CR0000",
+          "CR0807",
+          "CR0b02",
+          "CR0c71"
+        ],
+        "fixture_Off_after_handoff": false,
+        "eeprom_read": "AR0205",
+        "stored_format": 5,
+        "required_format": 7,
+        "format_match": false,
+        "changes_to_eeprom_or_program_during_test": 0
+      }
+    ]
+  }
+}

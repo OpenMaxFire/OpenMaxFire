@@ -25,7 +25,8 @@ EXCLUDED_MODULES = {
     "test_firmware_pipeline", "test_flash_audit_safety", "test_flash_session_analyzer",
     "test_flashing", "test_loader", "test_manual_flash", "test_offline_flash_tool",
     "test_pickit_composition", "test_pickit_recovery_builder", "test_preservation",
-    "test_runtime_safety",
+    "test_runtime_safety", "test_stock_bootloader", "test_pic14_flash",
+    "test_omf_images", "test_omf_loader", "test_omf_protocol", "test_omf_timing",
 }
 EXCLUDED_TESTS = {
     "test_real_pickit_loader_executes_identify_path",

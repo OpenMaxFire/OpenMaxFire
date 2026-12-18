@@ -1,0 +1,46 @@
+Test,Name,Type,Method,Synthetic 2.02,Synthetic 2.06,Synthetic 2.70,Synthetic 2.71,2.02 backup,2.02 trim recording,2.06 initial backup,2.06 switch recording,2.06 later backup,Diagnostic hint
+1,Data communications link,verification,Read-only,pass,pass,pass,pass,pass,not run,pass,not run,pass,Connection or software version
+2,Configuration checksum verified,verification,Read-only,pass,pass,pass,pass,pass,not run,fail,not run,pass,Configuration/checksum mismatch
+3,Data format matched,verification,Read-only,pass,pass,pass,pass,pass,not run,pass,not run,pass,Incorrect software/data format
+4,No front-panel buttons pressed,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable or a button still pressed
+5,Front-panel ON button,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable or a button other than ON pressed
+6,Front-panel OFF button,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable or a button other than OFF pressed
+7,Front-panel UP button,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable or a button other than UP pressed
+8,Front-panel DOWN button,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable or a button other than DOWN pressed
+9,All front-panel LEDs on,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable
+10,All front-panel LEDs off,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Control cable
+11,Door switch open,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Switch wiring or circuit board
+12,Door switch closed,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Switch wiring or switch tab
+13,Ash-drawer switch open,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Switch wiring
+14,Ash-drawer switch closed,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Switch wiring
+15,Plate motor on,actuator,Observation only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Motor wiring
+16,Plate motor off,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,not run,not run,Limit switch
+17,Plates in burn position,manual,Operator input,pass,pass,pass,pass,not run,not run,not run,not run,not run,Limit switch or motor brake
+18,Air pump on,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Pump wiring
+19,Air pump off,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Pump wiring
+20,Convection fan level 1,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring
+21,Convection fan level 2,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring
+22,Convection fan level 3,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring
+23,Convection fan level 4,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring
+24,Convection fan off,actuator,Simulated command and cleanup,pass,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring
+25,Board thermometer plausibility,manual,Operator input,pass,pass,pass,pass,not run,not run,not run,not run,not run,Igniter-board wiring
+26,Fan potentiometer low,manual,Operator input,indeterminate,pass,pass,pass,not run,indeterminate,not run,not run,not run,Circuit board wiring
+27,Fan potentiometer high,manual,Operator input,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Circuit board wiring
+28,Fan potentiometer center detent,manual,Operator input,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Circuit board wiring
+29,Feed potentiometer low,manual,Operator input,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Circuit board wiring
+30,Feed potentiometer high,manual,Operator input,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Circuit board wiring
+31,Feed potentiometer center detent,manual,Operator input,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Circuit board wiring
+32,Thermocouple connected,manual,Operator input,pass,pass,pass,pass,not run,not run,not run,not run,not run,Connection
+33,Thermostat open,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Circuit board or switch connection
+34,Thermostat closed,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Circuit board or switch connection
+35,Power-inlet wiring observation,manual,Operator input,pass,pass,pass,pass,not run,not run,not run,not run,not run,Power inlet wire order
+36,Fuel switch wood/Fuel B,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Circuit board or switch connection
+37,Fuel switch corn/Fuel A,passive,Read-only,pass,pass,pass,pass,not run,not run,not run,pass,not run,Circuit board or switch connection
+38,Exhaust fan full power,actuator,Simulated command and cleanup for paired profiles only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring or R59
+39,Exhaust fan half power,actuator,Simulated command and cleanup for paired profiles only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring or R59
+40,Exhaust fan off,actuator,Simulated command and cleanup for paired profiles only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,Fan wiring or R59
+41,Left/#1 igniter test,actuator,Observation only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,"Igniter connection, fuse, or igniter"
+42,Right/#2 igniter test,actuator,Observation only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,"Igniter connection, fuse, or igniter"
+43,Left/#1 igniter follow-up,actuator,Observation only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,"Igniter connection, fuse, or igniter"
+44,Right/#2 igniter follow-up,actuator,Observation only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,"Igniter connection, fuse, or igniter"
+45,Feed motor and sensor,actuator,Observation only,indeterminate,pass,pass,pass,not run,not run,not run,not run,not run,"Sensor, motor, or magnets"

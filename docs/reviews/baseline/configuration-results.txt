@@ -1,0 +1,8 @@
+5.0.21 {'display_round_trips': 17435, 'adjustments': 71} simulated edit and restore verified
+5.5.00 {'display_round_trips': 17898, 'shared_bit_checks': 2048, 'adjustments': 82} simulated edit and restore verified
+5.5.01 {'display_round_trips': 17898, 'shared_bit_checks': 2048, 'adjustments': 82} simulated edit and restore verified
+Capture file counts by format and checksum Counter({(5, True): 5, (5, False): 3, (4, True): 1})
+Format 05 A9A 255 named edit refused fuel_b.thermostat_heat_level must be at most 8
+A6B 28 lossy raw round trips. First example (4, 3, 3)
+A6C 18 lossy raw round trips. First example (91, -28, 92)
+A6D 18 lossy raw round trips. First example (91, 28, 92)

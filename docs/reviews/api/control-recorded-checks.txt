@@ -1,0 +1,71 @@
+Recorded observations only. Separate recordings can contain gaps.
+Accepted means shutdown was observed. A later Off reading is reported separately.
+
+Aug 23 validation (fw202-format04)
+  Off (14 samples) 2026-08-23T22:04:10.092627+00:00 to 2026-08-23T22:04:57.422479+00:00
+  Selected level 1
+2026-08-23T22:04:59.719339+00:00 ON indeterminate  baseline age=2.297s
+  First recorded RX after 32.133s. Intervening buttons=1
+  No polling or received bytes in this window.
+2026-08-23T22:05:28.628434+00:00 UP indeterminate  baseline age=missing
+  Prefill (11 samples) 2026-08-23T22:05:31.858655+00:00 to 2026-08-23T22:06:07.954718+00:00
+  Selected level 2
+2026-08-23T22:06:11.563440+00:00 DOWN verified  baseline age=3.912s
+  Prefill (5 samples) 2026-08-23T22:06:14.908637+00:00 to 2026-08-23T22:06:26.971526+00:00
+  Selected level 1
+2026-08-23T22:06:30.613647+00:00 OFF indeterminate  baseline age=3.642s
+  Off (one sample) 2026-08-23T22:07:02.423712+00:00
+  Selected level 1
+
+Aug 30 startup (fw202-format04)
+  Off (6 samples) 2026-08-30T21:15:43.684990+00:00 to 2026-08-30T21:16:01.723631+00:00
+  Selected level 1
+2026-08-30T21:16:03.899016+00:00 ON indeterminate  baseline age=2.175s
+  No state sample. Reads=1  RX bytes=0
+2026-08-30T21:16:04.627667+00:00 OFF indeterminate  baseline age=missing
+  No state sample. Reads=1  RX bytes=0
+
+Aug 30 recovery (fw202-format04)
+2026-08-30T21:17:33.322154+00:00 OFF indeterminate  baseline age=missing
+  Off (one sample) 2026-08-30T21:19:05.431311+00:00
+  Selected level 1
+
+J9/J10 startup (fw202-format04)
+  Off (one sample) 2026-08-30T22:00:23.763994+00:00
+  Selected level 1
+2026-08-30T22:00:24.646829+00:00 ON indeterminate  baseline age=0.883s
+  First recorded RX after 27.149s. Intervening buttons=26
+  No state sample. Reads=4  RX bytes=0
+2026-08-30T22:00:25.681586+00:00 to 2026-08-30T22:00:51.017409+00:00 26 OFF attempts  indeterminate
+  No state sample. Total RX bytes=206
+
+J9/J10 recovery (fw202-format04)
+2026-08-30T22:01:36.948989+00:00 OFF indeterminate  baseline age=missing
+  Off (6 samples) 2026-08-30T22:01:58.986887+00:00 to 2026-08-30T22:02:18.043328+00:00
+  Selected level 1
+
+J9/J10 later stability check (fw202-format04)
+  Off (10 samples) 2026-08-30T22:09:56.568931+00:00 to 2026-08-30T22:10:29.011225+00:00
+  Selected level 1
+
+Before the unrecorded panel ON (fw206-format05)
+  Cooldown (51 samples) 2026-08-30T23:21:47.187085+00:00 to 2026-08-30T23:25:55.015108+00:00
+  Selected level 1
+
+Panel startup and two remote OFF attempts (fw206-format05)
+2026-08-30T23:26:27.602845+00:00 OFF indeterminate  baseline age=missing
+  No shutdown observed in this window.
+  Prefill (2 samples) 2026-08-30T23:26:30.092407+00:00 to 2026-08-30T23:26:35.027089+00:00
+  Selected level 1
+2026-08-30T23:26:48.669208+00:00 OFF accepted  baseline age=13.642s
+  Cooldown (2 samples) 2026-08-30T23:26:58.223237+00:00 to 2026-08-30T23:27:03.103174+00:00
+  Selected level 1
+
+Cleanup check (fw206-format05)
+  Cooldown (2 samples) 2026-08-30T23:27:22.755052+00:00 to 2026-08-30T23:27:27.631164+00:00
+  Selected level 1
+
+Later passive observation (fw206-format05)
+  Cooldown (145 samples) 2026-08-30T23:29:39.135211+00:00 to 2026-08-30T23:41:29.907099+00:00
+  Off (14 samples) 2026-08-30T23:41:54.722898+00:00 to 2026-08-30T23:42:58.686877+00:00
+  Selected level 1

@@ -102,6 +102,25 @@ class TransportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             SerialSettings("COM3", 9600, True)
 
+    def test_disconnect_during_drain_is_an_io_error_without_retransmission(self):
+        try:
+            import termios
+        except ImportError:
+            self.skipTest("POSIX terminal drain")
+        device = mock.Mock()
+        device.write.return_value = 4
+        failure = termios.error(5, "Input/output error")
+        device.flush.side_effect = failure
+        with mock.patch.dict("sys.modules", {"serial": fake_serial_module(device)}):
+            transport = SerialTransport(SerialSettings("fake", 9600))
+            with self.assertRaises(OSError) as raised:
+                transport.write(b"CR00")
+            transport.close()
+        self.assertIs(raised.exception.__cause__, failure)
+        self.assertEqual(raised.exception.errno, 5)
+        device.write.assert_called_once_with(b"CR00")
+        device.flush.assert_called_once_with()
+
     def test_serial_transport_requests_inactive_lines_before_open(self):
         serial_module = ModuleType("serial")
         serial_module.EIGHTBITS = 8

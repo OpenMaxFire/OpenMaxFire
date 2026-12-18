@@ -1,6 +1,7 @@
 # Keep Intel HEX artifacts byte-identical instead of rewriting vendor-specific
 # LF or CRLF records during checkout and staging.
 *.hex -text
+reverse-engineering/firmware/stock-bootloader/** -text
 
 # Preserve exact serial captures and EEPROM/report bytes across host platforms.
 research/live/2026-09-09-isolated-cable/*.json -text
@@ -10,3 +11,9 @@ research/live/2026-09-09-isolated-cable/*.jsonl -text
 # fixed-width assembly padding emitted by the deterministic analysis tools.
 reverse-engineering/firmware/**/*.csv -whitespace
 reverse-engineering/firmware/**/*.asm -whitespace
+
+# Assembly and verification reports are byte-checked against their original builds.
+firmware/openmaxfire/** -text
+research/bootloader/audit/** -text -whitespace
+research/bootloader/stress/** -text -whitespace
+downloads/*.zip binary

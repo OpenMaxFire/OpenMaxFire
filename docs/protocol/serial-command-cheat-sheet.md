@@ -210,7 +210,7 @@ entries; `CW0F` falls into NOPs and does not implement `CW0FC4`.
 | `CW0Cyy` | Controller service/mode routine | Exact purpose unresolved | **DO NOT SEND** |
 | `CW0Dyy` | Igniter workflow | Uses countdown and returns `I\n`; Checkout uses `00` | **ACTUATOR WRITE** |
 | `CW0Eyy` | Synthetic front-panel button | OFF/ON/UP/DOWN values below | **STATE/OPERATING WRITE** |
-| `CW0Fyy` | Reset/loader request | Only `yy=C4` takes loader branch | **DO NOT SEND** |
+| `CW0Fyy` | Reset/loader request | `yy=C4` enters a self-loop in emulation | **DO NOT SEND** |
 
 ### Known CW values
 
@@ -225,7 +225,7 @@ entries; `CW0F` falls into NOPs and does not implement `CW0FC4`.
 | Remote ON | `CW0E12` |
 | Remote UP | `CW0E14` |
 | Remote DOWN | `CW0E18` |
-| Enter firmware servicing on 2.06+ | `CW0FC4` — **DO NOT SEND** |
+| BixCheck reset attempt on 2.06, 2.70 and 2.71 | `CW0FC4` — **DO NOT SEND** |
 
 Most C writes are silent. `CW0D` is the only write in the safe synthetic
 emulator sweep that returned serial data (`I\n`). Silence is not proof that a
@@ -417,7 +417,7 @@ controller. It is included only so captures can be recognized.
 
 | Direction | Byte/frame | Reconstructed role |
 | --- | --- | --- |
-| Host to stove | `CW0FC4` | On 2.06+, leave the application and request firmware servicing; absent from original 2.02 |
+| Host to stove | `CW0FC4` | Absent in 2.02. [Later handler tests](../reverse-engineering/bootloader.md) found a self-loop. **DO NOT SEND** |
 | Host to stove | raw `EA` | Loader identity probe |
 | Stove to host | raw `EB` | Loader identified |
 | Host to stove | raw `E3` | Begin program block |

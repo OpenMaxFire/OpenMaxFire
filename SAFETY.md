@@ -46,6 +46,23 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
   unknown. Clearing PIC16F877A protection requires a destructive chip erase.
   Follow the [PICkit 3 preservation boundary](docs/guides/pickit3-firmware-preservation.md).
 
+## Bench power and programming
+
+- Never connect a loose controller to mains through an improvised power cord.
+  A fuse, wire color or plug blade width cannot establish the connector pinout.
+  See the [power input reference](docs/hardware/maxfire-motherboard-pinout.md#power-input-and-repeated-labels).
+- Do not attach a PICkit to an installed or energized appliance or combine
+  it with J3. A five-contact main-board J5 trace does not qualify in-circuit
+  programming. The igniter board also uses J5 for a mains circuit. See the
+  [J5 service guide](docs/guides/j5-service-safety.md).
+- The [desktop, browser and terminal app](docs/app/README.md) uses a simulator
+  by default and limits physical connections to read-only operation. A
+  successful simulated action cannot confirm safe operation of a real stove.
+- Both [bootloader extracts and prototype builds](docs/reverse-engineering/bootloader.md)
+  are partial images. Never program one as a complete chip. The custom loader
+  has only been exercised in software. Its integrity checks cannot establish
+  that an application is safe to run on an appliance.
+
 ## Firmware-flashing boundary
 
 The generic CLI/API loader path remains unavailable on physical transports:

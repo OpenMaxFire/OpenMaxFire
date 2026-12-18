@@ -1,0 +1,12 @@
+fw206-format05   Simulated controls only. The ignored OFF uses a separate fixture.
+Scenario             Outcome              State        Selected  Presses
+Start                verified             prefill             4  1
+Already starting     already_satisfied    prefill             4  0
+Raise selection      verified             prefill             5  1
+Lower selection      verified             prefill             4  1
+Select level 7       verified             prefill             7  3
+Repeat level 7       already_satisfied    prefill             7  0
+Request shutdown     accepted             cooldown            7  1
+Still cooling        accepted             cooldown            7  0
+Confirm Off          already_satisfied    off                 7  0
+Ignored OFF          timed_out            prefill             4  1

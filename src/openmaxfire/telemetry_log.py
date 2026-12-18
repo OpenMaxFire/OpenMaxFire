@@ -9,6 +9,7 @@ from dataclasses import fields, is_dataclass
 from functools import cache
 from typing import Literal, TextIO, get_args, get_type_hints
 
+from .ash import AshEstimate
 from .models import StoveSnapshot
 
 
@@ -16,7 +17,8 @@ from .models import StoveSnapshot
 def _snapshot_fields() -> frozenset[str]:
     # Optional sections can be absent for an entire recording. Validate against
     # the model, independently of the first controller or sample encountered.
-    names = set()
+    names = {"ash_estimate.log_value", "ash_estimate.seconds", "ash_estimate.status",
+             "telemetry.feed_cycle_ticks"}
     for name, annotation in get_type_hints(StoveSnapshot).items():
         names.add(name)
         for model in (annotation, *get_args(annotation)):
@@ -111,16 +113,29 @@ class TelemetryRecorder:
         self._ensure_open()
         self._paused = False
 
-    def record(self, snapshot: StoveSnapshot) -> bool:
+    def record(self, snapshot: StoveSnapshot, *, ash_estimate: AshEstimate | None = None) -> bool:
         """Return False while paused. Missing fields stay in their original columns."""
         self._ensure_open()
         if not isinstance(snapshot, StoveSnapshot):
             raise TypeError("record requires a StoveSnapshot")
         if self._paused:
             return False
+        if ash_estimate is not None and not isinstance(ash_estimate, AshEstimate):
+            raise TypeError("ash_estimate must be an AshEstimate")
         source = snapshot.to_dict()
+        # Virtual BixCheck channels. An estimate requires the same stove's
+        # validated configuration. Leave it blank if the caller has none.
+        source["ash_estimate"] = ash_estimate.to_dict() if ash_estimate is not None else None
+        t = snapshot.telemetry
         row = {}
         for name in self._fields:
+            if name == "telemetry.feed_cycle_ticks":
+                row[name] = (
+                    t.feed_on_ticks + t.feed_off_ticks
+                    if t.feed_cycle_seconds is not None and t.feed_on_ticks is not None
+                    and t.feed_off_ticks is not None else None
+                )
+                continue
             root, _, key = name.partition(".")
             value = source[root]
             if key and value is not None:

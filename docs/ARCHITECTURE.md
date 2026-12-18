@@ -4,7 +4,14 @@ OpenMaxFire has two related products with deliberately different scopes.
 
 ## Cross-platform service tool
 
-The Windows/Linux/macOS CLI/application is the eventual BixCheck replacement.
+The [0.14 app](app/README.md) has three interfaces on one Python library.
+`openmaxfire desktop` runs a Tk window. `openmaxfire gui` serves bundled
+assets on loopback and checks a session token. `openmaxfire shell` keeps
+one interactive CLI session. Each client uses the
+[workspace](../src/openmaxfire/app/workspace.py) to choose a simulator or
+a read-only serial connection. Application controls run in simulation.
+The separate [research CLI](cli/cross-platform-service-tool.md) retains its
+own explicit policies for low-level experiments.
 Its long-term scope includes serial communication, stove identification,
 telemetry, remote control, fuel/hardware configuration, calibration,
 blocked-flue and lean-burn monitoring, thermostat/auto-restart settings,
@@ -19,7 +26,7 @@ The portable architecture has five boundaries:
 - `protocol`: OS-independent request encoding, response parsing, register
   interpretation, conversions, and checksums;
 - `client`: bounded request/response matching, identity, read-only A-space
-  acquisition, and later verified control workflows;
+  acquisition, and verified simulation workflows;
 - `transport`: pyserial port enumeration and 8N1 I/O across COM, `/dev/tty*`,
   and `/dev/cu.*` names, plus exact JSONL traffic recording;
 - `profiles/models`: firmware-specific register, telemetry, fault, and evidence
@@ -31,10 +38,10 @@ shape. Platform-specific packaging is a thin delivery layer over the same
 tested Python library. The Linux/macOS PTY virtual endpoint is an optional lab
 adapter, not part of the portable protocol core.
 
-The CLI is the authoritative, scriptable engine. A future desktop GUI should be
-a thin client of the same APIs rather than a second protocol implementation.
-Standalone Windows, Linux, and macOS releases should eventually let stove
-owners use the tool without installing Python.
+The [portable bundle](../downloads/README.md) requires a Python interpreter
+and carries the app resources and serial library. The [bootloader study](../research/bootloader/README.md)
+has its own offline frame codec and emulator. It has no route to the service
+app's serial transport. The factory update protocol and OMF1 are distinct.
 
 Fault and state decoding follow the same boundary. Firmware-2.02/data-format-04
 uses a temporal `T08` flashing-indicator bitmap and T0C operating state, while

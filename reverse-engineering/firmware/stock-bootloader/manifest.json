@@ -1,0 +1,46 @@
+{
+  "title": "Bixby MaxFire 110/115 stock bootloader",
+  "device": "PIC16F877A",
+  "purpose": "Partial archival extracts only. Do not program as a complete chip image.",
+  "rights": "Original rights retained by the respective owners.",
+  "sources": [
+    {
+      "firmware": "2.02",
+      "path": "preservation/original/firmware/2.02/Bixby_0202_260827_PICkit.hex",
+      "sha256": "272b12f6f1b42a934e8bb6dab79aa4e9c08748124f1a74ba1d5425b84decccab"
+    },
+    {
+      "firmware": "2.06",
+      "path": "preservation/original/vendor-packages/Bixby110_115_02060021_and_manual.zip",
+      "sha256": "140ca903bb23667f831a28a4b0f1966bc856a9584c5b897ffecec1890f5222ac",
+      "member": "Bixby_02060021_PICkit.hex",
+      "member_sha256": "2adb6dca20a0318662aa73d96b700d5f83a76b36779596fa0e9db8a26db357d4"
+    }
+  ],
+  "comparison": "Both source images match byte for byte in both extracted ranges.",
+  "encoding": "14-bit PIC words stored in 16-bit little-endian containers.",
+  "region": {
+    "files": [
+      "Bixby_MaxFire_stock_bootloader_1E80-1FFF.bin",
+      "Bixby_MaxFire_stock_bootloader_1E80-1FFF.hex"
+    ],
+    "pic_words_inclusive": "0x1E80-0x1FFF",
+    "intel_hex_bytes_inclusive": "0x3D00-0x3FFF",
+    "word_count": 384,
+    "entry_word": "0x1E88",
+    "relocated_application_reset": "0x1E84-0x1E87 can change with the application.",
+    "body_1E88_1FFF_sha256": "49f4c21c570816640a12c703cbb43dcfcb0e1511f98b34adb3fe6117d6543eb8",
+    "erased_tail": "0x1FF8-0x1FFF preserved as stored"
+  },
+  "physical_reset": {
+    "file": "reset-vector_0000-0003.bin",
+    "pic_words_inclusive": "0x0000-0x0003",
+    "word_count": 4
+  },
+  "excluded": [
+    "remaining application",
+    "EEPROM",
+    "configuration",
+    "user IDs"
+  ]
+}

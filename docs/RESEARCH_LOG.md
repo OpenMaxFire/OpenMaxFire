@@ -1,5 +1,18 @@
 # Research log
 
+## 0.14.0 software and emulator checkpoint
+
+- Compared BixCheck 5.x behavior against the API and separated the
+  [3.01 / 6.1.00 archive](preservation/README.md) from the four 2.x profiles.
+- Verified telemetry, normal control, Checkout, calibration, settings and
+  [application workflows](api/verification.md) offline. Added the
+  [command-line, browser and Tk clients](app/README.md).
+- Preserved the factory bootloader and compared the prototype with a
+  smaller study. [Stress results](../research/bootloader/README.md) separate
+  J3 recovery with intact resident code from first-install failures.
+- Reviewed the [board and power documentation](hardware/maxfire-motherboard-pinout.md).
+  No new powered test, successful physical flash or J5 qualification is claimed.
+
 ## 2026-09-10 - target-powered ADuM1201 P0 cable and manual-reset flasher
 
 - Assembled the first minimal J3 service-cable prototype around the external
@@ -188,6 +201,10 @@
   table GOTOs. Its `CW0F` lands on NOPs and it has no `SUBLW 0xC4` reset
   handler. Firmware 2.06 does implement `CW0FC4`; therefore software reset
   cannot bootstrap the initial 2.02-to-2.06 update.
+  **Later correction.** The [handler replay](reverse-engineering/bootloader.md)
+  shows that the matching path on 2.06, 2.70 and 2.71 loops with interrupts
+  disabled. The following reset instructions are unreachable on this path.
+  A hardware reset remains unconfirmed.
 - Direct FTDI demonstrated functional loader-protocol and UART logic-level
   behavior when entry occurred, but its shared electrical reference remains
   unclassified and its

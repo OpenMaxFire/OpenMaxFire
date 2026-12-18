@@ -1,14 +1,20 @@
 # Cross-platform service tool
 
-Status: the portable foundation is implemented, tested offline, and
-live-validated on serial 5215's firmware 2.02/data-format 04 controller at
-9,600 baud. Remote OFF/ON/UP/DOWN bytes are live-validated; unrelated writes
-remain unvalidated and excluded from the documented workflow. Version 0.11
-adds one exact-identity compatibility policy, fail-closed command preflights,
+This reference is for **maxfirectl**, the lower-level research client.
+For everyday controls, simulated Checkout, the native desktop and the
+browser dashboard, use the [openmaxfire application](../app/README.md).
+Its physical serial connections are read-only. The commands below have
+their own safety gates.
+
+The original service-tool foundation was tested offline and observed on
+serial 5215's firmware 2.02/data-format 04 controller at
+9,600 baud. The preserved captures include remote OFF, ON, UP and DOWN bytes.
+These observations do not qualify high-level physical control. Version 0.11
+added one exact-identity compatibility policy, fail-closed command preflights,
 authenticated J3 planning, passive post-handoff readiness, derived PICkit
 composition, and exact-simulator rehearsal/write executors. Failed
 2026-08-29/30 physical attempts exposed a byte-order defect and nondeterministic
-loader entry; the corrected frame was never sent. The historical physical
+loader entry. The corrected frame was never sent. The historical physical
 bare-FTDI path is retired. A separate experimental command path now exists only
 for the target-powered ADuM1201 P0 cable with manual target reset. Ordinary P0
 communication, its first zero-write rehearsal, and all physical `E3` traffic
@@ -55,8 +61,9 @@ py -3.11 -m venv .venv
 python -m pip install -e .
 ```
 
-Future releases should add signed or checksummed standalone Windows, Linux, and
-macOS packages so stove owners do not need Python or Git.
+The source installation includes both console entry points. The
+[portable application ZIP](../app/README.md) needs Python, bundles pySerial
+and omits the separate maxfirectl entry point.
 
 ## Cable-only discovery
 
@@ -268,7 +275,9 @@ register transaction plans. The former arbitrary exact-byte raw exchange is
 now restricted to one complete A/C/D request with an uninterpreted response
 window. State-changing commands require a second
 state-change acknowledgement. Remote front-panel writes are now live-validated
-on firmware 2.02; other write addresses remain offline-tested only. The read-only
+on firmware 2.02. A separate, narrow 2.06 checksum repair is recorded in the
+[low-level guide](low-level-service-layer.md). Other arbitrary writes remain
+unqualified. The read-only
 monitor, backup, identify, capture, and replay workflows still never emit a
 write. The keyed `CW0FC4` entry request and every known binary loader marker
 (`E3`, `E4`, `E5`, `E7`, `E8`, `EA`, `EB`, and `ED`) are blocked from raw and
@@ -278,8 +287,9 @@ known boundary fragments, and same-stream splits. See
 
 ## Cross-platform verification
 
-GitHub Actions requires the offline suite on Windows and Ubuntu and runs macOS
-as a best-effort compatibility check, each with Python 3.11 and 3.13. The suite
+The [test workflow](../../.github/workflows/cross-platform-tests.yml) runs
+the offline suite on Windows, Ubuntu and macOS with Python 3.11, 3.12 and
+3.13. The suite
 covers request/response parsing, interleaved telemetry,
 identity ordering, A-space reads, backup integrity, port normalization, traffic
 recording, real-firmware emulation, and loader separation. Live-derived

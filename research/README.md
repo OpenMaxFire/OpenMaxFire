@@ -1,8 +1,10 @@
 # Research evidence
 
-`research/` holds physical-session evidence produced by real hardware. It is
-separate from both immutable vendor originals and derived static-analysis
-outputs.
+[Bootloader simulations](bootloader/README.md) cover the offline audit,
+corruption and interruption results, reports and reproduction scripts.
+[Live sessions](live/) hold physical controller evidence. Simulation counts
+do not establish hardware reliability. Both are separate from preserved
+originals and static disassembly.
 
 ## Live sessions
 

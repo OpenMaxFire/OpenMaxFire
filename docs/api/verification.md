@@ -8,6 +8,10 @@ validation can follow when an installed stove is available.
 
 ## Try the application workflow
 
+For the installed CLI, Tk window or local browser, follow the
+[application guide](../app/README.md). The example below demonstrates the
+underlying library without a user interface.
+
 Install OpenMaxFire and run the [diagnostic example](../../examples/simulate_diagnostics.py)
 from the checkout. It creates a report, a separate lossless backup,
 a three-row CSV, a raw serial audit and a replay summary. Use a fresh folder.

@@ -7,6 +7,15 @@ files remain under `preservation/original/`; raw live evidence remains under
 
 ## Start here
 
+- [Use OpenMaxFire](app/README.md) in a native window, local browser or terminal.
+- [Download the portable app](../downloads/README.md) and verify the package.
+- [Explore the Python API](api/README.md) or [run the examples](api/verification.md).
+- [Read the BixCheck comparisons](reviews/README.md) and [preservation update](preservation/README.md).
+- [Compare the stock and OpenMaxFire bootloaders](reverse-engineering/bootloader.md),
+  [inspect the prototype](../firmware/openmaxfire/README.md) or
+  [review the simulations](../research/bootloader/README.md).
+
+
 | Document | Purpose |
 | --- | --- |
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
@@ -42,7 +51,7 @@ files remain under `preservation/original/`; raw live evidence remains under
 | Area | Entry point |
 | --- | --- |
 | Reusable Python API | [API architecture and roadmap](api/README.md) |
-| Current API milestone | [v0.11 compatibility and repository hardening](api/v0.11-repository-hardening.md) |
+| Compatibility milestone | [v0.11 compatibility and repository hardening](api/v0.11-repository-hardening.md) |
 | Offline loader milestone | [v0.8 loader fidelity and PIC preservation](api/v0.8-offline-preservation.md) |
 | Fault-state API | [Fault model](api/fault-model.md) |
 | Cross-platform CLI | [Service-tool guide](cli/cross-platform-service-tool.md) |
@@ -52,8 +61,8 @@ files remain under `preservation/original/`; raw live evidence remains under
 | Virtual serial lab | [PTY-based offline lab](lab/virtual-serial-lab.md) |
 | Future heating coordination | [Heating-source orchestration boundary](automation/heating-orchestration.md) |
 
-The API, CLI, future GUI, and future Home Assistant integration are separate
-layers. Controller semantics and safety rules belong in the API.
+The CLI, desktop and browser clients share the library. Controller semantics
+and safety rules belong in the API. Home Assistant remains a separate future client.
 
 ## Protocol and live controller
 

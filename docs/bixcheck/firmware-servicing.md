@@ -54,8 +54,9 @@ All three recovered BixCheck Downloader implementations are semantically
 identical. They:
 
 1. Read `CR08` and `CR0B` through `CR0E`.
-2. Optionally issue the state-changing reset request `CW0FC4` when the installed
-   application supports it. Exact original 2.02 does not; 2.06/2.70/2.71 do.
+2. Optionally attempt reset with `CW0FC4`. Original 2.02 lacks the handler.
+   The [later 2.x handlers](../reverse-engineering/bootloader.md) loop with
+   interrupts disabled in emulation. A separate reset is still required.
 3. Repeatedly send `EA` until the reset-time loader answers `EB`.
 4. Transfer binary `E3` program blocks containing a PIC word address, byte
    count, additive data checksum, and no more than 32 data bytes.
@@ -64,9 +65,9 @@ identical. They:
 7. Retransmit the whole block after a timeout or unexpected response.
 8. Send `ED` and require a final `E4` before the application starts.
 
-The PIC returns `E8` when the received data checksum is wrong and `E5` when
-writing or PIC-side readback verification fails. BixCheck does not explain
-those replies separately; both enter its generic block-retry path.
+The PIC returns `E8` when the received data checksum is wrong. A failed
+write or readback may produce `E5` or stall in the retry loop. BixCheck
+uses its generic block-retry path for both error replies.
 
 See the [complete protocol reconstruction](../reverse-engineering/bixcheck-downloader-protocol.md).
 
@@ -74,8 +75,9 @@ See the [complete protocol reconstruction](../reverse-engineering/bixcheck-downl
 
 The loader writes Flash in four-word rows using the PIC's required erase and
 write sequence. It preserves neighboring words during a partial-row update,
-reads programmed words back, and makes up to two row-write attempts. There is
-no standalone whole-chip erase command in the J3 protocol.
+then reads programmed words back. The stock retry counter can reload within
+a row, allowing more than two attempts. The J3 protocol has no standalone
+whole-chip erase command.
 
 The loader protects direct addresses at and above `0x1E80`. The application
 reset vector at `0x0000` through `0x0003` is redirected to a trampoline at

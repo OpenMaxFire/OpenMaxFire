@@ -1,0 +1,62 @@
+[
+  {
+    "base": "2.02",
+    "from": "2.02",
+    "to": "2.06",
+    "program_blocks": 476,
+    "physical_row_writes": 1901,
+    "program_words_matched": 8192,
+    "unchanged_eeprom_bytes": 256,
+    "app_entry": "1800",
+    "transfer_bytes_including_acks": 18534,
+    "app_sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb"
+  },
+  {
+    "base": "2.02",
+    "from": "2.06",
+    "to": "2.70",
+    "program_blocks": 481,
+    "physical_row_writes": 1921,
+    "program_words_matched": 8192,
+    "unchanged_eeprom_bytes": 256,
+    "app_entry": "1800",
+    "transfer_bytes_including_acks": 18733,
+    "app_sha256": "7d5e57f61a258536d34c5e441309fd126178e3e5201a8f9dd4bd89b3463c5d45"
+  },
+  {
+    "base": "2.02",
+    "from": "2.70",
+    "to": "2.71",
+    "program_blocks": 486,
+    "physical_row_writes": 1940,
+    "program_words_matched": 8192,
+    "unchanged_eeprom_bytes": 256,
+    "app_entry": "1825",
+    "transfer_bytes_including_acks": 18916,
+    "app_sha256": "850197bbf2d52fcb8c28850658deb060c44435d3aded870fe56e9fade292b72f"
+  },
+  {
+    "base": "2.06",
+    "from": "2.06",
+    "to": "2.70",
+    "program_blocks": 481,
+    "physical_row_writes": 1921,
+    "program_words_matched": 8192,
+    "unchanged_eeprom_bytes": 256,
+    "app_entry": "1800",
+    "transfer_bytes_including_acks": 18733,
+    "app_sha256": "ff3a2b4e0ac659abbf680c2184bd5726e7ee3f319bb1016647a5ba40fb6acd15"
+  },
+  {
+    "base": "2.06",
+    "from": "2.70",
+    "to": "2.71",
+    "program_blocks": 486,
+    "physical_row_writes": 1940,
+    "program_words_matched": 8192,
+    "unchanged_eeprom_bytes": 256,
+    "app_entry": "1825",
+    "transfer_bytes_including_acks": 18916,
+    "app_sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247"
+  }
+]

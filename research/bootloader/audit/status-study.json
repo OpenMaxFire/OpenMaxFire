@@ -1,0 +1,65 @@
+{
+  "backup": {
+    "same_partial_export_twice": {
+      "words": 1,
+      "eeprom": 1,
+      "user_ids": 0,
+      "comparator_reports_authenticated": true,
+      "safe_to_continue": true
+    },
+    "complete_base_gate_rejected_partial": true,
+    "2.02": {
+      "differing_program_words_for_same_app": 378,
+      "changed_validity_words": 4,
+      "changed_resident_instructions": 374,
+      "changed_outside_loader": 0,
+      "physical_reset_unchanged": true,
+      "startup_unchanged": true,
+      "configuration": "0x3f32"
+    },
+    "2.06": {
+      "differing_program_words_for_same_app": 378,
+      "changed_validity_words": 4,
+      "changed_resident_instructions": 374,
+      "changed_outside_loader": 0,
+      "physical_reset_unchanged": true,
+      "startup_unchanged": true,
+      "configuration": "0x3f32"
+    }
+  },
+  "stock_cut": {
+    "case": "Original 2.02 after 64 corrected packets of 2.06, reboot without sender",
+    "changed_words": 932,
+    "app_entry_after_interruption": "0x1800",
+    "rows_programmed": 256
+  },
+  "omf1_status": {
+    "blank": "b149ffff",
+    "bootable": "b149ffff",
+    "armed_before_write": "b1490000",
+    "in_progress_1024_words": "b1490004",
+    "reboot_after_1024_words": "b149ffff",
+    "failed_digest_terminal_reply": "b118ffff",
+    "failed_digest_poll": "b149ffff",
+    "after_success_terminal_reply": "b143ffff",
+    "after_success_poll": "b149ffff"
+  },
+  "temporary_status_concept": {
+    "first_271_adc_control_after_selector": "0x81",
+    "code_words": 375,
+    "metadata_and_trampoline": 8,
+    "free": 1,
+    "status": {
+      "blank": "b152ffff",
+      "bootable": "b149ffff",
+      "armed_before_write": "b1490000",
+      "in_progress_1024_words": "b1520004",
+      "reboot_after_1024_words": "b152ffff",
+      "failed_digest_terminal_reply": "b118ffff",
+      "failed_digest_poll": "b152ffff",
+      "after_success_terminal_reply": "b143ffff",
+      "after_success_poll": "b149ffff"
+    },
+    "nominal_targets_and_reboots": 7
+  }
+}

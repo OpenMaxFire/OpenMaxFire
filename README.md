@@ -1,35 +1,61 @@
 # OpenMaxFire
 
-OpenMaxFire preserves and reverse-engineers the discontinued Bixby MaxFire
-110/115 biomass-stove ecosystem. The repository contains original BixCheck
-software and firmware, a documented J3 service protocol, a cross-platform
-Python API and CLI, deterministic firmware-analysis tools, physical evidence,
-and engineering work toward safe service hardware.
+OpenMaxFire is an open-source service tool and Python library for the **Bixby
+MaxFire 110 and 115**. It brings the familiar BixCheck controls, diagnostics
+and logs to a native desktop window, a local browser interface and a terminal.
+You can try all three without a stove.
 
-> [!WARNING]
-> OpenMaxFire interacts with a combustion appliance. The factory controller,
-> interlocks, front panel, thermostat, and shutdown behavior remain
-> authoritative. Do not use this project to bypass a safety device or operate
-> an unattended stove. Read [SAFETY.md](SAFETY.md) before connecting hardware.
+**[Download OpenMaxFire 0.14.0](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip)** ·
+[Getting started](docs/app/README.md) · [API guide](docs/api/README.md) ·
+[Documentation](docs/README.md) · [Research status](docs/STATUS.md)
+
+> [!IMPORTANT]
+> The app starts with a simulated 2.06 controller. Start, stop, heat changes,
+> configuration writes and actuator tests run in simulation only. Real
+> serial connections in the app are read-only. It has no firmware flasher.
+> Keep all factory safety systems in place. Read [SAFETY.md](SAFETY.md)
+> before connecting equipment.
+
+![OpenMaxFire desktop in simulation](docs/app/images/desktop.png)
+
+## Try it without hardware
+
+Install Python 3.11 or newer and extract the [portable ZIP](downloads/README.md).
+Open the **OpenMaxFire Desktop** launcher or run one of these commands in
+the extracted folder. On Windows, use `py` in place of `python3`.
+
+| I want to… | Command |
+| --- | --- |
+| Use a desktop window without a browser | `python3 OpenMaxFire.pyz desktop` |
+| Use the local browser dashboard | `python3 OpenMaxFire.pyz gui` |
+| Keep one session in a terminal | `python3 OpenMaxFire.pyz shell` |
+| Get a one-time status report | `python3 OpenMaxFire.pyz status --brief` |
+
+Choose a heat level from 1 to 8 and compare the selected level with the
+current state. Try **Stop stove** and **Start stove**. In the shell,
+use `heat 6`, `overview`, `stop`, then `start`. A separate invocation creates
+a fresh session. The [app guide](docs/app/README.md) also covers logging,
+saved sessions, both fuel banks, backups and factory Checkout.
 
 ## Where the project stands
 
-See the [application API guide](docs/api/verification.md) for offline
-verification and physical limits. The [diagnostic example](examples/simulate_diagnostics.py)
-collects a read-only report, saves a backup, logs telemetry and replays
-the recorded traffic through the same library.
-
-Snapshot: **2026-09-10**, Python package **0.11.0**.
+The [verification guide](docs/api/verification.md) explains what replay,
+simulation and hardware observations establish. The
+[diagnostic example](examples/simulate_diagnostics.py) collects a report,
+saves a backup, logs telemetry and replays the recorded traffic through
+the same library.
 
 | Area | Current state |
 | --- | --- |
-| Preservation | Firmware 2.02, 2.06, 2.70, and 2.71; three BixCheck generations; manuals, photographs, provenance, hashes, and deterministic analysis outputs are retained. |
+| Preservation | Four 2.x versions and three BixCheck 5.x releases. The [separate 3.01 archive](docs/preservation/README.md) covers MaxFire 120 and UBB history only. |
 | Protocol | The A/C/D register grammar, identity reads, EEPROM access, normal front-panel commands, telemetry framing, configuration checksum, and major version differences are reconstructed. |
-| Python API/CLI | Read-only discovery, monitoring, capture/replay, EEPROM backup, transaction planning, typed models, audit trails, simulation, and offline firmware planning are implemented and tested on Python 3.11-3.13. Windows and Linux are first-class targets; macOS is best effort. |
+| Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
+| Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
+| OpenMaxFire bootloader | [Emulator prototype](firmware/openmaxfire/README.md) with [interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path remains simulator/planning-only. A separate cold-bench `loader-rehearsal` now supports manual-reset zero-write tests on the exact target-powered ADuM1201 cable; `bench-flash` exists but refuses `E3` until a matching 100-cycle corpus, fresh rehearsal, durable recovery state, and external-recovery interlocks pass. Physical J3 recovery remains disabled. |
-| Minimal J3 cable | **Flashing work is on hold.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked, the RTS/diode MCLR experiment is rejected, and the next gate is one manually reset zero-write rehearsal. |
+| Minimal J3 cable | **Physical flashing is on hold.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked, the RTS/diode MCLR experiment is rejected, and the next gate is one manually reset zero-write rehearsal. |
 | Combined service adapter | Preserved as the protected J3/J5/PICkit option if P0 partial-power or logic-margin tests fail. It remains design-only. |
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
@@ -64,6 +90,11 @@ the [2026-09-09 isolated-cable report](research/live/2026-09-09-isolated-cable/R
 | Firmware 2.70 / BixCheck 5.5.00 | [Service package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.70-bixcheck-5.5.00) |
 | Firmware 2.71 / BixCheck 5.5.01 | [Service package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) |
 
+The [stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader)
+is preserved separately from the [OpenMaxFire prototype](firmware/openmaxfire/README.md).
+The [3.01 package with BixCheck 6.1.00](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00)
+uses another protocol and stays outside the 110/115 profiles.
+
 Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor
 artifacts retain their original rights and are not relicensed by OpenMaxFire.
@@ -73,18 +104,23 @@ dealer disc, cable, or controller? Email
 [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or open an issue
 without publishing private data.
 
-## Quick start
+## Install from source
 
-Create an environment and install the project:
+From the checkout root, create a Python environment. On Windows PowerShell
+use `py -m venv .venv` and `.\.venv\Scripts\Activate.ps1` for the first two steps.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
+openmaxfire --version
+openmaxfire status --brief
 maxfirectl --version
 ```
 
-The following commands are offline and do not open a serial port:
+Use `openmaxfire desktop`, `openmaxfire gui` or `openmaxfire shell` for the app.
+The separate `maxfirectl` commands below run offline. The flash example
+only creates a plan for the original vendor protocol.
 
 ```bash
 maxfirectl encode read 0x0e
@@ -107,7 +143,7 @@ List serial devices without opening them:
 maxfirectl ports --json
 ```
 
-Every ordinary live command requires an explicit port, baud rate, and
+Every ordinary live `maxfirectl` command requires an explicit port, baud rate, and
 unverified-I/O acknowledgement. State-changing commands require a second
 acknowledgement and perform a read-only supported-controller preflight. The
 serial layer requests DTR/RTS inactive before opening, but drivers may still
@@ -132,7 +168,7 @@ enough after a full identity has been observed.
 | `fw271-format07` | 2.71 | 07 | 19,200 |
 
 Unknown firmware—including 2.73—must not be treated as a nearby profile. The
-identity command still prints the observed bytes, returns exit code 6, and
+`maxfirectl` identity command still prints the observed bytes, returns exit code 6, and
 provides contact/project details so new evidence can be preserved safely.
 Low-level read and receive-only capture remain available as explicit research
 primitives.
@@ -141,7 +177,8 @@ primitives.
 
 - Generic loader APIs and `flash` remain physical-transport locked. The only
   physical prototype paths are the fixture-specific zero-write
-  `loader-rehearsal` and the 100-cycle-qualified `bench-flash` command.
+  `loader-rehearsal` and the `bench-flash` command gated on 100 successful rehearsals and other
+  qualification evidence. Those gates remain open.
 - Generic raw/register APIs reject loader opcodes, reset-register traffic,
   fragmented requests, and indeterminate continuation after a write error.
 - Physical configuration writing and Checkout actuator execution are blocked;
@@ -174,6 +211,8 @@ Run the complete offline suite and repository checks:
 
 ```bash
 python -m unittest discover -s tests -v
+python -m tools.verify_api --examples-only
+python -m tools.verify_omf_loader --demo
 python tools/check_repository.py
 bash tools/verify_archive.sh
 ```
@@ -195,19 +234,19 @@ bun install --frozen-lockfile
 bun run check
 ```
 
-CI exercises Python 3.11 and 3.13 across Windows, Linux, and macOS, builds and
+CI targets Python 3.11, 3.12 and 3.13 across Windows, Linux, and macOS, builds and
 installs the wheel, validates every repository JSON/JSONL/CSV/Python/TOML file and
 internal Markdown target, verifies archival hashes, and runs the hardware
 source gates.
 
 ## Repository map
 
-- [`src/openmaxfire/`](src/openmaxfire/) — reusable Python API and CLI
+- [`src/openmaxfire/`](src/openmaxfire/) — reusable Python API, app and CLI
 - [`tests/`](tests/README.md) — offline regressions and evidence checks
 - [`tools/`](tools/README.md) — deterministic analysis, emulation, and integrity tools
 - [`preservation/`](preservation/README.md) — original artifacts, provenance, and hashes
 - [`reverse-engineering/`](reverse-engineering/) — generated disassembly and recovered tables
-- [`research/`](research/README.md) — physical traffic, measurements, and lab records
+- [`research/`](research/README.md) — physical sessions and separate bootloader simulations
 - [`flash-sessions/`](flash-sessions/README.md) — historical loader-session evidence
 - [`protocol/`](protocol/README.md) — machine-readable protocol evidence
 - [`docs/`](docs/README.md) — documentation index and current status

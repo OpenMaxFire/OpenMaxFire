@@ -1,0 +1,3 @@
+UART enable at 0.8505592 s, 1805849 instructions
+Handoff at 2.5282924 s, 4474576 instructions
+UART enable to handoff 1.6777332 s

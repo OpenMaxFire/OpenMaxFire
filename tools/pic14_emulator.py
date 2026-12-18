@@ -3,9 +3,9 @@
 
 This is a reverse-engineering harness, not a safety-qualified appliance model.
 It implements the complete 35-instruction mid-range PIC14 core plus the small
-set of PIC16F877A peripheral behaviors needed to explore startup, EEPROM reads,
-and UART receive/transmit paths.  Analog, timer, watchdog, and external-I/O
-behavior is deliberately synthetic.
+set of PIC16F877A peripheral behaviors needed to explore startup, EEPROM,
+program Flash, and UART paths. Analog, timer, watchdog, programming duration,
+and external-I/O behavior is deliberately synthetic.
 
 The project command probes disposable in-memory copies of the preserved
 firmware images and writes evidence under reverse-engineering/firmware/emulation.
@@ -100,6 +100,8 @@ SFR_ADRESL = 0x09E
 SFR_ADCON1 = 0x09F
 SFR_EEDATA = 0x10C
 SFR_EEADR = 0x10D
+SFR_EEDATH = 0x10E
+SFR_EEADRH = 0x10F
 SFR_EECON1 = 0x18C
 SFR_EECON2 = 0x18D
 
@@ -162,6 +164,8 @@ SFR_NAMES = {
     SFR_ADCON1: "ADCON1",
     SFR_EEDATA: "EEDATA",
     SFR_EEADR: "EEADR",
+    SFR_EEDATH: "EEDATH",
+    SFR_EEADRH: "EEADRH",
     SFR_EECON1: "EECON1",
     SFR_EECON2: "EECON2",
 }
@@ -231,14 +235,24 @@ class PIC16F877A:
         gpio_inputs: Mapping[int | str, int] | None = None,
         adc_inputs: Mapping[int, int] | None = None,
     ):
+        image_words = image.words
         self.words = {
             address: word & 0x3FFF
-            for address, word in image.words.items()
+            for address, word in image_words.items()
             if region_for_word(address) == "program"
         }
+        # PIC16F877A CONFIG.WRT1:WRT0 protect a low-address prefix against
+        # self-programming. This is independent of any firmware range checks.
+        wrt = (image_words.get(0x2007, 0x3FFF) >> 9) & 3
+        self._flash_protected_end = (0x1000, 0x0800, 0x0100, 0)[wrt]
+        self.flash_writes: list[int] = []
+        self._flash_row_base = 0
+        self._flash_latches: list[int] = []
+        self._flash_nops = 0
+        self._ee_key: tuple[int, int] | None = None
         image_eeprom = {
             address - 0x2100: word & 0xFF
-            for address, word in image.words.items()
+            for address, word in image_words.items()
             if region_for_word(address) == "eeprom"
         }
         self.eeprom = {address: 0xFF for address in range(0x100)}
@@ -405,6 +419,9 @@ class PIC16F877A:
             return (latch & ~tris) | (self.port_inputs[address] & tris)
         if address == SFR_PCL:
             return self.pc & 0xFF
+        if address == SFR_TXSTA:
+            # TXREG writes transfer immediately, so TRMT always reads high.
+            return self.ram[address] | 0x02
         if address == SFR_PIR1:
             value = self.ram[address] | (1 << PIR1_TXIF)
             if self.rx_queue:
@@ -435,6 +452,89 @@ class PIC16F877A:
         self._record_access("read", address, value, via)
         return value
 
+    def _commit_flash_row(self, address: int, words: tuple[int, ...]) -> None:
+        """Erase and replace an aligned row. Override for offline fault injection."""
+        self.words.update(enumerate(words, address))
+        self.flash_writes.append(address)
+        self.ram[SFR_PIR2] |= 1 << 4  # EEIF
+        self.events.append(
+            TraceEvent(self.steps, "flash_write", self.pc, address, f"row 0x{address:04X}")
+        )
+
+    def _flash_access(self, write: bool) -> None:
+        """PIC16F87XA DS39582, sections 3.5–3.6. Only the CPU's copy changes."""
+        address = ((self.ram[SFR_EEADRH] & 0x1F) << 8) | self.ram[SFR_EEADR]
+        # The two instruction slots following RD/WR are forced NOPs. Collapse
+        # the real programming delay, as for data EEPROM, before execution resumes.
+        self._flash_nops = 2
+        if not write:
+            word = self.words.get(address, 0x3FFF)
+            self.ram[SFR_EEDATH], self.ram[SFR_EEDATA] = divmod(word, 256)
+            self.events.append(
+                TraceEvent(self.steps, "flash_read", self.pc, word, f"Flash[0x{address:04X}]")
+            )
+            return
+
+        # The stock code clears WREN between words. Keep the latches until
+        # EEADR<1:0> == 11. Only model the documented aligned, sequential
+        # load order, never fabricate missing values from a previous row.
+        offset = address & 3
+        if offset == 0:
+            self._flash_row_base = address
+            self._flash_latches.clear()
+        if address < self._flash_protected_end:
+            reason = "CONFIG.WRT protects this row"
+        elif offset != len(self._flash_latches) or address - offset != self._flash_row_base:
+            reason = "incomplete or non-sequential Flash row"
+        else:
+            word = ((self.ram[SFR_EEDATH] & 0x3F) << 8) | self.ram[SFR_EEDATA]
+            self._flash_latches.append(word)
+            if offset == 3:
+                self._commit_flash_row(self._flash_row_base, tuple(self._flash_latches))
+                self._flash_latches.clear()
+            return
+        self._flash_latches.clear()
+        self.events.append(TraceEvent(self.steps, "flash_write_rejected", self.pc, address, reason))
+
+    def _write_eecon1(self, value: int) -> None:
+        # The write-only EECON2 requires 55, MOVLW AA, AA, then WR with no
+        # intervening instruction. Any EECON1 write consumes the opportunity.
+        unlocked = self._ee_key == (0xAA, self.steps - 1)
+        self._ee_key = None
+        self.ram[SFR_EECON1] = value & 0x8C  # RD/WR clear on completion.
+        if not value & 0x03:
+            return
+        flash = bool(value & 0x80)  # EEPGD
+        write = bool(value & 0x02)
+        if write and (not value & 0x04 or not unlocked or value & 0x01):
+            if flash:
+                self._flash_latches.clear()
+            kind = "flash_write_rejected" if flash else "eeprom_write_rejected"
+            self.events.append(
+                TraceEvent(self.steps, kind, self.pc, self.ram[SFR_EEDATA],
+                           "WR requires WREN, a valid unlock sequence and RD clear")
+            )
+            return
+        if flash:
+            self._flash_access(write)
+            return
+
+        address = self.ram[SFR_EEADR]
+        before = self.eeprom[address]
+        if write:
+            data = self.ram[SFR_EEDATA]
+            self.eeprom[address] = data
+            self.ram[SFR_PIR2] |= 1 << 4  # EEIF
+            self.events.append(
+                TraceEvent(self.steps, "eeprom_write", self.pc, data,
+                           f"EEPROM[0x{address:02X}] 0x{before:02X}->0x{data:02X}")
+            )
+        else:
+            self.ram[SFR_EEDATA] = before
+            self.events.append(
+                TraceEvent(self.steps, "eeprom_read", self.pc, before, f"EEPROM[0x{address:02X}]")
+            )
+
     def _write_effective(self, address: int | None, value: int) -> None:
         if address is None:
             return
@@ -454,52 +554,22 @@ class PIC16F877A:
             self.ram[address] = value
             self.ram[SFR_PIR1] |= 1 << 3  # SSPIF: byte transfer completed
             return
+        if address == SFR_EEDATH:
+            self.ram[address] = value & 0x3F
+            return
+        if address == SFR_EEADRH:
+            self.ram[address] = value & 0x1F
+            return
+        if address == SFR_EECON2:
+            if value == 0x55 and self.ram[SFR_EECON1] & 0x04:
+                self._ee_key = (value, self.steps)
+            elif value == 0xAA and self._ee_key == (0x55, self.steps - 2):
+                self._ee_key = (value, self.steps)
+            else:
+                self._ee_key = None
+            return
         if address == SFR_EECON1:
-            self.ram[address] = value
-            if value & 0x01:
-                ee_address = self.ram[SFR_EEADR]
-                ee_value = self.eeprom.get(ee_address, 0xFF)
-                self.ram[SFR_EEDATA] = ee_value
-                self.ram[address] &= ~0x01
-                self.events.append(
-                    TraceEvent(
-                        self.steps,
-                        "eeprom_read",
-                        self.pc,
-                        ee_value,
-                        f"EEPROM[0x{ee_address:02X}]",
-                    )
-                )
-            if value & 0x02:
-                ee_address = self.ram[SFR_EEADR]
-                if value & 0x04:  # WREN
-                    before = self.eeprom.get(ee_address, 0xFF)
-                    ee_value = self.ram[SFR_EEDATA]
-                    self.eeprom[ee_address] = ee_value
-                    self.ram[SFR_PIR2] |= 1 << 4  # EEIF
-                    self.events.append(
-                        TraceEvent(
-                            self.steps,
-                            "eeprom_write",
-                            self.pc,
-                            ee_value,
-                            f"EEPROM[0x{ee_address:02X}] 0x{before:02X}->0x{ee_value:02X}",
-                        )
-                    )
-                else:
-                    self.events.append(
-                        TraceEvent(
-                            self.steps,
-                            "eeprom_write_rejected",
-                            self.pc,
-                            self.ram[SFR_EEDATA],
-                            "WR requested while WREN was clear",
-                        )
-                    )
-                # The physical part clears WR when the programming cycle
-                # completes.  Complete it immediately in this deterministic
-                # offline model so the firmware's WR polling loop can return.
-                self.ram[address] &= ~0x02
+            self._write_eecon1(value)
             return
         if address == SFR_ADCON0:
             self.ram[address] = value
@@ -607,7 +677,8 @@ class PIC16F877A:
         return (((self.ram[SFR_PCLATH] & 0x18) << 8) | low_11) & 0x1FFF
 
     def step(self) -> InstructionTrace:
-        if self._interrupt_pending():
+        if not self._flash_nops and self._interrupt_pending():
+            self._ee_key = None
             self._push(self.pc)
             self.ram[SFR_INTCON] &= ~(1 << INTCON_GIE)
             self.events.append(
@@ -625,10 +696,14 @@ class PIC16F877A:
 
         current_pc = self.pc
         self._instruction_pc = current_pc
-        try:
-            word = self.words[current_pc]
-        except KeyError as exc:
-            raise EmulationError(f"execution reached unmapped word 0x{current_pc:04X}") from exc
+        if self._flash_nops:
+            self._flash_nops -= 1
+            word = 0
+        else:
+            try:
+                word = self.words[current_pc]
+            except KeyError as exc:
+                raise EmulationError(f"execution reached unmapped word 0x{current_pc:04X}") from exc
         decoded = decode_pic14(word)
         if decoded.kind == "unknown":
             raise EmulationError(f"unknown instruction 0x{word:04X} at 0x{current_pc:04X}")

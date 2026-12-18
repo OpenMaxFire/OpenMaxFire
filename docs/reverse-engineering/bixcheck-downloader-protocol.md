@@ -6,9 +6,9 @@ the complete 2.06 PICkit firmware, and the recovered Downloader images. The
 emulator and historical physical zero-write rehearsals. Failed physical
 first-block attempts exposed the former byte-order defect, but the corrected
 programming, interruption, and recovery behavior has not been validated on
-expendable hardware. Version 0.11 exposes only offline planning in the CLI;
-rehearsal and the complete write state machine are exact-simulator-only, and
-application handoff waits for passive telemetry before transmitting a request.
+expendable hardware. The generic CLI supports offline planning. The separate
+P0 prototype has its own [qualification requirements](../guides/j3-flasher-qualification.md).
+For the custom protocol, see the [OpenMaxFire study](../../research/bootloader/README.md).
 
 ## Two separate programming methods
 
@@ -37,9 +37,10 @@ then issue the normal write `CW0FC4` through `AttemptStoveReset()`. This reset
 command is not compatible with the exact original 2.02 image: its C-write
 computed table contains GOTOs only for `CW00` through `CW0E`, `CW0F` lands on
 three NOPs, and the program contains no `SUBLW 0xC4` keyed reset handler. In
-the exact 2.06 image, `CW0F` instead dispatches to `0x110B`; that handler tests
-for `0xC4`, delays, clears `PCLATH`, and jumps to the hardware reset vector at
-`0x0000`, which redirects execution to the loader entry at `0x1E88`. The
+2.06, `CW0F` dispatches to `0x110B`. The keyed path delays, disables
+interrupts and branches to itself at `0x1137`. The adjacent jump to zero
+is unreachable. The [handler replay](bootloader.md) found the same
+behavior in 2.70 and 2.71. No software-only reset has been verified. The
 vendor workflow also power-cycles the stove while BixCheck repeatedly probes
 for the short reset-time loader window.
 
@@ -149,11 +150,13 @@ The 2.06 loader follows the PIC16F877A four-word Flash programming rules:
 4. Perform the required `0x55`, `0xAA`, write-enable sequence.
 5. Allow the PIC to perform its four-word erase-and-write operation.
 6. Read the programmed words back and compare them with the intended values.
-7. Make up to two total row-write attempts before reporting failure.
+7. On a mismatch, rewind the row and decrement a retry counter.
 
-A successful comparison returns `E4`; exhausted write or verification attempts
-return `E5`. There is no separate host command to erase the whole chip. Erase
-is part of the PIC's row-write operation.
+The success path returns `E4` and the failure path can return `E5`. The
+counter reloads while moving through a row. A [stock instruction
+replay](bootloader.md) repeated a bad write more than twice. The two-attempt
+limit in the older simulator is a simplification. Erase occurs within the
+row write. No separate host command erases the whole chip.
 
 This is local block verification only. BixCheck does not read the completed
 image back or calculate a final whole-image checksum.

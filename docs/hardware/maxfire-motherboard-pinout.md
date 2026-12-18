@@ -20,23 +20,30 @@ date, and vendor-publication status are unverified.
 ## Cross-check against stove serial 5215
 
 The nameplate photograph establishes appliance serial **5215**, and the owner
-identifies the stove as a MaxFire 115. Its installed controller is
-owner-reported as `9067-0604`; installed photographs make the `-0604` suffix
-legible but leave the preceding characters obstructed. Manufacture in December
-2005 and assembly mark `12/15` also remain owner-reported.
+identifies the stove as a MaxFire 115. The
+[bare-board photographs](bare-controller-photographs.md) show the complete
+`9067-0604` marking on that controller. The owner reports manufacture in
+December 2005 and assembly mark `12/15`.
 
-The diagram therefore does **not** show the exact reported PCB revision:
+The supplied diagram shows a different revision, `9067-0404`. Matching
+labels help identify system functions. Verify individual contacts, routing
+and electrical levels against the actual board. See the
+[controller notes](controller-board.md) for the limits of this evidence.
 
-| Evidence | Board/revision | Conclusion |
-| --- | --- | --- |
-| Supplied diagram silkscreen | `9067-0404` | Directly visible in the image |
-| Serial 5215 installed board | `9067-0604` | Owner report strongly corroborated by photographed `-0604` suffix |
-| Family relationship | Common `9067-xx04` numbering and matching MaxFire functions | Closely related-family evidence, not proof of identical routing |
+## Power input and repeated labels
 
-Connector names and system roles that agree with software/firmware evidence can
-be used as corroboration. Individual cavities, wire positions, PCB nets, and
-electrical levels remain unconfirmed until solder-side/continuity evidence and
-protected measurements are available.
+[Figure 37 in the Model 115 manual](../../preservation/original/manuals/7346103.pdf#page=33)
+(2020866 Rev A, printed page 31) shows the appliance power receptacle feeding
+the auxiliary board, with power routed onward to main-board J4. This drawing
+does not establish the orientation or polarity of a loose `POWER IN` cable.
+Wire colors, fuse location and equal-width plug blades cannot establish the
+mapping. Protective earth and neutral have distinct functions. Keep the
+board disconnected from mains and have a qualified technician verify the
+original harness before service.
+
+The auxiliary igniter board has a mains connection labeled J5. The
+[five-contact main-board J5](j5-icsp-interface.md) is a different connector.
+Follow the [service safety guide](../guides/j5-service-safety.md).
 
 ## Diagram inventory
 

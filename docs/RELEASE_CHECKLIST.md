@@ -8,7 +8,7 @@ passing this checklist is not permission to fabricate or operate a controller.
 
 - [ ] The release scope and user-visible behavior are summarized in
       [`CHANGELOG.md`](../CHANGELOG.md).
-- [ ] Package version, `maxfirectl --version`, documentation, and release notes
+- [ ] Package version, `openmaxfire --version`, `maxfirectl --version`, documentation, and release notes
       agree.
 - [ ] New protocol or hardware claims identify their evidence level.
 - [ ] No physical capability is promoted from static or simulator evidence
@@ -32,6 +32,10 @@ Run from the repository root:
 
 ```sh
 python -m unittest discover -s tests -v
+python -m tools.verify_api --examples-only
+python -m tools.verify_omf_loader --demo
+python -m research.bootloader.verify_evidence
+(cd downloads && sha256sum -c SHA256SUMS)
 python tools/check_repository.py
 bash tools/verify_archive.sh
 python -m compileall -q src tests tools
@@ -48,8 +52,9 @@ python -m build
 
 ## Review and publication
 
-- [ ] Windows and Linux CI are green; any macOS best-effort failure is understood
-      and documented.
+- [ ] Check Windows, Linux and macOS CI for all supported Python versions.
+- [ ] Review skipped GUI tests, run the Tk suite with a display, rebuild the
+      [portable bundle](../downloads/README.md) and check its hash and example recording.
 - [ ] The diff contains no generated caches, local environments, transient
       renders, credentials, or unrelated files.
 - [ ] Safety, support, status, and compatibility documentation match the actual

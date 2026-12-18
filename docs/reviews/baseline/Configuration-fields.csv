@@ -1,0 +1,320 @@
+BixCheck,Profile,Group,Table index,Vendor label,Address,Vendor type,Length or mask,Min metadata,Max metadata,API name,API type,API edit range,API coverage,Capture evidence,Verification notes,Source table and line,Data section offset
+5.0.21,fw206-format05,feedwheel_settings,0,Regular wheel; 4.0 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#10,0x44E0
+5.0.21,fw206-format05,feedwheel_settings,1,Beveled wheel; 5.3 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#11,0x4538
+5.0.21,fw206-format05,fan_curve_settings,0,High output fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#12,0x45A0
+5.0.21,fw206-format05,fan_curve_settings,1,Regular fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#13,0x45F8
+5.0.21,fw206-format05,fuel_settings,0,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 1.",5.0.21/data-elements.csv#14,0x4660
+5.0.21,fw206-format05,fuel_settings,1,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 2.",5.0.21/data-elements.csv#15,0x46B8
+5.0.21,fw206-format05,fuel_settings,2,2% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 3.",5.0.21/data-elements.csv#16,0x4710
+5.0.21,fw206-format05,fuel_settings,3,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 4.",5.0.21/data-elements.csv#17,0x4768
+5.0.21,fw206-format05,fuel_settings,4,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 5.",5.0.21/data-elements.csv#18,0x47C0
+5.0.21,fw206-format05,fuel_settings,5,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 1.",5.0.21/data-elements.csv#19,0x4818
+5.0.21,fw206-format05,fuel_settings,6,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 2.",5.0.21/data-elements.csv#20,0x4870
+5.0.21,fw206-format05,fuel_settings,7,2% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 3.",5.0.21/data-elements.csv#21,0x48C8
+5.0.21,fw206-format05,fuel_settings,8,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 4.",5.0.21/data-elements.csv#22,0x4920
+5.0.21,fw206-format05,fuel_settings,9,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 5.",5.0.21/data-elements.csv#23,0x4978
+5.0.21,fw206-format05,altitude_settings,0,Low altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#24,0x49E0
+5.0.21,fw206-format05,altitude_settings,1,Medium altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#25,0x4A38
+5.0.21,fw206-format05,altitude_settings,2,High altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#26,0x4A90
+5.0.21,fw206-format05,model_settings,0,Bixby Model 115,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#27,0x4B00
+5.0.21,fw206-format05,model_settings,1,Bixby Model 110,,1,1,0,0,,,,Selector missing from public calculator,,,5.0.21/data-elements.csv#28,0x4B58
+5.0.21,fw206-format05,individualization,0,Software version,C0B,6,2,0,0,session.identity.firmware_version,,,Readable or calculated,,,5.0.21/data-elements.csv#32,0x6560
+5.0.21,fw206-format05,individualization,1,Internal checksum,A00,3,2,0,0,ConfigurationImage.stored_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.0.21/data-elements.csv#33,0x65B8
+5.0.21,fw206-format05,individualization,2,Calculated checksum,,3,2,0,0,ConfigurationImage.calculated_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.0.21/data-elements.csv#34,0x6610
+5.0.21,fw206-format05,individualization,3,Internal data format,C08,1,1,0,0,session.identity.data_format,,,Readable or calculated,,,5.0.21/data-elements.csv#35,0x6668
+5.0.21,fw206-format05,individualization,4,Calculated data format,A02,1,1,0,0,data_format,,,Readable or calculated,,Also compare with controller format and supported profile.,5.0.21/data-elements.csv#36,0x66C0
+5.0.21,fw206-format05,individualization,5,Serial number,A03,7,8,0,0,serial_number,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.0.21/data-elements.csv#37,0x6718
+5.0.21,fw206-format05,individualization,6,Production date,A0B,7,8,0,0,production_date,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.0.21/data-elements.csv#38,0x6770
+5.0.21,fw206-format05,individualization,7,Model name,A13,7,16,0,0,model_name,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.0.21/data-elements.csv#39,0x67C8
+5.0.21,fw206-format05,individualization,8,Spare,A23,1,13,0,0,individualization_spare,,,Readable or calculated,,Spare. Keep raw 13 bytes as authoritative.,5.0.21/data-elements.csv#40,0x6820
+5.0.21,fw206-format05,adjustments,0,L1,A40,1,1,0,0,fuel_a.fan.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#50,0x4CE0
+5.0.21,fw206-format05,adjustments,1,L2,A41,1,1,0,0,fuel_a.fan.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#51,0x4D38
+5.0.21,fw206-format05,adjustments,2,L3,A42,1,1,0,0,fuel_a.fan.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#52,0x4D90
+5.0.21,fw206-format05,adjustments,3,L4,A43,1,1,0,0,fuel_a.fan.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#53,0x4DE8
+5.0.21,fw206-format05,adjustments,4,L5,A44,1,1,0,0,fuel_a.fan.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#54,0x4E40
+5.0.21,fw206-format05,adjustments,5,L6,A45,1,1,0,0,fuel_a.fan.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#55,0x4E98
+5.0.21,fw206-format05,adjustments,6,L7,A46,1,1,0,0,fuel_a.fan.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#56,0x4EF0
+5.0.21,fw206-format05,adjustments,7,L8,A47,1,1,0,0,fuel_a.fan.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#57,0x4F48
+5.0.21,fw206-format05,adjustments,8,L1,A48,1,1,0,0,fuel_a.feed.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#58,0x4FA0
+5.0.21,fw206-format05,adjustments,9,L2,A49,1,1,0,0,fuel_a.feed.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#59,0x4FF8
+5.0.21,fw206-format05,adjustments,10,L3,A4A,1,1,0,0,fuel_a.feed.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#60,0x5050
+5.0.21,fw206-format05,adjustments,11,L4,A4B,1,1,0,0,fuel_a.feed.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#61,0x50A8
+5.0.21,fw206-format05,adjustments,12,L5,A4C,1,1,0,0,fuel_a.feed.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#62,0x5100
+5.0.21,fw206-format05,adjustments,13,L6,A4D,1,1,0,0,fuel_a.feed.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#63,0x5158
+5.0.21,fw206-format05,adjustments,14,L7,A4E,1,1,0,0,fuel_a.feed.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#64,0x51B0
+5.0.21,fw206-format05,adjustments,15,L8,A4F,1,1,0,0,fuel_a.feed.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#65,0x5208
+5.0.21,fw206-format05,adjustments,16,L1,A50,1,1,0,0,fuel_a.ash_increment.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#66,0x5260
+5.0.21,fw206-format05,adjustments,17,L2,A51,1,1,0,0,fuel_a.ash_increment.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#67,0x52B8
+5.0.21,fw206-format05,adjustments,18,L3,A52,1,1,0,0,fuel_a.ash_increment.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#68,0x5310
+5.0.21,fw206-format05,adjustments,19,L4,A53,1,1,0,0,fuel_a.ash_increment.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#69,0x5368
+5.0.21,fw206-format05,adjustments,20,L5,A54,1,1,0,0,fuel_a.ash_increment.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#70,0x53C0
+5.0.21,fw206-format05,adjustments,21,L6,A55,1,1,0,0,fuel_a.ash_increment.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#71,0x5418
+5.0.21,fw206-format05,adjustments,22,L7,A56,1,1,0,0,fuel_a.ash_increment.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#72,0x5470
+5.0.21,fw206-format05,adjustments,23,L8,A57,1,1,0,0,fuel_a.ash_increment.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#73,0x54C8
+5.0.21,fw206-format05,adjustments,24,Startup fan,A58,1,1,0,0,fuel_a.startup_fan,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#74,0x5520
+5.0.21,fw206-format05,adjustments,25,Startup feed,A59,1,1,0,0,fuel_a.startup_feed,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#75,0x5578
+5.0.21,fw206-format05,adjustments,26,Startup time %,A5A,1,1,0,0,fuel_a.startup_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#76,0x55D0
+5.0.21,fw206-format05,adjustments,27,Igniter time %,A5B,1,1,0,0,fuel_a.igniter_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#77,0x5628
+5.0.21,fw206-format05,adjustments,28,Ash dump fan,A60,1,1,0,0,fuel_a.ash_dump_fan,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#78,0x5680
+5.0.21,fw206-format05,adjustments,29,Ash dump feed,A61,1,1,0,0,fuel_a.ash_dump_feed,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#79,0x56D8
+5.0.21,fw206-format05,adjustments,30,Ash dump time %,A62,1,1,0,0,fuel_a.ash_dump_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#80,0x5730
+5.0.21,fw206-format05,adjustments,31,Ash dump heat level,A63,1,1,0,0,fuel_a.ash_dump_heat_level,uint8,0 to 8,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#81,0x5788
+5.0.21,fw206-format05,adjustments,32,Ash dump target %,A64,1,1,0,0,fuel_a.ash_dump_target_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.0.21/data-elements.csv#82,0x57E0
+5.0.21,fw206-format05,adjustments,33,TC for 25% fan,A68,1,1,0,0,fuel_a.convection_tc_25_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.0.21/data-elements.csv#83,0x5838
+5.0.21,fw206-format05,adjustments,34,TC for 100% fan,A69,1,1,0,0,fuel_a.convection_tc_100_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.0.21/data-elements.csv#84,0x5890
+5.0.21,fw206-format05,adjustments,35,L1,A70,1,1,0,0,fuel_b.fan.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#85,0x58E8
+5.0.21,fw206-format05,adjustments,36,L2,A71,1,1,0,0,fuel_b.fan.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#86,0x5940
+5.0.21,fw206-format05,adjustments,37,L3,A72,1,1,0,0,fuel_b.fan.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#87,0x5998
+5.0.21,fw206-format05,adjustments,38,L4,A73,1,1,0,0,fuel_b.fan.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#88,0x59F0
+5.0.21,fw206-format05,adjustments,39,L5,A74,1,1,0,0,fuel_b.fan.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#89,0x5A48
+5.0.21,fw206-format05,adjustments,40,L6,A75,1,1,0,0,fuel_b.fan.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#90,0x5AA0
+5.0.21,fw206-format05,adjustments,41,L7,A76,1,1,0,0,fuel_b.fan.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#91,0x5AF8
+5.0.21,fw206-format05,adjustments,42,L8,A77,1,1,0,0,fuel_b.fan.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#92,0x5B50
+5.0.21,fw206-format05,adjustments,43,L1,A78,1,1,0,0,fuel_b.feed.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#93,0x5BA8
+5.0.21,fw206-format05,adjustments,44,L2,A79,1,1,0,0,fuel_b.feed.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#94,0x5C00
+5.0.21,fw206-format05,adjustments,45,L3,A7A,1,1,0,0,fuel_b.feed.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#95,0x5C58
+5.0.21,fw206-format05,adjustments,46,L4,A7B,1,1,0,0,fuel_b.feed.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#96,0x5CB0
+5.0.21,fw206-format05,adjustments,47,L5,A7C,1,1,0,0,fuel_b.feed.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#97,0x5D08
+5.0.21,fw206-format05,adjustments,48,L6,A7D,1,1,0,0,fuel_b.feed.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#98,0x5D60
+5.0.21,fw206-format05,adjustments,49,L7,A7E,1,1,0,0,fuel_b.feed.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#99,0x5DB8
+5.0.21,fw206-format05,adjustments,50,L8,A7F,1,1,0,0,fuel_b.feed.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#100,0x5E10
+5.0.21,fw206-format05,adjustments,51,L1,A80,1,1,0,0,fuel_b.ash_increment.level_1,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#101,0x5E68
+5.0.21,fw206-format05,adjustments,52,L2,A81,1,1,0,0,fuel_b.ash_increment.level_2,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#102,0x5EC0
+5.0.21,fw206-format05,adjustments,53,L3,A82,1,1,0,0,fuel_b.ash_increment.level_3,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#103,0x5F18
+5.0.21,fw206-format05,adjustments,54,L4,A83,1,1,0,0,fuel_b.ash_increment.level_4,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#104,0x5F70
+5.0.21,fw206-format05,adjustments,55,L5,A84,1,1,0,0,fuel_b.ash_increment.level_5,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#105,0x5FC8
+5.0.21,fw206-format05,adjustments,56,L6,A85,1,1,0,0,fuel_b.ash_increment.level_6,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#106,0x6020
+5.0.21,fw206-format05,adjustments,57,L7,A86,1,1,0,0,fuel_b.ash_increment.level_7,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#107,0x6078
+5.0.21,fw206-format05,adjustments,58,L8,A87,1,1,0,0,fuel_b.ash_increment.level_8,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#108,0x60D0
+5.0.21,fw206-format05,adjustments,59,Startup fan,A88,1,1,0,0,fuel_b.startup_fan,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#109,0x6128
+5.0.21,fw206-format05,adjustments,60,Startup feed,A89,1,1,0,0,fuel_b.startup_feed,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#110,0x6180
+5.0.21,fw206-format05,adjustments,61,Startup time %,A8A,1,1,0,0,fuel_b.startup_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#111,0x61D8
+5.0.21,fw206-format05,adjustments,62,Igniter time %,A8B,1,1,0,0,fuel_b.igniter_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#112,0x6230
+5.0.21,fw206-format05,adjustments,63,Ash dump fan,A90,1,1,0,0,fuel_b.ash_dump_fan,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#113,0x6288
+5.0.21,fw206-format05,adjustments,64,Ash dump feed,A91,1,1,0,0,fuel_b.ash_dump_feed,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#114,0x62E0
+5.0.21,fw206-format05,adjustments,65,Ash dump time %,A92,1,1,0,0,fuel_b.ash_dump_time_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#115,0x6338
+5.0.21,fw206-format05,adjustments,66,Ash dump heat level,A93,1,1,0,0,fuel_b.ash_dump_heat_level,uint8,0 to 8,Typed offline field,Format 05 captured bytes,,5.0.21/data-elements.csv#116,0x6390
+5.0.21,fw206-format05,adjustments,67,Ash dump target %,A94,1,1,0,0,fuel_b.ash_dump_target_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.0.21/data-elements.csv#117,0x63E8
+5.0.21,fw206-format05,adjustments,68,TC for 25% fan,A98,1,1,0,0,fuel_b.convection_tc_25_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.0.21/data-elements.csv#118,0x6440
+5.0.21,fw206-format05,adjustments,69,TC for 100% fan,A99,1,1,0,0,fuel_b.convection_tc_100_percent,uint8,0 to 255,Typed offline field,Format 05 captured bytes,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.0.21/data-elements.csv#119,0x6498
+5.0.21,fw206-format05,adjustments,70,Thermostat heat level,A9A,1,1,0,0,fuel_b.thermostat_heat_level,uint8,0 to 8,Typed offline field,Format 05 captured bytes,Factory and archived 2.06 images contain 255. Named edit rejects 255. Preserve raw.,5.0.21/data-elements.csv#120,0x64F0
+5.5.00,fw270-format07,feedwheel_settings,0,Regular wheel; 4.0 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#10,0x44E0
+5.5.00,fw270-format07,feedwheel_settings,1,Beveled wheel; 5.3 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#11,0x4538
+5.5.00,fw270-format07,fan_curve_settings,0,High output fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#12,0x45A0
+5.5.00,fw270-format07,fan_curve_settings,1,Regular fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#13,0x45F8
+5.5.00,fw270-format07,fuel_settings,0,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 1.",5.5.00/data-elements.csv#14,0x4660
+5.5.00,fw270-format07,fuel_settings,1,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 2.",5.5.00/data-elements.csv#15,0x46B8
+5.5.00,fw270-format07,fuel_settings,2,2% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 3.",5.5.00/data-elements.csv#16,0x4710
+5.5.00,fw270-format07,fuel_settings,3,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 4.",5.5.00/data-elements.csv#17,0x4768
+5.5.00,fw270-format07,fuel_settings,4,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 5.",5.5.00/data-elements.csv#18,0x47C0
+5.5.00,fw270-format07,fuel_settings,5,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 1.",5.5.00/data-elements.csv#19,0x4818
+5.5.00,fw270-format07,fuel_settings,6,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 2.",5.5.00/data-elements.csv#20,0x4870
+5.5.00,fw270-format07,fuel_settings,7,2% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 3.",5.5.00/data-elements.csv#21,0x48C8
+5.5.00,fw270-format07,fuel_settings,8,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 4.",5.5.00/data-elements.csv#22,0x4920
+5.5.00,fw270-format07,fuel_settings,9,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 5.",5.5.00/data-elements.csv#23,0x4978
+5.5.00,fw270-format07,altitude_settings,0,Low altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#24,0x49E0
+5.5.00,fw270-format07,altitude_settings,1,Medium altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#25,0x4A38
+5.5.00,fw270-format07,altitude_settings,2,High altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#26,0x4A90
+5.5.00,fw270-format07,model_settings,0,Bixby Model 115,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#27,0x4B00
+5.5.00,fw270-format07,model_settings,1,Bixby Model 110,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.00/data-elements.csv#28,0x4B58
+5.5.00,fw270-format07,individualization,0,Stove software version,C0B,6,2,0,0,session.identity.firmware_version,,,Readable or calculated,,,5.5.00/data-elements.csv#32,0x6920
+5.5.00,fw270-format07,individualization,1,Stove checksum,A00,3,2,0,0,ConfigurationImage.stored_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.5.00/data-elements.csv#33,0x6978
+5.5.00,fw270-format07,individualization,2,BixCheck checksum,,3,2,0,0,ConfigurationImage.calculated_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.5.00/data-elements.csv#34,0x69D0
+5.5.00,fw270-format07,individualization,3,Stove data format,C08,1,1,0,0,session.identity.data_format,,,Readable or calculated,,,5.5.00/data-elements.csv#35,0x6A28
+5.5.00,fw270-format07,individualization,4,BixCheck data format,A02,1,1,0,0,data_format,,,Readable or calculated,,Also compare with controller format and supported profile.,5.5.00/data-elements.csv#36,0x6A80
+5.5.00,fw270-format07,individualization,5,Serial number,A03,7,8,0,0,serial_number,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.00/data-elements.csv#37,0x6AD8
+5.5.00,fw270-format07,individualization,6,Production date,A0B,7,8,0,0,production_date,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.00/data-elements.csv#38,0x6B30
+5.5.00,fw270-format07,individualization,7,Model name,A13,7,16,0,0,model_name,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.00/data-elements.csv#39,0x6B88
+5.5.00,fw270-format07,individualization,8,Spare,A23,1,13,0,0,individualization_spare,,,Readable or calculated,,Spare. Keep raw 13 bytes as authoritative.,5.5.00/data-elements.csv#40,0x6BE0
+5.5.00,fw270-format07,adjustments,0,L1,A40,1,1,0,255,fuel_a.fan.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#50,0x4CE0
+5.5.00,fw270-format07,adjustments,1,L2,A41,1,1,0,255,fuel_a.fan.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#51,0x4D38
+5.5.00,fw270-format07,adjustments,2,L3,A42,1,1,0,255,fuel_a.fan.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#52,0x4D90
+5.5.00,fw270-format07,adjustments,3,L4,A43,1,1,0,255,fuel_a.fan.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#53,0x4DE8
+5.5.00,fw270-format07,adjustments,4,L5,A44,1,1,0,255,fuel_a.fan.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#54,0x4E40
+5.5.00,fw270-format07,adjustments,5,L6,A45,1,1,0,255,fuel_a.fan.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#55,0x4E98
+5.5.00,fw270-format07,adjustments,6,L7,A46,1,1,0,255,fuel_a.fan.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#56,0x4EF0
+5.5.00,fw270-format07,adjustments,7,L8,A47,1,1,0,255,fuel_a.fan.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#57,0x4F48
+5.5.00,fw270-format07,adjustments,8,L1,A48,1,1,0,255,fuel_a.feed.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#58,0x4FA0
+5.5.00,fw270-format07,adjustments,9,L2,A49,1,1,0,255,fuel_a.feed.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#59,0x4FF8
+5.5.00,fw270-format07,adjustments,10,L3,A4A,1,1,0,255,fuel_a.feed.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#60,0x5050
+5.5.00,fw270-format07,adjustments,11,L4,A4B,1,1,0,255,fuel_a.feed.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#61,0x50A8
+5.5.00,fw270-format07,adjustments,12,L5,A4C,1,1,0,255,fuel_a.feed.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#62,0x5100
+5.5.00,fw270-format07,adjustments,13,L6,A4D,1,1,0,255,fuel_a.feed.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#63,0x5158
+5.5.00,fw270-format07,adjustments,14,L7,A4E,1,1,0,255,fuel_a.feed.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#64,0x51B0
+5.5.00,fw270-format07,adjustments,15,L8,A4F,1,1,0,255,fuel_a.feed.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#65,0x5208
+5.5.00,fw270-format07,adjustments,16,L1,A50,1,1,0,255,fuel_a.ash_increment.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#66,0x5260
+5.5.00,fw270-format07,adjustments,17,L2,A51,1,1,0,255,fuel_a.ash_increment.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#67,0x52B8
+5.5.00,fw270-format07,adjustments,18,L3,A52,1,1,0,255,fuel_a.ash_increment.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#68,0x5310
+5.5.00,fw270-format07,adjustments,19,L4,A53,1,1,0,255,fuel_a.ash_increment.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#69,0x5368
+5.5.00,fw270-format07,adjustments,20,L5,A54,1,1,0,255,fuel_a.ash_increment.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#70,0x53C0
+5.5.00,fw270-format07,adjustments,21,L6,A55,1,1,0,255,fuel_a.ash_increment.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#71,0x5418
+5.5.00,fw270-format07,adjustments,22,L7,A56,1,1,0,255,fuel_a.ash_increment.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#72,0x5470
+5.5.00,fw270-format07,adjustments,23,L8,A57,1,1,0,255,fuel_a.ash_increment.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#73,0x54C8
+5.5.00,fw270-format07,adjustments,24,Startup fan,A58,1,1,0,255,fuel_a.startup_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#74,0x5520
+5.5.00,fw270-format07,adjustments,25,Startup feed,A59,1,1,0,255,fuel_a.startup_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#75,0x5578
+5.5.00,fw270-format07,adjustments,26,Startup time %,A5A,1,1,0,255,fuel_a.startup_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#76,0x55D0
+5.5.00,fw270-format07,adjustments,27,Igniter time %,A5B,1,1,0,255,fuel_a.igniter_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#77,0x5628
+5.5.00,fw270-format07,adjustments,28,Ash dump fan,A60,1,1,0,255,fuel_a.ash_dump_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#78,0x5680
+5.5.00,fw270-format07,adjustments,29,Ash dump feed,A61,1,1,0,255,fuel_a.ash_dump_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#79,0x56D8
+5.5.00,fw270-format07,adjustments,30,Ash dump time %,A62,1,1,0,255,fuel_a.ash_dump_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#80,0x5730
+5.5.00,fw270-format07,adjustments,31,Ash dump heat level,A63,1,1,0,8,fuel_a.ash_dump_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#81,0x5788
+5.5.00,fw270-format07,adjustments,32,Ash dump target %,A64,1,1,0,255,fuel_a.ash_dump_target_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.5.00/data-elements.csv#82,0x57E0
+5.5.00,fw270-format07,adjustments,33,TC for 25% fan,A68,1,1,0,255,fuel_a.convection_tc_25_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.00/data-elements.csv#83,0x5838
+5.5.00,fw270-format07,adjustments,34,TC for 100% fan,A69,1,1,0,255,fuel_a.convection_tc_100_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.00/data-elements.csv#84,0x5890
+5.5.00,fw270-format07,adjustments,35,Thermostat heat level,A6A,1,1,0,8,fuel_a.thermostat_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#85,0x58E8
+5.5.00,fw270-format07,adjustments,36,LB threshold %,A6B,1,1,0,100,fuel_a.lean_burn_threshold_percent,lean_threshold,0 to 100,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#86,0x5940
+5.5.00,fw270-format07,adjustments,37,LB fan adjustment,A6C,2,1,-30,30,fuel_a.lean_burn_fan_percent,lean_fan,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#87,0x5998
+5.5.00,fw270-format07,adjustments,38,LB feed adjustment,A6D,2,1,-30,30,fuel_a.lean_burn_feed_percent,lean_feed,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#88,0x59F0
+5.5.00,fw270-format07,adjustments,39,Ratio / Ash trimpot mode,A6E,10,1,0,0,fuel_a.ratio_ash_trimpot_mode,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.00/data-elements.csv#89,0x5A48
+5.5.00,fw270-format07,adjustments,40,Disable auto restart,A6E,10,2,0,0,fuel_a.disable_auto_restart,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.00/data-elements.csv#90,0x5AA0
+5.5.00,fw270-format07,adjustments,41,L1,A70,1,1,0,255,fuel_b.fan.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#91,0x5AF8
+5.5.00,fw270-format07,adjustments,42,L2,A71,1,1,0,255,fuel_b.fan.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#92,0x5B50
+5.5.00,fw270-format07,adjustments,43,L3,A72,1,1,0,255,fuel_b.fan.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#93,0x5BA8
+5.5.00,fw270-format07,adjustments,44,L4,A73,1,1,0,255,fuel_b.fan.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#94,0x5C00
+5.5.00,fw270-format07,adjustments,45,L5,A74,1,1,0,255,fuel_b.fan.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#95,0x5C58
+5.5.00,fw270-format07,adjustments,46,L6,A75,1,1,0,255,fuel_b.fan.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#96,0x5CB0
+5.5.00,fw270-format07,adjustments,47,L7,A76,1,1,0,255,fuel_b.fan.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#97,0x5D08
+5.5.00,fw270-format07,adjustments,48,L8,A77,1,1,0,255,fuel_b.fan.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#98,0x5D60
+5.5.00,fw270-format07,adjustments,49,L1,A78,1,1,0,255,fuel_b.feed.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#99,0x5DB8
+5.5.00,fw270-format07,adjustments,50,L2,A79,1,1,0,255,fuel_b.feed.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#100,0x5E10
+5.5.00,fw270-format07,adjustments,51,L3,A7A,1,1,0,255,fuel_b.feed.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#101,0x5E68
+5.5.00,fw270-format07,adjustments,52,L4,A7B,1,1,0,255,fuel_b.feed.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#102,0x5EC0
+5.5.00,fw270-format07,adjustments,53,L5,A7C,1,1,0,255,fuel_b.feed.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#103,0x5F18
+5.5.00,fw270-format07,adjustments,54,L6,A7D,1,1,0,255,fuel_b.feed.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#104,0x5F70
+5.5.00,fw270-format07,adjustments,55,L7,A7E,1,1,0,255,fuel_b.feed.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#105,0x5FC8
+5.5.00,fw270-format07,adjustments,56,L8,A7F,1,1,0,255,fuel_b.feed.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#106,0x6020
+5.5.00,fw270-format07,adjustments,57,L1,A80,1,1,0,255,fuel_b.ash_increment.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#107,0x6078
+5.5.00,fw270-format07,adjustments,58,L2,A81,1,1,0,255,fuel_b.ash_increment.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#108,0x60D0
+5.5.00,fw270-format07,adjustments,59,L3,A82,1,1,0,255,fuel_b.ash_increment.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#109,0x6128
+5.5.00,fw270-format07,adjustments,60,L4,A83,1,1,0,255,fuel_b.ash_increment.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#110,0x6180
+5.5.00,fw270-format07,adjustments,61,L5,A84,1,1,0,255,fuel_b.ash_increment.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#111,0x61D8
+5.5.00,fw270-format07,adjustments,62,L6,A85,1,1,0,255,fuel_b.ash_increment.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#112,0x6230
+5.5.00,fw270-format07,adjustments,63,L7,A86,1,1,0,255,fuel_b.ash_increment.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#113,0x6288
+5.5.00,fw270-format07,adjustments,64,L8,A87,1,1,0,255,fuel_b.ash_increment.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#114,0x62E0
+5.5.00,fw270-format07,adjustments,65,Startup fan,A88,1,1,0,255,fuel_b.startup_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#115,0x6338
+5.5.00,fw270-format07,adjustments,66,Startup feed,A89,1,1,0,255,fuel_b.startup_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#116,0x6390
+5.5.00,fw270-format07,adjustments,67,Startup time %,A8A,1,1,0,255,fuel_b.startup_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#117,0x63E8
+5.5.00,fw270-format07,adjustments,68,Igniter time %,A8B,1,1,0,255,fuel_b.igniter_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#118,0x6440
+5.5.00,fw270-format07,adjustments,69,Ash dump fan,A90,1,1,0,255,fuel_b.ash_dump_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#119,0x6498
+5.5.00,fw270-format07,adjustments,70,Ash dump feed,A91,1,1,0,255,fuel_b.ash_dump_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#120,0x64F0
+5.5.00,fw270-format07,adjustments,71,Ash dump time %,A92,1,1,0,255,fuel_b.ash_dump_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#121,0x6548
+5.5.00,fw270-format07,adjustments,72,Ash dump heat level,A93,1,1,0,8,fuel_b.ash_dump_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#122,0x65A0
+5.5.00,fw270-format07,adjustments,73,Ash dump target %,A94,1,1,0,255,fuel_b.ash_dump_target_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.5.00/data-elements.csv#123,0x65F8
+5.5.00,fw270-format07,adjustments,74,TC for 25% fan,A98,1,1,0,255,fuel_b.convection_tc_25_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.00/data-elements.csv#124,0x6650
+5.5.00,fw270-format07,adjustments,75,TC for 100% fan,A99,1,1,0,255,fuel_b.convection_tc_100_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.00/data-elements.csv#125,0x66A8
+5.5.00,fw270-format07,adjustments,76,Thermostat heat level,A9A,1,1,0,8,fuel_b.thermostat_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.00/data-elements.csv#126,0x6700
+5.5.00,fw270-format07,adjustments,77,LB threshold %,A9B,1,1,0,100,fuel_b.lean_burn_threshold_percent,lean_threshold,0 to 100,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#127,0x6758
+5.5.00,fw270-format07,adjustments,78,LB fan adjustment,A9C,2,1,-30,30,fuel_b.lean_burn_fan_percent,lean_fan,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#128,0x67B0
+5.5.00,fw270-format07,adjustments,79,LB feed adjustment,A9D,2,1,-30,30,fuel_b.lean_burn_feed_percent,lean_feed,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.00/data-elements.csv#129,0x6808
+5.5.00,fw270-format07,adjustments,80,Ratio / Ash trimpot mode,A9E,10,1,0,0,fuel_b.ratio_ash_trimpot_mode,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.00/data-elements.csv#130,0x6860
+5.5.00,fw270-format07,adjustments,81,Disable auto restart,A9E,10,2,0,0,fuel_b.disable_auto_restart,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.00/data-elements.csv#131,0x68B8
+5.5.01,fw271-format07,feedwheel_settings,0,Regular wheel; 4.0 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#10,0x44E0
+5.5.01,fw271-format07,feedwheel_settings,1,Beveled wheel; 5.3 ci,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#11,0x4538
+5.5.01,fw271-format07,fan_curve_settings,0,High output fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#12,0x45A0
+5.5.01,fw271-format07,fan_curve_settings,1,Regular fan,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#13,0x45F8
+5.5.01,fw271-format07,fuel_settings,0,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 1.",5.5.01/data-elements.csv#14,0x4660
+5.5.01,fw271-format07,fuel_settings,1,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 2.",5.5.01/data-elements.csv#15,0x46B8
+5.5.01,fw271-format07,fuel_settings,2,Wheat,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 3.",5.5.01/data-elements.csv#16,0x4710
+5.5.01,fw271-format07,fuel_settings,3,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 4.",5.5.01/data-elements.csv#17,0x4768
+5.5.01,fw271-format07,fuel_settings,4,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel A, option 5.",5.5.01/data-elements.csv#18,0x47C0
+5.5.01,fw271-format07,fuel_settings,5,Corn,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 1.",5.5.01/data-elements.csv#19,0x4818
+5.5.01,fw271-format07,fuel_settings,6,5% ash Biomass,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 2.",5.5.01/data-elements.csv#20,0x4870
+5.5.01,fw271-format07,fuel_settings,7,Wheat,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 3.",5.5.01/data-elements.csv#21,0x48C8
+5.5.01,fw271-format07,fuel_settings,8,Wood - Lean,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 4.",5.5.01/data-elements.csv#22,0x4920
+5.5.01,fw271-format07,fuel_settings,9,Wood - Rich,,1,1,0,0,,,,Selector missing from public calculator,,"Fuel B, option 5.",5.5.01/data-elements.csv#23,0x4978
+5.5.01,fw271-format07,altitude_settings,0,Low altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#24,0x49E0
+5.5.01,fw271-format07,altitude_settings,1,Medium altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#25,0x4A38
+5.5.01,fw271-format07,altitude_settings,2,High altitude,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#26,0x4A90
+5.5.01,fw271-format07,model_settings,0,Bixby Model 115,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#27,0x4B00
+5.5.01,fw271-format07,model_settings,1,Bixby Model 110,,1,1,0,0,,,,Selector missing from public calculator,,,5.5.01/data-elements.csv#28,0x4B58
+5.5.01,fw271-format07,individualization,0,Stove software version,C0B,6,2,0,0,session.identity.firmware_version,,,Readable or calculated,,,5.5.01/data-elements.csv#32,0x6920
+5.5.01,fw271-format07,individualization,1,Stove checksum,A00,3,2,0,0,ConfigurationImage.stored_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.5.01/data-elements.csv#33,0x6978
+5.5.01,fw271-format07,individualization,2,BixCheck checksum,,3,2,0,0,ConfigurationImage.calculated_checksum,,,Readable or calculated,,Stored and calculated checksums must be distinguished.,5.5.01/data-elements.csv#34,0x69D0
+5.5.01,fw271-format07,individualization,3,Stove data format,C08,1,1,0,0,session.identity.data_format,,,Readable or calculated,,,5.5.01/data-elements.csv#35,0x6A28
+5.5.01,fw271-format07,individualization,4,BixCheck data format,A02,1,1,0,0,data_format,,,Readable or calculated,,Also compare with controller format and supported profile.,5.5.01/data-elements.csv#36,0x6A80
+5.5.01,fw271-format07,individualization,5,Serial number,A03,7,8,0,0,serial_number,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.01/data-elements.csv#37,0x6AD8
+5.5.01,fw271-format07,individualization,6,Production date,A0B,7,8,0,0,production_date,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.01/data-elements.csv#38,0x6B30
+5.5.01,fw271-format07,individualization,7,Model name,A13,7,16,0,0,model_name,,,Readable or calculated,,Identity protected by default. No complete individualization workflow.,5.5.01/data-elements.csv#39,0x6B88
+5.5.01,fw271-format07,individualization,8,Spare,A23,1,13,0,0,individualization_spare,,,Readable or calculated,,Spare. Keep raw 13 bytes as authoritative.,5.5.01/data-elements.csv#40,0x6BE0
+5.5.01,fw271-format07,adjustments,0,L1,A40,1,1,0,255,fuel_a.fan.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#50,0x4CE0
+5.5.01,fw271-format07,adjustments,1,L2,A41,1,1,0,255,fuel_a.fan.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#51,0x4D38
+5.5.01,fw271-format07,adjustments,2,L3,A42,1,1,0,255,fuel_a.fan.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#52,0x4D90
+5.5.01,fw271-format07,adjustments,3,L4,A43,1,1,0,255,fuel_a.fan.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#53,0x4DE8
+5.5.01,fw271-format07,adjustments,4,L5,A44,1,1,0,255,fuel_a.fan.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#54,0x4E40
+5.5.01,fw271-format07,adjustments,5,L6,A45,1,1,0,255,fuel_a.fan.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#55,0x4E98
+5.5.01,fw271-format07,adjustments,6,L7,A46,1,1,0,255,fuel_a.fan.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#56,0x4EF0
+5.5.01,fw271-format07,adjustments,7,L8,A47,1,1,0,255,fuel_a.fan.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#57,0x4F48
+5.5.01,fw271-format07,adjustments,8,L1,A48,1,1,0,255,fuel_a.feed.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#58,0x4FA0
+5.5.01,fw271-format07,adjustments,9,L2,A49,1,1,0,255,fuel_a.feed.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#59,0x4FF8
+5.5.01,fw271-format07,adjustments,10,L3,A4A,1,1,0,255,fuel_a.feed.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#60,0x5050
+5.5.01,fw271-format07,adjustments,11,L4,A4B,1,1,0,255,fuel_a.feed.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#61,0x50A8
+5.5.01,fw271-format07,adjustments,12,L5,A4C,1,1,0,255,fuel_a.feed.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#62,0x5100
+5.5.01,fw271-format07,adjustments,13,L6,A4D,1,1,0,255,fuel_a.feed.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#63,0x5158
+5.5.01,fw271-format07,adjustments,14,L7,A4E,1,1,0,255,fuel_a.feed.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#64,0x51B0
+5.5.01,fw271-format07,adjustments,15,L8,A4F,1,1,0,255,fuel_a.feed.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#65,0x5208
+5.5.01,fw271-format07,adjustments,16,L1,A50,1,1,0,255,fuel_a.ash_increment.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#66,0x5260
+5.5.01,fw271-format07,adjustments,17,L2,A51,1,1,0,255,fuel_a.ash_increment.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#67,0x52B8
+5.5.01,fw271-format07,adjustments,18,L3,A52,1,1,0,255,fuel_a.ash_increment.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#68,0x5310
+5.5.01,fw271-format07,adjustments,19,L4,A53,1,1,0,255,fuel_a.ash_increment.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#69,0x5368
+5.5.01,fw271-format07,adjustments,20,L5,A54,1,1,0,255,fuel_a.ash_increment.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#70,0x53C0
+5.5.01,fw271-format07,adjustments,21,L6,A55,1,1,0,255,fuel_a.ash_increment.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#71,0x5418
+5.5.01,fw271-format07,adjustments,22,L7,A56,1,1,0,255,fuel_a.ash_increment.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#72,0x5470
+5.5.01,fw271-format07,adjustments,23,L8,A57,1,1,0,255,fuel_a.ash_increment.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#73,0x54C8
+5.5.01,fw271-format07,adjustments,24,Startup fan,A58,1,1,0,255,fuel_a.startup_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#74,0x5520
+5.5.01,fw271-format07,adjustments,25,Startup feed,A59,1,1,0,255,fuel_a.startup_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#75,0x5578
+5.5.01,fw271-format07,adjustments,26,Startup time %,A5A,1,1,0,255,fuel_a.startup_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#76,0x55D0
+5.5.01,fw271-format07,adjustments,27,Igniter time %,A5B,1,1,0,255,fuel_a.igniter_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#77,0x5628
+5.5.01,fw271-format07,adjustments,28,Ash dump fan,A60,1,1,0,255,fuel_a.ash_dump_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#78,0x5680
+5.5.01,fw271-format07,adjustments,29,Ash dump feed,A61,1,1,0,255,fuel_a.ash_dump_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#79,0x56D8
+5.5.01,fw271-format07,adjustments,30,Ash dump time %,A62,1,1,0,255,fuel_a.ash_dump_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#80,0x5730
+5.5.01,fw271-format07,adjustments,31,Ash dump heat level,A63,1,1,0,8,fuel_a.ash_dump_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#81,0x5788
+5.5.01,fw271-format07,adjustments,32,Ash dump target %,A64,1,1,0,255,fuel_a.ash_dump_target_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.5.01/data-elements.csv#82,0x57E0
+5.5.01,fw271-format07,adjustments,33,TC for 25% fan,A68,1,1,0,255,fuel_a.convection_tc_25_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.01/data-elements.csv#83,0x5838
+5.5.01,fw271-format07,adjustments,34,TC for 100% fan,A69,1,1,0,255,fuel_a.convection_tc_100_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.01/data-elements.csv#84,0x5890
+5.5.01,fw271-format07,adjustments,35,Thermostat heat level,A6A,1,1,0,8,fuel_a.thermostat_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#85,0x58E8
+5.5.01,fw271-format07,adjustments,36,LB threshold %,A6B,1,1,0,100,fuel_a.lean_burn_threshold_percent,lean_threshold,0 to 100,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#86,0x5940
+5.5.01,fw271-format07,adjustments,37,LB fan adjustment,A6C,2,1,-30,30,fuel_a.lean_burn_fan_percent,lean_fan,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#87,0x5998
+5.5.01,fw271-format07,adjustments,38,LB feed adjustment,A6D,2,1,-30,30,fuel_a.lean_burn_feed_percent,lean_feed,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#88,0x59F0
+5.5.01,fw271-format07,adjustments,39,Ratio / Ash trimpot mode,A6E,10,1,0,0,fuel_a.ratio_ash_trimpot_mode,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.01/data-elements.csv#89,0x5A48
+5.5.01,fw271-format07,adjustments,40,Disable auto restart,A6E,10,2,0,0,fuel_a.disable_auto_restart,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.01/data-elements.csv#90,0x5AA0
+5.5.01,fw271-format07,adjustments,41,L1,A70,1,1,0,255,fuel_b.fan.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#91,0x5AF8
+5.5.01,fw271-format07,adjustments,42,L2,A71,1,1,0,255,fuel_b.fan.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#92,0x5B50
+5.5.01,fw271-format07,adjustments,43,L3,A72,1,1,0,255,fuel_b.fan.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#93,0x5BA8
+5.5.01,fw271-format07,adjustments,44,L4,A73,1,1,0,255,fuel_b.fan.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#94,0x5C00
+5.5.01,fw271-format07,adjustments,45,L5,A74,1,1,0,255,fuel_b.fan.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#95,0x5C58
+5.5.01,fw271-format07,adjustments,46,L6,A75,1,1,0,255,fuel_b.fan.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#96,0x5CB0
+5.5.01,fw271-format07,adjustments,47,L7,A76,1,1,0,255,fuel_b.fan.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#97,0x5D08
+5.5.01,fw271-format07,adjustments,48,L8,A77,1,1,0,255,fuel_b.fan.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#98,0x5D60
+5.5.01,fw271-format07,adjustments,49,L1,A78,1,1,0,255,fuel_b.feed.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#99,0x5DB8
+5.5.01,fw271-format07,adjustments,50,L2,A79,1,1,0,255,fuel_b.feed.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#100,0x5E10
+5.5.01,fw271-format07,adjustments,51,L3,A7A,1,1,0,255,fuel_b.feed.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#101,0x5E68
+5.5.01,fw271-format07,adjustments,52,L4,A7B,1,1,0,255,fuel_b.feed.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#102,0x5EC0
+5.5.01,fw271-format07,adjustments,53,L5,A7C,1,1,0,255,fuel_b.feed.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#103,0x5F18
+5.5.01,fw271-format07,adjustments,54,L6,A7D,1,1,0,255,fuel_b.feed.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#104,0x5F70
+5.5.01,fw271-format07,adjustments,55,L7,A7E,1,1,0,255,fuel_b.feed.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#105,0x5FC8
+5.5.01,fw271-format07,adjustments,56,L8,A7F,1,1,0,255,fuel_b.feed.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#106,0x6020
+5.5.01,fw271-format07,adjustments,57,L1,A80,1,1,0,255,fuel_b.ash_increment.level_1,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#107,0x6078
+5.5.01,fw271-format07,adjustments,58,L2,A81,1,1,0,255,fuel_b.ash_increment.level_2,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#108,0x60D0
+5.5.01,fw271-format07,adjustments,59,L3,A82,1,1,0,255,fuel_b.ash_increment.level_3,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#109,0x6128
+5.5.01,fw271-format07,adjustments,60,L4,A83,1,1,0,255,fuel_b.ash_increment.level_4,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#110,0x6180
+5.5.01,fw271-format07,adjustments,61,L5,A84,1,1,0,255,fuel_b.ash_increment.level_5,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#111,0x61D8
+5.5.01,fw271-format07,adjustments,62,L6,A85,1,1,0,255,fuel_b.ash_increment.level_6,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#112,0x6230
+5.5.01,fw271-format07,adjustments,63,L7,A86,1,1,0,255,fuel_b.ash_increment.level_7,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#113,0x6288
+5.5.01,fw271-format07,adjustments,64,L8,A87,1,1,0,255,fuel_b.ash_increment.level_8,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#114,0x62E0
+5.5.01,fw271-format07,adjustments,65,Startup fan,A88,1,1,0,255,fuel_b.startup_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#115,0x6338
+5.5.01,fw271-format07,adjustments,66,Startup feed,A89,1,1,0,255,fuel_b.startup_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#116,0x6390
+5.5.01,fw271-format07,adjustments,67,Startup time %,A8A,1,1,0,255,fuel_b.startup_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#117,0x63E8
+5.5.01,fw271-format07,adjustments,68,Igniter time %,A8B,1,1,0,255,fuel_b.igniter_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#118,0x6440
+5.5.01,fw271-format07,adjustments,69,Ash dump fan,A90,1,1,0,255,fuel_b.ash_dump_fan,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#119,0x6498
+5.5.01,fw271-format07,adjustments,70,Ash dump feed,A91,1,1,0,255,fuel_b.ash_dump_feed,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#120,0x64F0
+5.5.01,fw271-format07,adjustments,71,Ash dump time %,A92,1,1,0,255,fuel_b.ash_dump_time_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#121,0x6548
+5.5.01,fw271-format07,adjustments,72,Ash dump heat level,A93,1,1,0,8,fuel_b.ash_dump_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#122,0x65A0
+5.5.01,fw271-format07,adjustments,73,Ash dump target %,A94,1,1,0,255,fuel_b.ash_dump_target_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 states 0 to 100. 5.5.x tables and API allow 0 to 255. Confirm semantics.,5.5.01/data-elements.csv#123,0x65F8
+5.5.01,fw271-format07,adjustments,74,TC for 25% fan,A98,1,1,0,255,fuel_b.convection_tc_25_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.01/data-elements.csv#124,0x6650
+5.5.01,fw271-format07,adjustments,75,TC for 100% fan,A99,1,1,0,255,fuel_b.convection_tc_100_percent,uint8,0 to 255,Typed offline field,No live format 07 sample,Guide p. 9 uses degrees C up to 510. Resolve scaling from 1 byte.,5.5.01/data-elements.csv#125,0x66A8
+5.5.01,fw271-format07,adjustments,76,Thermostat heat level,A9A,1,1,0,8,fuel_b.thermostat_heat_level,uint8,0 to 8,Typed offline field,No live format 07 sample,,5.5.01/data-elements.csv#126,0x6700
+5.5.01,fw271-format07,adjustments,77,LB threshold %,A9B,1,1,0,100,fuel_b.lean_burn_threshold_percent,lean_threshold,0 to 100,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#127,0x6758
+5.5.01,fw271-format07,adjustments,78,LB fan adjustment,A9C,2,1,-30,30,fuel_b.lean_burn_fan_percent,lean_fan,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#128,0x67B0
+5.5.01,fw271-format07,adjustments,79,LB feed adjustment,A9D,2,1,-30,30,fuel_b.lean_burn_feed_percent,lean_feed,-30 to 30,Typed offline field,No live format 07 sample,Display conversion can lose raw precision. Preserve unedited bytes.,5.5.01/data-elements.csv#129,0x6808
+5.5.01,fw271-format07,adjustments,80,Ratio / Ash trimpot mode,A9E,10,1,0,0,fuel_b.ratio_ash_trimpot_mode,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.01/data-elements.csv#130,0x6860
+5.5.01,fw271-format07,adjustments,81,Disable auto restart,A9E,10,2,0,0,fuel_b.disable_auto_restart,bit,Boolean,Typed offline field,No live format 07 sample,Shared byte. Verify per-bit edits preserve adjacent flags.,5.5.01/data-elements.csv#131,0x68B8

@@ -8,7 +8,7 @@ three categories have different rules.
 
 1. Read [SAFETY.md](SAFETY.md).
 2. Check the current evidence boundary in [docs/STATUS.md](docs/STATUS.md).
-3. Keep reusable controller behavior in `src/openmaxfire/`. CLI, future GUI,
+3. Keep reusable controller behavior in `src/openmaxfire/`. CLI, desktop, browser,
    and Home Assistant clients must not duplicate protocol or safety logic.
 4. Do not enable a physical state-changing path merely because it works in the
    simulator. Capability gates require preserved live evidence and a documented
@@ -32,7 +32,7 @@ three categories have different rules.
 
 ## Python development
 
-OpenMaxFire supports Python 3.11 and 3.13 on Windows, Linux, and macOS.
+OpenMaxFire targets Python 3.11 through 3.13 on Windows, Linux, and macOS.
 
 ```bash
 python3 -m venv .venv
@@ -55,7 +55,8 @@ Before submitting a change:
 
 - `docs/api/` describes the presentation-neutral Python API.
 - `docs/cli/` describes the human-facing command-line client.
-- future GUI and Home Assistant documentation should remain separate clients.
+- `docs/app/` describes the shared desktop, browser and terminal workflows.
+- `research/bootloader/` records emulator results separately from physical evidence.
 - `docs/reverse-engineering/` records interpreted technical evidence.
 - `research/live/` contains raw physical evidence and local session notes.
 

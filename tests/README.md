@@ -1,5 +1,11 @@
 # Test suite
 
+Browser tests need permission to bind a temporary localhost port.
+Native tests need Tk and an available display. Set `OPENMAXFIRE_TK_TESTS=1`
+to include the optional desktop log tests. Check skips before claiming
+coverage. The [long bootloader sweeps](../research/bootloader/README.md)
+are separate from ordinary unit tests.
+
 The suite is intentionally split by responsibility while remaining runnable
 with the standard library's `unittest` discovery after the editable install
 described in the root README. From an otherwise uninstalled source checkout,
@@ -11,6 +17,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 | Group | Files | Purpose |
 | --- | --- | --- |
+| Service app | `test_app_*.py`, `test_desktop*.py` | Terminal, browser loopback, desktop, controls, settings, telemetry, files and diagnostics |
+| Bootloader experiments | `test_omf_*.py`, `test_stock_bootloader.py`, `test_pic14_flash.py` | Images, frame checks, recovery, timing and flash semantics |
 | Protocol and transport | `test_protocol.py`, `test_transport.py`, `test_runtime_safety.py`, `test_client.py`, `test_transactions.py` | Exact bytes, full-write enforcement, exclusive handles, durable recording, sleep/termination guards, parsing, timeouts, matching, and generic A/C/D behavior |
 | Controller API | `test_profiles.py`, `test_compatibility.py`, `test_discovery.py`, `test_models.py`, `test_monitor.py`, `test_session.py`, `test_errors.py` | Exact profiles and compatibility decisions, detection, typed state, replay, owned sessions, and the public error taxonomy |
 | Service domains | `test_control.py`, `test_configuration.py`, `test_checkout.py`, `test_services.py`, `test_backup.py` | Plans, interlocks, workflows, cleanup, backups, and structured results |

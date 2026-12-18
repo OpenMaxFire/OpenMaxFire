@@ -1,0 +1,28 @@
+fw202-format04  research/live/2026-08-22-fw202-format04/captures/fw202-backup-2.jsonl
+  01  Data communications link  PASS  CR00=00, 256 EEPROM bytes
+  02  Configuration checksum verified  PASS  stored EFCE, calculated EFCE
+  03  Data format matched  PASS  CR08=04, A02=04
+  42 tests NOT_RUN
+fw202-format04  research/live/2026-08-22-fw202-format04/captures/CR09.jsonl
+  26  Fan potentiometer low  INDETERMINATE  CR09=00  No paired BixCheck for 2.02. Range shown for comparison only.
+  44 tests NOT_RUN
+fw206-format05  research/live/2026-08-30-fw206-compatibility/initial-identification/eeprom-01-traffic.jsonl
+  01  Data communications link  PASS  CR00=00, 256 EEPROM bytes
+  02  Configuration checksum verified  FAIL  stored D168, calculated 576B
+  03  Data format matched  PASS  CR08=05, A02=05
+  42 tests NOT_RUN
+fw206-format05  research/live/2026-08-30-fw206-compatibility/live-qualification/input-matrix-traffic.jsonl
+  11  Door switch open  PASS  CR02 matched 24 of 232 samples
+  12  Door switch closed  PASS  CR02 matched 208 of 232 samples
+  13  Ash-drawer switch open  PASS  CR02 matched 21 of 232 samples
+  14  Ash-drawer switch closed  PASS  CR02 matched 211 of 232 samples
+  33  Thermostat open  PASS  CR06 matched 7 of 230 samples
+  34  Thermostat closed  PASS  CR06 matched 223 of 230 samples
+  36  Fuel switch wood/Fuel B  PASS  CR02 matched 208 of 232 samples
+  37  Fuel switch corn/Fuel A  PASS  CR02 matched 24 of 232 samples
+  37 tests NOT_RUN
+fw206-format05  research/live/2026-09-09-isolated-cable/eeprom-02-traffic.jsonl
+  01  Data communications link  PASS  CR00=00, 256 EEPROM bytes
+  02  Configuration checksum verified  PASS  stored 576B, calculated 576B
+  03  Data format matched  PASS  CR08=05, A02=05
+  42 tests NOT_RUN

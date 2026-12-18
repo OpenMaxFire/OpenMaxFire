@@ -129,9 +129,9 @@ excluded by both the UI setup loop and action dispatcher.
 
 The Downloader code is also semantically unchanged across all three builds.
 It reads CR08 and CR0B-CR0E for identity, can use `CW0FC4` to request reset,
-then switches to a separate raw-binary bootloader protocol. The reset request
-works in the paired 2.06/2.70/2.71 applications but is absent from the exact
-original 2.02 image, which therefore needs hardware reset for its first update. See
+then switches to a separate raw-binary bootloader protocol. The exact original
+2.02 image lacks that handler. The [later handlers](bootloader.md) loop with
+interrupts disabled in simulation. A separate reset is still required. See
 [bixcheck-downloader-protocol.md](bixcheck-downloader-protocol.md). Downloader
 traffic must never be exposed through ordinary monitoring APIs.
 

@@ -1,0 +1,166 @@
+.main-controls{grid-template-columns:minmax(0,1.15fr) minmax(397px,1fr)}
+.main-controls .hero-caption span{padding-right:0}
+.main-controls .hero-caption span:first-child{padding-inline:7px}
+.main-controls .hero-data{padding-left:clamp(18px,2vw,32px)}
+.main-controls .illustration{width:54%;right:-1%}
+.main-controls .controls{padding:17px 23px;gap:10px}
+.main-controls .controls h2{font-size:18px}
+.main-controls .power-row{gap:13px}
+.main-controls .power-row .btn{min-height:50px;font-size:15px;gap:9px}
+.power-row .btn:disabled{opacity:1;background:#f5f7f8;color:#788591;border-color:#e9edef;box-shadow:none}
+.power-row .btn.start:enabled{background:#08795c;color:white;border-color:#067459}
+.power-row .btn.start:enabled:hover{background:#006247}
+.power-row .btn.stop:enabled{background:#fff1ef;color:#b13327;border-color:#f2c3b8}
+.power-row .btn.stop:enabled:hover{background:#ffe0dc}
+#selection{color:#ba440e}
+.main-controls .levels{gap:3px;padding:3px}
+.main-controls .levels button{min-height:40px;min-width:0;font-size:15px}
+.main-controls .level-control .btn.square{width:41px}
+.main-controls .level-control .btn svg,.power-row .btn svg{width:19px;height:19px}
+.main-controls .level-control .btn:not(:disabled):hover{border-color:#ec9e77;color:var(--accent)}
+.main-controls #controlNote{font-size:12px;min-height:19px}
+#ownerAlert button{width:100%;font-weight:540}
+#ownerAlert button svg:last-child{margin-left:auto}
+#quickTune{display:flex;flex-direction:column;gap:16px;min-height:195px;justify-content:space-between}
+.quick-scope,.quick-name,.stepper{display:flex;align-items:center;gap:10px}
+.quick-scope{flex-wrap:wrap}
+.quick-scope select{font-size:13px;height:41px}
+.quick-scope .tabs{gap:1px}
+.quick-scope .tabs button[aria-pressed=true]{color:#a23c0e;box-shadow:0 1px 3px #263b5221}
+.quick-scope .tabs .dot{width:6px;height:6px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-value{border:1px solid #e0e6eb;border-radius:11px;padding:12px 10px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:space-between}
+.quick-name{font-weight:580;font-size:13px;gap:7px;white-space:nowrap}
+.quick-name svg{color:var(--accent)}
+.quick-value .tiny{font-size:11.5px;text-align:center}
+.stepper{width:100%;gap:2px;justify-content:space-between}
+.stepper output{font-weight:650;letter-spacing:-.04em;font-size:clamp(16px,1.4vw,21px)}
+.stepper .btn.square{width:32px;min-height:34px}
+.quick-footer .row{gap:4px}
+.quick-footer{gap:6px}
+#quickNote{flex:1;min-width:118px}
+.tune-line,.sim-input{min-height:45px}
+.tune-line .stepper{width:185px;gap:5px}
+.tune-line input{width:74px;text-align:center;margin-right:4px;font-weight:600}
+.sim-input .tabs .active{color:#ad4111}
+.sim-input input{padding:0;width:55%;flex:1;max-width:265px}
+.sim-input output{min-width:54px;text-align:right}
+#signals .signal,#cycle .signal{min-height:37px}
+#cycle .cycle-links{margin-top:15px}
+.sensor-heading{margin:1px 0 -8px}
+.sensor-heading .btn{color:var(--muted)}
+#sound[aria-pressed=true]{color:#067d5e}
+#navigation button{margin:2px 0;padding-block:10px}
+#navigation h3{margin:20px 13px 7px}
+#navigation .dot{display:inline-block}
+#navigation button[data-page=overview]::after{display:none}
+#navigation button[data-page=overview]{font-weight:610}
+#navigation button[data-page=flue] svg{transform:scale(.95)}
+#railBottom{padding:8px 0 13px}
+#railBottom .local{font-size:11px}
+#railBottom #help{margin:0}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.help-grid input{vertical-align:middle;margin-right:6px}
+.help-grid label{line-height:1.55}
+.help-grid select{width:100%}
+#helpPage li{margin-bottom:9px}
+#helpPage ul{padding-left:19px;margin:0}
+#helpPage details summary{cursor:pointer;font-weight:570}
+#helpPage details[open] summary{margin-bottom:12px}
+@media(min-width:1480px){
+ .main-controls .controls{padding:23px 27px}
+ .main-controls .levels button{min-height:45px}
+ #signals .signal,#cycle .signal{min-height:41px}
+ .quick-value{padding:17px 15px}
+}
+@media(max-width:1280px){
+ .main-controls .controls{padding:17px}
+ .quick-grid{gap:7px}
+ .quick-value{padding:12px 8px}
+ .stepper .btn.square{width:29px}
+ #navigation button,#railBottom #help{padding-inline:10px;gap:10px;font-size:13px}
+ .main-controls .hero h2{font-size:25px}
+ .main-controls .heat-bars{width:153px}
+}
+@media(max-width:1140px) and (min-width:1011px),(max-width:910px) and (min-width:801px){
+ .main-controls{grid-template-columns:minmax(0,1fr) minmax(368px,1fr)}
+ .quick-grid{grid-template-columns:1fr}
+ .quick-value{flex-direction:row;padding:6px 10px}
+ .stepper{width:141px}
+ .quick-value .tiny{display:none}
+ #quickTune{gap:9px}
+ .main-controls .hero h2{font-size:22px}
+ .main-controls .hero-caption{font-size:11px}
+ .main-controls .illustration{right:-3%}
+ #navigation button,#railBottom #help{font-size:12px}
+}
+@media(max-height:795px){
+ .brand{min-height:64px}
+ #navigation h3{margin-top:13px}
+ #navigation button{padding-block:8px}
+ #navigation{padding-bottom:12px}
+ #railBottom{padding-block:6px}
+}
+@media(max-width:800px){
+ .main-controls{grid-template-columns:1fr}
+ .main-controls .controls{padding:16px;gap:12px}
+ .main-controls .level-control .btn.square{width:35px}
+ .main-controls .power-row .btn{min-height:44px}
+ #quickTune{min-height:auto}
+ .main-controls .hero h2{font-size:25px}
+}
+@media(max-width:570px){
+ .quick-grid{grid-template-columns:1fr;gap:6px}
+ .quick-value{display:grid;grid-template-columns:1fr auto;gap:3px 6px;padding:7px 10px}
+ .quick-value .tiny{text-align:left;font-size:10.5px}
+ .quick-value .stepper{grid-column:2;grid-row:1/3;width:135px}
+ .stepper .btn.square{width:32px;min-height:36px}
+ .quick-name{font-size:12px;gap:5px}
+ .quick-name svg{width:14px}
+ #quickTune{gap:12px}
+ .quick-scope{gap:6px}
+ .quick-scope select,.quick-scope .tabs button{font-size:12px;padding-inline:9px}
+ .quick-scope select{max-width:47%}
+ .main-controls .hero h2{font-size:22px}
+ .main-controls .hero-data{padding-left:16px}
+ .main-controls .illustration{width:53%;right:-3.5%}
+ .main-controls .controls .power-row .btn{font-size:14px}
+ .main-controls .heat-bars{width:128px}
+ .main-controls .level-control{gap:4px}
+ .main-controls .levels{gap:0}
+ .main-controls .levels button{font-size:14px}
+ .main-controls #controlNote{font-size:11px}
+ #navigation button{font-size:14px;padding-block:10px}
+ #headerSound{display:none}
+ .help-grid{grid-template-columns:1fr}
+ .quick-footer .btn{font-size:11px}
+}
+@media(max-width:378px){
+ .main-controls .hero h2{font-size:19px}
+ .main-controls .hero-caption{font-size:10px}
+ .main-controls .controls{padding:12px}
+ .main-controls .level-control .btn.square{width:30px}
+ .quick-scope select,.quick-scope .tabs button{padding-inline:6px}
+ .quick-name svg,.quick-value .tiny{display:none}
+ .quick-value .stepper{width:128px}
+ .quick-value{padding-inline:7px}
+ .main-controls .controls .power-row .btn{padding-inline:6px;font-size:13px}
+}
+.signal [data-switch]{color:var(--ink);font-weight:565;border:1px solid var(--line);font-size:13px;padding:4px 7px;max-width:56%}
+.signal [data-switch]:hover{background:var(--soft)}
+.edit-scope{font-size:13px;font-weight:540;color:#536677}
+@media(max-width:570px){
+ .quick-value .stepper{width:143px}
+ .quick-value .btn.square{width:38px;min-height:39px}
+ #signals .signal{min-height:44px}
+ .signal [data-switch]{padding-block:7px}
+ #testInputs{font-size:12px;padding-inline:5px}
+}
+@media(max-width:440px){
+ .edit-scope{display:none}
+}
+@media(max-width:358px){
+ .quick-value .stepper{width:130px}
+ #testInputs .icon{display:none}
+ .signal [data-switch]{font-size:12px;padding-inline:2px;max-width:54%}
+}

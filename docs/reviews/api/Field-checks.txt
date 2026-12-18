@@ -1,0 +1,13 @@
+Offline single-field plans on default_eeprom. TC pair baseline 0/255 in formats 05 and 07.
+Legal domain sweep covers each writable field in both banks, including booleans.
+Extra flag cases vary all other initial byte patterns. Invalid checks use separate counts.
+Exact 256-byte images compared with an independent encoding and raw checksum.
+Also checked source preservation, display round trips, diff addresses and offline operation order.
+No serial I/O. No conclusion about operating safety or physical writes.
+profile            fields   allowed   flag_extra   changed   no_op   zero_blocked   invalid_blocked
+fw202-format04         58     14848            0     14790      58              0               232
+fw206-format05         70     16786            0     16716      70              0               920
+fw270-format07         82     17258         2040     18200    1098              0               964
+fw271-format07         82     17258         2040     18200    1098              0               964
+TOTAL                 292     66150         4080     67906    2324              0              3080
+PASS. Accepted plans checked: 70230

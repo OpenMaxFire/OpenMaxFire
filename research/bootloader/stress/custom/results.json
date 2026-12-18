@@ -1,0 +1,780 @@
+{
+  "scope": "Offline only, no serial devices. Full application comparisons and synthetic snippets.",
+  "hex_files": {
+    "empty": {
+      "parsed": false,
+      "error": "Intel HEX image has no EOF record",
+      "accepted_as_stock_271": false
+    },
+    "non_ascii": {
+      "parsed": false,
+      "error": "Intel HEX must be ASCII",
+      "accepted_as_stock_271": false
+    },
+    "bad_checksum": {
+      "parsed": false,
+      "error": "checksum mismatch on line 1",
+      "accepted_as_stock_271": false
+    },
+    "non_hex_digits": {
+      "parsed": false,
+      "error": "invalid hexadecimal on line 1",
+      "accepted_as_stock_271": false
+    },
+    "truncated_record": {
+      "parsed": false,
+      "error": "invalid hexadecimal on line 1",
+      "accepted_as_stock_271": false
+    },
+    "missing_eof": {
+      "parsed": false,
+      "error": "Intel HEX image has no EOF record",
+      "accepted_as_stock_271": false
+    },
+    "data_after_eof": {
+      "parsed": false,
+      "error": "data appears after EOF on line 3",
+      "accepted_as_stock_271": false
+    },
+    "conflicting_duplicate": {
+      "parsed": false,
+      "error": "conflicting byte at 0x00000000 on line 2",
+      "accepted_as_stock_271": false
+    },
+    "word_out_of_range": {
+      "parsed": false,
+      "error": "program word 0x0000 exceeds PIC14 width",
+      "accepted_as_stock_271": false
+    },
+    "even_orphan": {
+      "parsed": false,
+      "error": "orphan firmware byte at 0x00000000",
+      "accepted_as_stock_271": false
+    },
+    "odd_orphan": {
+      "parsed": true,
+      "words": 0,
+      "accepted_as_stock_271": false
+    },
+    "lost_record_colon": {
+      "parsed": true,
+      "words": 0,
+      "accepted_as_stock_271": false
+    },
+    "only_eof": {
+      "parsed": true,
+      "words": 0,
+      "accepted_as_stock_271": false
+    },
+    "identical_duplicate": {
+      "parsed": true,
+      "words": 1,
+      "accepted_as_stock_271": false
+    },
+    "single_word": {
+      "parsed": true,
+      "words": 1,
+      "accepted_as_stock_271": false
+    },
+    "altered_stock_fresh_line_checksum": {
+      "parsed": true,
+      "words": 7755,
+      "accepted_as_stock_271": false
+    },
+    "unaltered_stock_control": {
+      "parsed": true,
+      "words": 7755,
+      "accepted_as_stock_271": true
+    }
+  },
+  "rejected_host_cases": {
+    "empty": "expected exactly 7808 logical words",
+    "short_one_word": "expected exactly 7808 logical words",
+    "short_one_row": "expected exactly 7808 logical words",
+    "whole_chip": "expected exactly 7808 logical words",
+    "extra_word": "expected exactly 7808 logical words",
+    "zero_vector": "unexpected logical application startup",
+    "negative": "invalid 14-bit word at 0x0004",
+    "bit14": "invalid 14-bit word at 0x0004",
+    "non_integer": "invalid 14-bit word at 0x1E7F",
+    "boolean": "invalid 14-bit word at 0x1E7F",
+    "unsupported_stock_3.01": "Unsupported application version '3.01' on the 2.02 base",
+    "unsupported_factory_2.02": "Unsupported application version '2.02' on the 2.06 base"
+  },
+  "v1": {
+    "build": {
+      "asm_sha256": "b78261d91c1b7e2e9e62520299a92b2835a4976952e9b435f2decf7635b4ad0a",
+      "hex_sha256": "28401c5c06f49fe3df383926455c6e6dc0fa37680d3061432b95289a67137711",
+      "resident_code_words": 376,
+      "transaction_words": 8,
+      "reserved_words": 384,
+      "reset_words_outside_region": 4
+    },
+    "applications": [
+      {
+        "label": "custom_A",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.06 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "f6c84c212eaa1ff16b47c47efc1712955fd3f077cc8d96dce21a5a471a1725bd",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "observed_ram_50": [
+          "0x3d",
+          "0x3d"
+        ],
+        "after_64_steps_pc": [
+          "0x1802",
+          "0x1802"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "custom_B",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "504b958338ef5f6b9526701f7ae85162f258c07bff080b30a51a4a552253d62a",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "observed_ram_50": [
+          "0x9e",
+          "0x9e"
+        ],
+        "after_64_steps_pc": [
+          "0x1827",
+          "0x1827"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "custom_alternative_entry",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.06",
+        "offline_transfer_codec": "unexpected logical application startup",
+        "sha256": "fc2da7b6631f1fbee6ebafba963b2ab4e8561f2335d78543f8ce12d5627f6757",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1810",
+          "0x1810"
+        ],
+        "observed_ram_50": [
+          "0x72",
+          "0x72"
+        ],
+        "after_64_steps_pc": [
+          "0x1812",
+          "0x1812"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "application_stuck_at_entry",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.06 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "570a86422c3c35504e5810e04bf4e0e0eb7b5cb3d2f57b0a94dcfa8d25b608c2",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "observed_ram_50": [
+          "0x0",
+          "0x0"
+        ],
+        "after_64_steps_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "truncated_then_erased_padding",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "973c9b86ab83d046fe79012d8959f6017f5ebb5086f7ab9334758dc2be7d39a0",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "all_body_erased",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "7f25f8ac906e2c665d396c3b592e01df0eeeb9fe372b7877100c8aac17b0d0fb",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_release_valid_crc",
+        "claimed_stock_5215": "2.70",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.70 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_271_history_valid_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "mixed_versions_fresh_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fe46bb0bd2e6e95703b6a60c53fb552f8ff41b40ad935e05ce1f7eec144237cc",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "single_changed_word_fresh_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "08b7d20ab4e1d10db3077b993d3d5f3a09a0d493d7b777894ef05412abf1856d",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "single_changed_word_original_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "08b7d20ab4e1d10db3077b993d3d5f3a09a0d493d7b777894ef05412abf1856d",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "mixed_versions_original_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fe46bb0bd2e6e95703b6a60c53fb552f8ff41b40ad935e05ce1f7eec144237cc",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_release_intended_crc",
+        "claimed_stock_5215": "2.70",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.70 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_271_history_intended_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "truncated_then_padded_original_crc",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "973c9b86ab83d046fe79012d8959f6017f5ebb5086f7ab9334758dc2be7d39a0",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "startup_row_disagrees_with_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.71",
+        "offline_transfer_codec": "accepted",
+        "sha256": "ed2e22ec690f51ca707737f40556b02b3d3736afa6093c490d0002d0f65be7de",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "unsupported_but_unchanged_271",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.06",
+        "offline_transfer_codec": "accepted",
+        "sha256": "850197bbf2d52fcb8c28850658deb060c44435d3aded870fe56e9fade292b72f",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      }
+    ],
+    "cuts": [
+      {
+        "app": "custom_A",
+        "rows": 1,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 2,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 256,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 976,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 1951,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 1952,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 2,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 256,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 976,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1951,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1952,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      }
+    ]
+  },
+  "study": {
+    "build": {
+      "asm_sha256": "0511b26bc3b183186d0750d459934ae5b8b58d92a7ed840dee55becfd113b30e",
+      "hex_sha256": "1916a3458a3285ac173c7562807c9a25e628965a4ea2057d419b76473eccf18f",
+      "resident_code_words": 375,
+      "transaction_words": 8,
+      "reserved_words": 384,
+      "reset_words_outside_region": 4
+    },
+    "applications": [
+      {
+        "label": "custom_A",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.06 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "f6c84c212eaa1ff16b47c47efc1712955fd3f077cc8d96dce21a5a471a1725bd",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "observed_ram_50": [
+          "0x3d",
+          "0x3d"
+        ],
+        "after_64_steps_pc": [
+          "0x1802",
+          "0x1802"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "custom_B",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "504b958338ef5f6b9526701f7ae85162f258c07bff080b30a51a4a552253d62a",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "observed_ram_50": [
+          "0x9e",
+          "0x9e"
+        ],
+        "after_64_steps_pc": [
+          "0x1827",
+          "0x1827"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "custom_alternative_entry",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.06",
+        "offline_transfer_codec": "unexpected logical application startup",
+        "sha256": "fc2da7b6631f1fbee6ebafba963b2ab4e8561f2335d78543f8ce12d5627f6757",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1810",
+          "0x1810"
+        ],
+        "observed_ram_50": [
+          "0x72",
+          "0x72"
+        ],
+        "after_64_steps_pc": [
+          "0x1812",
+          "0x1812"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "application_stuck_at_entry",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.06 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "570a86422c3c35504e5810e04bf4e0e0eb7b5cb3d2f57b0a94dcfa8d25b608c2",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "observed_ram_50": [
+          "0x0",
+          "0x0"
+        ],
+        "after_64_steps_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "truncated_then_erased_padding",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "973c9b86ab83d046fe79012d8959f6017f5ebb5086f7ab9334758dc2be7d39a0",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "all_body_erased",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "7f25f8ac906e2c665d396c3b592e01df0eeeb9fe372b7877100c8aac17b0d0fb",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_release_valid_crc",
+        "claimed_stock_5215": "2.70",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.70 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1800",
+          "0x1800"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_271_history_valid_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "mixed_versions_fresh_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fe46bb0bd2e6e95703b6a60c53fb552f8ff41b40ad935e05ce1f7eec144237cc",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "single_changed_word_fresh_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "08b7d20ab4e1d10db3077b993d3d5f3a09a0d493d7b777894ef05412abf1856d",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "single_changed_word_original_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "08b7d20ab4e1d10db3077b993d3d5f3a09a0d493d7b777894ef05412abf1856d",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "mixed_versions_original_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fe46bb0bd2e6e95703b6a60c53fb552f8ff41b40ad935e05ce1f7eec144237cc",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_release_intended_crc",
+        "claimed_stock_5215": "2.70",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.70 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "wrong_271_history_intended_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.71 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "truncated_then_padded_original_crc",
+        "claimed_stock_5215": "2.02",
+        "stock_hash_or_startup_check": "Application hash mismatch for 2.02 on the 2.02 base",
+        "offline_transfer_codec": "accepted",
+        "sha256": "973c9b86ab83d046fe79012d8959f6017f5ebb5086f7ab9334758dc2be7d39a0",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "startup_row_disagrees_with_crc",
+        "claimed_stock_5215": "2.71",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.71",
+        "offline_transfer_codec": "accepted",
+        "sha256": "ed2e22ec690f51ca707737f40556b02b3d3736afa6093c490d0002d0f65be7de",
+        "terminal_reply": "b118ffff",
+        "commit": false,
+        "observed_pc": [],
+        "reset_and_full_270_restore": true
+      },
+      {
+        "label": "unsupported_but_unchanged_271",
+        "claimed_stock_5215": "2.06",
+        "stock_hash_or_startup_check": "Unexpected application reset for 2.06",
+        "offline_transfer_codec": "accepted",
+        "sha256": "850197bbf2d52fcb8c28850658deb060c44435d3aded870fe56e9fade292b72f",
+        "terminal_reply": "b143ffff",
+        "commit": true,
+        "observed_pc": [
+          "0x1825",
+          "0x1825"
+        ],
+        "reset_and_full_270_restore": true
+      }
+    ],
+    "cuts": [
+      {
+        "app": "custom_A",
+        "rows": 1,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 2,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 256,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 976,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 1951,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "custom_A",
+        "rows": 1952,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 2,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 256,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 976,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1951,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      },
+      {
+        "app": "application_stuck_at_entry",
+        "rows": 1952,
+        "recovery_replied": true,
+        "reset_and_full_270_restore": true
+      }
+    ]
+  }
+}

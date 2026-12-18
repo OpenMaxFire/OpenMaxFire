@@ -1,5 +1,17 @@
 # Provenance and derivation graph
 
+## MaxFire 120 and UBB firmware 3.01
+
+The [March and May 2009 captures](../docs/preservation/README.md#source-and-integrity)
+of the Bixby Energy vendor download match byte for byte. OpenMaxFire keeps
+one unchanged ZIP as
+[`BixbyUBB_03010000_And_Manual.zip`](original/vendor-packages/BixbyUBB_03010000_And_Manual.zip).
+Its October 16, 2007 release notes specify software 2051952, assembly 2051936,
+MaxFire serial numbers from 9800 onward and all UBB stoves with that assembly.
+The [package inventory](../reverse-engineering/firmware/package-inventory.json)
+records all seven members. The PIC18F4620 software remains outside the
+PIC16F877A firmware catalog.
+
 ## BixCheck 5.5.01 line
 
 `BixCheck_080315.zip`
@@ -58,16 +70,26 @@ firmware/configuration features.
   J3 backup from the controller while it identified as 2.02/data format 04;
 - contains a protected loader range identical to the factory 2.06 PICkit image;
   and
-- is one complete read, not yet an independently repeated read set. Additional
-  owner exports and programmer logs remain pending.
+- remains the sole pre-write read. The subsequent
+  [emergency restore](../docs/guides/pickit3-emergency-recovery.md) prevents
+  obtaining independent repeats of the original state.
+
+## Stock PIC16F877A bootloader extraction
+
+[The extractor](../tools/extract_stock_bootloader.py) verifies both PICkit
+sources against the archive hashes before comparing their reset vectors
+and loader regions. The [derived manifest](../reverse-engineering/firmware/stock-bootloader/manifest.json)
+records byte and word boundaries, endianness, source hashes and omissions.
+The [external archive record](../docs/preservation/README.md#maxfire-110115-stock-bootloader)
+identifies the ZIP shared for historical research.
 
 ## Deterministic analysis line
 
-`tools/firmware_pipeline.py` reads the three preserved ZIP packages and the
-immutable original-controller 2.02 read, inventories every package member,
-produces five firmware analysis copies, validates every Intel HEX checksum,
-parses sparse PIC memory, disassembles the PIC14 instruction words, and produces
-comparison tables. Generated outputs are reproducible and contain no device-
+`tools/firmware_pipeline.py` inventories every member of all four preserved
+vendor ZIP packages. Its PIC14 analysis uses only the three 2.x packages
+and the original 2.02 read. It produces five analysis copies, validates
+the Intel HEX checksums, parses sparse PIC memory, disassembles PIC14
+instruction words and produces comparison tables. Generated outputs are reproducible and contain no device-
 communication path.
 
 Derived work must always point back to one of these preserved sources and record the exact source SHA-256.

@@ -1,0 +1,22 @@
+5.0.21 441552 0f51f1b9ffe12011928c7821ecc07db92b2bf98a1d82e5fcf605d464316d52d4 data rows 149 adjustments 71 telemetry 30
+5.5.00 462052 12dd738a10f72f18a672aeec6ec5e1456ff478103ca84fc154c4f73594aac3d6 data rows 160 adjustments 82 telemetry 30
+5.5.01 464650 b681f79d284bc5da6d087ce052f916853402144430d4adbceaa2ed2e911c2792 data rows 164 adjustments 82 telemetry 34
+baseline-backup-traffic.jsonl fw202-format04 262 reads, verified backup 5ceb73151c785a4561f37abe5f379bd1f94d3b6833fc83636453d82124174f0e
+eeprom-01-traffic.jsonl fw206-format05 262 reads, verified backup 5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2
+eeprom-02-traffic.jsonl fw206-format05 262 reads, verified backup 5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2
+cold-off-baseline-traffic.jsonl fw202-format04 120 matched responses, telemetry frames 92
+initial-monitor-traffic.jsonl fw206-format05 150 matched responses, telemetry frames 110
+fw202-format04 simulation, baud 9600 opens 2 outcomes {'pass': 8, 'fail': 9, 'not_run': 28} report complete True passed False
+fw206-format05 simulation, baud 9600 opens 2 outcomes {'pass': 8, 'fail': 9, 'not_run': 28} report complete True passed False
+fw270-format07 simulation, baud 19200 opens 3 outcomes {'pass': 8, 'fail': 9, 'not_run': 28} report complete True passed False
+fw271-format07 simulation, baud 19200 opens 3 outcomes {'pass': 8, 'fail': 9, 'not_run': 28} report complete True passed False
+Catalog {'verification': 3, 'passive': 14, 'actuator': 18, 'manual': 10}
+Plate off tests [(0, 0, 'fail'), (0, 2, 'fail'), (1, 0, 'pass'), (1, 2, 'fail')]
+Exhaust off tests [(0, 'pass'), (1, 'pass'), (3, 'pass'), (4, 'fail')]
+Convection plan values [('fw202-format04', [1, 2, 3, 4]), ('fw206-format05', [1, 2, 3, 4]), ('fw270-format07', [25, 50, 75, 100]), ('fw271-format07', [25, 50, 75, 100])]
+Snapshot with only format 07 2.71 fw271-format07
+Snapshot with format 07 and minor 70 only 2.71
+Complete 2.70 identity 2.70
+Unrelated frames before default query returns 512
+Explicit frame limit stops the same stream
+Synthetic late same-address reply after timeout 5 still queued b'CR0807\n'

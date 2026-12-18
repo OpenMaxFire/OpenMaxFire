@@ -1,0 +1,42 @@
+[
+  {
+    "base": "2.06",
+    "target": "2.70",
+    "version_reply": "CR0c70",
+    "expected_format": "CR0807",
+    "stored_format": "AR0205",
+    "eeprom_changed": false
+  },
+  {
+    "base": "2.06",
+    "target": "2.71",
+    "version_reply": "CR0c71",
+    "expected_format": "CR0807",
+    "stored_format": "AR0205",
+    "eeprom_changed": false
+  },
+  {
+    "base": "2.02",
+    "target": "2.06",
+    "version_reply": "CR0c06",
+    "expected_format": "CR0805",
+    "stored_format": "AR0204",
+    "eeprom_changed": false
+  },
+  {
+    "base": "2.02",
+    "target": "2.70",
+    "version_reply": "CR0c70",
+    "expected_format": "CR0807",
+    "stored_format": "AR0204",
+    "eeprom_changed": false
+  },
+  {
+    "base": "2.02",
+    "target": "2.71",
+    "version_reply": "CR0c71",
+    "expected_format": "CR0807",
+    "stored_format": "AR0204",
+    "eeprom_changed": false
+  }
+]
