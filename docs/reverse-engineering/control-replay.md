@@ -65,7 +65,7 @@ state. The recovery recording has no pre-command state baseline.
 
 ## Firmware 2.06, August 30
 
-The [operator described pressing ON at the panel](../../research/live/2026-08-30-fw206-compatibility/live-qualification/README.md)
+I [reported pressing ON at the panel](../../research/live/2026-08-30-fw206-compatibility/live-qualification/README.md)
 between recordings. All 51 state samples in the preceding input check
 were Cooldown. Its last T09 was 32.588 seconds before the first remote OFF.
 

@@ -15,7 +15,7 @@
 
 ## My fan stopped sooner
 
-The Rev. A manual also quotes about 30 minutes for the exhaust fan at plug-in. OpenMaxFire recorded about **14 minutes 38 seconds** for a **power-up** cooldown on firmware 2.06. That measurement applies to that controller and starting condition. It gives no guarantee of how long a hot stove will take to cool.
+The Rev. A manual also quotes about 30 minutes for the exhaust fan at plug-in. I recorded about **14 minutes 38 seconds** for a **power-up** cooldown on firmware 2.06. That measurement applies to that controller and starting condition. It gives no guarantee of how long a hot stove will take to cool.
 
 ## After a power interruption
 

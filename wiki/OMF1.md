@@ -1,8 +1,8 @@
 # OpenMaxFire Bootloader v1
 
-**If a firmware update stops halfway through, you should get another chance to finish the job.** That’s why we built the OpenMaxFire Bootloader, or **OMF1**, for the Bixby MaxFire 110 and 115. It’s a prototype that you can try in a simulator today.
+**If a firmware update stops halfway through, you should get another chance to finish the job.** That’s why I built the OpenMaxFire Bootloader, or **OMF1**, for the Bixby MaxFire 110 and 115. It’s a prototype that you can try in a simulator today.
 
-[What went wrong](#why-we-built-it) · [How recovery works](#what-if-the-power-goes-out) · [Try the demo](#try-it-without-a-stove) · [Test results](#how-far-did-the-tests-get)
+[What went wrong](#why-i-built-it) · [How recovery works](#what-if-the-power-goes-out) · [Try the demo](#try-it-without-a-stove) · [Test results](#how-far-did-the-tests-get)
 
 ## What does a bootloader do?
 
@@ -10,17 +10,17 @@ Two programs share a chip inside the stove. The **bootloader** runs first when t
 
 OMF1 replaces just the startup program. It fits in the same [reserved space](Memory-and-startup.md) as the factory loader, leaving the same amount of memory for the stove’s main program.
 
-## Why we built it
+## Why I built it
 
-Our first attempts to flash through the stove’s J3 service port were cumbersome and unreliable. The [factory loader](Stock-loader.md) gave the computer roughly **a fifth of a second** to connect. Even when we got in, we couldn’t reliably finish the first part of the update.
+When I first tried flashing my stove through the J3 service port, I struggled to get the timing right. The [factory loader](Stock-loader.md) gave the computer roughly **a fifth of a second** to connect. Even when I got in, I couldn’t reliably finish the first part of the update.
 
-We also found a bug in our early computer software. It sent pairs of bytes in reverse order, and the factory error check missed the swap. Across **12 attempts** to send the first block, we got three acceptance replies and zero confirmations that the write finished. We used a separate PICkit programmer to [restore the controller](Bench-results.md#earlier-records-with-saved-evidence).
+I also found a bug in my early flashing tool. It sent pairs of bytes in reverse order, and the factory error check missed the swap. Across **12 attempts** to send the first block, I got three acceptance replies and zero confirmations that the write finished. I used a separate PICkit programmer to [restore the controller](Bench-results.md#earlier-records-with-saved-evidence).
 
-We fixed the computer bug. We also wanted the controller itself to catch incomplete updates. OMF1 gives the computer about **1.7 seconds** to connect after checking a valid program. It checks each piece as it writes it, then checks the entire program before allowing it to run. Both timing figures are estimates.
+I fixed the bug in the tool. I also wanted the controller itself to catch incomplete updates. OMF1 gives the computer about **1.7 seconds** to connect after checking a valid program. It checks each piece as it writes it, then checks the entire program before allowing it to run. Both timing figures are estimates.
 
 ## What if the power goes out?
 
-Imagine updating from 2.02 to 2.06. The controller has overwritten part of the old program when the update stops. We [simulated that exact interruption](../docs/reverse-engineering/bootloader.md#what-happens-during-a-failed-transfer) with both loaders.
+Imagine updating from 2.02 to 2.06. The controller has overwritten part of the old program when the update stops. I [simulated that exact interruption](../docs/reverse-engineering/bootloader.md#what-happens-during-a-failed-transfer) with both loaders.
 
 | On the next startup | What happened |
 | --- | --- |
@@ -31,7 +31,7 @@ Imagine updating from 2.02 to 2.06. The controller has overwritten part of the o
 
 ## Can I install it today?
 
-**Keep the factory loader for everyday use.** OMF1 is a working prototype for testing. The owner [reported reaching OMF1 on a real board](Bench-results.md). We still need to verify a full update through J3, check what the chip stored and confirm that the stove program starts. The current OpenMaxFire app has no firmware installer.
+**Keep the factory loader for everyday use.** OMF1 is a working prototype for testing. I remember [reaching OMF1 on my board](Bench-results.md). I still need to verify a full update through J3, check what the chip stored and confirm that the stove program starts. The current OpenMaxFire app has no firmware installer.
 
 - **First installation or repair** requires an external programmer such as a PICkit. The [published HEX file](../firmware/openmaxfire/README.md) contains just part of the chip. **Do not program it as a complete image.**
 - **Later updates** depend on a working bootloader already on the chip. OMF1 listens through [J3](J3-and-J5.md) at startup. It cannot take over while the stove is running. Never interrupt operation or cooldown to attempt an update.
@@ -64,7 +64,7 @@ Even if all 1,952 rows arrived, recovery requires a full resend if the final che
 
 ## How far did the tests get?
 
-The team tested seven program layouts covering **2.02, 2.06, 2.70 and 2.71**. Two came from full chip reads. Five reconstructed what older upgrades left behind.
+I tested seven program layouts covering **2.02, 2.06, 2.70 and 2.71**. Two came from full chip reads. Five reconstructed what older upgrades left behind.
 
 | OMF1 v1 alone, in the emulator | Observation |
 | --- | --- |

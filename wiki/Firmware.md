@@ -41,7 +41,7 @@ The two starting images are preserved. Later counts are predictions from applyin
 
 ## Other versions
 
-**A missing version can be real.** OpenMaxFire does not have every release. For example, the project has references to **2.73** but no authenticated image. Leave unmatched firmware unclassified, even when the settings format looks familiar.
+**A missing version can be real.** I don’t have every release. For example, I’ve found references to **2.73** but no authenticated image. Leave unmatched firmware unclassified, even when the settings format looks familiar.
 
 To request support, email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml). A [report with the model and version](Contribute.md#report-unsupported-firmware) is enough to start.
 

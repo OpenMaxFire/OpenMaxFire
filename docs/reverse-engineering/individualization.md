@@ -38,7 +38,7 @@ print(forms.format_impact.to_dict())
 
 The stored identity is exactly `Unknown\0`, `08282026` and
 `Bixby Model 115\0`. A matching preview confirms the text and padding
-conventions in that capture. It does not tell us who created those values.
+conventions in that capture. I can't tell who created those values from the capture.
 An earlier [2.02 read](live-fw202-format04.md) returned serial
 `2060` and date `01102007` from appliance 5215 manufactured in December
 2005. Keep the nameplate, controller contents and proposed identity separate.

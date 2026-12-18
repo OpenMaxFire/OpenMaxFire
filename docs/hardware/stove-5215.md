@@ -2,6 +2,8 @@
 
 ## Identity
 
+This is my stove. The entries marked “Owner report” come from my own observations.
+
 | Field | Value | Confidence |
 | --- | --- | --- |
 | Product family | Bixby MaxFire room heater | Nameplate |
@@ -12,7 +14,8 @@
 | Main PCB | 9067-0604 | Directly legible in bare-board photograph |
 | Internal assembly mark | `12/15` | Owner report |
 
-An earlier box/card number of 5232 was mentioned during inventory. The appliance nameplate is authoritative for this project and clearly shows 5215.
+A box or card number of 5232 came up during inventory. I use 5215 here
+because the stove's nameplate clearly shows that serial number.
 
 ## Photographs
 
@@ -26,10 +29,10 @@ The nameplate identifies a 115 V, 60 Hz appliance rated 10 A at startup and 2 A 
 
 The later bare-board set makes the complete main-PCB `9067-0604` marking,
 PIC16F877A, and `10.000` oscillator legible and directly exposes both sides of
-J3. Manufacture month and the `12/15` assembly interpretation retain an
-owner-report component.
+J3. The manufacture month and my interpretation of the `12/15` mark still
+rely in part on my observations.
 
 The controller's live EEPROM contains serial string `2060` and production-date
-string `01102007`, while the appliance nameplate says serial 5215 and December
-2005. Both identities are preserved without assigning a cause to the mismatch;
-see [the firmware-2.02 live report](../reverse-engineering/live-fw202-format04.md).
+string `01102007`, while the stove's nameplate says 5215 and 2005. I reported
+December as the month. I preserved both records because I don't know why they
+differ. See [the firmware-2.02 live report](../reverse-engineering/live-fw202-format04.md).

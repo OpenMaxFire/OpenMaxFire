@@ -107,7 +107,7 @@ firmware versions. The reported byte is the high eight bits of the modeled
 Live cold/off testing returned OFF=`0x01`, UP=`0x04`, DOWN=`0x08`, and none=
 `0x00`; ON was intentionally not pressed. Both potentiometers covered
 `0x00`-`0xFF`; physical center was fan `0x78` and feed `0x79`. The session ended
-with fan `0x78` and the owner's original feed setting `0x49`.
+with fan `0x78` and my original feed setting `0x49`.
 
 ## J9 and J10 sensor counters
 
@@ -168,9 +168,9 @@ and set leaves Fuel A (`A40...`).
 
 The cold/off CR01/CR02/CR06 and potentiometer mappings above are now physically
 validated on serial 5215's directly photographed `9067-0604` board. CR02.1 and
-CR02.7 remain unnamed. A bounded no-fuel start with the igniters disconnected
-live-correlated the operator-observed blower with CR05 `00`→`0C` and its
-post-OFF return to `00`. Across that interval CR02.4 changed 0→1 and CR07
+CR02.7 remain unnamed. During a bounded no-fuel start with the igniters
+disconnected, I saw the blower running as CR05 moved from `00` to `0C`.
+CR05 returned to `00` after OFF. Across that interval CR02.4 changed 0→1 and CR07
 changed `1E`→`1F`; both post-run values then remained stable through 20
 read-only Off cycles. The other bank-0 writers would produce CR07 `2D` at boot
 or `16` at the range clamp, so the observed `1F` proves that the RB1-gated

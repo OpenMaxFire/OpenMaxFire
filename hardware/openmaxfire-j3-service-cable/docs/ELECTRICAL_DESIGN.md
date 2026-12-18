@@ -18,7 +18,7 @@ no automatic reset circuit.
 There must be no continuity between `GND_HOST` and `GND_TGT`. The ADuM internal
 barrier is the only intended host-to-target crossing.
 
-The owner measured `VTGT` at **4.95 VDC from J3-3 to J3-4** on the test
+I measured `VTGT` at **4.95 VDC from J3-3 to J3-4** on the test
 controller. This records voltage, not source-current capacity or safety
 classification.
 

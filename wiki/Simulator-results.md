@@ -27,7 +27,7 @@ The program reached the application entry point. For later application queries, 
 
 ## What remains unknown
 
-The chip model can interrupt a completed row. A physical power failure can occur *during* an erase or programming pulse. Power rails, real serial timing, chip wear, output behavior and safe combustion remain separate questions. See [the owner report](Bench-results.md) and [the difference between v1 and the experimental build](Patches-and-recovery.md).
+The chip model can interrupt a completed row. A physical power failure can occur *during* an erase or programming pulse. Power rails, real serial timing, chip wear, output behavior and safe combustion remain separate questions. See [my bench notes](Bench-results.md) and [the difference between v1 and the experimental build](Patches-and-recovery.md).
 
 ## Reproduce the small test
 

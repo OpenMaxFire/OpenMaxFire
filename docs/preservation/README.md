@@ -1,6 +1,6 @@
 # Bixby firmware and service archives
 
-The MaxFire 110 and 115 use the PIC16F877A. OpenMaxFire has [four application
+The MaxFire 110 and 115 use the PIC16F877A. I’ve documented [four application
 profiles](../api/verification.md). The [manifest](../../preservation/MANIFEST.md)
 lists the original files and [provenance](../../preservation/PROVENANCE.md)
 records how each copy was obtained.
@@ -17,7 +17,7 @@ records how each copy was obtained.
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../../SAFETY.md).
 >
-> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).

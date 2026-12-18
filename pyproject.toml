@@ -9,7 +9,7 @@ description = "Open-source protocol library and service-tool replacement for Bix
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{name = "OpenMaxFire contributors"}]
+authors = [{name = "OpenMaxFire"}]
 dependencies = ["pyserial>=3.5"]
 keywords = ["bixby", "maxfire", "pellet-stove", "protocol", "preservation"]
 classifiers = [

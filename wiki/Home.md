@@ -1,12 +1,12 @@
 # Bixby MaxFire 110 and 115
 
-Find a connector, read the lights or see how the controller works. These guides cover the **110 and 115**.
+I put these guides together while working on my own MaxFire 115. You can use them to find a connector, read the lights or see how the controller works on the **110 and 115**.
 
 ![OpenMaxFire Software for the MaxFire 110 and 115. Live readings, diagnostics and simulation.](../docs/openmaxfire.svg)
 
 **[Get OpenMaxFire](Getting-started.md)** · [Explore the app](OpenMaxFire.md) · [Find a BixCheck feature](BixCheck.md) · [Record and replay](Logging.md)
 
-Monitor temperatures and fan speeds, check fault lights and replay a saved session on **Windows, macOS or Linux**. Use the desktop app, browser dashboard or terminal. Real stove connections are read-only. Try the heat and power controls in the simulator, even without a stove.
+I’m building OpenMaxFire as a cross-platform replacement for BixCheck. You can monitor temperatures and fan speeds, check fault lights and replay a saved session on **Windows, macOS or Linux**. Use the desktop app, browser dashboard or terminal. Real stove connections are read-only. Try the heat and power controls in the simulator, even without a stove.
 
 | I want to… | Start here |
 | --- | --- |
@@ -21,13 +21,13 @@ Monitor temperatures and fan speeds, check fault lights and replay a saved sessi
 >
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications.
 
-**Don’t see your firmware?** OpenMaxFire lacks copies of some Bixby releases, including 2.73. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and version to [request support](Contribute.md#report-unsupported-firmware).
+**Don’t see your firmware?** I’m still missing some Bixby releases, including 2.73. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and version to [request support](Contribute.md#report-unsupported-firmware).
 
 ![OpenMaxFire Bootloader v1 for the MaxFire 110 and 115. Experimental prototype.](../docs/omf1.svg)
 
 **[Meet the OpenMaxFire Bootloader](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
 
-Flashing means replacing the program that runs your stove. After struggling to get reliable updates with the factory bootloader, we built **OMF1**. It gives the computer longer to connect and checks the whole program before starting it. In simulation, it stayed ready for a fresh copy after every interrupted update we tested. We still need to verify a full update on a real board.
+Flashing means replacing the program that runs your stove. I built **OMF1** because I couldn’t get the factory bootloader to update my stove reliably. It gives the computer longer to connect and checks the whole program before starting it. In simulation, it stayed ready for a fresh copy after every update I interrupted. I still need to verify a full update on a real board.
 
 ## Browse the guides
 
@@ -45,4 +45,4 @@ Flashing means replacing the program that runs your stove. After struggling to g
 
 ## About these guides
 
-OpenMaxFire is an independent preservation and software project. The [evidence guide](Evidence.md) distinguishes factory instructions, recorded observations, owner reports and simulations. Use the [technical library](../docs/README.md) for original analyses and the [preservation manifest](../preservation/MANIFEST.md) for exact files and hashes.
+I maintain OpenMaxFire independently. In the [evidence guide](Evidence.md), I explain how to tell factory instructions, saved recordings, owner reports and simulations apart. Use the [technical library](../docs/README.md) for original analyses and the [preservation manifest](../preservation/MANIFEST.md) for exact files and hashes.

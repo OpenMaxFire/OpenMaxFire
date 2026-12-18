@@ -91,7 +91,7 @@ repeated the failed row write beyond two attempts and matched the pre-recovery
 PICkit readback. That gives a plausible explanation for the silence. No
 physical trace identifies the CPU's exact execution path.
 
-The operator reported restoring the sole hash-pinned pre-write 2.02 PICkit
+I reported restoring the sole hash-pinned pre-write 2.02 PICkit
 image. The controller then showed a normal boot and matching read-only J3
 identity and EEPROM. No post-program whole-chip readback or retained IPE
 Program/Verify log independently proves the programmed bytes.

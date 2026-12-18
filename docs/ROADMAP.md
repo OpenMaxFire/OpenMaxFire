@@ -49,9 +49,9 @@ protocol or controller logic.
   burn-drive limit switch, and fuel selector (`1`=Fuel A/corn, `0`=Fuel B/wood).
 - [x] Trace J10 exhaust-sensor pulses through RA4/T0CKI/TMR0 to CR05 and J9
   feeder-wheel transitions through RD0 and the interval counter to CR02.4/CR07.
-- [x] Preserve and revision-check the online-found 9067-0404 MaxFire motherboard
-  diagram against serial 5215's owner-reported, photo-corroborated 9067-0604
-  controller.
+- [x] Preserve the 9067-0404 MaxFire motherboard diagram I found online and
+  compare it with my controller in stove 5215. Photos corroborate the
+  9067-0604 part number I reported.
 - [x] Preserve the installed component-side, J3, harness, auxiliary-board, and
   stove-interior photograph set for serial 5215.
 - [x] Preserve the bare 9067-0604 component/solder-side, J3/PIC, oscillator,
@@ -71,7 +71,7 @@ protocol or controller logic.
 - [x] Record hashes, sizes, provenance, and the relationship between original and derived files.
 - [x] Preserve the prior OpenMaxFire v0.1 snapshot.
 - [x] Publish the three recovered factory firmware/service-software packages
-  and the owner-controller 2.02 archival read to Archive.org after reviewing
+  and the archived 2.02 read from my controller to Archive.org after reviewing
   redistribution and privacy.
 - [x] Add a fail-closed PIC16F877A read-export/clone comparator covering
   program memory, EEPROM, User IDs, configuration, Device ID, CP/CPD, and

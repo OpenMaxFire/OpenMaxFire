@@ -25,7 +25,7 @@ MODIFICATION_NOTICE = (
     "fire, injury or property damage caused by tampering or modifications."
 )
 FIRMWARE_NOTICE = (
-    "Other Bixby firmware versions exist that OpenMaxFire does not have. "
+    "Other Bixby firmware versions exist. I don't have copies of all of them. "
     f"To request support, email {PROJECT_CONTACT_EMAIL} or open a GitHub issue. "
     "Include the model and exact version for review. Omit serial numbers and private details."
 )

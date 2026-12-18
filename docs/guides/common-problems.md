@@ -1,6 +1,6 @@
 # Bixby MaxFire 110/115 common problems and first checks
 
-This is a symptom-based troubleshooting guide for Bixby MaxFire owners. It combines the factory Model 115 owner manual with findings that OpenMaxFire has verified in the controller firmware and on a live stove.
+Start with the symptom you see on your MaxFire. I’ve combined the factory Model 115 owner manual with what I verified in the controller firmware and on a live stove.
 
 It is meant to help an owner gather useful information and perform conservative first checks. It is not permission to bypass a safety device or work on an energized mains-voltage board.
 
@@ -82,7 +82,7 @@ BixCheck can help observe the raw feedback value, but there is no known safe sof
 - Light 4 is the firebox-door input.
 - Light 5 is the ash-drawer input.
 
-Close and latch the affected part firmly. If the light stays on, inspect mechanical alignment, switch engagement, the connector, and wiring. OpenMaxFire has physically confirmed these two input mappings on a firmware-2.02 controller.
+Close and latch the affected part firmly. If the light stays on, inspect mechanical alignment, switch engagement, the connector, and wiring. I physically confirmed these two input mappings on a firmware-2.02 controller.
 
 Do not jumper the switch to make the light disappear. The door and drawer inputs alter safety behavior, ash-dump operation, and shutdown timing.
 
@@ -176,7 +176,7 @@ A communications problem and a stove fault are separate diagnoses. Do not update
 
 Old forum posts provide valuable leads, but a similar-looking part is not automatically compatible. Verify the original part number and all relevant electrical and mechanical details, including voltage, current, speed, rotation, capacitor, sensor, mounting, temperature rating, and connector pinout.
 
-OpenMaxFire records community repair claims as leads until they are supported by a factory document, part marking, measurement, firmware evidence, or a repeatable test.
+I record community repair claims as leads until they are supported by a factory document, part marking, measurement, firmware evidence, or a repeatable test.
 
 ## A good forum help request
 
@@ -203,4 +203,4 @@ Avoid saying only that the stove “doesn't work.” The exact sequence usually 
 - [BixCheck checkout tests](../bixcheck/checkout-tests.md)
 - [J3 working specification](../protocol/j3-protocol.md)
 
-OpenMaxFire is preserving the remaining Bixby software, firmware, manuals, and repair knowledge at [OpenMaxFire.com](https://openmaxfire.com). If you have **firmware 2.73**, an old BixCheck package, a service CD, or documentation that is not already archived, please contact the project.
+I’m preserving the remaining Bixby software, firmware, manuals, and repair knowledge at [OpenMaxFire.com](https://openmaxfire.com). If you have **firmware 2.73**, an old BixCheck package, a service CD, or documentation that is not already archived, please contact me.

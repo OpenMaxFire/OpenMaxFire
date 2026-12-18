@@ -57,7 +57,7 @@ export function help(){
       <p>P pauses or resumes readings. Press ? for help and Esc to dismiss a dialog.</p></details>
     <details><summary>Modification risks and firmware support</summary>
       <p>Modify your stove at your own risk. To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, malfunctions, a bricked controller, fire, injury or property damage caused by tampering or modifications.</p>
-      <p>Other Bixby firmware versions exist that OpenMaxFire does not have.
+      <p>Other Bixby firmware versions exist. I don't have copies of all of them.
         To request support, email <a href="mailto:contact@openmaxfire.com">contact@openmaxfire.com</a> or
         <a href="https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>.
         Include the model and exact version for review. Omit serial numbers and private details.</p></details>

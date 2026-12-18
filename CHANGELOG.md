@@ -1,6 +1,6 @@
 # Changelog
 
-Notable OpenMaxFire-authored changes are recorded here. Preserved vendor
+I record notable changes to OpenMaxFire here. Preserved vendor
 artifacts keep their original versions and are indexed separately in
 [`preservation/MANIFEST.md`](preservation/MANIFEST.md).
 
@@ -9,8 +9,8 @@ artifacts keep their original versions and are indexed separately in
 - Added a [MaxFire owner and service Wiki](wiki/Home.md) with a two-way
   connector directory, troubleshooting, format comparisons and software guides.
 - Corrected the panel cable to main J7. Main J2 runs to auxiliary J3.
-  The [bench history](wiki/Bench-results.md) distinguishes the latest
-  owner-reported J5 and J3 findings from the earlier recorded sessions.
+  My [bench notes](wiki/Bench-results.md) separate what I remember about
+  J5 and J3 from the earlier recorded sessions.
 
 - The stock J3 `bench-flash` command now performs one verified zero-write
   rehearsal in its own session. The old 100-run prerequisite is removed.

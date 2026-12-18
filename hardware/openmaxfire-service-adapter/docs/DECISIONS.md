@@ -131,7 +131,7 @@ This does not identify the stove-side connector family. Exact stove-end housings
 
 **Decision:** require device identification and three complete matching reads through the assembled adapter before considering any erase or program test.
 
-**Reason:** the project has bare-chip evidence but no qualified in-circuit J5 result. Repeated reads prove orientation, target power, VPP entry, PGC/PGD integrity, and stable memory access without immediately risking the target contents.
+**Reason:** I have bare-chip evidence but no qualified in-circuit J5 result. Repeated reads prove orientation, target power, VPP entry, PGC/PGD integrity, and stable memory access without immediately risking the target contents.
 
 ## Deferred alternatives
 

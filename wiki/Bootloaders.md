@@ -1,6 +1,6 @@
 # Why change the bootloader?
 
-A **bootloader** is the first program to run when the controller powers up. It can accept a software update or start the main program that runs the stove. We built the [OpenMaxFire Bootloader (OMF1)](OMF1.md) to give owners another chance to send an update if the first attempt stops halfway through.
+A **bootloader** is the first program to run when the controller powers up. It can accept a software update or start the main program that runs the stove. I built the [OpenMaxFire Bootloader (OMF1)](OMF1.md) to give owners another chance to send an update if the first attempt stops halfway through.
 
 **Do I need to change mine?** Keep the stock loader for everyday use. You can use OpenMaxFire for monitoring and diagnostics without replacing it. OMF1 is a prototype for MaxFire 110/115 controllers with the PIC16F877A. A complete J3 update and restart have yet to be verified on hardware for either path.
 
@@ -23,7 +23,7 @@ Both time windows are estimates for a 10 MHz controller. The [side-by-side test]
 
 **Installing or repairing the loader** reaches the code that makes serial recovery possible. This is external programmer work, such as a PICkit using the board's J5 programming connection. **Updating the application** uses J3 and depends on a working loader already present on the PIC. Neither J3 protocol installs OMF1 over the stock loader.
 
-The owner recalls entering the loader over J3 about once with stock and twice with OMF1 in a recent session. Those are separate from the older captured sessions. Entry shows that the loader answered. It leaves writing, independent readback and restart unconfirmed. See [bench results](Bench-results.md) and [J3 and J5](J3-and-J5.md).
+In a recent session, I remember getting into the bootloader over J3 about once with stock and twice with OMF1. Those are separate from the older captured sessions. Entry shows that the loader answered. It leaves writing, independent readback and restart unconfirmed. See [bench results](Bench-results.md) and [J3 and J5](J3-and-J5.md).
 
 ## Which file do I have?
 

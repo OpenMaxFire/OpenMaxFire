@@ -2,10 +2,11 @@
 
 [![OpenMaxFire Software for the Bixby MaxFire 110 and 115. Live readings, diagnostics and simulation.](docs/openmaxfire.svg)](#get-the-app)
 
-**Monitor your Bixby MaxFire 110 or 115 on Windows, macOS or Linux.**
-OpenMaxFire brings familiar BixCheck tools to the desktop, a local browser
-dashboard and the terminal. Watch temperatures and fan speeds, check fault
-lights and record a session to replay later.
+**I’m building OpenMaxFire to replace BixCheck on the Bixby MaxFire 110 and 115.**
+I wanted to check on my own MaxFire 115 from Windows, macOS or Linux.
+You can watch temperatures and fan speeds, check fault lights
+and record a session to replay later. Choose the desktop app, a local
+browser dashboard or the terminal.
 
 Try the heat controls in the built-in simulator without connecting a stove.
 All three interfaces use the same [open-source Python library](docs/api/README.md).
@@ -35,10 +36,10 @@ All three interfaces use the same [open-source Python library](docs/api/README.m
 > stove damage, fire, injury or property damage caused by tampering with or
 > modifying a stove, its wiring or its firmware.
 >
-> **Unsupported firmware?** Other Bixby firmware versions exist that OpenMaxFire
-> does not have. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> **Unsupported firmware?** I don’t have copies of every Bixby firmware
+> release. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
-> with your model and firmware version so we can review it for inclusion. Leave out
+> with your model and firmware version so I can review it for inclusion. Leave out
 > serial numbers.
 
 ![OpenMaxFire desktop in simulation](docs/app/images/desktop.png)
@@ -65,19 +66,19 @@ saved sessions, both fuel banks, backups and factory Checkout.
 [![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
 **What if the power goes out halfway through a firmware update?** The
-bootloader is the first program that runs when power returns. In our
+bootloader is the first program that runs when power returns. In my
 simulation, the factory bootloader tried to run a mix of old and new code.
 **OpenMaxFire Bootloader v1 (OMF1)** waited for a fresh copy.
 
-Our [early attempts to update the stove](wiki/Stock-loader.md) were hard
-to time and unreliable. We built OMF1 to make flashing easier and more
-reliable. It gives the computer longer to connect, checks each piece as it
-writes it and checks the whole program again at startup.
+When I [tried updating my stove](wiki/Stock-loader.md), I had trouble
+getting the timing right. Even when I got in, I couldn’t get a reliable
+write. That’s why I built OMF1. It gives the computer longer to connect,
+checks each piece as it writes it and checks the whole program again at startup.
 
 In the emulator, OMF1 answered after **all 95,648 interruptions**.
-We tested a full resend at **588** of those points. **All 588 succeeded.**
+I tested a full resend at **588** of those points. **All 588 succeeded.**
 
-**Prototype status.** We still need to verify a complete update and restart
+**Prototype status.** I still need to verify a complete update and restart
 on a real board through the J3 service port. The app has no flasher. Keep
 the factory bootloader for everyday use.
 
@@ -125,10 +126,9 @@ traffic or the [synthetic example](examples/simulate_checkout.py) for all 45
 rows. [Reading stove telemetry](docs/api/telemetry.md) covers heat selections,
 operating states and alarm indications.
 
-The detailed evidence and open-gate ledger is in
-[`docs/STATUS.md`](docs/STATUS.md). The implementation sequence is in
-[`docs/ROADMAP.md`](docs/ROADMAP.md). The [bench history](wiki/Bench-results.md) separates the latest owner report
-of J5 programming and J3 loader entry from the archived
+I keep [what I’ve verified](docs/STATUS.md) and [what I plan to do next](docs/ROADMAP.md)
+in the technical notes. My [bench notes](wiki/Bench-results.md) separate
+what I remember about J5 programming and J3 loader entry from the archived
 [isolated-cable measurements](research/live/2026-09-09-isolated-cable/README.md).
 
 ## Preserved downloads
@@ -147,7 +147,7 @@ Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor
 artifacts retain their original rights and are not relicensed by OpenMaxFire.
 
-Found another release, dealer disc, manual or controller? We’re especially
+Found another release, dealer disc, manual or controller? I’m especially
 interested in firmware **2.73**. [Report what you found](SUPPORT.md#report-unsupported-firmware)
 by email or GitHub issue. A version number alone can help. Keep backups and
 personal information out of public reports.

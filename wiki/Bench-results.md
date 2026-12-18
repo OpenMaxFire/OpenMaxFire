@@ -1,16 +1,16 @@
 # What worked on an actual board?
 
-**The owner reports a complete PICkit 3 read, write and verification through main-board J5.** On J3 the owner recalls reaching both loaders. No successful end-to-end J3 firmware replacement has been documented on this board.
+**I used a PICkit 3 to read, write and verify the chip through J5 on my main board.** On J3, I remember reaching both bootloaders. I haven’t documented a complete J3 firmware update on this board.
 
-## Latest owner report
+## My latest bench notes
 
-The date of this session, programmer logs and independent before-and-after chip images are unavailable. The following account corrects the earlier description of the power source.
+I’m describing this session from memory. I don’t have the date, programmer logs or independent chip images from before and after the test. I also need to correct what I said earlier about the power source.
 
-| Question | What the owner observed |
+| Question | What I observed |
 | --- | --- |
-| How was the loose controller powered? | From **120 V AC wall power** through its usual input. No separate bench supply was used. The owner described the appliance loads as disconnected. |
-| What worked on J5? | With the board powered, a PICkit 3 and its supplied ribbon could read, program and verify the chip in place. The gray wire was unused. Its pin number and function are unconfirmed. |
-| What worked on J3? | The owner remembers roughly one stock bootloader entry and a couple of OpenMaxFire v1 entries. These are estimates. The attempt count, complete responses and transfer results are unknown. |
+| How was the loose controller powered? | I used **120 V AC wall power** through the board’s usual input. I had the appliance loads disconnected. I didn’t use a separate bench supply. |
+| What worked on J5? | With the board powered, I used a PICkit 3 and its supplied ribbon to read, program and verify the chip in place. I left the gray wire unused. I haven’t confirmed its pin number or function. |
+| What worked on J3? | I remember roughly one stock bootloader entry and a couple of OpenMaxFire v1 entries. These are estimates. The attempt count, complete responses and transfer results are unknown. |
 
 This shows why the main-board header deserves further investigation. It does **not** establish safe electrical isolation, a universal cable orientation, a specific power requirement or compatibility with another programmer. A fuse and insulating tape do not establish protection against electric shock or a safe path to a USB-connected computer.
 

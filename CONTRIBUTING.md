@@ -1,8 +1,8 @@
 # Contributing to OpenMaxFire
 
-OpenMaxFire combines ordinary source code with irreplaceable historical files
-and safety-sensitive appliance research. Contributions are welcome, but those
-three categories have different rules.
+I welcome help with the code, the historical archive and the stove research.
+I handle each a little differently because some files are irreplaceable and
+changes to the controller can affect appliance safety.
 
 ## Before changing anything
 
@@ -18,7 +18,7 @@ three categories have different rules.
 
 ## Preservation rules
 
-> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](SUPPORT.md#report-unsupported-firmware).

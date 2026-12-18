@@ -199,7 +199,7 @@ Status: **forum record**. It documents that account's cable housing and visible
 conductor arrangement, but it does not establish J3 numbering or electrical
 functions.
 
-OpenMaxFire has since **live-validated** that the relevant connection is 5 V
+I’ve since **confirmed on my stove** that the connection is 5 V
 TTL serial using an FTDI adapter with adapter VCC disconnected. The correct J3
 pinout and evidence are documented in the
 [J3 working specification](../protocol/j3-protocol.md).

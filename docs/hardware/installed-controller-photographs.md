@@ -2,8 +2,8 @@
 
 ## Evidence identity
 
-The stove owner supplied these eleven installed-board/interior photographs on
-2026-08-21. OpenMaxFire preserves the received JPEG bytes and filenames under
+On 2026-08-21 I supplied these eleven photos of my installed board and stove
+interior. I preserved the original JPEG bytes and filenames under
 [`preservation/original/photos/serial-5215-installed-controller/`](../../preservation/original/photos/serial-5215-installed-controller/).
 The files contain no recoverable camera, capture-time, orientation, or GPS
 metadata, so the receipt date is not presented as the capture date.
@@ -25,9 +25,9 @@ metadata, so the receipt date is not presented as the capture date.
 ## Direct observations
 
 - `1000000391.jpg` makes the installed PCB's `-0604` part-number suffix legible.
-  The preceding characters are obscured by installed connectors, so this
-  strongly corroborates the owner-reported `9067-0604` rather than constituting
-  an unobstructed photographic read of the complete part number.
+  The installed connectors obscure the preceding characters. The visible
+  suffix strongly supports the part number I reported, `9067-0604`, but the
+  full number isn't visible here.
 - `1000000392.jpg` and `1000000395.jpg` visibly carry `Copyright (C) 2002, 2003
   Bixby Energy Systems` on the installed board.
 - `1000000394.jpg` resolves the main-board J3 housing and all four contacts. Its

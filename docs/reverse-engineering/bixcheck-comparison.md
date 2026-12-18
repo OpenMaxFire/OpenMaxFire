@@ -109,7 +109,7 @@ the dormant ninth automatic plate-motor record is excluded by the UI and
 dispatcher.
 
 The Downloader state machine also normalizes identically. Version labels and
-firmware payloads change, not the host framing. That stability lets us analyze
+firmware payloads change, not the host framing. That stability lets me analyze
 one protocol implementation and verify it against all three builds, while still
 requiring exact firmware/data-format matching for any future service operation.
 

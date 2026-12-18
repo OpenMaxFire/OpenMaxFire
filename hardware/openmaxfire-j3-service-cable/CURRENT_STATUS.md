@@ -24,7 +24,7 @@ shared host/target ground in the active P0 configuration.
 | FTDI/host -> module side 1 | `VDD1` | `VOA` / FTDI RX | `VIB` / FTDI TX | `GND1` |
 | Module side 2 -> controller | `VDD2` -> J3-3 | `VIA` -> J3-2 | `VOB` -> J3-1 | `GND2` -> J3-4 |
 
-The owner measured J3-3 at **4.95 VDC relative to J3-4** before connection.
+I measured J3-3 at **4.95 VDC relative to J3-4** before connection.
 That supported the cautious communication test on the same cold bench
 controller. It does not prove available current, output behavior
 during target power loss, or installed-appliance safety.

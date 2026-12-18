@@ -49,9 +49,9 @@ J3 mapping. Numbering follows the square pin-1 pad:
 
 | J3 pin | Physical position in the documented upright board view | Function | Evidence |
 | ---: | --- | --- | --- |
-| 1 | Bottom, square pad | Stove RX, toward PIC pin 26 `RC7/RX/DT` | Corrected owner continuity/wiring identification plus successful transmit path |
-| 2 | Third from top | Stove TX, toward PIC pin 25 `RC6/TX/CK` | Corrected owner continuity/wiring identification plus successful receive path |
-| 3 | Second from top | Board VDD through approximately 100 ohms; nominal +5 V; left disconnected | Subsequent 2026-08-30 owner-reported unpowered tracing measured approximately 100 ohms to both PIC VDD pins 11 and 32 and broad logic-rail fan-out; powered voltage remains unverified. The earlier standalone-board observation was 0 V. |
+| 1 | Bottom, square pad | Stove RX, toward PIC pin 26 `RC7/RX/DT` | My corrected continuity and wiring checks plus successful transmit path |
+| 2 | Third from top | Stove TX, toward PIC pin 25 `RC6/TX/CK` | My corrected continuity and wiring checks plus successful receive path |
+| 3 | Second from top | Board VDD through approximately 100 ohms; nominal +5 V; left disconnected | With power off on 2026-08-30, I measured about 100 ohms to both PIC VDD pins (11 and 32) and traced the supply to multiple logic circuits. At that point I hadn't verified the powered voltage. The earlier standalone-board observation was 0 V. |
 | 4 | Top | Board ground | Direct continuity to board power-input ground |
 
 The working cable is an FTDI `TTL-232R-5V-WE`, USB `0403:6001`, serial
@@ -125,7 +125,7 @@ The first sequential cold/off read produced:
 | `CR07` | `2D` | Cold/off feeder interval-like value; engineering meaning unresolved |
 | `CR08` | `04` | Stove data format |
 | `CR09` | `00` initially | Fan trim at the then-current full-low position |
-| `CR0A` | `49` | Owner's feed-trim setting |
+| `CR0A` | `49` | My feed-trim setting |
 | `CR0B` | `02` | Firmware major |
 | `CR0C` | `02` | Firmware minor |
 | `CR0D` | `00` | Unknown/reserved |
@@ -238,7 +238,7 @@ factory individualization history, or another meaning of the stored strings.
 
 ## End-of-session state
 
-The owner restored every manipulated control and verified:
+I restored every control I changed and verified these readings.
 
 ```text
 CR01=0x00
@@ -259,8 +259,8 @@ It extends—but does not rewrite—the original cold/off evidence boundary.
 
 ### Normal control
 
-The controller received the recovered front-panel commands and the operator
-observed the corresponding physical behavior:
+The controller received the recovered front-panel commands. I observed
+the corresponding physical response to each command.
 
 | Action | Exact request |
 | --- | --- |
@@ -298,8 +298,8 @@ The 2026-08-30 tests exposed two control-verification hazards. Firmware 2.02
 stopped replying immediately after `CW0E12`; an early `CW0E11` was not acted
 on. A later no-fuel sensor run remained serial-silent for 27.149 seconds. When
 replies returned, the tool incorrectly accepted retained T0C `20` from before
-ON because unrelated addressed replies made the whole snapshot fresh. The
-operator still saw light 1 and the blower running. A separate OFF returned the
+ON because unrelated addressed replies made the whole snapshot fresh. I
+still saw light 1 and the blower running. A separate OFF returned the
 stove physically Off; the subsequent stream supplied genuinely post-command
 T0C `20` samples. Cleanup must therefore retry OFF and require distinct state
 field samples timestamped after the command, not merely a fresh composite
@@ -309,7 +309,7 @@ The exact artifacts and boundary are in
 
 ### Bounded J9/J10 and light-1 correlation
 
-During that no-fuel start the operator observed the blower running. CR05 moved
+During that no-fuel start I saw the blower running. CR05 moved
 from its Off baseline `00` to `0C`, then returned to `00` after the accepted
 OFF, physically anchoring the J10 pulse-count path without establishing RPM.
 CR02.4 changed from 0 to 1 and CR07 later changed `1E`→`1F`, giving partial J9
@@ -318,8 +318,8 @@ read-only Off cycles, consistent with a parked sensor level and latched
 interval. The other bank-0 writers would report CR07 `2D` at boot or `16` at
 the range clamp, so `1F` proves the RB1-gated RD0 cycle latch executed. There
 is still no captured running interval or operator-confirmed feeder motion, so
-physical edge polarity and time units remain unresolved. The operator-observed
-first physical light coincided with T08 `01`, adding bit 0 to the live bitmap
+physical edge polarity and time units remain unresolved. I saw the
+first light lit when T08 read `01`. This adds bit 0 to the live bitmap
 correlations.
 
 ### Flashing light 8

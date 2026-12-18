@@ -128,7 +128,7 @@ OpenMaxFire is not responsible or liable for stove damage, malfunctions,
 a bricked controller, fire, injury or property damage caused by tampering
 or modifications.
 
-OpenMaxFire lacks copies of some Bixby firmware releases. To request
+I'm still missing some Bixby firmware releases. To request
 support, email contact@openmaxfire.com or open a GitHub issue with your
 model and version. Leave out serial numbers and personal details.
 https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml

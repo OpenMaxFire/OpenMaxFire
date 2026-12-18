@@ -2,7 +2,7 @@
 
 The cross-platform OpenMaxFire application targets the behavior of
 [BixCheck 5.0.21, 5.5.00 and 5.5.01](../reverse-engineering/bixcheck-comparison.md)
-for the 2.x controllers. For 2.02, we rely on the firmware image and
+for the 2.x controllers. For 2.02, I rely on the firmware image and
 recorded sessions. Windows and Linux are first-class targets. Support for
 macOS is best effort. The [permanent ESP32 controller](../ARCHITECTURE.md)
 has a much smaller scope.

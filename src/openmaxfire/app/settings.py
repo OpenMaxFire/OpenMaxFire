@@ -134,7 +134,7 @@ def _describe(field: ConfigurationField, image: ConfigurationImage, valid: bool)
 def _settings(image: ConfigurationImage, profile: ControllerProfile) -> dict:
     validation = image.validate(profile)
     unsupported = any(i.code == "unsupported_format" for i in validation.issues)
-    # An invalid A02 must never cause us to label bytes using the wrong layout.
+    # Never use an invalid A02 to choose a settings layout.
     fields = []
     if image.data_format == profile.data_format:
         schema = configuration_schema(profile.data_format)

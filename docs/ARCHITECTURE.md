@@ -1,6 +1,6 @@
 # Architecture
 
-OpenMaxFire has two related products with deliberately different scopes.
+I’m working on two parts of OpenMaxFire. The service tool runs on your computer. The planned ESP32 controller would stay with the stove.
 
 ## Cross-platform service tool
 

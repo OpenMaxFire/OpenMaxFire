@@ -5,7 +5,7 @@ remote operation, bypass a compatibility or interlock check, leave an actuator
 energized, corrupt calibration, expose private capture data, or make firmware
 recovery impossible should not begin as a public proof-of-concept issue.
 
-Email `contact@openmaxfire.com` with:
+Email me at `contact@openmaxfire.com`. Please include the following details.
 
 - the affected OpenMaxFire version or commit;
 - the exact controller firmware/data format and board revision, if relevant;
@@ -22,9 +22,8 @@ already exists, preserve it byte-for-byte and describe the test conditions.
 General bugs, documentation errors, and non-sensitive preservation leads may
 use the public issue templates. Firmware 2.73 is explicitly unsupported because
 the repository has no authenticated image or profile for it. All other unknown
-identities also fail closed; stop and contact the project instead of selecting a
-nearby profile.
+identities also fail closed. Stop and contact me before proceeding. Don’t
+select a nearby profile.
 
-The project does not currently publish a guaranteed response or remediation
-timeline. Reports are triaged by appliance-safety, recovery, privacy, and data-
-integrity impact.
+I prioritize reports based on how they affect appliance safety, recovery,
+privacy and data integrity. I can’t promise a specific response or fix date.

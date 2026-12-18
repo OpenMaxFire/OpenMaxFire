@@ -2,8 +2,8 @@
 
 ## Evidence identity
 
-The owner supplied an online-found image titled `MaxFire Mother Board Pin Out`
-on 2026-08-20. The repository preserves the received bytes at
+On 2026-08-20, I supplied an image I found online titled `MaxFire Mother Board Pin Out`.
+I preserved the original bytes at
 [`maxfire-mother-board-pinout.jpg`](../../preservation/original/diagrams/maxfire-mother-board-pinout.jpg).
 
 | Property | Value |
@@ -19,11 +19,11 @@ date, and vendor-publication status are unverified.
 
 ## Cross-check against stove serial 5215
 
-The nameplate photograph establishes appliance serial **5215**, and the owner
-identifies the stove as a MaxFire 115. The
+The nameplate photo shows serial **5215**. I identified my stove as a
+MaxFire 115. The
 [bare-board photographs](bare-controller-photographs.md) show the complete
-`9067-0604` marking on that controller. The owner reports manufacture in
-December 2005 and assembly mark `12/15`.
+`9067-0604` marking on that controller. I reported a December 2005
+manufacture date and the assembly mark `12/15`.
 
 The supplied diagram shows a different revision, `9067-0404`. Matching
 labels help identify system functions. Verify individual contacts, routing

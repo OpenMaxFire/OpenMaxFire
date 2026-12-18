@@ -18,7 +18,7 @@ Review [safety limits](../SAFETY.md) before connecting hardware.
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../SAFETY.md).
 >
-> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../SUPPORT.md#report-unsupported-firmware).

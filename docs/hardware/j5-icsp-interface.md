@@ -37,8 +37,8 @@ change, and a solder-side view is mirrored.
 
 ## Current main-board mapping
 
-The mapping below comes from owner-performed tracing and continuity work on the
-exact `9067-0604` controller. It agrees with the PIC16F877A programming pins
+I mapped these pins by tracing the connections and checking continuity on
+my `9067-0604` controller. The mapping agrees with the PIC16F877A programming pins
 documented in the project's
 [PICkit preservation guide](../guides/pickit3-firmware-preservation.md).
 
@@ -60,7 +60,7 @@ Signal meanings matter:
   ordinary 5 V GPIO.
 - `VDD` on a PICkit cable is also the programmer's target-voltage sense line.
   Depending on programmer configuration, that pin may sense a separately
-  powered target or source target power. This project has not qualified either
+  powered target or source target power. I have not qualified either
   mode through the installed controller.
 - `VSS` is the target reference. The appliance-side reference has not been
   established as SELV by a documented circuit and fault-condition review.
@@ -104,7 +104,7 @@ designator is reused for unrelated functions within this appliance family:
 
 | Identity | Board | Contacts/function | Treatment |
 | --- | --- | --- | --- |
-| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | Owner-reported operation on one board. [Evidence and limits](../../wiki/Bench-results.md) |
+| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | I reported success on one board. [Evidence and limits](../../wiki/Bench-results.md) |
 | **Auxiliary igniter J5** | Separate igniter/power board | Left igniter, shown as 120 V AC | Hazardous mains connection; never attach service electronics |
 
 Never identify a connector from `J5` silkscreen alone. A USB cable, PICkit,

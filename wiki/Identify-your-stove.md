@@ -6,11 +6,11 @@
 
 | Record | What it identifies | Example from the project stove |
 | --- | --- | --- |
-| [Appliance nameplate](../preservation/original/photos/nameplate-serial-5215.png) | The heater itself | Serial **5215**, year **2005**. The owner identifies it as a 115. |
+| [Appliance nameplate](../preservation/original/photos/nameplate-serial-5215.png) | The heater itself | Serial **5215**, year **2005**. I identify mine as a 115. |
 | [Board marking](../preservation/original/photos/serial-5215-bare-controller/component-side-full.jpg) | The installed controller design | **9067-0604** with a **PIC16F877A** processor |
 | Controller memory | Information stored on the chip when read | Serial **2060** with firmware **2.02** in the original recording |
 
-Keep both serials in your notes. The difference alone cannot tell us whether a board was changed or the stored information was reprogrammed.
+Keep both serials in your notes. Those numbers alone can’t tell you whether a board was changed or the stored information was reprogrammed.
 
 ## Choose the right family
 
