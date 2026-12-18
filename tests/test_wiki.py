@@ -11,6 +11,12 @@ class GuideTests(unittest.TestCase):
         pages = check_wiki.check(check_wiki.ROOT)
         self.assertIn(f"{check_wiki.GITHUB}/wiki/Connector-directory", pages["Home.md"])
         self.assertIn(f"{check_wiki.GITHUB}/wiki/Fault-lights", pages["_Sidebar.md"])
+        self.assertIn("not responsible or liable", pages["_Footer.md"])
+        for name in ("_Footer.md", "Home.md", "Contribute.md", "Firmware.md"):
+            with self.subTest(page=name):
+                self.assertIn("mailto:contact@openmaxfire.com", pages[name])
+                self.assertIn(f"{check_wiki.GITHUB}/issues/new?template=preservation_lead.yml", pages[name])
+        self.assertTrue((check_wiki.ROOT / ".github/ISSUE_TEMPLATE/preservation_lead.yml").is_file())
         self.assertIn(f"{check_wiki.RAW}/preservation/", pages["Main-board.md"])
         self.assertIn("blob/main/preservation/original/manuals/", pages["Archive.md"])
 

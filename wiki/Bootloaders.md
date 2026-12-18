@@ -4,6 +4,8 @@
 
 This comparison covers MaxFire 110/115 controllers with the PIC16F877A. A complete J3 update and restart have yet to be verified on hardware for either path.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 | Question | [Stock Bixby loader](Stock-loader.md) | [OpenMaxFire v1](OMF1.md) |
 | --- | --- | --- |
 | Which computer software speaks its protocol? | BixCheck Downloader and the separate OpenMaxFire stock bench tool | OpenMaxFire's experimental OMF1 tools |

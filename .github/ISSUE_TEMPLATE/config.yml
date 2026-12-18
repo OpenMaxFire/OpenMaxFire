@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Unsupported controller contact
+  - name: Firmware support by email
     url: https://github.com/OpenMaxFire/OpenMaxFire/blob/main/SUPPORT.md
-    about: For firmware 2.73 or any unrecognized identity, stop using OpenMaxFire and contact the project.
+    about: Use the unsupported firmware form above or email contact@openmaxfire.com with your model and version.
   - name: Safety and security reporting
     url: https://github.com/OpenMaxFire/OpenMaxFire/blob/main/SECURITY.md
     about: Report potentially unsafe or sensitive issues privately.

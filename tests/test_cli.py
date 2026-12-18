@@ -9,11 +9,18 @@ from unittest import mock
 
 from openmaxfire.cli import _connect, build_parser, main
 from openmaxfire.client import CommandReceipt, StoveIdentity
+from openmaxfire.compatibility import FIRMWARE_ISSUE_URL
 from openmaxfire.protocol import AddressedResponse, TelemetryResponse
 from openmaxfire.transport import SerialPortInfo
 
 
 class CliTests(unittest.TestCase):
+    def test_service_help_identifies_risks_and_missing_firmware_contact(self):
+        output = build_parser().format_help()
+        self.assertIn("bricked controller", output)
+        self.assertIn("contact@openmaxfire.com", output)
+        self.assertIn(FIRMWARE_ISSUE_URL, output.splitlines())
+
     def test_bench_flash_accepts_optional_previous_qualification(self):
         parser = build_parser()
         args = ["bench-flash", "target.hex", "--session-dir", "test-session",

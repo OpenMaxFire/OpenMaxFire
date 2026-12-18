@@ -3,6 +3,7 @@ import unittest
 import openmaxfire
 from openmaxfire.client import StoveIdentity
 from openmaxfire.compatibility import (
+    FIRMWARE_ISSUE_URL,
     PROJECT_CONTACT_EMAIL,
     PROJECT_URL,
     ControllerSupportStatus,
@@ -38,6 +39,7 @@ class ControllerCompatibilityTests(unittest.TestCase):
         self.assertEqual(decision.project_url, PROJECT_URL)
         self.assertIn(PROJECT_CONTACT_EMAIL, decision.message)
         self.assertIn(PROJECT_URL, decision.message)
+        self.assertIn(FIRMWARE_ISSUE_URL, decision.message)
         with self.assertRaises(UnsupportedFirmwareError):
             require_supported_profile(identity)
 
@@ -48,6 +50,7 @@ class ControllerCompatibilityTests(unittest.TestCase):
         self.assertEqual(decision.code, "no_exact_profile")
         self.assertIn(PROJECT_CONTACT_EMAIL, decision.message)
         self.assertIn(PROJECT_URL, decision.message)
+        self.assertIn(FIRMWARE_ISSUE_URL, decision.message)
         with self.assertRaises(UnsupportedControllerError) as raised:
             require_supported_profile(identity)
         self.assertNotIsInstance(raised.exception, UnsupportedFirmwareError)

@@ -5,6 +5,16 @@
 [look up a fault](../wiki/Fault-lights.md). This index keeps the detailed
 engineering notes and research records available alongside the guides.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../SUPPORT.md#report-unsupported-firmware).
+
 This directory contains interpreted OpenMaxFire documentation. Original vendor
 files remain under `preservation/original/`; raw live evidence remains under
 `research/live/`; generated disassemblies and tables remain under

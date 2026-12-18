@@ -34,8 +34,7 @@ from .audit import AuditTrail
 from .backup import build_eeprom_backup, save_json_document
 from .client import MaxFireClient, StoveIdentity
 from .compatibility import (
-    PROJECT_CONTACT_EMAIL,
-    PROJECT_URL,
+    FIRMWARE_REPORT,
     firmware_version_is_known_unsupported,
     require_supported_profile,
 )
@@ -86,8 +85,7 @@ FLASH_STATE_FILENAME = "state.json"
 RECOVERY_MANIFEST_FILENAME = "recovery-manifest.json"
 RECOVERY_DELEGATION_FILENAME = "RECOVERY_DELEGATED_TO.json"
 UNSUPPORTED_FIRMWARE_MESSAGE = (
-    "firmware 2.73 is documented but not preserved or supported; contact "
-    f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}"
+    f"firmware 2.73 is documented but not preserved or supported. {FIRMWARE_REPORT}"
 )
 MANUAL_RESET_FIXTURE = "target-powered-adum1201-manual-reset.v1"
 MANUAL_RESET_MINIMUM_REHEARSALS = 1
@@ -175,9 +173,7 @@ def approve_live_firmware(image: FirmwareImage) -> ApprovedFirmware:
     if approved is None:
         raise VerificationError(
             "firmware SHA-256 is not in the authenticated J3 allowlist; unknown, "
-            "modified, PICkit, and unpreserved images are blocked. Contact "
-            f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL} if this is an "
-            "unlisted original image"
+            f"modified, PICkit, and unpreserved images are blocked. {FIRMWARE_REPORT}"
         )
     entry = approved.entry
     mismatches: list[str] = []

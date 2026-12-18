@@ -7,6 +7,13 @@ This guide helps owners and technicians avoid confusing two unrelated
 connectors named J5. It deliberately contains no erase, program, recovery,
 target-power, fuse-setting, or safety-lock-bypass procedure.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 The [owner’s later bench report](../../wiki/Bench-results.md) records
 a PICkit 3 read, write and verification. It provides no isolation test or
 repeatable in-circuit service procedure. The safety guidance below still applies.

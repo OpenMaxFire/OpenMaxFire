@@ -3,6 +3,16 @@
 OpenMaxFire intentionally preserves three hardware options. They solve
 different problems and should not be collapsed into one expanding board.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../SUPPORT.md#report-unsupported-firmware).
+
 ## Option ladder
 
 | Order | Hardware option | Scope | Current state |

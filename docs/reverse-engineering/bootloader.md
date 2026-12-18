@@ -6,6 +6,16 @@ discard essential parts of the controller. The
 [service safety policy](../../SAFETY.md) and
 [hardware qualification plan](../guides/j3-flasher-qualification.md) apply.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../../SUPPORT.md#report-unsupported-firmware).
+
 ## What was recovered
 
 The [extraction tool](../../tools/extract_stock_bootloader.py) checks the

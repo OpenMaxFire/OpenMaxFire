@@ -23,4 +23,5 @@
 - [Terminal](Command-line.md) · [Python](Python-API.md)
 - [Bench results](Bench-results.md)
 - [Manuals and downloads](Archive.md)
+- [Report unsupported firmware](Contribute.md#report-unsupported-firmware)
 - [Glossary](Glossary.md) · [All guides](Home.md#browse-the-guides)

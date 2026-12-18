@@ -12,6 +12,10 @@ Find a connector, read the lights or see how the controller works. These guides 
 | Find the original instructions | [Model 115 manual](../preservation/original/manuals/7346103.pdf) · [Wiring diagram, Figure 37](../preservation/original/manuals/7346103.pdf#page=33) |
 
 > **Before inspection** let normal shutdown finish, allow the stove to cool completely and unplug it. A connector number only identifies a socket on a particular board. Main J5 and auxiliary J5 have very different jobs. For smoke, overheating or a CO alarm, [start here](Troubleshooting.md#smoke-or-overheating).
+>
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications.
+
+**Don’t see your firmware?** OpenMaxFire lacks copies of some Bixby releases, including 2.73. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and version to [request support](Contribute.md#report-unsupported-firmware).
 
 ## Browse the guides
 

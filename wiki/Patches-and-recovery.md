@@ -2,6 +2,8 @@
 
 **There is no verified software command for this on the MaxFire 110/115.** The current OpenMaxFire loader runs at reset. Once the application starts, it owns the serial port. The loader cannot listen in the background.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 ## Which changes exist?
 
 | Work | Status | What it does |

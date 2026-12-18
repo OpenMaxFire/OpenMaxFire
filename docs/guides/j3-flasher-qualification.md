@@ -8,6 +8,13 @@ rehearsal in each programming session. No separate rehearsal history is
 required. Electrical isolation, proven external recovery and the other
 bench checks still apply to firmware installation.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 For an actual programming test on a chip designated for destruction, use the
 [disposable spare guide](disposable-spare-write-test.md). That diagnostic
 requires no qualification history, rehearsal or working application.

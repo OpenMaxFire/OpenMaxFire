@@ -4,6 +4,8 @@
 
 OpenMaxFire v1 is a PIC16F877A prototype for the MaxFire 110/115. Its custom J3 protocol runs at 9,600 baud. BixCheck Downloader cannot use it. The [bench report](Bench-results.md) describes entry, while the recovery results below come from emulation.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 ## Who checks the program?
 
 The computer supplies the image and its expected CRC-32, a checksum for detecting corruption. The PIC runs its own checks.

@@ -5,6 +5,13 @@ rehearsal that sends no programming commands. A separate `loader-rehearsal`
 run and a prior `--qualification` file are optional. After the rehearsal,
 the program still needs a second loader entry to write the firmware.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 For a destructive write test independent of the application, see the
 [disposable spare diagnostic](disposable-spare-write-test.md). It leaves the
 chip unable to start the stove application and requires no rehearsal.

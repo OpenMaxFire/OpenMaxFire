@@ -2,6 +2,8 @@
 
 **Yes, in the emulator.** The MaxFire 110/115 OMF1 prototype has no list of permitted firmware versions. A custom program can pass its checks, start and then hang. A successful update tells you that the program matches the supplied checksum. It cannot tell you who wrote the code or whether it will control the stove correctly.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 ## What does each layer check?
 
 | Layer | What it checks |

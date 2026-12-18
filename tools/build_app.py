@@ -123,6 +123,16 @@ is opt-in and read-only. Opening a port may reset attached equipment.
 Simulated controls and setting changes never reach a stove. No flashing
 commands are included. Identity and format tools use disposable copies.
 
+Modify your stove at your own risk. To the extent permitted by law,
+OpenMaxFire is not responsible or liable for stove damage, malfunctions,
+a bricked controller, fire, injury or property damage caused by tampering
+or modifications.
+
+OpenMaxFire lacks copies of some Bixby firmware releases. To request
+support, email contact@openmaxfire.com or open a GitHub issue with your
+model and version. Leave out serial numbers and personal details.
+https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml
+
 Export before switching sources or quitting. The desktop asks where to
 save files. Web downloads use the browser's save location.
 Automatic pre-change backups go in .openmaxfire in your

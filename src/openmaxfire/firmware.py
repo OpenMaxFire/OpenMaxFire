@@ -17,8 +17,7 @@ from types import MappingProxyType
 from typing import Mapping
 
 from .compatibility import (
-    PROJECT_CONTACT_EMAIL,
-    PROJECT_URL,
+    FIRMWARE_REPORT,
     firmware_version_is_known_unsupported,
 )
 from .profiles import ControllerProfile
@@ -402,8 +401,7 @@ def assess_firmware_compatibility(
         blockers.append("firmware contains no program words")
     if firmware_version_is_known_unsupported(image.firmware_version):
         blockers.append(
-            "firmware 2.73 is not preserved or supported; contact "
-            f"{PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}"
+            f"firmware 2.73 is not preserved or supported. {FIRMWARE_REPORT}"
         )
     expected_format = (
         EXPECTED_FORMAT_BY_VERSION.get(image.firmware_version)

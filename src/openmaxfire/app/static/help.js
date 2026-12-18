@@ -55,6 +55,12 @@ export function help(){
     <details><summary>Keyboard shortcuts</summary>
       <p>On Overview, use 1–8 for heat or + and − for one step in the simulator.</p>
       <p>P pauses or resumes readings. Press ? for help and Esc to dismiss a dialog.</p></details>
+    <details><summary>Modification risks and firmware support</summary>
+      <p>Modify your stove at your own risk. To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, malfunctions, a bricked controller, fire, injury or property damage caused by tampering or modifications.</p>
+      <p>Other Bixby firmware versions exist that OpenMaxFire does not have.
+        To request support, email <a href="mailto:contact@openmaxfire.com">contact@openmaxfire.com</a> or
+        <a href="https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>.
+        Include the model and exact version for review. Omit serial numbers and private details.</p></details>
     <details><summary>About OpenMaxFire ${esc(S.version)}</summary>
       <p>For Bixby MaxFire 110 and 115. Real serial connections are read-only. Simulated readings and timing are illustrative. Save files before changing sources.</p>
       <p>Firmware 2.06 corresponds to BixCheck 5.0.21, 2.70 to 5.5.00 and 2.71 to 5.5.01. Version 2.02 has limited support and no matching preset calculator.</p></details>

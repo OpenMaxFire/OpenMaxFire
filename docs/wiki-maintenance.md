@@ -9,6 +9,8 @@ The [reader guide](../wiki/Home.md) lives in this repository so a normal clone c
 3. Link the page from `wiki/Home.md`. Keep `_Sidebar.md` short. Check the exact capitalization of filenames and image paths.
 4. Keep technical corrections in the underlying notes as well as the Wiki. Treat archived logs as evidence. Leave the original files intact and explain corrections in the surrounding documentation.
 
+GitHub displays [the shared footer](../wiki/_Footer.md) on every guide. Keep its modification disclaimer and both firmware reporting options in sync with [Safety](../SAFETY.md) and [Support](../SUPPORT.md). Include both `_Footer.md` and `_Sidebar.md` when publishing.
+
 ## Check and stage a publication
 
 Run from the source root with Python 3.11 or newer. The first and third commands only need the standard library. For the optional firmware count check, install OpenMaxFire from the current checkout as described in the [app guide](app/README.md).

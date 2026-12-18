@@ -4,6 +4,13 @@
 in the same session before programming. Production J3 programming remains
 unqualified.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 For an isolated bench test of the write operation itself, use the
 [disposable spare diagnostic](disposable-spare-write-test.md). Its fixed
 test program disables normal startup. It requires no rehearsal.

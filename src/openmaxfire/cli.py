@@ -17,7 +17,7 @@ from .client import (
     contains_loader_traffic,
     validate_generic_raw_payload,
 )
-from .compatibility import ControllerSupportStatus, require_supported_profile
+from .compatibility import CLI_NOTICES, ControllerSupportStatus, require_supported_profile
 from .errors import OpenMaxFireError, SafetyInterlockError, UnsupportedControllerError
 from .firmware import FirmwareImage
 from .flashing import (
@@ -519,6 +519,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="maxfirectl",
         description="Cross-platform OpenMaxFire service/protocol utility",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=CLI_NOTICES,
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument(

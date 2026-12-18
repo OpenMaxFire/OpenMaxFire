@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from openmaxfire import SerialPortInfo, SimulatedTransportFactory
 from openmaxfire.app import workspace
+from openmaxfire.compatibility import FIRMWARE_ISSUE_URL
 
 try:
     import tkinter as tk
@@ -60,6 +61,20 @@ class DesktopTests(unittest.TestCase):
                 self.wait()
                 return
         self.fail(f"Missing button {name}")
+
+    def test_help_displays_modification_risks_and_copyable_support_contacts(self):
+        self.app.help()
+        self.wait()
+        dialog = self.root.grab_current()
+        labels = " ".join(w["text"] for w in descendants(dialog) if isinstance(w, ttk.Label))
+        self.assertIn("bricked controller, fire", labels)
+        self.assertIn("contact@openmaxfire.com", labels)
+        with patch.object(dialog, "clipboard_clear"), patch.object(dialog, "clipboard_append") as copy:
+            self.click("Copy support email")
+            copy.assert_called_once_with("contact@openmaxfire.com")
+            self.click("Copy issue link")
+            copy.assert_called_with(FIRMWARE_ISSUE_URL)
+        self.click("Done")
 
     def test_front_panel_review_and_profiles(self):
         self.assertEqual(self.app.active, "overview")

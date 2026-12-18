@@ -1,6 +1,16 @@
 # Help identify a part or preserve a missing release
 
-**The most helpful contribution is one observation with the exact model and revision.** Search the [project issues](https://github.com/OpenMaxFire/OpenMaxFire/issues) for an existing report, or open a new issue with a short description. You can copy the form below.
+## Report unsupported firmware
+
+**Other Bixby releases exist.** OpenMaxFire has records of 2.73, for example, but no verified copy. If your version or build is missing, email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml). Either route lets us investigate the release and consider adding support.
+
+Tell us the **stove model and exact version** if you know them. Include the build, data format and where you saw the version if available. A label or an old installer is a useful lead. You can report it without opening the stove, reading a chip or uploading a file.
+
+GitHub issues are public. Leave out serial numbers and personal details. If you have original media or a controller backup, describe it first so we can arrange a private review. Keep the original intact and avoid selecting a nearby [firmware profile](Firmware.md).
+
+## Report a part or symptom
+
+Search the [project issues](https://github.com/OpenMaxFire/OpenMaxFire/issues) for an existing report. Include the exact model and revision if you know them. You can copy the form below.
 
 ```text
 Question or symptom

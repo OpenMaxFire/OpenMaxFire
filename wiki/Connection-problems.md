@@ -21,7 +21,7 @@ The first command uses a **simulator**. Seeing 2.06 here says nothing about whic
 | Port busy or access denied | Close other programs holding the same port, including BixCheck, terminal windows and other OpenMaxFire sessions. Check OS permissions. |
 | A port opens but the application never identifies | Confirm that the selected device really is the intended serial adapter. Verify the controller family and [J3 cable evidence](Project-hardware.md). A PICkit on J5 does not provide a Monitor connection. |
 | Garbled text or repeated timeouts | Check the expected speed in the table below. Save raw traffic and time stamps. Avoid sending commands at random. |
-| An unrecognized build | Keep the exact identity bytes and board number. An old layout number alone cannot identify a release. [Report a missing profile](Contribute.md). |
+| An unrecognized build | Keep the exact version, build and board number. OpenMaxFire lacks copies of some releases. [Report the missing version by email or GitHub issue](Contribute.md#report-unsupported-firmware). |
 | One value freezes while other readings change | Check the individual reading’s age, units and availability on this version. A new reply does not refresh every field. |
 | Numbers appeared in the demo but controls are unavailable now | Real connections in the app are read-only. Changes to power, heat and outputs are available in simulation. |
 

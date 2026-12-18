@@ -13,6 +13,13 @@ program whole-chip readback was retained, and the procedure was not exercised
 on a spare. The evidence therefore records one observed restore but does not
 independently prove the programmed bytes or a repeatable process.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 Only a person qualified for the appliance and programmer work should perform
 this procedure. Remove the PIC from an unpowered controller and program it in
 the verified socket adapter. Never attach the PICkit to a powered stove or to

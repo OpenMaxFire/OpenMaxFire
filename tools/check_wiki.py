@@ -74,7 +74,9 @@ def check(root: Path) -> dict[str, str]:
     if "Home.md" not in pages:
         raise ValueError("Missing wiki/Home.md")
     errors = []
-    indexed = {"Home.md", "_Sidebar.md"}
+    # GitHub displays these shared elements on every page.
+    shared = {"_Sidebar.md", "_Footer.md"}
+    indexed = {"Home.md", *shared}
     exported = {}
 
     @cache
@@ -85,7 +87,7 @@ def check(root: Path) -> dict[str, str]:
     def anchors(path: Path) -> set[str]:
         if path.parent == wiki and path.name in pages:
             titles, slugs = headings(pages[path.name])
-            if path.name != "_Sidebar.md" and titles != 1:
+            if path.name not in shared and titles != 1:
                 errors.append(f"{path.name}: expected one H1, found {titles}")
             return slugs
         return headings(path.read_text(encoding="utf-8"))[1]

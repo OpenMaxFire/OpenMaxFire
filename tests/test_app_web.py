@@ -14,6 +14,7 @@ from unittest.mock import Mock, patch
 
 from openmaxfire.app import web
 from openmaxfire.app.workspace import Workspace
+from openmaxfire.compatibility import FIRMWARE_ISSUE_URL
 
 
 class BrowserBridgeTests(unittest.TestCase):
@@ -68,6 +69,11 @@ class BrowserBridgeTests(unittest.TestCase):
                 self.assertTrue(content)
                 if name == "index.html":
                     self.assertIn(b'OpenMaxFire', content)
+                elif name == "help.js":
+                    self.assertIn(b"bricked controller, fire", content)
+                    self.assertIn(b"mailto:contact@openmaxfire.com", content)
+                    self.assertIn(FIRMWARE_ISSUE_URL.encode(), content)
+                    self.assertIn(b'target="_blank" rel="noopener noreferrer"', content)
                 elif name == "Inter.woff2":
                     self.assertEqual(content[:4], b'wOF2')
 

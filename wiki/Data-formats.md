@@ -9,7 +9,7 @@
 | 2.70 | 07 | 5.5.00 | 82 | A02–AFF |
 | 2.71 | 07 | 5.5.01 | 82 | A02–AFF |
 
-These pairings cover the recovered PIC16F877A [firmware](Firmware.md). The 120 and UBB package for version 3.01 belongs to a different controller family.
+These pairings cover the recovered PIC16F877A [firmware](Firmware.md). Other releases exist. If yours is missing, [report it by email or GitHub issue](Contribute.md#report-unsupported-firmware) before choosing a settings layout. The 120 and UBB package for version 3.01 belongs to a different controller family.
 
 ## Read a pair of answers
 

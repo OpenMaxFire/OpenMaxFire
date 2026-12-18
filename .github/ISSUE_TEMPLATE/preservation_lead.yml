@@ -1,5 +1,5 @@
-name: Preservation lead
-description: Report surviving Bixby software, firmware, manuals, media, or hardware documentation
+name: Unsupported firmware or preservation lead
+description: Request support for a Bixby firmware version or report surviving software, manuals, media or hardware documentation
 title: "[Preservation]: "
 labels:
   - preservation
@@ -7,13 +7,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping preserve the Bixby MaxFire ecosystem. Do not upload material containing private customer or dealer information. For firmware 2.73 or an unrecognized release, email contact@openmaxfire.com before attaching files publicly.
+        **Missing firmware?** Other Bixby releases exist that OpenMaxFire does not have. Submit this issue or email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) so we can review the version for inclusion. You can report a version without a file.
+
+        GitHub issues are public. Leave out serial numbers and personal details. Describe any original files or backups before sharing them. No stove modifications or tests are needed.
   - type: dropdown
     id: material
     attributes:
       label: Material type
       options:
-        - Firmware image
+        - Firmware image or unsupported version
         - BixCheck or service software
         - Installer CD or other media
         - Manual or release notes
@@ -24,13 +26,14 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version, date, or identifying label
-      placeholder: Firmware 2.73, BixCheck 5.x, disc label, document number
+      label: Stove model, version or identifying label
+      description: For firmware, include the exact version, build and data format if known.
+      placeholder: MaxFire 115 with firmware 2.73, BixCheck 5.x, disc label, document number
   - type: textarea
     id: provenance
     attributes:
       label: Provenance
-      description: Explain where the material came from and whether you own the physical media or device.
+      description: Tell us where you saw the version or found the material. A label or an existing reading is enough.
     validations:
       required: true
   - type: textarea
@@ -47,5 +50,5 @@ body:
       options:
         - label: I will not publicly attach credentials, customer records, home addresses, or other private data.
           required: true
-        - label: I have not modified the original artifact in place.
+        - label: If I have original files, I have kept them intact.
           required: true

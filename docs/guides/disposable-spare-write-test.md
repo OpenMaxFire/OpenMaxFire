@@ -6,6 +6,13 @@ question on a cold, isolated MaxFire 110/115 bench with all loads removed.
 Can this loader accept a write and can we confirm the intended change by
 reading the chip back independently?
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 For a firmware update, use the separate [stock application
 procedure](manual-reset-j3-flashing.md). A successful idle test does not
 make the spare eligible for use in an appliance.

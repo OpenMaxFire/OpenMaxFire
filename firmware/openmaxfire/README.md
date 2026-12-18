@@ -7,6 +7,16 @@ this file into a controller.** It omits the application, its startup row,
 the validity record, configuration, IDs and EEPROM. Installing this code
 alone over a stock controller would leave it in recovery.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../../SUPPORT.md#report-unsupported-firmware).
+
 For the archived [stock loader](../../docs/reverse-engineering/bootloader.md)
 and the later [two-build stress tests](../../research/bootloader/README.md),
 see the separate evidence pages. The optimized study is a temporary experiment.

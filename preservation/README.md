@@ -6,6 +6,16 @@ motherboard diagram without modifying their bytes. Renaming
 an artifact for clarity does not change its contents; the provenance manifest
 records earlier upload names, duplicate hashes, and evidence limits.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../SUPPORT.md#report-unsupported-firmware).
+
 OpenMaxFire's MIT License does not apply to these vendor artifacts or photographs. They are retained for research, interoperability, appliance maintenance, and historical preservation. Review rights and privacy before making the repository public or mirroring it elsewhere.
 
 `project-snapshots/` preserves earlier OpenMaxFire-generated bundles. Reverse-engineering outputs live outside `original/` so originals and derived work cannot be confused.

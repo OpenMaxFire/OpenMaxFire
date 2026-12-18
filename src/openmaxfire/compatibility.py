@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from textwrap import fill
 
 from .errors import UnsupportedControllerError, UnsupportedFirmwareError
 from .profiles import ControllerProfile, IdentityLike, select_profile
@@ -17,6 +18,22 @@ from .profiles import ControllerProfile, IdentityLike, select_profile
 
 PROJECT_CONTACT_EMAIL = "contact@openmaxfire.com"
 PROJECT_URL = "https://openmaxfire.com/"
+FIRMWARE_ISSUE_URL = "https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml"
+MODIFICATION_NOTICE = (
+    "Modify your stove at your own risk. To the extent permitted by law, OpenMaxFire "
+    "is not responsible or liable for stove damage, malfunctions, a bricked controller, "
+    "fire, injury or property damage caused by tampering or modifications."
+)
+FIRMWARE_NOTICE = (
+    "Other Bixby firmware versions exist that OpenMaxFire does not have. "
+    f"To request support, email {PROJECT_CONTACT_EMAIL} or open a GitHub issue. "
+    "Include the model and exact version for review. Omit serial numbers and private details."
+)
+FIRMWARE_REPORT = (
+    f"Report an unsupported release by email at {PROJECT_CONTACT_EMAIL} or open a GitHub issue "
+    f"at {FIRMWARE_ISSUE_URL} (project site {PROJECT_URL})."
+)
+CLI_NOTICES = f"{fill(MODIFICATION_NOTICE, width=76)}\n\n{fill(FIRMWARE_NOTICE, width=76)}\n{FIRMWARE_ISSUE_URL}"
 KNOWN_UNSUPPORTED_FIRMWARE_VERSIONS = frozenset({(0x02, 0x73)})
 
 
@@ -54,10 +71,6 @@ class ControllerSupportDecision:
         }
 
 
-def _contact_guidance() -> str:
-    return f"Contact {PROJECT_CONTACT_EMAIL} or visit {PROJECT_URL}."
-
-
 def firmware_version_is_known_unsupported(firmware_version: str | None) -> bool:
     """Return whether a two-component version is explicitly blocked."""
 
@@ -84,7 +97,7 @@ def assess_controller_support(identity: IdentityLike) -> ControllerSupportDecisi
             code="firmware_2_73_not_preserved",
             message=(
                 "Firmware 2.73 is documented but is not preserved or supported by "
-                f"OpenMaxFire. {_contact_guidance()}"
+                f"OpenMaxFire. {FIRMWARE_REPORT}"
             ),
             contact_email=PROJECT_CONTACT_EMAIL,
             project_url=PROJECT_URL,
@@ -105,7 +118,7 @@ def assess_controller_support(identity: IdentityLike) -> ControllerSupportDecisi
         message=(
             f"Controller firmware {version}/data format {identity.data_format:02X} "
             "does not match an exact OpenMaxFire profile. "
-            f"{_contact_guidance()}"
+            f"{FIRMWARE_REPORT}"
         ),
         contact_email=PROJECT_CONTACT_EMAIL,
         project_url=PROJECT_URL,

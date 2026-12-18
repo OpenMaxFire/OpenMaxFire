@@ -9,6 +9,16 @@ manifest](../../preservation/MANIFEST.md) lists the source material and
 | MaxFire 110/115 with PIC16F877A | 2.02, 2.06, 2.70 and 2.71, with BixCheck 5.x where available | [Four application profiles](../api/verification.md) and offline bootloader simulations |
 | MaxFire 120 and UBB with control board assembly 2051936 and PIC18F4620 | 3.01 with BixCheck 6.1.00 | Historical preservation only |
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../../SUPPORT.md#report-unsupported-firmware).
+
 ## MaxFire 120 and UBB release 3.01
 
 [Internet Archive item](https://archive.org/details/bixby-maxfire-120-ubb-firmware-3.01-bixcheck-6.1.00)

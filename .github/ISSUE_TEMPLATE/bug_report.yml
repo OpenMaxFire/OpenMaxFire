@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Do not use this form for a safety/security issue or an unsupported controller. Read SECURITY.md and SUPPORT.md first.
+        For unsupported firmware, [open a firmware issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) or email [contact@openmaxfire.com](mailto:contact@openmaxfire.com). Report safety and security issues privately as described in SECURITY.md.
   - type: dropdown
     id: area
     attributes:

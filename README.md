@@ -26,6 +26,17 @@ available from each topic.
 > Keep all factory safety systems in place. Read [SAFETY.md](SAFETY.md)
 > before connecting equipment.
 
+> **Modify your stove at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering with or
+> modifying a stove, its wiring or its firmware.
+>
+> **Unsupported firmware?** Other Bixby firmware versions exist that OpenMaxFire
+> does not have. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> with your model and firmware version so we can review it for inclusion. Leave out
+> serial numbers.
+
 ![OpenMaxFire desktop in simulation](docs/app/images/desktop.png)
 
 ## Try it without hardware
@@ -111,10 +122,10 @@ Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor
 artifacts retain their original rights and are not relicensed by OpenMaxFire.
 
-Have an unlisted BixCheck package, firmware image—especially 2.73—manual,
-dealer disc, cable, or controller? Email
-[contact@openmaxfire.com](mailto:contact@openmaxfire.com) or open an issue
-without publishing private data.
+Found another release, dealer disc, manual or controller? We’re especially
+interested in firmware **2.73**. [Report what you found](SUPPORT.md#report-unsupported-firmware)
+by email or GitHub issue. A version number alone can help. Keep backups and
+personal information out of public reports.
 
 ## Install from source
 

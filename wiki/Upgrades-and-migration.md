@@ -2,6 +2,8 @@
 
 **No automatic conversion takes place during the application updates studied here.** The MaxFire 110/115 keeps program instructions and EEPROM settings in separate memory. A new application can respond correctly while the settings still follow the old layout.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 ## What the emulator showed
 
 In five offline trials, the PIC emulator started a target application with the original saved settings. Each application reported its expected version. All 256 EEPROM bytes remained unchanged in every trial.

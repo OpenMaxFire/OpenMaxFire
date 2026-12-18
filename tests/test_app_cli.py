@@ -17,6 +17,7 @@ from openmaxfire import (
     SerialPortInfo, SimulatedController, SimulatedTransport, SimulatedTransportFactory, load_eeprom_backup,
 )
 from openmaxfire.app.cli import main
+from openmaxfire.compatibility import FIRMWARE_ISSUE_URL
 from tools.build_app import build
 
 
@@ -51,6 +52,15 @@ class AppCliTests(unittest.TestCase):
             self.ok("--profile", "2.71", "gui", "--listen-port", "8081", "--no-browser")
         self.assertEqual(launch.call_args.kwargs, {"port": 8081, "open_browser": False})
         self.assertTrue(launch.call_args.args[0].session.closed)
+
+    def test_modification_and_firmware_notices_in_console_and_shell_help(self):
+        for output in (self.ok("--help"), self.ok("shell", script="help\nexit\n")):
+            words = " ".join(output.split())
+            self.assertIn("not responsible or liable", words)
+            self.assertIn("bricked controller, fire", words)
+            self.assertIn("Other Bixby firmware versions", words)
+            self.assertIn("contact@openmaxfire.com", output)
+            self.assertIn(FIRMWARE_ISSUE_URL, output.splitlines())
 
     def test_desktop_and_tk_share_the_workspace_and_serial_guards(self):
         sessions = []

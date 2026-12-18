@@ -18,6 +18,11 @@ three categories have different rules.
 
 ## Preservation rules
 
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](SUPPORT.md#report-unsupported-firmware).
+
 - Never edit a file under `preservation/original/` in place.
 - Put derived output under `reverse-engineering/` and record its source.
 - Update provenance, manifests, and checksums whenever a preserved or derived

@@ -8,6 +8,13 @@ restored state, but cannot retroactively authenticate the factory state. This
 procedure records the preservation boundary and retains a hard stop for code
 protection.
 
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
+
 ## Non-negotiable rule for an untouched original
 
 The first session with any untouched original chip is **read/export only**. Never click

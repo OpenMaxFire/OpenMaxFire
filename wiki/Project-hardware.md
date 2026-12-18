@@ -2,6 +2,8 @@
 
 **The app works in simulation without any hardware.** For a real controller, the project has tested a prototype serial cable. The two larger designs are engineering references. Neither is ready to order, assemble or install.
 
+> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
+
 Looking for the existing Bixby parts inside a stove? Start with [What plugs in where?](Connector-directory.md).
 
 | Project | Purpose | Evidence |

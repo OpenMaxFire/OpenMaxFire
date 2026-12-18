@@ -1,5 +1,10 @@
 # Safety policy
 
+> **Modify your stove at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked
+> controller, stove damage, fire, injury or property damage caused by tampering
+> with or modifying a stove, its wiring or its firmware.
+
 This project interacts with a mains-powered solid-fuel appliance containing hot surfaces, moving mechanisms, igniters, fans, and combustion-safety logic. Reverse-engineering evidence is not a substitute for appliance-service training or the factory manual. The preserved [MaxFire Model 115 owner manual](preservation/original/manuals/7346103.pdf) remains the primary source for factory installation, operation, maintenance, clearances, and venting instructions.
 
 ## Non-negotiable boundaries
@@ -32,8 +37,11 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 - Do not operate an unrecognized exact controller identity through a nearby
   firmware or data-format profile. Firmware 2.73 is explicitly unsupported
   until an authenticated image and profile are preserved; every other unknown
-  identity also fails closed. Contact `contact@openmaxfire.com` or visit
-  <https://openmaxfire.com/> with sanitized identity evidence.
+  identity also fails closed. Other Bixby releases exist that OpenMaxFire
+  does not have. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com)
+  or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+  with your [model and version](SUPPORT.md#report-unsupported-firmware)
+  so we can review the release for inclusion.
 - Keep factory combustion control, interlocks, shutdown behavior, front-panel control, and thermostat operation intact.
 - Back up all readable configuration and calibration data before modifying a controller you intend to use. The disposable diagnostic below assumes the entire contents of the selected spare may be lost.
 - Treat remote ON as safety-sensitive. It must require verified stove state, fresh telemetry, command acknowledgement, and appropriate physical conditions.

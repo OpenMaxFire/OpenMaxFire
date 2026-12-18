@@ -11,6 +11,8 @@
 
 ## Preserved software
 
+This list covers the copies OpenMaxFire has recovered. Other Bixby releases exist. If you find an unlisted version, [email support](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) so we can investigate. [What to include](Contribute.md#report-unsupported-firmware).
+
 | Family | Internet Archive copy | What is preserved |
 | --- | --- | --- |
 | 110 / 115 | [2.02](https://archive.org/details/bixby-maxfire-110-115-firmware-2.02) | Original-controller read. No paired 5.x installer established. |

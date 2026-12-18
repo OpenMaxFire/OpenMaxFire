@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .._version import __version__
 from ..backup import save_json_document
+from ..compatibility import CLI_NOTICES
 from ..errors import OpenMaxFireError
 from .log_presets import log_presets
 from .workspace import Workspace
@@ -102,7 +103,7 @@ def _parser(shell=False):
                     "Start, stop and change heat directly in the simulator. Use --preview to plan first.\n"
                     "Serial connections are read-only. Use --apply for reviewed simulator settings.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=_SHELL_HELP if shell else _EXAMPLES,
+        epilog=(_SHELL_HELP if shell else _EXAMPLES) + "\n\n" + CLI_NOTICES,
     )
     parser.add_argument("--json", action="store_true", help="print machine-readable results")
     parser.add_argument("--version", action="version", version=f"OpenMaxFire {__version__}")

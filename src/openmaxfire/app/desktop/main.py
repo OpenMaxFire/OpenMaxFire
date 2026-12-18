@@ -9,6 +9,7 @@ import tkinter as tk
 from tkinter import font, messagebox, ttk
 
 from ..._version import __version__
+from ...compatibility import FIRMWARE_ISSUE_URL, FIRMWARE_NOTICE, MODIFICATION_NOTICE, PROJECT_CONTACT_EMAIL
 from .widgets import enabled, popup
 
 
@@ -387,6 +388,14 @@ class Desktop:
         ttk.Label(body, text="Bixby MaxFire 110 and 115. Serial access is read-only. Simulator timing and "
                   "sensors are illustrative. Save logs and reports before changing connections or closing.",
                   wraplength=470, style="Muted.TLabel").pack(anchor="w", pady=(0, 12))
+        ttk.Label(body, text=MODIFICATION_NOTICE, wraplength=470, style="Warn.TLabel").pack(anchor="w")
+        ttk.Label(body, text=FIRMWARE_NOTICE, wraplength=470).pack(anchor="w", pady=10)
+
+        def copy_contact(value):
+            win.clipboard_clear()
+            win.clipboard_append(value)
+            email.configure(text="Support email copied" if value == PROJECT_CONTACT_EMAIL else "Copy support email")
+            issue.configure(text="Issue link copied" if value == FIRMWARE_ISSUE_URL else "Copy issue link")
 
         def accept():
             self.unit, self.interval = unit.get(), int(rate.get())
@@ -395,6 +404,10 @@ class Desktop:
             self._next = time.monotonic()+self.interval
             self._paint()
 
+        email = ttk.Button(body, text="Copy support email", command=lambda: copy_contact(PROJECT_CONTACT_EMAIL))
+        email.pack(side="left")
+        issue = ttk.Button(body, text="Copy issue link", command=lambda: copy_contact(FIRMWARE_ISSUE_URL))
+        issue.pack(side="left", padx=6)
         ttk.Button(body, text="Done", command=accept, style="Accent.TButton").pack(side="right")
 
     def connection_dialog(self):

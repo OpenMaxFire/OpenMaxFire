@@ -17,9 +17,15 @@ analysis outputs are derived copies.
 
 All five images identify the target as `PIC16F877A`. “Program words” excludes user-ID, configuration, and EEPROM spaces.
 
-> **Have an unlisted firmware version?** If you have MaxFire firmware from a
-> version not listed above, please contact me at [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or open a pull request so it can
-> be preserved and reverse-engineered.
+> **Stove modifications are at your own risk.** To the extent permitted by law,
+> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
+> stove damage, fire, injury or property damage caused by tampering or
+> modifications. [Safety guidance](../../SAFETY.md).
+>
+> **Unsupported firmware?** OpenMaxFire lacks copies of some Bixby releases. Email
+> [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
+> [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
+> to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
 ## Source-package relationships
 
