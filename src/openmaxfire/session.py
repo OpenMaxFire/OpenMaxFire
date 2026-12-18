@@ -424,7 +424,7 @@ class ControllerSession:
             or minimum_interval < 0
         ):
             raise ValueError("minimum_interval must be finite and nonnegative")
-        now = time.monotonic()
+        now = time.perf_counter()
         if (
             self._last_control_monotonic is not None
             and now - self._last_control_monotonic < minimum_interval

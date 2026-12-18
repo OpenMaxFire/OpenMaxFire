@@ -94,7 +94,7 @@ remains blocked. Physical firmware flashing is on hold.
 | Physical J3 loader | Generic path remains disabled after the historical block-0 failure. A separate target-powered ADuM1201/manual-reset zero-write command and 100-cycle-gated prototype writer are implemented and simulator-tested for the current 2.06-to-2.70 transition | First physical zero-write rehearsal, 100/100 cycles, then reviewed expendable-target program/PICkit readback |
 | Minimal J3 cable | **Physical qualification pending.** P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | One manual-reset zero-write rehearsal, then inspect the complete evidence before increasing the cycle count |
 | Combined service adapter | Preserved protected J3/J5 fallback; design-input package exists | Promote only if P0 electrical/logic gates fail or direct ICSP is required |
-| Full replacement controller | Paused engineering reference; corrected source exists but no accepted route or fabrication release | Resume only after the portable adapter qualifies the shared J3/J5 boundary |
+| Full replacement controller | Paused engineering reference. [C1 and U608 overlap by 0.53 mm](../hardware/openmaxfire-controller/CURRENT_STATUS.md) in the placement check. Routing and fabrication remain blocked | Resume only after the portable adapter qualifies the shared J3/J5 boundary |
 
 ## Established facts
 

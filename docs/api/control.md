@@ -95,6 +95,11 @@ button list is a preview. All physical write plans remain blocked.
 `evaluate_control_step(action, profile, before, samples, sent_ns=...,
 timed_out=True)` grades one completed recorded button window. Pass
 `ControlSample(monotonic_ns, index, value)` objects from the same clock.
+OpenMaxFire records live observations, transmission times and poll boundaries
+using `time.perf_counter_ns()`. On Windows with Python 3.11 or 3.12,
+`time.monotonic_ns()` can assign an entire poll the same timestamp. A reading
+must still be strictly newer than its boundary. Replay keeps the original
+recorded timestamps. Never combine clock values from different sessions.
 The caller establishes identity, baseline age and command boundaries.
 Pass `timed_out=False` while awaiting more samples. A wrong slot,
 duplicate time or pre-command reading cannot confirm the result.

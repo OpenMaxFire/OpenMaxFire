@@ -18,6 +18,19 @@ hardware stands. It describes an engineering checkpoint, not a completed
 product or an installation procedure. Detailed requirements and safety gates
 remain authoritative and are linked below.
 
+## Placement recheck for OpenMaxFire 0.14.0
+
+The [GitHub Actions placement check](https://github.com/OpenMaxFire/OpenMaxFire/actions/runs/50190857214/job/154787517232)
+on `a8d9822` ran `bun run check` against the unchanged Rev A source.
+Type checking, netlist and schematic placement completed. The PCB placement
+step reported **0.53 mm of overlap between the component courtyards of C1
+and U608**. The earlier clean placement result below is historical.
+
+Keep the design paused. Before resuming routing, check the footprint
+clearances, review any placement change against the isolation requirements
+and rerun the complete checks. The proposed move in the tool output has
+not been reviewed or applied.
+
 ## Product split
 
 OpenMaxFire is intentionally becoming two related hardware builds. Current
@@ -154,8 +167,8 @@ remain part of the safety and first-article validation program.
 
 ## What is verified at this checkpoint
 
-- The current TypeScript design compiles, and the latest source netlist and
-  placement checks completed without reported source/placement errors.
+- The September 2026 checkpoint recorded clean source and placement checks.
+  The subsequent placement recheck above replaces that result.
 - The current post-fix DSN boundary independently validates all 792 physical
   pad shapes and 77 explicit nets before routing.
 - The normalized corrected routing input has zero multi-net pins.

@@ -63,7 +63,7 @@ class ReplayFormatTests(unittest.TestCase):
             self.replay()
 
     def test_legacy_untimed_traffic_does_not_use_the_replay_clock(self):
-        with mock.patch("openmaxfire.monitor.time.monotonic_ns", side_effect=AssertionError):
+        with mock.patch("openmaxfire.monitor.time.perf_counter_ns", side_effect=AssertionError):
             result = self.replay(traffic(b"CR0805\r"), traffic(b"T0920\n"))
         self.assertEqual(result.parsed_frames, 2)
         self.assertIsNone(result.last_monotonic_ns)

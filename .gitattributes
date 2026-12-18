@@ -1,11 +1,17 @@
+# Make the verification scripts work under Git Bash with core.autocrlf=true.
+*.sh text eol=lf
+downloads/SHA256SUMS text eol=lf
+
 # Keep Intel HEX artifacts byte-identical instead of rewriting vendor-specific
 # LF or CRLF records during checkout and staging.
 *.hex -text
-reverse-engineering/firmware/stock-bootloader/** -text
+# The preservation manifest covers both mixed-line-ending originals and
+# generated evidence. Windows autocrlf must leave all of these bytes alone.
+preservation/** -text
+reverse-engineering/** -text
 
 # Preserve exact serial captures and EEPROM/report bytes across host platforms.
-research/live/2026-09-09-isolated-cable/*.json -text
-research/live/2026-09-09-isolated-cable/*.jsonl -text
+research/live/2026-09-09-isolated-cable/** -text
 
 # Generated research tables/listings deliberately retain CSV CRLF records and
 # fixed-width assembly padding emitted by the deterministic analysis tools.

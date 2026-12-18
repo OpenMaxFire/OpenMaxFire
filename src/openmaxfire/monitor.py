@@ -231,7 +231,7 @@ class MonitorState:
 
         if not isinstance(frame, (AddressedResponse, TelemetryResponse, StatusResponse)):
             raise TypeError(f"unsupported monitor frame: {type(frame).__name__}")
-        observed_ns = time.monotonic_ns() if monotonic_ns is None else monotonic_ns
+        observed_ns = time.perf_counter_ns() if monotonic_ns is None else monotonic_ns
         if (
             isinstance(observed_ns, bool)
             or not isinstance(observed_ns, int)
@@ -355,7 +355,7 @@ class MonitorState:
     ) -> StoveSnapshot:
         """Return the profile-driven typed API view of the latest raw state."""
 
-        now_ns = time.monotonic_ns() if now_monotonic_ns is None else now_monotonic_ns
+        now_ns = time.perf_counter_ns() if now_monotonic_ns is None else now_monotonic_ns
         if (
             isinstance(now_ns, bool)
             or not isinstance(now_ns, int)

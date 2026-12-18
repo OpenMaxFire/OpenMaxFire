@@ -606,7 +606,7 @@ def _drain_pending_frames(
 def _control_snapshot(session: ControllerSession, *, starting: bool) -> StoveSnapshot:
     """Recheck state and interlocks after the operator's last prompt."""
 
-    began = time.monotonic_ns()
+    began = time.perf_counter_ns()
     snapshot = session.poll_snapshot(request_delay=0.10)
     early = session.identity.data_format == 0x04
     state = snapshot.operating_state
@@ -781,7 +781,7 @@ def _recover_remote_off(
             receipt = session.client.remote_button(RemoteButton.OFF)
             requests.append(receipt.request.hex(" ").upper())
             if first_off_sent_ns is None:
-                first_off_sent_ns = time.monotonic_ns()
+                first_off_sent_ns = time.perf_counter_ns()
         except Exception as exc:
             errors.append(f"OFF transmission: {exc}")
 
@@ -801,7 +801,7 @@ def _recover_remote_off(
         if time.monotonic() >= deadline:
             break
         try:
-            poll_started_ns = time.monotonic_ns()
+            poll_started_ns = time.perf_counter_ns()
             snapshot = session.poll_snapshot(request_delay=0.10)
             document = snapshot.to_dict()
             snapshots.append(document)

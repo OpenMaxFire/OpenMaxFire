@@ -372,9 +372,9 @@ class LiveValidationToolTests(unittest.TestCase):
                 if self.polls == 1:
                     raise TimeoutError("firmware temporarily deaf")
                 if self.polls == 2:
-                    self.state_sample_ns = live_validation.time.monotonic_ns()
+                    self.state_sample_ns = live_validation.time.perf_counter_ns()
                     return FakeSnapshot("prefill")
-                self.state_sample_ns = live_validation.time.monotonic_ns()
+                self.state_sample_ns = live_validation.time.perf_counter_ns()
                 return FakeSnapshot("off")
 
         session = FakeSession()
@@ -424,7 +424,7 @@ class LiveValidationToolTests(unittest.TestCase):
             def poll_snapshot(self, *, request_delay):
                 self.polls += 1
                 if self.polls > 1:
-                    self.state_sample_ns = live_validation.time.monotonic_ns()
+                    self.state_sample_ns = live_validation.time.perf_counter_ns()
                 return FakeSnapshot()
 
         result = live_validation._recover_remote_off(

@@ -309,7 +309,7 @@ class JsonlTrafficRecorder:
                 "event": "traffic",
                 "sequence": self._sequence,
                 "created_utc": datetime.now(timezone.utc).isoformat(),
-                "monotonic_ns": time.monotonic_ns(),
+                "monotonic_ns": time.perf_counter_ns(),
                 "direction": direction,
                 "byte_count": len(data),
                 "data_hex": data.hex(" ").upper(),

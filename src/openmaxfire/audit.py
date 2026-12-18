@@ -175,7 +175,7 @@ class AuditTrail:
         event = AuditEvent(
             sequence=len(self._events) + 1,
             created_utc=datetime.now(timezone.utc).isoformat(),
-            monotonic_ns=time.monotonic_ns(),
+            monotonic_ns=time.perf_counter_ns(),
             direction=direction,
             data=payload,
         )

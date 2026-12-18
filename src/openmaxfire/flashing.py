@@ -499,7 +499,7 @@ class FlashJournal:
             "schema": self.SCHEMA,
             "sequence": self._sequence,
             "created_utc": datetime.now(timezone.utc).isoformat(),
-            "monotonic_ns": time.monotonic_ns(),
+            "monotonic_ns": time.perf_counter_ns(),
             "event": event,
         }
         self._stream.write(json.dumps(document, sort_keys=True) + "\n")

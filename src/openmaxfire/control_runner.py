@@ -112,11 +112,11 @@ class _ControlRun:
             raise _Cancelled
 
     def _wait(self, duration: float) -> None:
-        until = time.monotonic() + duration
+        until = time.perf_counter() + duration
         while duration > 0:
             self._check_cancel()
             time.sleep(min(duration, 0.05) if self.cancel else duration)
-            duration = until - time.monotonic()
+            duration = until - time.perf_counter()
 
     def _poll(self) -> StoveSnapshot:
         self._check_cancel()
@@ -150,7 +150,9 @@ class _ControlRun:
                 value = frame.value if frame.address == 1 else frame.value & 0x60
                 evidence.setdefault(f"CR{frame.address:02X}", set()).add(value)
 
-        fence = time.monotonic_ns()
+        # Windows Python 3.11/3.12 can timestamp an entire poll in one
+        # monotonic_ns tick. Use the same high-resolution clock as the monitor.
+        fence = time.perf_counter_ns()
         view = self.session.poll_snapshot(on_frame=observe)
         self._guard()
         for field, values in evidence.items():
@@ -213,7 +215,7 @@ class _ControlRun:
         count = len(self.device.requests)
         self.after = None
         receipt = self.client.remote_button(button)
-        sent_ns = time.monotonic_ns()
+        sent_ns = time.perf_counter_ns()
         self.requests.append(receipt.request)
         samples: list[ControlSample] = []
         self.steps.append(evaluate_control_step(action, self.profile, before, (), sent_ns=sent_ns))
@@ -225,14 +227,14 @@ class _ControlRun:
         ):
             raise VerificationError("simulator did not record this button request")
 
-        deadline = time.monotonic() + self.timeout
+        deadline = time.perf_counter() + self.timeout
         for attempt in range(self.max_polls):
             if attempt:
-                remaining = deadline - time.monotonic()
+                remaining = deadline - time.perf_counter()
                 if remaining <= 0:
                     break
                 self._wait(min(self.interval, remaining))
-                if time.monotonic() >= deadline:
+                if time.perf_counter() >= deadline:
                     break
             after = self._poll()
             self.after = after
@@ -241,7 +243,7 @@ class _ControlRun:
             self.steps[-1] = replace(self.steps[-1], samples=tuple(samples))
             self._check_cancel()
             self._guard(writing=True)
-            if self.timeout and time.monotonic() > deadline:
+            if self.timeout and time.perf_counter() > deadline:
                 raise VerificationError("poll completed after the deadline")
             if button is not RemoteButton.OFF:
                 _check_inputs(after)
@@ -284,7 +286,7 @@ class _ControlRun:
                 if self.after.target_heat_level == self.target:
                     return self._result(ControlOutcome.VERIFIED, f"selected level {self.target} confirmed")
                 expected = self.after.target_heat_level
-                elapsed = (time.monotonic_ns() - step.sent_ns) / 1e9
+                elapsed = (time.perf_counter_ns() - step.sent_ns) / 1e9
                 self._wait(max(0.0, self.minimum_interval - elapsed))
                 self.after = view = self._poll()
                 if view.target_heat_level != expected:

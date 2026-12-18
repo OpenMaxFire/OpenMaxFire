@@ -6,6 +6,13 @@ artifacts keep their original versions and are indexed separately in
 
 ## 0.14.0 development snapshot
 
+### Windows compatibility
+
+- Use a high-resolution monotonic clock for polls, samples and control
+  verification. Readings tied with the start of a poll still fail verification.
+- Preserve original file bytes when Git checks out the archive on Windows
+  with automatic line-ending conversion enabled.
+
 ### Service application
 
 - Open [the desktop, local browser or terminal app](docs/app/README.md)

@@ -102,6 +102,27 @@ class RecordedControlTests(unittest.TestCase):
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_fresh_samples_are_distinct_with_a_coarse_windows_clock(self):
+        device = SimulatedController("fw206-format05", allow_writes=True,
+                                     telemetry={9: 0x43, 20: 0x83})
+        with patch("time.monotonic_ns", return_value=16_000_000):
+            with ControllerSession.simulated(controller=device) as session:
+                noop = control(session, "set_level", target_level=4)
+                result = control(session, "set_level", target_level=2)
+        self.assertIs(noop.outcome, ControlOutcome.ALREADY_SATISFIED)
+        self.assertIs(result.outcome, ControlOutcome.VERIFIED)
+        self.assertEqual(result.requests, (b"CW0E18", b"CW0E18"))
+
+    def test_readings_tied_with_the_poll_start_cannot_authorize_a_press(self):
+        device = SimulatedController("fw206-format05", allow_writes=True,
+                                     telemetry={9: 0x43, 20: 0x83})
+        with patch("time.perf_counter_ns", return_value=16_000_000):
+            with ControllerSession.simulated(controller=device) as session:
+                result = control(session, "set_level", target_level=2)
+        self.assertIs(result.outcome, ControlOutcome.INDETERMINATE)
+        self.assertEqual(result.requests, ())
+        self.assertFalse(any(request.opcode == "W" for request in device.requests))
+
     def test_all_256_selected_to_target_pairs_include_zero_and_seven_press_cases(self):
         for profile in PROFILES:
             state, selected = slots(profile)
