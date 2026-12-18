@@ -4,6 +4,10 @@
 in the same session before programming. Production J3 programming remains
 unqualified.
 
+For an isolated bench test of the write operation itself, use the
+[disposable spare diagnostic](disposable-spare-write-test.md). Its fixed
+test program disables normal startup. It requires no rehearsal.
+
 This page records why OpenMaxFire treats J3 firmware work as a recovery-critical
 operation and how the current paths are separated. The exact operator commands
 are in [manual-reset J3 flashing](manual-reset-j3-flashing.md).

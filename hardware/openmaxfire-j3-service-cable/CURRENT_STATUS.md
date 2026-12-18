@@ -82,7 +82,13 @@ for both the preserved 476-block 2.02-to-2.06 path and the current 481-block
 The September P0 evidence confirms physical application reads and backups.
 It contains no physical loader transaction or firmware write.
 
-## Next live sequence
+## Test a disposable spare
+
+For a [destructive J3 write test](../../docs/guides/disposable-spare-write-test.md)
+on an isolated, load-free spare, use the separate diagnostic. It writes an
+idle program after a matching loader reply and requires no rehearsal.
+
+## Next stock firmware update sequence
 
 1. Reconfirm the exact 2.06/format-05/build-21 identity and checksum-valid
    EEPROM baseline with green/brown and every J5 lead absent.

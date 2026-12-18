@@ -1,5 +1,14 @@
 # Research log
 
+## Disposable spare write tests
+
+The [J3 diagnostic](guides/disposable-spare-write-test.md) tests actual
+programming independently of the installed application. It needs a matching
+loader reply and no rehearsal. The PIC emulator verified single-row and
+full-pattern writes on stock 2.02 and 2.06, and a complete idle image on
+OMF1 v1. All five cases returned to the loader on a subsequent reset.
+No physical trial or successful hardware readback is claimed.
+
 ## Stock J3 bench policy update
 
 The [manual-reset guide](guides/manual-reset-j3-flashing.md) supersedes the

@@ -55,7 +55,8 @@ the same library.
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path is simulator/planning-only. The [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) runs one verified zero-write rehearsal internally. No earlier sessions are required. Physical recovery via J3 remains disabled. |
-| Minimal J3 cable | **Physical flashing is on hold.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked, the RTS/diode MCLR experiment is rejected, and the next gate is one manually reset zero-write rehearsal. |
+| Disposable spare write test | The separate [J3 diagnostic](docs/guides/disposable-spare-write-test.md) needs no rehearsal or working application. It writes an idle loop and disables normal startup. Tested in emulation only. |
+| Minimal J3 cable | **Electrical qualification is pending.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked. The RTS/diode MCLR experiment is retired. No successful physical write has been verified. |
 | Combined service adapter | Preserved as the protected J3/J5/PICkit option if P0 partial-power or logic-margin tests fail. It remains design-only. |
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
@@ -200,6 +201,7 @@ Relevant gates:
 - [J5 service safety](docs/guides/j5-service-safety.md)
 - [Physical flash-session forensics](docs/reverse-engineering/physical-flash-session-forensics.md)
 - [J3 flasher qualification plan](docs/guides/j3-flasher-qualification.md)
+- [Real J3 write test on a disposable spare](docs/guides/disposable-spare-write-test.md)
 - [Manual-reset J3 rehearsal/flashing](docs/guides/manual-reset-j3-flashing.md)
 - [Minimal J3 cable package](hardware/openmaxfire-j3-service-cable/README.md)
 - [Portable service-adapter package](hardware/openmaxfire-service-adapter/README.md)

@@ -14,6 +14,10 @@ The [factory archive](preservation/README.md) includes the 3.01 / BixCheck
 6.1.00 package for the 120 / UBB family. The 110/115 supported identities
 remain 2.02, 2.06, 2.70 and 2.71. See the [scope comparison](bixcheck/feature-parity.md).
 
+The checkout-only [spare write diagnostic](guides/disposable-spare-write-test.md)
+uses a fixed idle program for stock J3 or OMF1. It is destructive and
+requires a matching loader response. Only offline results are available.
+
 ## Bootloader evidence
 
 The [stock loader](reverse-engineering/bootloader.md) and the
@@ -82,7 +86,8 @@ tests cover all 256 combinations of running and selected heat across the
 four preserved firmware generations. The 2.02 recordings cover selection
 changes in Prefill and the 2.06 cooldown recording ends in Off. No preserved
 run establishes both levels independently under load. Physical control
-remains blocked. Physical firmware flashing is on hold.
+remains blocked. Firmware writes are experimental and limited to isolated
+bench tests on expendable hardware.
 
 ## Executive checkpoint
 
@@ -92,7 +97,7 @@ remains blocked. Physical firmware flashing is on hold.
 | Python API/CLI | 0.14.0 app and API support simulation, replay and connected reads | More physical read fixtures and evidence-backed semantic coverage |
 | Physical control | Exact 2.02 button bytes worked, but high-level execution remains blocked | Prove level changes and bound post-ON UART recovery with machine-verifiable outcomes |
 | Physical J3 loader | Generic path remains disabled after the historical block-0 failure. A separate target-powered ADuM1201/manual-reset zero-write command and prototype writer with a single built-in rehearsal are implemented and simulator-tested for the current 2.06-to-2.70 transition | Verify electrical readiness and external recovery, then review the in-session rehearsal and independent readback on expendable hardware |
-| Minimal J3 cable | **Physical qualification pending.** P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | One manual-reset zero-write rehearsal, then inspect the complete evidence before increasing the cycle count |
+| Minimal J3 cable | **Physical qualification pending.** P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | Characterize partial power and isolation. For an authorized disposable write, collect independent readback |
 | Combined service adapter | Preserved protected J3/J5 fallback; design-input package exists | Promote only if P0 electrical/logic gates fail or direct ICSP is required |
 | Full replacement controller | Paused engineering reference. [C1 and U608 overlap by 0.53 mm](../hardware/openmaxfire-controller/CURRENT_STATUS.md) in the placement check. Routing and fabrication remain blocked | Resume only after the portable adapter qualifies the shared J3/J5 boundary |
 

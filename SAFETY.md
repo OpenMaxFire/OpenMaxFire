@@ -35,9 +35,9 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
   identity also fails closed. Contact `contact@openmaxfire.com` or visit
   <https://openmaxfire.com/> with sanitized identity evidence.
 - Keep factory combustion control, interlocks, shutdown behavior, front-panel control, and thermostat operation intact.
-- Back up all readable configuration and calibration data before any write or firmware operation.
+- Back up all readable configuration and calibration data before modifying a controller you intend to use. The disposable diagnostic below assumes the entire contents of the selected spare may be lost.
 - Treat remote ON as safety-sensitive. It must require verified stove state, fresh telemetry, command acknowledgement, and appropriate physical conditions.
-- Firmware flashing can temporarily leave the stove non-functional if interrupted. Preserve a known-good image and recovery method first.
+- Firmware flashing can temporarily leave the stove non-functional if interrupted. Preserve a known-good image and recovery method first if the target needs to be returned to service.
 - The original firmware-2.02 PIC is preservation media. Its sole pre-write
   complete read is preserved; the chip was subsequently programmed once during
   the 2026-08-30 emergency restore, so later reads cannot retroactively become
@@ -62,6 +62,18 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
   are partial images. Never program one as a complete chip. The custom loader
   has only been exercised in software. Its integrity checks cannot establish
   that an application is safe to run on an appliance.
+
+## Destructive spare-chip diagnostic
+
+The source-only [J3 write test](docs/guides/disposable-spare-write-test.md)
+overwrites a labeled spare with a fixed idle loop, without application
+preflight or a rehearsal. It requires a known stock or OMF1 loader, a cold
+load-free isolated bench with no mains connection, stable power and explicit
+operator consent. No recovery history or calibration plan is needed for a
+spare designated for destruction.
+Keep the original chip out of the fixture. Treat the spare as unusable
+until restored and verified externally. No software can establish isolation
+or determine which physical chip the operator installed.
 
 ## Firmware-flashing boundary
 

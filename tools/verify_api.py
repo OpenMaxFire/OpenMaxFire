@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Keep parser refusal and command isolation tests. Exclude programming tools,
 # flashing sessions, loader execution, PICkit, and firmware image composition.
 EXCLUDED_MODULES = {
+    "test_bench_write_test", "test_bench_readback",
     "test_cli_flash_safety_lock", "test_firmware", "test_firmware_catalog",
     "test_firmware_pipeline", "test_flash_audit_safety", "test_flash_session_analyzer",
     "test_flashing", "test_loader", "test_manual_flash", "test_offline_flash_tool",

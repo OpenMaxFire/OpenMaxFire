@@ -6,7 +6,11 @@ target, follow the [manual-reset guide](manual-reset-j3-flashing.md).
 The prototype `bench-flash` command performs one verified zero-write
 rehearsal in each programming session. No separate rehearsal history is
 required. Electrical isolation, proven external recovery and the other
-bench checks still apply.
+bench checks still apply to firmware installation.
+
+For an actual programming test on a chip designated for destruction, use the
+[disposable spare guide](disposable-spare-write-test.md). That diagnostic
+requires no qualification history, rehearsal or working application.
 
 Historical zero-write sessions showed loader entry and exit on one controller
 and exposed inconsistent entry and a host handoff defect. The archived P0

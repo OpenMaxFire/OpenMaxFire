@@ -11,6 +11,10 @@ artifacts keep their original versions and are indexed separately in
   Older logs supplied via `--qualification` are checked as additional
   evidence. Missing, changed or failed evidence stops the operation.
 - `loader-rehearsal` remains available for optional repeatability tests.
+- Add a separate [destructive J3 test](docs/guides/disposable-spare-write-test.md)
+  for a labeled spare running a known stock or OMF1 loader. It writes a
+  fixed idle program with no rehearsal. Includes an offline emulator test
+  and a separate whole-chip comparison.
 
 ## 0.14.0 development snapshot
 

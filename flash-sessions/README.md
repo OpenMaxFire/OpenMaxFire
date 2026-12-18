@@ -2,8 +2,9 @@
 
 This directory contains the immutable-on-purpose evidence from the August 2026
 firmware-2.02 loader investigation. It is a forensic corpus, not a set of
-instructions and not a supported flashing workflow. Physical J3 loader traffic
-is disabled in the public CLI.
+instructions and not a supported flashing workflow. For current software, see the
+[disposable spare test](../docs/guides/disposable-spare-write-test.md) or
+[stock bench update](../docs/guides/manual-reset-j3-flashing.md).
 
 ## What the sessions establish
 
@@ -13,7 +14,7 @@ is disabled in the public CLI.
 | First physical program frames | Three session chains transmitted 12 low-byte-first `E3` attempts for block 0. The controller returned `E7` but never the required `E4`. |
 | Root cause in host model | The first physical frames used the wrong PIC word byte order. The corrected high-byte-first frames pass the emulator but have never been sent to hardware. |
 | Recovery | `pickit-recovery-006` records the external PICkit restoration of the original 2.02 image and the matching post-recovery identity/EEPROM evidence. A whole-chip post-program read was not retained. |
-| Current boundary | No physical J3 loader execution is supported. A deterministic target-powered reset fixture, repeated zero-write qualification, and expendable-target program/readback proof are still required. |
+| Historical boundary | The old bare-FTDI method was retired. These logs describe that investigation and do not establish a required rehearsal count. |
 
 The `state.json` and `RECOVERY_REQUIRED.txt` files describe the state at the
 end of their individual historical attempts. They do not override the later

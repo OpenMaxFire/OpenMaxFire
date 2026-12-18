@@ -5,6 +5,10 @@ rehearsal that sends no programming commands. A separate `loader-rehearsal`
 run and a prior `--qualification` file are optional. After the rehearsal,
 the program still needs a second loader entry to write the firmware.
 
+For a destructive write test independent of the application, see the
+[disposable spare diagnostic](disposable-spare-write-test.md). It leaves the
+chip unable to start the stove application and requires no rehearsal.
+
 The archived P0 tests establish application communication. A successful
 rehearsal checks entry and return to the application. It cannot prove the
 PIC will accept a firmware write or that recovery will work.
@@ -198,8 +202,9 @@ option never replaces the fresh in-session check.
 
 ## 8. Full prototype flash
 
-Do not run this phase until the project-wide pre-E3 review is complete and the
-external PICkit recovery has been proven on this exact expendable target.
+For this stock firmware update, verify electrical readiness and prove
+external PICkit recovery on the expendable target. The consumer release
+qualification plan is separate from this bench procedure.
 Use a new session directory. Check every confirmation, the port, cable ID
 and fresh voltage measurement against your actual setup.
 

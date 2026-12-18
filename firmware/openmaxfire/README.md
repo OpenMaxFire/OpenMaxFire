@@ -12,6 +12,10 @@ and the later [two-build stress tests](../../research/bootloader/README.md),
 see the separate evidence pages. The optimized study is a temporary experiment.
 The source, HEX and figures below refer only to v1.
 
+The separate [disposable spare test](../../docs/guides/disposable-spare-write-test.md)
+can send a fixed idle image to an already installed v1 loader. This
+destructive diagnostic has only been tested in software.
+
 ## What passed
 
 The [verification report](verification.json) records the build digests,

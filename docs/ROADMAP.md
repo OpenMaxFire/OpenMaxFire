@@ -257,7 +257,7 @@ protocol or controller logic.
   [J3 flasher qualification plan](guides/j3-flasher-qualification.md).
 - [ ] Do not flash a production controller until recovery has been proven on spare hardware.
 
-## Phase 7 - minimal J3 service/loader cable (on hold)
+## Phase 7 - minimal J3 service/loader cable (bench prototype)
 
 - [x] Keep this as a distinct minimum product rather than reducing or replacing
   either larger hardware design.
@@ -277,6 +277,9 @@ protocol or controller logic.
   insertion and serial-port open/close with green/brown disconnected: exact
   2.06/05/21 identity, ten monitor cycles, and two matching checksum-valid
   backups are preserved in the September 9 evidence set.
+- [x] Exercise [disposable spare writes](guides/disposable-spare-write-test.md)
+  on both stock loaders and OMF1 in the instruction emulator.
+- [ ] Capture an independently verified physical write on an isolated spare.
 - [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
 - [ ] Study entry reliability across repeated cycles as an independent
   hardware study. The bench writer needs no previous sessions.
