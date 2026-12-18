@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Missing firmware?** I don’t have copies of every Bixby release. Submit this issue or email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) so I can review the version for inclusion. You can report a version without a file.
+        **Missing firmware?** Some Bixby releases are missing from the archive. Submit this issue or email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) to request support for a missing version. You can report a version without a file.
 
         GitHub issues are public. Leave out serial numbers and personal details. Describe any original files or backups before sharing them. No stove modifications or tests are needed.
   - type: dropdown
@@ -33,7 +33,7 @@ body:
     id: provenance
     attributes:
       label: Provenance
-      description: Tell me where you saw the version or found the material. A label or an existing reading is enough.
+      description: Describe where you saw the version or found the material. A label or an existing reading is enough.
     validations:
       required: true
   - type: textarea

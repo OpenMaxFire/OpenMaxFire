@@ -15,7 +15,7 @@ fails partial-power qualification or direct J5/PICkit service is required.
 
 ## Product definition
 
-The portable adapter will use my existing genuine FTDI `TTL-232R-5V-WE` for J3 UART service and a separate genuine PICkit for J5 ICSP. It will not contain an ESP32, onboard USB bridge, programmer implementation, permanent supply, isolated DC/DC converter, thermostat relay, watchdog, display, expansion interface, or appliance actuator connection.
+The portable adapter will use the existing genuine FTDI `TTL-232R-5V-WE` for J3 UART service and a separate genuine PICkit for J5 ICSP. It will not contain an ESP32, onboard USB bridge, programmer implementation, permanent supply, isolated DC/DC converter, thermostat relay, watchdog, display, expansion interface, or appliance actuator connection.
 
 The target product consists of:
 

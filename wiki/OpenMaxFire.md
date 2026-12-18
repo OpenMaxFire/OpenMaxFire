@@ -1,6 +1,6 @@
 # What can I do with OpenMaxFire?
 
-**Try the everyday controls in the simulator or replay a recorded session to study a real problem without connecting a stove.** I built the desktop, browser and terminal apps in version 0.14.0 around the same Python library. Connected stove access in these apps is read-only.
+**Try the everyday controls in the simulator or replay a recorded session to study a real problem without connecting a stove.** The desktop, browser and terminal apps in version 0.14.0 share the same Python library. Connected stove access in these apps is read-only.
 
 [Get the app](Getting-started.md) · [Find a BixCheck feature](BixCheck.md) · [Use the terminal](Command-line.md)
 

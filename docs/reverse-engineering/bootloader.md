@@ -11,7 +11,7 @@ discard essential parts of the controller. The
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../../SAFETY.md).
 >
-> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
+> **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).

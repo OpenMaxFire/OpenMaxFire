@@ -1,7 +1,7 @@
 # OpenMaxFire minimal J3 service/loader cable
 
-**September 10, 2026 bench snapshot.** I assembled the P0 cable, measured
-the target supply voltage and confirmed isolated communication with firmware 2.06.
+**September 10, 2026 bench snapshot.** Tests on the assembled P0 cable
+confirmed the target supply voltage and isolated communication with firmware 2.06.
 The archived session includes no physical loader rehearsal.
 
 This is the smallest OpenMaxFire service cable: the genuine external FTDI cable,
@@ -36,8 +36,7 @@ its own domain:
 - FTDI green RTS# and brown CTS# are individually insulated and unused.
 - J5 is not part of the cable.
 
-I measured **4.95 VDC from J3-3 to J3-4** on 2026-09-10 before
-connection. This establishes the observed voltage for this controller and
+The voltage before connection on 2026-09-10 was **4.95 VDC from J3-3 to J3-4**. This establishes the observed voltage for this controller and
 test state. Available current, source impedance, ramp behavior, and every
 partial-power condition remain qualification items.
 

@@ -12,10 +12,9 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 - Disconnect mains power and allow the stove to cool before opening, cleaning, or servicing it. Never operate it with the side panel removed.
 - Operate only with the hopper door closed and the firebox door and ash drawer fully latched. The factory manual says a firebox door left open for about one minute or an ash drawer left open for about 20 minutes causes shutdown; opening the drawer also disables the ash dump and blocks startup.
 - On the validated 9067-0604 controller, J3-1 is stove RX, J3-2 is stove TX,
-  and J3-4 is ground. With power off, I traced J3-3 to the PIC VDD/logic
-  supply through approximately 100 ohms. On 2026-09-10 I measured 4.95 VDC
-  from J3-3 to J3-4 on my bench controller. The P0
-  cable uses that rail only for the ADuM1201 target side. Available current,
+  and J3-4 is ground. Unpowered continuity checks traced J3-3 to the PIC
+  logic supply (VDD) through approximately 100 ohms. The 2026-09-10 bench
+  measurement was 4.95 VDC from J3-3 to J3-4. The P0 cable uses that rail only for the ADuM1201 target side. Available current,
   source impedance, ramp behavior, and other board revisions remain
   unqualified; remeasure before connection and never inject adapter VCC into
   J3-3.
@@ -37,11 +36,11 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 - Do not operate an unrecognized exact controller identity through a nearby
   firmware or data-format profile. Firmware 2.73 is explicitly unsupported
   until an authenticated image and profile are preserved; every other unknown
-  identity also fails closed. I don’t have copies of every Bixby
-  firmware release. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com)
+  identity also fails closed. Some Bixby releases are missing from the
+  archive. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com)
   or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
   with your [model and version](SUPPORT.md#report-unsupported-firmware)
-  so I can review the release for inclusion.
+  to request support.
 - Keep factory combustion control, interlocks, shutdown behavior, front-panel control, and thermostat operation intact.
 - Back up all readable configuration and calibration data before modifying a controller you intend to use. The disposable diagnostic below assumes the entire contents of the selected spare may be lost.
 - Treat remote ON as safety-sensitive. It must require verified stove state, fresh telemetry, command acknowledgement, and appropriate physical conditions.

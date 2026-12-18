@@ -2,7 +2,7 @@
 
 **An acceptance reply alone leaves the outcome unknown.** On the MaxFire 110/115, the stock loader answers once when a block passes its checksum and again after it writes and reads the block back. Only the second reply confirms that local check.
 
-## Which stock loader did I find?
+## Which firmware versions share the same bootloader?
 
 The PICkit reads for **2.02 and factory 2.06** match across the four reset words and the full 384-word reserved region. The numbers refer to the stove applications. Bixby's own loader version is unknown.
 
@@ -26,7 +26,7 @@ The old computer tool reversed the two bytes of each word. Adding the bytes give
 
 The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The archived physical sessions never tested the corrected frames. The ten recorded exits without a write are separate [bench results](Bench-results.md).
 
-Those early attempts inspired the **[OpenMaxFire Bootloader](OMF1.md)**. I wanted more time to connect at startup and a way to retry an interrupted update without relying on the main stove program to work.
+The **[OpenMaxFire Bootloader](OMF1.md)** addresses two problems from early testing. It allows more time to connect at startup and supports a fresh transfer after an interruption, even if the main stove program can no longer start.
 
 ## What happens if a transfer stops?
 

@@ -4,10 +4,11 @@ The [reader guide](../wiki/Home.md) lives in this repository so a normal clone c
 
 ## Editing a guide
 
-I write in the first person when describing what I built, tested or observed.
-Address the reader as “you” when giving instructions. Keep other people’s
-reports and direct quotes attributed to their sources, and distinguish
-recollections from saved measurements.
+Lead with the result or the next step. Keep explanations neutral and address
+the reader directly in instructions. Reserve “I” for personal notes or
+firsthand observations where identifying the speaker matters. Attribute
+quotes and reports to their sources. Distinguish recollections from saved
+measurements.
 
 1. Write a short answer first. State which model, board, firmware and evidence the answer covers. Keep uncertain identifications visibly uncertain.
 2. Give each page one `#` title. Use a simple hyphenated filename. Use regular Markdown links to neighboring pages, using a filename such as `Data-formats.md`. Link back to an existing source in the main project using a relative path like `../docs/api/configuration.md`.

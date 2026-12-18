@@ -43,7 +43,8 @@ The [installed photographs](installed-controller-photographs.md) show the
 controller in stove 5215, the harness, auxiliary board and four-contact J3.
 The [bare-board photographs](bare-controller-photographs.md) confirm the
 full `9067-0604` marking, both PCB sides, U3 and the `10.000` oscillator.
-I reported a December 2005 manufacture date and the assembly mark `12/15`.
+The owner report lists December 2005 as the manufacture date and `12/15`
+as the assembly mark.
 
 The [9067-0404 diagram](maxfire-motherboard-pinout.md) provides family
 context. Pin order, routing and polarity require evidence for the exact

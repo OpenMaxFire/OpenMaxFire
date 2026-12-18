@@ -1,6 +1,6 @@
 # Bixby MaxFire 110/115 fault-light guide
 
-This page is a plain-language reference for the eight numbered lights on the Bixby MaxFire control panel. I used the factory MaxFire Model 115 owner manual as my main source and added notes from my firmware analysis and live controller tests.
+This page is a plain-language reference for the eight numbered lights on the Bixby MaxFire control panel. The fault descriptions come primarily from the factory MaxFire Model 115 owner manual, with additional notes from firmware analysis and live controller tests.
 
 ## Before doing anything
 
@@ -32,7 +32,7 @@ This page is a plain-language reference for the eight numbered lights on the Bix
 
 Light 6 does not necessarily mean that the fan motor is completely stopped. The controller also expects feedback pulses from the exhaust-fan speed sensor.
 
-I confirmed in firmware **2.02, 2.06, 2.70, and 2.71** that the controller counts exhaust-sensor pulses associated with **J10**. If the count remains too low, the firmware can report an exhaust-fan failure even while the impeller appears to turn.
+In firmware **2.02, 2.06, 2.70, and 2.71**, the controller counts exhaust-sensor pulses associated with **J10**. If the count remains too low, the firmware can report an exhaust-fan failure even while the impeller appears to turn.
 
 With the stove cool and unplugged, check:
 
@@ -49,7 +49,7 @@ The exact J10 firmware path is now statically verified in 2.02, but physical J10
 
 ## Light 8 when the feeder wheel is visibly moving
 
-The controller also watches feeder-wheel feedback. The factory wiring identifies the feeder sensor at **J9**, and I traced that input in firmware 2.02, 2.06, 2.70, and 2.71. Firmware 2.02 scales its raw interval differently, but the diagnostic role is the same.
+The controller also watches feeder-wheel feedback. The factory wiring identifies the feeder sensor at **J9**, and firmware 2.02, 2.06, 2.70 and 2.71 all monitor that input. Firmware 2.02 scales its raw interval differently, but the diagnostic role is the same.
 
 If the wheel moves but light 8 appears, check for intermittent movement, debris, a loose or damaged sensor connection, sensor alignment, motor-mount movement, and wiring back to J9. Never put a hand or tool into the feeder mechanism while the stove is connected to power.
 
@@ -89,4 +89,4 @@ For the detailed technical evidence, see:
 - [BixCheck checkout tests and raw sensor thresholds](../bixcheck/checkout-tests.md)
 - [MaxFire owner-manual analysis](../manuals/maxfire-owner-manual-2020866-rev-a.md)
 
-I’m preserving the remaining Bixby software, firmware, manuals, and repair knowledge at [OpenMaxFire.com](https://openmaxfire.com). I’m still looking for a surviving copy of **firmware 2.73** and any unlisted Bixby service material.
+[OpenMaxFire.com](https://openmaxfire.com) links to archived Bixby software, firmware, manuals and repair guides. If you have **firmware 2.73** or unlisted Bixby service material, [report it by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).

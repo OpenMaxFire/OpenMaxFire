@@ -25,11 +25,11 @@ The [installed-controller photographs](../hardware/installed-controller-photogra
 locate the black, single-row, four-contact J3. The later
 [bare-controller photographs](../hardware/bare-controller-photographs.md)
 directly show both PCB sides, complete `9067-0604` marking, PIC16F877A, and
-`10.000` MHz oscillator. My continuity checks and successful live traffic
-establish J3-1=stove RX, J3-2=stove TX, and J3-4=ground. With power off,
-I measured about 100 ohms from J3-3 to both PIC VDD pins (11 and 32) and
-traced the supply to multiple logic circuits. On 2026-09-10 I measured
-4.95 VDC from J3-3 to J3-4 on the P0 target. The P0
+`10.000` MHz oscillator. Continuity checks and successful live traffic
+establish J3-1=stove RX, J3-2=stove TX, and J3-4=ground. Bench notes report
+about 100 ohms from J3-3 to both PIC VDD pins (11 and 32) with power off.
+The supply feeds multiple logic circuits. The 2026-09-10 measurement on the
+P0 target was 4.95 VDC from J3-3 to J3-4. The P0
 prototype therefore uses it only for the ADuM1201 target-side VDD2; available
 current, source impedance, transition behavior, and wider appliance use remain
 unqualified. The preserved pre-validation FTDI photograph has the two signal

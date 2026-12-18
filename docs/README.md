@@ -2,15 +2,15 @@
 
 [Start with the MaxFire Wiki](../wiki/Home.md) for a short answer,
 [identify a connector](../wiki/Connector-directory.md) or
-[look up a fault](../wiki/Fault-lights.md). I keep my detailed engineering
-notes, test results and research records here so you can check the sources.
+[look up a fault](../wiki/Fault-lights.md). This index links to engineering
+notes, test results and original research records.
 
 > **Stove modifications are at your own risk.** To the extent permitted by law,
 > OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../SAFETY.md).
 >
-> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
+> **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../SUPPORT.md#report-unsupported-firmware).

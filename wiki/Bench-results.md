@@ -1,18 +1,18 @@
 # What worked on an actual board?
 
-**I used a PICkit 3 to read, write and verify the chip through J5 on my main board.** On J3, I remember reaching both bootloaders. I haven’t documented a complete J3 firmware update on this board.
+**The latest bench report describes a successful PICkit 3 read, write and verification through main-board J5.** It also describes reaching both bootloaders through J3. A complete J3 firmware update remains unverified.
 
-## My latest bench notes
+## Latest bench report
 
-I’m describing this session from memory. I don’t have the date, programmer logs or independent chip images from before and after the test. I also need to correct what I said earlier about the power source.
+This account comes from memory. No session date, programmer logs or independent chip images from before and after the test are available. The power source listed below corrects the earlier description of a separate bench supply.
 
-| Question | What I observed |
+| Question | Reported observation |
 | --- | --- |
-| How was the loose controller powered? | I used **120 V AC wall power** through the board’s usual input. I had the appliance loads disconnected. I didn’t use a separate bench supply. |
-| What worked on J5? | With the board powered, I used a PICkit 3 and its supplied ribbon to read, program and verify the chip in place. I left the gray wire unused. I haven’t confirmed its pin number or function. |
-| What worked on J3? | I remember roughly one stock bootloader entry and a couple of OpenMaxFire v1 entries. These are estimates. The attempt count, complete responses and transfer results are unknown. |
+| How was the loose controller powered? | **120 V AC wall power** through the board’s usual input, with the appliance loads disconnected. There was no separate bench supply. |
+| What worked on J5? | With the board powered, a PICkit 3 and its supplied ribbon could read, program and verify the chip in place. The gray wire was unused. Its pin number and function remain unconfirmed. |
+| What worked on J3? | Roughly one entry into the stock bootloader and two into OMF1. These counts are estimates. The total number of attempts, complete responses and transfer results are unknown. |
 
-This shows why the main-board header deserves further investigation. It does **not** establish safe electrical isolation, a universal cable orientation, a specific power requirement or compatibility with another programmer. A fuse and insulating tape do not establish protection against electric shock or a safe path to a USB-connected computer.
+This report does **not** establish safe electrical isolation, a universal cable orientation, a specific power requirement or compatibility with another programmer. A fuse and insulating tape do not establish protection against electric shock or a safe path to a USB-connected computer.
 
 **Do not reproduce the energized setup.** These are observations on one board. Do not connect a programmer to an energized appliance or combine J3 with J5. The [two boards use J5 for different purposes](J3-and-J5.md).
 

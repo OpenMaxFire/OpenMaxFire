@@ -31,7 +31,7 @@ The J3 square pad is pin 1. With the board upright in the documented view, pin
 | ---: | --- | --- |
 | 1 | Stove RX | Corrected continuity/tracing toward PIC physical pin 26, `RC7/RX/DT`; successful transmit path |
 | 2 | Stove TX | Corrected continuity/tracing toward PIC physical pin 25, `RC6/TX/CK`; successful receive path |
-| 3 | Board VDD through approximately 100 ohms; observed 4.95 VDC relative to J3-4 | I measured about 100 ohms to both PIC VDD pins with power off. I recorded the voltage on 2026-09-10. Available current and transient behavior remain unverified |
+| 3 | Board VDD through approximately 100 ohms; observed 4.95 VDC relative to J3-4 | Bench notes report about 100 ohms to both PIC VDD pins with power off and a voltage reading on 2026-09-10. Available current and transient behavior remain unverified |
 | 4 | Board/signal ground | Continuity to board power-input ground |
 
 The two signal paths include nearby passive conditioning/protection components;

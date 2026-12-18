@@ -16,7 +16,7 @@ Scope is OpenMaxFire commit `790f559`. The companion `Telemetry-fields.csv` maps
 
 The first two telemetry tables match on labels, addresses, field types, units and display modes. The last release renames T19 from Drop limit to BF drop limit, adds T1E for the lean-burn drop limit, moves the time-to-ash estimate from V1B to V1C and adds TFD, TFE and TFF. Six 16-bit fields consume two T slots each. The C and V table keys include display and calculated values. They are not six extra serial reads. The retained 2.02 firmware supplies 22 different periodic slots and needs its own decoder.
 
-I compared all 94 telemetry labels, units of address and addresses with the original executables in `preservation/original/vendor-packages`. I checked the bytes of the preserved telemetry assembly against those executables and inspected selected branches. No Windows program ran. The index references below are zero-based. Paths for vendor assembly start at `reverse-engineering/bixcheck/<version>/`. Python filenames are under `src/openmaxfire/`.
+The review compared all 94 telemetry labels, address units and addresses with the original executables in `preservation/original/vendor-packages`. It also checked the preserved telemetry assembly bytes against those executables and examined selected branches. No Windows program ran. The index references below are zero-based. Paths for vendor assembly start at `reverse-engineering/bixcheck/<version>/`. Python filenames are under `src/openmaxfire/`.
 
 ## 1. Current and target heat levels
 
@@ -36,7 +36,7 @@ The vendor address fields are 88 bytes apart. In 5.5.01 the address of row 0's s
 
 ## 2. What the physical records establish
 
-I replayed `research/live/2026-08-30-fw206-compatibility/live-qualification/checksum-valid-cooldown-traffic.jsonl`. There were 10,595 parsed incoming frames, zero malformed lines and zero trailing bytes. All T00–T1D slots appeared, totaling 4,757 T frames. T09 produced 145 cooldown and 14 Off samples. All 158 T14 samples were 0x80. **This capture never tests a running stove with different current and requested levels.** The view ends correctly in Off.
+Replay of `research/live/2026-08-30-fw206-compatibility/live-qualification/checksum-valid-cooldown-traffic.jsonl` yielded 10,595 parsed incoming frames, zero malformed lines and zero trailing bytes. All T00–T1D slots appeared, totaling 4,757 T frames. T09 produced 145 cooldown and 14 Off samples. All 158 T14 samples were 0x80. **This capture never tests a running stove with different current and requested levels.** The view ends correctly in Off.
 
 The same capture contains **3,012 auxiliary DW frames across 19 addresses**. The parser accepts these. `monitor.py:136–140` increments the addressed frame count and saves only C reads. Neither snapshot presents the DW values. They remain recoverable in original traffic logs. The 5.5.01 update dispatch explicitly handles D separately at `telemetry-core.asm:757–758,1534–1545`. Preserve a D map with timestamps and provenance before assigning meanings. Do not treat D as extra bytes of an adjacent T field.
 
@@ -71,7 +71,7 @@ Evidence in `monitor.py:116–173,175–210,232–259,381–396`, `models.py:23�
 
 The manual describes zero-based levels in this window and one-based values in Telemetry. Avoid mixing them. Identify normal and warning history sources from firmware evidence before decoding D addresses. Expose factory decisions as observations. An alarm pattern alone cannot distinguish an obstruction from fuel exhaustion or lean operation.
 
-**Other gaps.** The API lacks the calculated time to ash dump, including state-dependent display behavior. The vendor routine has an “Imminent” branch for family 6 in 5.5.01 lines 1942–1969. Recover normal and unavailable cases before displaying an estimate. Door and drawer timers already have raw values. Manual conversions are one third and sixteen thirds of a second per tick respectively. Verify counting behavior before deriving elapsed time. Thermocouple points and igniter current readings have no established calibrated unit. Keep T12 and T13 raw as the vendor does. M and I retain raw status payloads with unresolved meanings.
+**Other gaps.** The API lacks the calculated time to ash dump, including state-dependent display behavior. The vendor routine has an “Imminent” branch for family 6 in 5.5.01 lines 1942–1969. Recover normal and unavailable cases before displaying an estimate. Door and drawer timers already have raw values. Manual conversions are one third and sixteen thirds of a second per tick respectively. Verify counting behavior before deriving elapsed time. Thermocouple points and igniter current readings have no established calibrated unit. Keep T12 and T13 raw as the vendor does. The `M` and `I` status payloads remain available as raw data. Their meanings are unresolved.
 
 **Original 2.02.** `models.py:382–427`, `monitor.py:212–230` and `faults.py` distinguish T0C operating state, T08 flashing lights, separate trim slots and a provisional firebox value. The eight-second indicator window spans dark phases. Positions 1, 4, 5 and 8 have physical correlations with varying strength of evidence for the fault meaning. Other mask meanings still rely on manual inference. There is no equivalent later-profile event history. Preserve unknown combinations and separate observed lights from diagnoses.
 

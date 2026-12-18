@@ -1,6 +1,6 @@
 # OpenMaxFire 0.14.0
 
-I built the simulator so you can try the MaxFire 110 or 115 controls with
+Try the MaxFire 110 or 115 controls in the simulator with
 **no stove, cable or account**.
 Choose the desktop app, the local browser dashboard or the terminal. All three
 use the same [workspace](../../src/openmaxfire/app/workspace.py) and
@@ -16,7 +16,7 @@ connecting any equipment.
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../../SAFETY.md).
 >
-> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
+> **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).

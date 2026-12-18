@@ -23,12 +23,12 @@ Add one to each zero-based level code for the 1–8 display. **Interpret the ope
 
 For a synthetic operating snapshot with `T09=43` and `T14=05`, all three later BixCheck display paths yield current 4 and target 6. [Python](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/src/openmaxfire/models.py#L301-L358) reports 4 and 4, with 6 stored separately as `flag_mode`. Asking for level 6 produces a blocked plan with two UP operations. On 2.02, `T0A=00 T0B=01 T0C=30` yields no selected level in [the current decoder](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/src/openmaxfire/models.py#L383-L399), although the selected code is present during Prefill.
 
-- In each later firmware, I varied RAM `4C=40–47` and `5D=80–87` independently in clones after a 250,000-instruction boot with synthetic EEPROM. [Forced producer calls](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/tools/pic14_emulator.py#L1151-L1215) emitted the expected T09 and T14 in all 384 frames. For **56 of 64 synthetic pairs per firmware**, Python's target differed from the selected value. Planning the already-selected level proposed extra operations in those same cases. This tests independent encoding. It does not estimate how often these combinations occur on a stove.
-- I also entered each later firmware's UP/DOWN calculation directly with the eight possible selections and both directions. All 48 cases incremented or decremented the selection with limits at 1 and 8. The experiment skips serial dispatch, debounce and timing. It cannot establish whether a physical press was accepted.
+- For each later firmware, the emulator varied RAM `4C=40–47` and `5D=80–87` independently in clones after a 250,000-instruction boot with synthetic EEPROM. [Forced producer calls](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/tools/pic14_emulator.py#L1151-L1215) emitted the expected T09 and T14 in all 384 frames. For **56 of 64 synthetic pairs per firmware**, Python's target differed from the selected value. Planning the already-selected level proposed extra operations in those same cases. This tests independent encoding. It does not estimate how often these combinations occur on a stove.
+- A separate test entered each later firmware’s UP/DOWN calculation directly with the eight possible selections and both directions. All 48 cases incremented or decremented the selection with limits at 1 and 8. The experiment skips serial dispatch, debounce and timing. It cannot establish whether a physical press was accepted.
 
 ### A useful physical replay on firmware 2.02
 
-I joined incoming fragments into complete lines in the [August 23 raw audit](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/research/live/2026-08-23-fw202-control-faults/validation/traffic.jsonl). Each row groups received samples between the recorded transmissions. The numbers in parentheses are file line numbers.
+The replay assembled complete lines from incoming fragments in the [August 23 raw audit](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/research/live/2026-08-23-fw202-control-faults/validation/traffic.jsonl). Each row groups received samples between the recorded transmissions. The numbers in parentheses are file line numbers.
 
 | Interval | T0A | T0B | T0C | Samples per field |
 | --- | --- | --- | --- | ---: |
@@ -42,7 +42,7 @@ DOWN is the clearest evidence. The selected value changed from 2 to 1 while Pref
 
 ## Vendor comparison and evidence trail
 
-I verified [the archived hashes](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/reverse-engineering/bixcheck/README.md) and inspected the three EXEs with GNU objdump without running them. In each `Bixby110Dialog`, the four paths load the matching remote-button record, call `writereg` for C register 0E and call `TimeDelay` with argument 25. I found no immediate outcome check in those handlers and no dedicated absolute-level command.
+The static review verified [the archived hashes](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559/reverse-engineering/bixcheck/README.md) and inspected the three EXEs with GNU objdump without running them. In each `Bixby110Dialog`, the four paths load the matching remote-button record, call `writereg` for C register 0E and call `TimeDelay` with argument 25. The review found no immediate outcome check in those handlers and no dedicated absolute-level command.
 
 | Version | OFF / ON / UP / DOWN call addresses in hexadecimal | Current / target display lookup |
 | --- | --- | --- |

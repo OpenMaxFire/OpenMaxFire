@@ -44,7 +44,7 @@ board is conditional on P0 evidence.
 **Decision:** connect J3-3 to `VDD2` and J3-4 to `GND2` for the assembled P0
 cable.
 
-**Evidence:** I measured **4.95 VDC from J3-3 to J3-4** on 2026-09-10.
+**Evidence:** The 2026-09-10 reading was **4.95 VDC from J3-3 to J3-4**.
 
 **Limit:** this supersedes the earlier provisional J5-2 supply plan only for the
 present bench prototype. The spot voltage does not prove source impedance,

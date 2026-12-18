@@ -8,7 +8,7 @@
 
 ## Evidence and scope
 
-I checked the 26-page BixCheck How-To Guide, the three original executable members inside the preserved ZIPs, the extracted symbols, call graphs, data tables and assembly, and the Python sources. SHA-256 of each member matched the archive index. I used static inspection for the Windows executables. I did not launch them or access hardware.
+The review covered the 26-page BixCheck How-To Guide, the three original executable members inside the preserved ZIPs, the extracted symbols, call graphs, data tables and assembly, and the Python sources. Each executable’s SHA-256 matched the archive index. Static analysis of the Windows executables involved no program execution or hardware access.
 
 - **Guide** refers to [BixCheck How-To Guide, 2023480 Rev. A](https://github.com/OpenMaxFire/OpenMaxFire/blob/790f559ac69a4141ee83ef8b9a28e220e04ef336/preservation/original/manuals/1394047.pdf), May 8, 2007. Its examples use 5.0.21. Later releases require independent checks.
 - **Build references** use `reverse-engineering/bixcheck/<version>/` unless otherwise specified. The member names and hashes are in `reverse-engineering/bixcheck/README.md` lines 7–13. References to 5.5.x cover both 5.5.00 and 5.5.01. Numbers following a filename are line numbers. File offsets below are hexadecimal offsets inside the original EXE. VA means the address in its disassembly.
@@ -49,7 +49,7 @@ Sources include `docs/reverse-engineering/bixcheck-comparison.md` lines 3–11 a
 
 **Working foundation.** `transport.py` lines 250–357 provide exact chunk capture with directions, UTC and monotonic timestamps, and optional durable sync. `monitor.py` lines 363–484 produce a separate stream of decoded snapshots. `replay_capture()` at lines 556–647 processes received serial chunks, tolerates split lines and returns counters, trailing bytes and the reconstructed final state. `cli.py` lines 240–269 and 662–684 expose the final replay result. Raw replay is an OpenMaxFire research capability. The Guide describes reviewing decoded log files in a spreadsheet on pages 19–20.
 
-**Two regression cases I reproduced**
+**Two reproduced regressions**
 
 | Input | Current result | Desired behavior |
 |---|---|---|
@@ -87,7 +87,7 @@ The Guide on pages 16–20 shows field selection, automatic filenames, collision
 
 **Load File.** All three builds describe importing calibration from Checkout. The main dialog calls `LoadReport` at 5.0.21 `call-graph.csv` line 438 and both 5.5 builds line 467. The parsers begin in `logging-core.asm` at lines 370, 1144 and 1180 respectively. Their direct paths read text into controls. Loading a legacy report should produce a proposed field-level comparison, never a device write. Check missing fields, duplicates, mismatched identities, format changes, unknown encodings and edits to serial/date fields. A partial text report cannot establish the contents of reserved EEPROM bytes.
 
-**Printing and review.** Checkout constructs a Notepad command after saving. In 5.0.21 the immediate strings at VA `4075DC` and `40760E` precede `WinExec` at `407677`. Both 5.5 builds use `40766C`, `40769E` and `407707`. See also the call-graph entries at lines 219 and 215. I found no direct standard Windows printer calls in the three executables. Provide printable text or HTML from the API, leaving print preview, printer selection, PDF and graphs to the application. The Guide shows Excel graphing. No original standalone BixLog, BixDat or Checkout text fixture appeared among tracked files.
+**Printing and review.** Checkout constructs a Notepad command after saving. In 5.0.21 the immediate strings at VA `4075DC` and `40760E` precede `WinExec` at `407677`. Both 5.5 builds use `40766C`, `40769E` and `407707`. See also the call-graph entries at lines 219 and 215. Static analysis found no direct standard Windows printer calls in the three executables. Provide printable text or HTML from the API, leaving print preview, printer selection, PDF and graphs to the application. The Guide shows Excel graphing. No original standalone BixLog, BixDat or Checkout text fixture appeared among tracked files.
 
 ## 4. Operator, service and help workflows
 
@@ -108,4 +108,4 @@ The Guide on pages 16–20 shows field selection, automatic filenames, collision
 3. Test log state transitions, output collisions, report parsing and import previews without a serial port. Include a test that report loading, help, logging hold and offline replay cannot transmit commands.
 4. Use the same library from scripts, the CLI and the future desktop client. Test path handling, local time and cancellation on Windows, Linux and macOS. Separately validate real controller behavior when hardware becomes available.
 
-**Checks run here.** All 81 tests in `test_monitor`, `test_transport`, `test_cli`, `test_backup`, `test_client`, `test_transactions` and `test_discovery` passed on the Linux workspace. The two targeted reproductions above expose gaps beyond those tests. No cross-platform GUI, live service action or original Windows executable was run.
+**Linux test results.** All 81 tests in `test_monitor`, `test_transport`, `test_cli`, `test_backup`, `test_client`, `test_transactions` and `test_discovery` passed on the Linux workspace. The two targeted reproductions above expose gaps beyond those tests. No cross-platform GUI, live service action or original Windows executable was run.

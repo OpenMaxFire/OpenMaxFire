@@ -1,6 +1,6 @@
 # Which OpenMaxFire hardware exists?
 
-**The app works in simulation without any hardware.** I’ve tested a prototype serial cable on my controller. The two larger designs are engineering references. Neither is ready to order, assemble or install.
+**The app works in simulation without any hardware.** Bench testing covered a prototype serial cable on one controller. The two larger designs are engineering references. Neither is ready to order, assemble or install.
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
@@ -20,7 +20,7 @@ That test established communication on the tested pair. It did not demonstrate a
 
 ## Does the app need a PICkit?
 
-No. A PICkit is a separate programmer. Reading runtime data and programming a chip are different jobs. The [bench reports](Bench-results.md) distinguish J3 bootloader entry from my account of PICkit programming through the main board.
+No. A PICkit is a separate programmer. Reading runtime data and programming a chip are different jobs. The [bench reports](Bench-results.md) distinguish J3 bootloader entry from reported PICkit programming through the main board.
 
 **Identify the board before identifying the connector.** The auxiliary board also has a J5 label associated with a mains igniter circuit. Never connect a programmer to that socket. Refer to [J3 and J5](J3-and-J5.md) for the distinction. A USB connection can affect the target even when the software only reads.
 

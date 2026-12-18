@@ -230,7 +230,7 @@ firmware state topology and transition sites are documented in
 Firmware 2.06, 2.70, and 2.71 contain a separate event path that sends T20.
 The 2.06 path begins at `086A`; the later pair begins at `07E2`. T20 is not a
 member of the periodic telemetry walk. During the first live 2.06 session,
-I saw the second panel light flash in step with T20 alternating between
+the second panel light flashed in step with T20 alternating between
 `02` and `00`. Periodic T07 sampled the same alternating `02`/`00` display state,
 while alarm T13 remained `02`. Both display paths continued after T09 changed
 to Off and the fan command/target fell to zero, showing that the light-2 fault

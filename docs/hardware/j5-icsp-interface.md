@@ -37,9 +37,9 @@ change, and a solder-side view is mirrored.
 
 ## Current main-board mapping
 
-I mapped these pins by tracing the connections and checking continuity on
-my `9067-0604` controller. The mapping agrees with the PIC16F877A programming pins
-documented in the project's
+The mapping comes from reported trace and continuity checks on the
+`9067-0604` controller in stove 5215. It agrees with the PIC16F877A
+programming pins documented in the
 [PICkit preservation guide](../guides/pickit3-firmware-preservation.md).
 
 It remains **strong provisional evidence**, rather than a released field
@@ -60,8 +60,8 @@ Signal meanings matter:
   ordinary 5 V GPIO.
 - `VDD` on a PICkit cable is also the programmer's target-voltage sense line.
   Depending on programmer configuration, that pin may sense a separately
-  powered target or source target power. I have not qualified either
-  mode through the installed controller.
+  powered target or source target power. Neither mode is qualified
+  through the installed controller.
 - `VSS` is the target reference. The appliance-side reference has not been
   established as SELV by a documented circuit and fault-condition review.
 - `PGD` and `PGC` are the in-circuit programming data and clock lines.
@@ -104,7 +104,7 @@ designator is reused for unrelated functions within this appliance family:
 
 | Identity | Board | Contacts/function | Treatment |
 | --- | --- | --- | --- |
-| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | I reported success on one board. [Evidence and limits](../../wiki/Bench-results.md) |
+| **Main-board J5 ICSP** | Large `9067-0604` controller with PIC16F877A | Five low-voltage programming signals | Bench notes report success on one board. [Evidence and limits](../../wiki/Bench-results.md) |
 | **Auxiliary igniter J5** | Separate igniter/power board | Left igniter, shown as 120 V AC | Hazardous mains connection; never attach service electronics |
 
 Never identify a connector from `J5` silkscreen alone. A USB cable, PICkit,

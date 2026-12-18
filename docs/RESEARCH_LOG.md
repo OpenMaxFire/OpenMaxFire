@@ -1,16 +1,17 @@
 # Research log
 
-## My follow-up on J5 and J3
+## J5 and J3 bench results
 
-I powered the board through its normal **120 V AC** input during this
-session. My earlier description of a separate bench supply was incorrect.
-I reported reading, writing and verifying through main J5 with a PICkit 3
-and its supplied ribbon. I haven't identified the unused gray conductor.
-I recall entering the stock loader roughly once and OMF1 roughly twice
-through J3. I didn't report a completed J3 application write.
-The [bench record](../wiki/Bench-results.md) separates this undated account
-from the archived trials. This is evidence of a reported result on one
-controller, with no electrical procedure inferred.
+The undated [bench report](../wiki/Bench-results.md) records a PICkit 3
+read, write and verification through main J5 using the supplied ribbon. The
+unused gray conductor remains unidentified. The board ran from its normal
+**120 V AC** input. The earlier description of a separate bench supply was
+incorrect.
+
+The estimated J3 entry counts are based on recollection, separate from
+the archived trials. They total roughly one stock loader entry and two
+OMF1 entries. No completed J3 application write was reported. Results from
+this one controller do not establish an electrical procedure.
 
 ## Correction to the panel ribbon reference
 
@@ -84,9 +85,9 @@ No physical write was performed for this change.
 
 ## 2026-08-30 - first live firmware-2.06 compatibility pass
 
-- With my `9067-0604` controller (stove 5215) unpowered, I measured about
-  100 ohms from J3-3 to each PIC16F877A VDD pin (11 and 32). I traced the
-  node after the resistor to multiple IC supply paths.
+- Bench notes report about 100 ohms from J3-3 to each PIC16F877A VDD pin
+  (11 and 32) on stove 5215's unpowered `9067-0604` controller. The node
+  after the resistor connects to multiple IC supply paths.
 - Classified J3-3 as board VDD through approximately 100 ohms and provisionally
   nominal +5 V. This is a passive topology result, not a powered voltage or
   available-current measurement; J3-3 and FTDI VCC remain disconnected.
@@ -111,14 +112,14 @@ No physical write was performed for this change.
   flags. This proves the mismatch is firmware-visible without assigning every
   downstream physical effect from the incomplete emulator.
 - Located the nonperiodic T20 display-event path in 2.06, 2.70, and 2.71. On
-  live 2.06, I saw the second light flash as T20 alternated `02`/`00`.
+  live 2.06, the second light flashed as T20 alternated `02`/`00`.
   T07 sampled the same display state and T13 remained raw `02`. The factory
   meaning, operating temperature not reached, matches the no-fuel/no-ignition
   condition.
 - Diagnosed the persistent fans from live command/feedback rather than EEPROM
   speculation: T09=`10` Cooldown, T06=`19`, T18=`57`, and nonzero T04/T05/CR05.
   Without a host command, T18/T06 fell to zero, T09 changed to `20` Off, and
-  T04/CR05 tracked the fan coast-down. I saw the fan stop.
+  T04/CR05 tracked the fan coast-down. The fan was observed to stop.
 - Reconstructed the exact 2.06 duration. CCPR1=`C674`, CCP1 special-event mode,
   T1CON=`31`, the 10 MHz oscillator, and the `1518` event threshold produce
   877.893 seconds, or about 14 minutes 38 seconds. The live transition at
@@ -182,9 +183,9 @@ No physical write was performed for this change.
 - Changed the live-validation cleanup contract twice in response to physical
   evidence. It first retried OFF rather than trusting transmission. A later
   bounded sensor run proved that global snapshot freshness could still retain
-  a pre-ON T0C `20`. I saw light 1 and the blower running after the
-  tool had incorrectly reported Off. The monitor now timestamps every
-  telemetry index, and recovery requires two distinct post-OFF T0C/T09 samples
+  a pre-ON T0C `20`. Light 1 remained on and the blower continued
+  running after the tool incorrectly reported Off. The monitor now timestamps
+  every telemetry index. Recovery requires two distinct post-OFF T0C/T09 samples
   reporting Off or Cooldown.
 - Extended the PIC14 harness and generated matrices to all four applications:
   58/58 real CR handlers, 63/63 safe CW handlers, 55 normal CW exits plus eight
@@ -200,14 +201,14 @@ No physical write was performed for this change.
   shift. Later versions copy at the latch, so raw `CR07` units differ by a
   factor of two across that boundary.
 - Obtained the first physical J10 correlation on the 2.02 controller. During a
-  no-fuel start with igniters disconnected, I saw the blower
-  running while `CR05` changed `00`→`0C`; after a separate accepted OFF it
-  returned to `00`. Across the same interval J9-related `CR02.4` changed 0→1
-  and `CR07` changed `1E`→`1F`; the new values then remained stable for 20
+  no-fuel start with igniters disconnected, the blower ran as `CR05`
+  changed `00`→`0C`. After a separate accepted OFF, `CR05` returned to `00`.
+  In the same interval J9-related `CR02.4` changed 0→1 and `CR07` changed
+  `1E`→`1F`. The new values then remained stable for 20
   read-only Off cycles with zero timeouts. Other bank-0 writers would yield
   CR07 `2D` at boot or `16` at the range clamp, so `1F` proves the RB1-gated
   RD0-cycle latch executed. Physical edge polarity, movement per edge, and
-  timing units remain unresolved. I saw the first light on with T08 `01`.
+  timing units remain unresolved. The first light was on when T08 read `01`.
 
 ## 2026-08-30 - complete flash-session retrospective and new entry design
 
@@ -252,7 +253,7 @@ No physical write was performed for this change.
   plus a fail-safe open-drain MCLR channel. An upstream USB isolator or an
   always-powered isolated secondary does not by itself prevent UART-line
   backpower.
-- I reported restoring the sole hash-pinned pre-write 2.02 image.
+- Bench notes report a restore from the only hash-pinned pre-write 2.02 image.
   The controller then showed a normal boot and matching J3 identity/EEPROM,
   without a retained IPE log or post-program whole-chip readback. All physical
   loader traffic is now software-locked in the CLI and public executors. The 100/100 zero-write
@@ -351,8 +352,8 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
   0.10.0. The images remain explicitly derived and unqualified for production
   recovery until a physical post-J3/pre-calibration whole-chip read matches.
 
-- Analyzed the seven directories I supplied from physical rehearsals on
-  serial 5215. Sessions 003, 004, and 006 positively recorded `EA/EB` followed
+- Analyzed seven physical rehearsal directories from stove 5215.
+  Sessions 003, 004, and 006 positively recorded `EA/EB` followed
   by `ED/E4`, with zero `E3` frames and zero program blocks. Sessions 002 and
   005 exhausted the bounded identify probes without `EB`; session 007 ended
   in an operating-system I/O error when USB was removed. All complete EEPROM
@@ -431,8 +432,8 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
   built and installed. The earlier 2.06→2.70 plan executed successfully. Source-
   tree checks authenticated the complete 2.02→2.06, 2.06→2.70, and 2.70→2.71
   sequence as 476/481/486 blocks at fixed 9,600-baud loader transport. The
-  initial implementation/test run sent no physical loader traffic. I
-  summarized my later zero-write sessions above.
+  initial implementation/test run sent no physical loader traffic. The later
+  zero-write sessions are summarized above.
 
 ## 2026-08-28
 
@@ -475,9 +476,9 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
 
 ## 2026-08-23
 
-- Preserved an audited live normal-control session on firmware 2.02. I saw
-  the expected ON, UP, DOWN, and OFF responses to the exact `CW0E12`,
-  `CW0E14`, `CW0E18`, and `CW0E11` requests.
+- Preserved an audited live control session on firmware 2.02. The exact
+  `CW0E12`, `CW0E14`, `CW0E18`, and `CW0E11` requests produced the expected
+  physical ON, UP, DOWN, and OFF responses.
 - Captured the controller while the single rightmost/light-8 problem indicator
   was visibly flashing. Raw traffic alternated T08 between `00` and `80`; T13
   remained `BA`. This live-correlates T08.7 with factory feeder-wheel fault
@@ -527,7 +528,7 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
 - Built the first OpenMaxFire v0.1 Python protocol/CLI skeleton.
 - Statically reconstructed `CRXX` and `CWXXYY` command encodings from BixCheck 5.5.01.
 - Reconstructed remote OFF/ON/UP/DOWN writes to controller register 0x0E.
-- Recorded the identification details for my stove and its PCB.
+- Recorded identification details for stove 5215 and its PCB.
 - Investigated door-state feasibility and automatic heating-source coordination.
 
 ## 2026-08-20
@@ -569,10 +570,10 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
 - Corrected A-unit storage to the PIC16F877A internal data EEPROM path, built
   checksum-valid synthetic format-05/07 fixtures, and verified all 768
   AR00-ARFF reads byte-for-byte.
-- Preserved the `MaxFire Mother Board Pin Out` image I found online and
-  recorded its exact hash and public-match provenance. It shows PCB
-  `9067-0404`. I had reported `9067-0604` for the controller in stove 5215, so
-  I classified the image as related-family evidence.
+- Preserved the online `MaxFire Mother Board Pin Out` image and recorded
+  its exact hash and public-match provenance. It shows PCB `9067-0404`.
+  The reported controller in stove 5215 was `9067-0604`, so the image
+  serves only as evidence for a related board.
 - Reconstructed identical input scanners in 2.06, 2.70, and 2.71. The button
   bank uses RD2/RD6:RD5 with an active-low RD3 return and produces CR01. The
   external bank uses RD7/RD6:RD5 with an active-high RD3 return and produces
@@ -639,9 +640,9 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
   `L failed`, `L R good`, or `Error`). Confirmed that BixCheck leaves T12 IIC
   and T13 alarm status as raw hexadecimal and only derives T14 Flag mode as
   `(raw & 7) + 1`; it does not contain the previously implied named decoders.
-- Preserved ten of my installed-controller/interior JPEGs byte-for-byte
+- Preserved ten installed-controller/interior JPEGs byte-for-byte
   with SHA-256 provenance. The photographs make the main-PCB `-0604` suffix
-  legible, corroborating the `9067-0604` I reported, and directly confirm
+  legible, corroborating the reported `9067-0604`, and directly confirm
   the black four-contact main-board J3, its placement beside the J7 ribbon area,
   and the nearby visible `LM1815N` marking. Pin functions, electrical levels,
   solder-side routing, and oscillator marking remain open.
@@ -654,7 +655,7 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
   matrix, and expanded the offline suite from 48 to 63 tests. The new software
   remains unvalidated on J3 and does not authorize a physical connection.
 
-- Preserved the 40-page MaxFire Model 115 owner manual I supplied,
+- Preserved the supplied 40-page MaxFire Model 115 owner manual,
   document `2020866 REV A`, byte-for-byte with SHA-256 provenance.
 - Extracted vendor-documented thermostat behavior, door/drawer shutdown timing,
   fault indicators, maintenance intervals, wiring labels, and service-part
@@ -671,7 +672,7 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
 - Preserved full component- and solder-side photographs of serial 5215's bare
   controller. The images directly identify PCB `9067-0604`, PIC16F877A-I/P,
   and the `10.000` MHz oscillator.
-- Combined my corrected continuity tracing with the photographed square pad
+- Combined corrected continuity tracing with the photographed square pad
   and successful live wiring: J3-1 is stove RX toward PIC26/RC7, J3-2 is stove
   TX toward PIC25/RC6, J3-4 is board ground, and J3-3 remains
   unresolved/disconnected.
@@ -768,7 +769,7 @@ and [loader-entry fixture](hardware/j3-loader-entry-fixture.md).
 - Added four offline validation-harness regressions, bringing the work-export
   suite to 135 passing tests plus the conditional full-corpus integration test.
   No physical traffic was issued while developing the harness.
-- I reviewed and corrected the J3 wiring record. J3-1 is stove RX/PIC26 and
+- Reviewed and corrected the J3 wiring record. J3-1 is stove RX/PIC26 and
   uses the FTDI orange TX conductor; J3-2 is stove TX/PIC25 and uses the yellow
   RX conductor. Renamed the earlier reversed-wire photograph as incorrect
   evidence and marked it not to be copied; it does not show the successful live

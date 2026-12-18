@@ -2,9 +2,9 @@
 
 ## Evidence identity
 
-On 2026-08-22, I pulled the controller board out far enough to photograph
-both sides. I supplied that second set of photos, followed by a photo of
-the successful J3 connection. I preserved eight distinct JPEGs under
+The second photo set, supplied on 2026-08-22, shows both sides of the
+partially removed controller board. A later photo shows the successful J3
+connection. The archive holds eight distinct JPEGs under
 [`preservation/original/photos/serial-5215-bare-controller/`](../../preservation/original/photos/serial-5215-bare-controller/).
 
 Two received `PXL` filename pairs were byte-identical duplicates. One copy of
@@ -27,8 +27,8 @@ sequence and is retained with that set.
 
 ## Direct observations
 
-- The complete silkscreen reads `PCB Part Number 9067-0604`. Earlier, I had
-  reported the prefix and could only show the suffix in a photo.
+- The complete silkscreen reads `PCB Part Number 9067-0604`. The earlier
+  photo showed only the suffix. The prefix came from the owner report.
 - U3 is visibly a `PIC16F877A-I/P` in a 40-pin DIP package.
 - X1 is visibly marked `10.000`, physically confirming the 10 MHz frequency
   previously inferred from BixCheck baud settings and firmware divisors.
@@ -36,13 +36,12 @@ sequence and is retained with that set.
   is the bottom J3 pad, while the confirmed ground is the top round pad/pin 4.
 - J3's two UART contacts enter passive networks before the PIC area rather than
   a visible MAX232, USB PHY, or RS-485 transceiver.
-- My corrected continuity and wiring checks map J3-1 toward PIC
+- Corrected continuity and wiring checks map J3-1 toward PIC
   physical pin 26/RC7-RX, J3-2 toward pin 25/RC6-TX, and J3-4 to board ground.
-- With the board unpowered on 2026-08-30, I measured about 100 ohms
-  from J3-3 to both PIC VDD pins (11 and 32). I traced the node after the
-  resistor to multiple IC supply paths. This
-  supports a nominal +5 V function but does not replace a powered voltage
-  measurement.
+- The 2026-08-30 bench notes report about 100 ohms from J3-3 to each PIC
+  VDD pin (11 and 32) with the board unpowered. The node after the resistor
+  connects to multiple IC supply paths. This supports a nominal +5 V function
+  but does not replace a powered voltage measurement.
 - `j3-ftdi-correct-wiring-solder-side.jpg` is the authoritative positive
   reference: black on J3-4, J3-3 unused, yellow on J3-2, and orange on J3-1.
   Only those three conductors terminate on J3; the visible loose green conductor
@@ -52,13 +51,13 @@ sequence and is retained with that set.
   on J3-2, and yellow on J3-1. **That orange/yellow placement is reversed and
   must not be copied.**
 
-I measured continuity on the board itself. The photos alone cannot establish
-those values. The corrected live exchange independently
-validates the functional TX/RX crossing.
+Continuity values come from measurements on the board. The photos alone
+cannot establish them. Live traffic independently confirms the corrected
+TX/RX crossing.
 
 ## Supplied video
 
-I also supplied `1000000401.mp4`, a 31.564-second, 1920x1080 HEVC/AAC
+The accompanying video `1000000401.mp4` is a 31.564-second, 1920x1080 HEVC/AAC
 clip (78,737,900 bytes) with SHA-256
 `185338b444ab517d1ded2ec43f37af73c68f1720acef4b209e6673e2fde64434`.
 It is recorded here and in the preservation manifest but is not committed to

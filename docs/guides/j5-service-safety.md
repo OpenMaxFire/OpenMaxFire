@@ -14,7 +14,7 @@ target-power, fuse-setting, or safety-lock-bypass procedure.
 >
 > [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
 
-My [later bench report](../../wiki/Bench-results.md) records
+A [later bench report](../../wiki/Bench-results.md) records
 a PICkit 3 read, write and verification. It provides no isolation test or
 repeatable in-circuit service procedure. The safety guidance below still applies.
 

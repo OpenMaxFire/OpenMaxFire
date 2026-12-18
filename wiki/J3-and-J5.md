@@ -17,9 +17,9 @@
 ## What has actually worked?
 
 - **Main J3.** The computer and stove exchanged data at 9,600 baud on 2.02. The [isolated cable](Project-hardware.md) also read identity, monitoring data and settings from 2.06. A [bootloader](Bootloaders.md) reply confirms entry. A complete J3 update, independent readback and restart still need hardware evidence.
-- **Main J5.** I used a PICkit 3 to **read, write and verify** the chip on my board. My earlier records document the continuity checks. I’m recalling the later programming test from memory, with no independent repeat on record. The **unused gray lead** has no confirmed function. Do not assign it a contact by color.
+- **Main J5.** Earlier records document continuity checks. A later bench report describes a successful **read, write and verification** with a PICkit 3 on one board. No programmer logs or independent repeat are available for that session. The **unused gray lead** has no confirmed function. Do not assign it a contact by color.
 
-See [bench results](Bench-results.md) for the difference between saved captures and what I remember.
+See [bench results](Bench-results.md) for the saved captures and the limits of the later report.
 
 ## Contact reference for the photographed board
 
@@ -31,7 +31,7 @@ Both headers use a **square PCB pad for contact 1**. A [solder-side view](../pre
 | --- | --- | --- |
 | 1 | RX, data into stove | Traced toward PIC pin 26, RC7. Live traffic |
 | 2 | TX, data from stove | Traced toward PIC pin 25, RC6. Live traffic |
-| 3 | Controller supply through approximately 100 Ω | I measured 4.95 V relative to contact 4 in one setup. Available current unknown |
+| 3 | Controller supply through approximately 100 Ω | One measurement showed 4.95 V relative to contact 4. Available current unknown |
 | 4 | Signal ground | Traced reference for the serial interface |
 
 A PC RS-232 port uses different electrical levels. Do not connect it directly, attach adapter VCC to J3 or use J3 to power the controller.

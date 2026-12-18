@@ -88,14 +88,13 @@ behavior.
 The live controller reported `T09=10` (Cooldown), `T06=19` (25% convection
 command), `T18=57` (exhaust target), and nonzero exhaust rotation/control
 values while both fans were observed running. Thus the persistent fan was
-software-commanded, not evidence of a stuck output. I saw the second light
-flash as the later-firmware T20 display-event path alternated
-between `02` and `00`; the same sender path exists statically in 2.06, 2.70, and
-2.71.
+software-commanded, not evidence of a stuck output. The second light flashed
+as the T20 display-event path alternated between `02` and `00`. Static
+analysis shows the same sender path in 2.06, 2.70, and 2.71.
 
 The controller subsequently left Cooldown without any host command. T18 and
 T06 fell to zero, T09 changed `10`→`20` (Off), and T04/CR05 tracked the exhaust
-fan coasting to zero. I independently observed the fan stop.
+fan coasting to zero. A separate observation confirmed that the fan stopped.
 A final monitor confirmed stable Off and zero fan command, target, phase, and
 speed values with no timeouts. T20 continued alternating `02`/`00`, separating
 the latched light-2 fault display from active cooldown.

@@ -1,20 +1,19 @@
 # Support
 
-I maintain OpenMaxFire independently to preserve and understand Bixby stoves.
-I don’t represent the manufacturer. This project cannot replace a qualified
-stove technician. Read [the safety policy](SAFETY.md) and the preserved factory owner
-manual before connecting hardware.
+OpenMaxFire is an independent preservation and reverse-engineering project.
+For service, consult a qualified stove technician. Read [the safety policy](SAFETY.md)
+and the factory owner manual before connecting hardware.
 
 ## Report unsupported firmware
 
-I don’t have every Bixby firmware release. For example, I’ve found
-references to **2.73** but no verified copy. If your version or build is
-missing, you can reach me either way below so I can look into adding it.
+Some Bixby firmware releases are missing from the archive. For example,
+references to **2.73** exist, but no verified copy is available here.
+Use either option below to request support for a missing version or build.
 
 - Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com).
 - [Open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) and select **Firmware image or unsupported version**.
 
-Tell me your stove model and exact version if known. The build, data format
+Include the stove model and exact version if known. The build, data format
 and where you saw the version also help. You can report a version without a
 firmware file. Leave out serial numbers and personal details. If you have
 original media or a backup, describe it before sharing any files publicly.

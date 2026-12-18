@@ -1,11 +1,11 @@
 # OpenMaxFire Bootloader v1
 
-**[Why I built OMF1](../../wiki/OMF1.md#why-i-built-it)** ·
+**[Why change the bootloader?](../../wiki/OMF1.md#why-change-the-bootloader)** ·
 [Compare it with stock](../../wiki/Bootloaders.md) ·
 [Run the offline demo](#reproduce-offline)
 
-I built OMF1 to make updates easier to start and to give you another
-chance if an update stops halfway. OMF1 checks the entire stove program before starting it.
+OMF1 gives the computer more time to connect at startup and checks
+the entire stove program before it runs.
 If an update is incomplete and the loader is intact, it waits for the
 computer to send the program again from the beginning.
 
@@ -21,7 +21,7 @@ alone over a stock controller would leave it in recovery.
 > stove damage, fire, injury or property damage caused by tampering or
 > modifications. [Safety guidance](../../SAFETY.md).
 >
-> **Unsupported firmware?** I’m still missing some Bixby firmware releases. Email
+> **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).

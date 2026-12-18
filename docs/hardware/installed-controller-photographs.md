@@ -2,8 +2,8 @@
 
 ## Evidence identity
 
-On 2026-08-21 I supplied these eleven photos of my installed board and stove
-interior. I preserved the original JPEG bytes and filenames under
+The eleven photos supplied on 2026-08-21 show the installed controller and
+stove interior. The archive preserves the original JPEG bytes and filenames under
 [`preservation/original/photos/serial-5215-installed-controller/`](../../preservation/original/photos/serial-5215-installed-controller/).
 The files contain no recoverable camera, capture-time, orientation, or GPS
 metadata, so the receipt date is not presented as the capture date.
@@ -26,7 +26,7 @@ metadata, so the receipt date is not presented as the capture date.
 
 - `1000000391.jpg` makes the installed PCB's `-0604` part-number suffix legible.
   The installed connectors obscure the preceding characters. The visible
-  suffix strongly supports the part number I reported, `9067-0604`, but the
+  suffix strongly supports the reported part number `9067-0604`, but the
   full number isn't visible here.
 - `1000000392.jpg` and `1000000395.jpg` visibly carry `Copyright (C) 2002, 2003
   Bixby Energy Systems` on the installed board.

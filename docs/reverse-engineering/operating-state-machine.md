@@ -85,8 +85,8 @@ and installs Off (`0x20`) after it reaches `0x1518`, subject to the adjacent
 thermocouple/input predicates. That is 5,400 events, or 877.893 seconds
 (approximately 14 minutes 38 seconds). A read-only 2026-08-30 physical capture
 observed the command/target values drop to zero and T09 change from Cooldown to
-Off at the predicted boundary. I saw the fan stop. A second
-capture after EEPROM checksum repair observed Cooldown at
+Off at the predicted boundary. A separate observation confirmed that
+the fan stopped. A second capture after EEPROM checksum repair showed Cooldown at
 `23:26:58.294226Z`, retained nonzero command evidence through
 `23:41:34.543018Z`, and first received Off after a serial gap at
 `23:41:54.722898Z`. The predicted `23:41:36.187Z` transition lies inside that

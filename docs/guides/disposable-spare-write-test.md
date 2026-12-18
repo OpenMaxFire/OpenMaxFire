@@ -3,8 +3,8 @@
 **This is a real, destructive write when run with a serial port. The spare
 will no longer start the stove application.** Use it only to answer one
 question on a cold, isolated MaxFire 110/115 bench with all loads removed.
-Will this loader accept a write, and can I confirm the intended change
-by reading the chip back independently?
+Will this loader accept a write, and does an independent readback
+confirm the intended change?
 
 > **Stove modifications are at your own risk.** To the extent permitted by law,
 > OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,

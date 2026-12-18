@@ -11,7 +11,7 @@
 
 ## Preserved software
 
-These are the copies I’ve recovered. Other Bixby releases exist. If you find an unlisted version, [email me](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) so I can investigate. [What to include](Contribute.md#report-unsupported-firmware).
+This list covers the archived copies. Other Bixby releases exist. If you find an unlisted version, [email support](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) to request support. [What to include](Contribute.md#report-unsupported-firmware).
 
 | Family | Internet Archive copy | What is preserved |
 | --- | --- | --- |

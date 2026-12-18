@@ -1,11 +1,11 @@
 # Research status
 
 Software checkpoint **0.14.0**. The latest archived cable logs are from
-September 2026. In my [later bench report](../wiki/Bench-results.md), I described
-reading, writing and verifying through main J5 with a PICkit 3 and entering
-both bootloaders through J3. I used 120 V AC wall power for the board.
-My report does not establish safe isolation, a reliable J3 update or an
-independent readback. I have no date or raw logs for that session here.
+September 2026. A [later bench report](../wiki/Bench-results.md) describes
+a PICkit 3 read, write and verification through main J5 and entry into both
+bootloaders through J3. The board used 120 V AC wall power. No date or raw
+logs are available for this session. The report does not establish safe
+isolation, a reliable J3 update or an independent readback.
 
 ## What an owner can use today
 
@@ -55,8 +55,8 @@ OpenMaxFire separates the following kinds of evidence.
   incomplete synthetic hardware model.
 - **Live-validated**: observed through preserved raw traffic on serial 5215's
   physical controller under the documented test condition.
-- **Owner-reported**: my observations as the owner of stove 5215, without
-  independent measurements.
+- **Owner-reported**: observations reported for stove 5215 without independent
+  measurement.
 
 ## Current API work
 
@@ -109,25 +109,25 @@ bench tests on expendable hardware.
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
-| Stove | Serial 5215. I identified the model as a MaxFire 115 | Nameplate photo / owner report |
+| Stove | Serial 5215. Reported model is MaxFire 115 | Nameplate photo / owner report |
 | Owner manual | Factory installation, operating, and maintenance instructions, document `2020866 REV A`; embedded title identifies Model 115 | Vendor-documented / PDF metadata |
 | Thermostat | Rev. A manual: unpowered on/off 24 V thermostat does not start the stove; while running, a call selects the chosen level and no call falls back to level 1 | Vendor-documented; later format-07 behavior still needs live validation |
 | Safety interlocks | Door open about one minute causes shutdown; drawer open blocks startup/ash dump and about 20 minutes causes shutdown | Vendor-documented |
 | Hopper sensing | Factory wiring diagram shows the hopper over-temperature switch but no hopper-level or hopper-lid sensor | Vendor-documented wiring diagram |
-| Controller | Bare-board photographs directly show PCB `9067-0604`, PIC16F877A-I/P, and `10.000` MHz oscillator. I reported December 2005 manufacture and the assembly mark `12/15` | Direct photograph / owner report |
+| Controller | Bare-board photographs directly show PCB `9067-0604`, PIC16F877A-I/P, and `10.000` MHz oscillator. The owner report lists December 2005 manufacture and the assembly mark `12/15` | Direct photograph / owner report |
 | BixCheck pairing | 5.0.21→2.06/format 05; 5.5.00→2.70/07; 5.5.01→2.71/07 | Vendor package / EXE tables |
 | Latest observed firmware | Original-chip sessions established 2.02/format 04; the September 9 isolated-cable session most recently read 2.06/format 05/build 21 at 9,600 baud. No live firmware update was performed in that session | Dated live identity captures and the isolated-cable evidence report |
 | Spare-chip 2.06 identity | A separately PICkit-programmed controller reports exact firmware 2.06/data format 05/build 21 (`CR0B/CR0C=02/06`, `CR08=05`, `CR0E=21`) | Live read-only J3 capture |
 | BixCheck internals | EXEs retain 640/655 COFF function symbols, source-unit names, and fixed tables | Reproducible PE/COFF analysis |
 | PC serial | 5.0.21 uses 9,600; 5.5.x selects 9,600 or 19,200; all use 8N1; live 2.02 responds at 9,600 and not 19,200 | `async.cpp` methods plus live capture |
 | Firmware | Five images across 2.02/2.06/2.70/2.71 target PIC16F877A and validate as Intel HEX | Deterministic firmware pipeline |
-| Recovered 2.02 image | First complete original-chip export: all 8,192 program words, all 256 EEPROM bytes, User IDs, and config `0x3F32`; CP/CPD disabled; additional independent exports pending | My original HEX export plus preservation inspector |
+| Recovered 2.02 image | First complete original-chip export: all 8,192 program words, all 256 EEPROM bytes, User IDs, and config `0x3F32`; CP/CPD disabled; additional independent exports pending | Original owner-supplied HEX export plus preservation inspector |
 | 2.02 provenance | Dump EEPROM is byte-identical to the independent 2026-08-22 J3 backup; protected loader `0x1E80`-`0x1FFF` is byte-identical to 2.06 PICkit | Deterministic section comparison |
 | Firmware identity | CR0B/CR0C constants encode 2.02, 2.06, 2.70, and 2.71 | Cross-version disassembly and live 2.02 reads |
 | Requests | Reads are exactly 4 bytes, uppercase, with no terminator; live `CR00` was `43 52 30 30` | `regio()` plus live traffic |
 | Responses | Addressed replies are six characters plus LF; firmware emits lowercase hex; live format-04 telemetry uses one-byte `Txxvv` and auxiliary `DWxxyy` lines | BixCheck/firmware paths plus live traffic |
 | UART generation | SPBRG changes `0x40`→`0x20`; exact intended PC rates imply a 10 MHz oscillator | Firmware plus BixCheck DCB setup |
-| Remote buttons | OFF=`CW0E11`, ON=`CW0E12`, UP=`CW0E14`, DOWN=`CW0E18`; all four produced the expected physical response on firmware 2.02 | BixCheck tables/action paths plus preserved live control traffic and my observations |
+| Remote buttons | OFF=`CW0E11`, ON=`CW0E12`, UP=`CW0E14`, DOWN=`CW0E18`; all four produced the expected physical response on firmware 2.02 | BixCheck tables/action paths plus preserved live control traffic and physical observations |
 | Telemetry | All 113 periodic producer slots across 2.02/2.06/2.70/2.71 mapped/executed; logical 16-bit fields use adjacent big-endian T slots; 2.71 adds periodic T1E, while 2.06/2.70/2.71 share event T20 | Decoded tables, firmware producers, emulator sender traces, and live 2.06 capture |
 | Telemetry conversions | T00 C/F, pot trim, RPM, phase µs, 1/120-second feed values, timer units, and exact T09 display rules recovered | BixCheck update assembly and vendor manual |
 | Operating state | Firmware 2.02 emits state RAM 0x4C at T0C; later firmware emits it at T09. Live T0C `20`=Off and `30`=Prefill match exact dispatch families. 2.02 T09 reads unrelated RAM 0x2D and T15 is not a state source | Exact four-version firmware paths plus bounded live Off/Prefill evidence |
@@ -139,10 +139,10 @@ bench tests on expendable hardware.
 | Emulator | 58 real CR handlers, 63 safe C writes, 113 periodic telemetry slots, and 1,024 A-unit EEPROM reads execute expected bounded paths through real 2.02/2.06/2.70/2.71 code; PICkit emits `EB` for `EA` | Experimental PIC14 harness |
 | Physical inputs | Door=CR02.5 (1=open); drawer=CR02.6 (1=open); thermostat=CR06.2 (1=open); fuel=CR02.2 (1=corn); OFF/UP/DOWN=CR01 01/04/08; fan=CR09; feed=CR0A | Static/emulator mapping plus live one-at-a-time cold/off validation |
 | 2.06 physical inputs | On checksum-valid 2.06, one-at-a-time door/drawer/corn/thermostat actions changed CR02 `12→32`/`12→52`/`12→16` and CR06 `03→07`, with independent fields stable and all return edges captured | Continuous decoded monitor and exact traffic |
-| J10 exhaust sensor | RA4/T0CKI falling-edge count is sampled into RAM 0x34 and returned as CR05; on 2.02 I saw the blower running as CR05 moved `00`→`0C`. CR05 returned to `00` after OFF | Equivalent four-version producer paths, bounded live 2.02 correlation, BixCheck predicates, and board diagram |
+| J10 exhaust sensor | RA4/T0CKI falling-edge count is sampled into RAM 0x34 and returned as CR05. On 2.02 the blower ran as CR05 moved `00`→`0C`. CR05 returned to `00` after OFF | Equivalent four-version producer paths, bounded live 2.02 correlation, BixCheck predicates, and board diagram |
 | J9 feeder sensor | RD0 high-then-low wheel cycle is timed while RB1 is active; CR02.4 is current state and CR07 is the scaled interval. 2.02 pre-shifts the latch once; a bounded start/stop changed CR02.4 0→1 and CR07 `1E`→`1F`, then both remained stable for 20 Off cycles. The observed `1F` excludes the `2D` boot initializer and `16` range clamp, proving runtime latch execution | Equivalent four-version paths plus live 2.02 cycle-latch evidence; physical edge polarity, movement per edge, and time unit remain unverified |
 | A-unit storage | Firmware reads A00-AFF through PIC16F877A internal data EEPROM registers | Emulator events and bank-aware handler trace |
-| J3/cable | J3-1=controller RX/PIC26, J3-2=controller TX/PIC25, and J3-4=target ground. J3-3 traces through about 100 ohms to logic VDD and measured 4.95 VDC to J3-4 on 2026-09-10. P0 wires FTDI orange/yellow through an ADuM1201 and powers its target side from J3-3/J3-4; FTDI red/black stay host-side and green/brown are parked. The separate RTS#/diode-to-J5-1 trial caused resets on port open/close/state changes and is rejected | Corrected continuity/wiring, my measurement and assembly photographs, prior application traffic, loader evidence, and observed failed reset experiment |
+| J3/cable | J3-1=controller RX/PIC26, J3-2=controller TX/PIC25, and J3-4=target ground. J3-3 traces through about 100 ohms to logic VDD and measured 4.95 VDC to J3-4 on 2026-09-10. P0 wires FTDI orange/yellow through an ADuM1201 and powers its target side from J3-3/J3-4; FTDI red/black stay host-side and green/brown are parked. The separate RTS#/diode-to-J5-1 trial caused resets on port open/close/state changes and is rejected | Corrected continuity/wiring, reported measurement and assembly photographs, prior application traffic, loader evidence, and observed failed reset experiment |
 | Board diagram | Online-found MaxFire pinout labels J3 and board subsystems; pictured PCB is 9067-0404 | Preserved image plus visible silkscreen; related-family evidence |
 | Factory wiring | Owner-manual page 31 independently labels J3 and the major switches/sensors but gives no J3 pin functions or electrical levels | Vendor-documented; not a J3 electrical pinout |
 | Input mux | CR01 button mux recovered; burn-drive switch=CR02.0; fuel selector=CR02.2 (`1`=Fuel A/corn, `0`=Fuel B/wood) | Equivalent 2.02/2.06/2.70/2.71 scanners with version-specific RAM staging, configuration-bank flow, BixCheck predicates, diagram labels |
@@ -154,8 +154,8 @@ bench tests on expendable hardware.
 | 2.06 EEPROM | Two independent A00-AFF reads agree; format 05 and all vendor calibration/fuel bytes match, but modified identity bytes (`Unknown`, `08282026`) leave stored checksum `D168` unequal to calculated `576B`. `D168` exactly matches the intermediate serial-only edit, proving the date changed after checksum persistence | Live backups, checksum variants, vendor-byte comparison, and real-firmware checksum-path emulation |
 | 2.06 checksum repair | One audited `CW0100` changed only A00/A01 `D168`→`576B`; two immediate full reads and one after AC-off/USB-out cold boot were byte-identical and valid. Identity/calibration remained unchanged and monitors had zero timeouts | Exact TX capture, three complete post-write backups, raw-byte diff, and cold-boot validation |
 | Format-04 telemetry | ~3.58 s burst cycle; T03 fan trim, T04 feed trim, [T06 exhaust feedback count](reverse-engineering/format04-telemetry.md), T08 flashing-light bitmap with lights 1/4/5/8 live-correlated to `01`/`08`/`10`/`80`, and T0C exact state family plus thermostat bit 08 | Exact 2.02 firmware, live A/B and state captures, control replay, and fault/start captures |
-| 2.06 power-up cooldown | T09 changed `10`→`20`, T06/T18 fell to zero, and T04/CR05 tracked the observed fan coast-down. The exact CCP1/Timer1 setup and `0x1518` event threshold yield 877.893 s (~14m38s), matching the live power-up/Off interval | Exact firmware path, raw traffic, decoded monitor, and my observation |
-| 2.06 bounded start/cleanup | Physical ON produced checksum-valid T09=`30` Prefill, T07=`01`, T06=`19`, T18=`5C`, and live exhaust feedback. A first remote OFF was ignored; one retry produced repeated T09=`10` Cooldown. Passive monitoring then captured autonomous Off and fan coast-down; the exact 877.893-second prediction falls inside the preserved transition gap, and later T04/T05/T06/T18/CR05 were all zero with T07/T13 clear | Exact command traffic, decoded before/after captures, raw passive-transition traffic, and my observation |
+| 2.06 power-up cooldown | T09 changed `10`→`20`, T06/T18 fell to zero, and T04/CR05 tracked the observed fan coast-down. The exact CCP1/Timer1 setup and `0x1518` event threshold yield 877.893 s (~14m38s), matching the live power-up/Off interval | Exact firmware path, raw traffic, decoded monitor, and physical observation |
+| 2.06 bounded start/cleanup | Physical ON produced checksum-valid T09=`30` Prefill, T07=`01`, T06=`19`, T18=`5C`, and live exhaust feedback. A first remote OFF was ignored; one retry produced repeated T09=`10` Cooldown. Passive monitoring then captured autonomous Off and fan coast-down; the exact 877.893-second prediction falls inside the preserved transition gap, and later T04/T05/T06/T18/CR05 were all zero with T07/T13 clear | Exact command traffic, decoded before/after captures, raw passive-transition traffic, and physical observation |
 | Firmware preservation | Original 2.02 plus the post-J3 full read are preserved. The latter retains EEPROM/User IDs/config and all but three program words. A historical tool constructed a 2.06-program/format-04-data hybrid, but it is explicitly quarantined as unqualified and must not be imported or programmed | Two complete PICkit exports, exact section hashes, J3 audit, and offline tooling |
 | Derived PICkit images | Five complete post-J3/pre-calibration predictions are generated from authenticated bases and Downloader sequences; the factory 2.06 Downloader→PICkit relationship reproduces every mapped byte as a golden check | Deterministic loader overlay, Intel HEX round-trip, section invariants, and hashes; physical spare readback comparison pending |
 | Fault reporting | Format-04 T08 is an instantaneous flashing-indicator bitmap; the API retains bits across an eight-second observed stream window. Later BixCheck instead exposes T07 display LED, T09 state, and raw T13 Alarm mode | Live 2.02 light-1/light-4/light-5/light-8 captures plus static BixCheck reconstruction |
@@ -166,7 +166,7 @@ bench tests on expendable hardware.
 | --- | --- | --- |
 | J3 pin 3 | Passively traced through approximately 100 ohms to PIC VDD and measured 4.95 VDC relative to J3-4 on the current controller. It now powers only the P0 ADuM target side | Repeat under load; measure current/source impedance and all partial-power/ramp states; do not inject external VCC |
 | M/I families | Outer dispatch known; CW0D emits `I` plus LF, but general payload semantics remain unresolved | Deeper data-flow analysis or controlled capture |
-| Board routing | Full 9067-0604 marking and both PCB sides are photographed. I measured J3 continuity, including the pin-3-to-VDD series path. Some routing under components remains unresolved | Additional protected net tracing only as needed |
+| Board routing | Full 9067-0604 marking and both PCB sides are photographed. Reported J3 continuity checks cover the pin-3-to-VDD series path. Some routing under components remains unresolved | Additional protected net tracing only as needed |
 | Input wiring | Door/drawer/thermostat/fuel/buttons/pots and the J10 blower correlation are live-validated; J9 has partial start/stop support; CR02.1/CR02.7, J9 polarity, and J9 timing remain unresolved | Passive observation or a separately supervised bounded sensor test |
 | Telemetry conversions | [Conversions](reverse-engineering/telemetry-conversions.md), [ash estimate](reverse-engineering/ash-estimate.md) and per-field freshness have offline tests | Calibrated reference readings, operating captures and a matching 2.02 vendor application |
 | Table-only telemetry | [5.5.01 formats TFD–TFF from DW data](reverse-engineering/auxiliary-telemetry.md). T20 is a display change event on later firmware | Check a 5.5.01 log and screen against simultaneous traffic |
@@ -188,10 +188,10 @@ qualified.
 Firmware 2.02 program memory, EEPROM, User IDs, and configuration are preserved
 from the original complete read. A second complete read after the failed J3
 block proved EEPROM/User IDs/config intact and isolated corruption to three
-relocated reset-vector words. I reported restoring the sole hash-
-pinned pre-write 2.02 image with the external programmer; the controller then
-showed a normal boot and matching J3 identity/EEPROM. No post-program whole-chip
-readback or IPE log was retained.
+relocated reset-vector words. According to the bench notes, an external
+programmer restored the only hash-pinned pre-write 2.02 image. The controller
+then booted normally and returned matching J3 identity and EEPROM data. No
+post-program whole-chip readback or IPE log was retained.
 J3-3 is passively traced through approximately 100 ohms to PIC VDD and measured
 4.95 VDC to J3-4 on the current controller. It powers only the ADuM target side
 in P0; current capacity and transition behavior remain unqualified. No J3
