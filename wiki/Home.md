@@ -27,7 +27,7 @@ OpenMaxFire is an open-source alternative to BixCheck for **Windows, macOS and L
 
 **[Meet OMF-BL v1.0](OMF1.md)** · [Compare with stock](Bootloaders.md) · [Try the offline demo](OMF1.md#try-it-without-a-stove)
 
-Flashing replaces the program that runs the stove. The factory bootloader gives the computer about a fifth of a second to connect. The OpenMaxFire bootloader extends that window to about 1.7 seconds after checking a valid program. In simulation, it waited for a fresh copy after every interrupted update. A full update on a real board remains unverified.
+Flashing replaces the program that runs the stove. The factory bootloader gives the computer about a fifth of a second to connect. The OpenMaxFire bootloader extends that window to about 1.7 seconds after checking a valid program. In simulation, it waited for a fresh copy after every interrupted update. In a separate [v1.1 bench trial](Bench-results.md), the program verified but the settings checksum failed.
 
 ## Browse the guides
 

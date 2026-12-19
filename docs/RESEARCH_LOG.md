@@ -1,5 +1,17 @@
 # Research log
 
+## December 19, 2026 · 2.70 program verified, settings checksum stale
+
+The [0.16.6 bench report](app/validation-20261219.md) compares the
+December 18 and 19 OMF-BL v1.1 trials. The second 2.02 → 2.70 attempt
+passed the source scan and all 55 field checks. Final verification stopped
+at A00. Independent J5 readback found only A00 and A01 differed.
+
+The host timing overlaps successful runs. The PIC model reproduced the
+stored bytes and telemetry when the checksum handler was skipped.
+Delivery and execution remain unresolved. The offline follow-up preserved
+the failed spare and proposed two host checks for review.
+
 ## J5 and J3 bench results
 
 The undated [bench report](../wiki/Bench-results.md) records a PICkit 3

@@ -1,8 +1,18 @@
 # What worked on an actual board?
 
-**The latest bench report describes a successful PICkit 3 read, write and verification through main-board J5.** It also describes reaching both bootloaders through J3. A complete J3 firmware update remains unverified.
+## December 2026 · OMF-BL v1.1
 
-## Latest bench report
+**The program verified. The settings failed.** On December 19 an unloaded
+MaxFire 115 with a spare PIC ran 2.70 after a J3 transfer from 2.02. A
+separate J5 read confirmed all 8,192 program words. Both checksum bytes
+still held the old value. The team stopped before a cold restart.
+
+The [bench report and offline investigation](../docs/app/validation-20261219.md)
+compare this failure with four complete image matches on December 18.
+These tests used an experimental loader and operator-reported isolated
+low-voltage DC. Stock bootloader qualification remains open.
+
+## Earlier undated report
 
 This account comes from memory. No session date, programmer logs or independent chip images from before and after the test are available. The power source listed below corrects the earlier description of a separate bench supply.
 

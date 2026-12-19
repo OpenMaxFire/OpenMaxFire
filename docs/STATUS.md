@@ -1,11 +1,14 @@
 # Research status
 
-Software checkpoint **0.14.0**. The latest archived cable logs are from
-September 2026. A [later bench report](../wiki/Bench-results.md) describes
-a PICkit 3 read, write and verification through main J5 and entry into both
-bootloaders through J3. The board used 120 V AC wall power. No date or raw
-logs are available for this session. The report does not establish safe
-isolation, a reliable J3 update or an independent readback.
+Software checkpoint **0.14.0**. The separate [December 19 bench report](app/validation-20261219.md)
+covers a 0.16.6 development build and OMF-BL v1.1. J5 verified every
+program word after a J3 transfer from 2.02 to 2.70. The settings checksum
+remained `77BA` instead of `F8E7`. The cause is open. This result does
+not qualify the factory bootloader or a release.
+
+The [undated bench account](../wiki/Bench-results.md#earlier-undated-report)
+describes a different session on 120 V AC wall power. It lacks raw logs
+and does not establish safe isolation or independent readback.
 
 ## What an owner can use today
 
@@ -195,8 +198,8 @@ then booted normally and returned matching J3 identity and EEPROM data. No
 post-program whole-chip readback or IPE log was retained.
 J3-3 is passively traced through approximately 100 ohms to PIC VDD and measured
 4.95 VDC to J3-4 on the current controller. It powers only the ADuM target side
-in P0; current capacity and transition behavior remain unqualified. No J3
-update/recovery path has been proven on sacrificial hardware.
+in P0; current capacity and transition behavior remain unqualified. A stock J3
+update and recovery on a spare remain unverified.
 Configuration and Checkout actuators remain simulator-only. The corrected
 loader framing is not yet physically requalified. The bare-FTDI/BREAK and
 direct RTS#/diode reset paths are retired. The new fixture-specific software

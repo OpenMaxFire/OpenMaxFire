@@ -23,7 +23,7 @@ Both time windows are estimates for a 10 MHz controller. The [side-by-side test]
 
 **Installing or repairing the loader** reaches the code that makes serial recovery possible. This is external programmer work, such as a PICkit using the board's J5 programming connection. **Updating the application** uses J3 and depends on a working loader already present on the PIC. Neither J3 protocol installs OMF-BL v1.0 over the stock loader.
 
-A later bench report describes about one successful entry into the stock bootloader and two into OMF-BL v1.0 through J3. These estimates are separate from the earlier recorded sessions. Entry confirms a reply from the loader. A complete write, independent readback and restart remain unverified. See [bench results](Bench-results.md) and [J3 and J5](J3-and-J5.md).
+An undated bench report describes about one successful entry into the stock bootloader and two into OMF-BL v1.0 through J3. These estimates are separate from the earlier recorded sessions. Entry confirms a reply from the loader. The [December v1.1 bench trials](Bench-results.md) tested a different loader revision. See [J3 and J5](J3-and-J5.md) for the role of each connector.
 
 ## Which file do I have?
 

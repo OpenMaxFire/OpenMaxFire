@@ -8,6 +8,9 @@
 - [x] Preserve the [original bootloader](preservation/README.md#maxfire-110115-stock-bootloader).
 - [x] Rebuild the [384-word OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md)
   and compare both builds in [offline interruption tests](../research/bootloader/README.md).
+- [ ] Investigate the [2.70 settings checksum failure](app/validation-20261219.md).
+  Compare adapter output with a simulated peer before considering another
+  board trial. Keep program verification and settings verification separate.
 - [ ] Resolve shared startup memory and version the recovery response.
   Recheck all handoffs and serial error paths after integrating any change.
 - [ ] Reject incomplete or duplicated programmer reads before accepting a
