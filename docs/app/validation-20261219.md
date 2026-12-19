@@ -4,6 +4,8 @@
 stopped before any settings write. The earlier 0.16.6 checksum failure
 below describes a different run on the same spare. Keep the spare out of
 service. Its last verified state was application 2.70 with format 04 settings.
+The [receiver follow-up](#j3-receive-buffer-race-in-270-and-271) reproduces
+missing and wrong-address replies in both stock application models.
 
 **The 2.02 → 2.70 program transfer passed. The settings migration failed.**
 The spare ran 2.70 after the J3 transfer. An independent J5 read confirmed
@@ -217,6 +219,79 @@ in both models. A queue flush during dequeue could still underflow the
 count. Separate 2.71 instruction tests reproduced the earlier wrong-address
 patterns. A race is a credible explanation, but these records cannot
 identify the cause of each physical failure or the earlier checksum issue.
+
+### J3 receive-buffer race in 2.70 and 2.71
+
+**Both stock applications can lose a read or answer for another address
+even when the PIC receives all four characters.** The emulator reproduced
+the race in both revisions. The bench records cannot establish which
+failure mechanism occurred on the physical controller.
+
+The receiver stores characters in a ring with 29 slots numbered 0–28.
+The main loop finds the oldest unread byte by subtracting the unread
+count from the next write position, wrapping around the ring if needed.
+It reads those two values separately. If the receive interrupt stores a
+new character between those reads, the main loop can use the old count
+with the new position. It can skip a byte, read another twice or, during
+wraparound, read slot 29. That location holds the unread count itself.
+
+| Intact request | Selected stock 2.70 emulator result | What the bench recorded |
+|---|---|---|
+| `AR57` | Reading the last digit twice produced `AR77` with A77's value. Reading the count as a command character produced silence. | Both symptoms in separate scans |
+| `ARA0` | `AR00` or silence | Silence during the first migration scan |
+| `AR2C` | `ARCC` or silence | Silence after the scan restarted |
+
+The wrong-address replies for ARA0 and AR2C occurred only in these
+simulations. In separate controls on both revisions, omitting a single
+character could also explain `AR57` → `AR77` and `CR0D` → `CRDD`.
+An interrupt reproduced `ARAB` → `AR0B`, while none of the four single
+omissions did. The tests do not link this application defect to a loader
+transfer failure or prove why the earlier checksum command failed.
+
+#### Emulator correction and regression results
+
+The follow-up went beyond the initial count recheck. It briefly deferred
+the serial receive interrupt while the main loop selected and removed
+one byte, then restored the previous interrupt state. Other interrupts
+remained enabled. A flush, overflow or flagged receive error invalidated
+the partial request. The parser checked both hexadecimal digits and used
+Timer1 alongside a finite polling limit to bound the wait for more input.
+
+| Selected timing trials across 2.70 and 2.71, layouts 04 and 07 | Correct | Wrong address | Silent |
+|---|---:|---:|---:|
+| Stock application | 1,121 | 75 | 40 |
+| Final emulator correction | 1,236 | 0 | 0 |
+
+The tests varied starting position, interrupt timing, prior traffic and
+buffer contents. These deliberately selected trials measure coverage.
+They do not estimate how often a board will fail.
+
+- Each stock revision selected the wrong byte in 361 of 9,922 ordinary
+  interrupt placements at five queue depths. The corrected model matched
+  the reference queue in 92,568 arrival and 138,852 flush cases across
+  both revisions, all 29 positions and depths 1–28. The different
+  instruction paths and depths give different test counts.
+- All 5,404 recovery checks returned the expected next read after invalid
+  or discarded input. In 5,784 additional tests a flush arrived with the
+  next request already starting. That request succeeded exactly once.
+- All 256 EEPROM addresses and six identity registers matched in each
+  revision and layout combination. Telemetry matched stock in 122 sender
+  slots and remained intact in 320 overlapping read trials.
+
+**A timing limit remains.** The added deadline recovered all 48 selected
+4 ms gap cases missed by the first queue guard. At 1.6 ms a truncated
+request could still merge with the next one, producing 32 missing and
+16 wrong replies in 48 controls. The parser can consume a new request's
+first letter as a valid final hexadecimal digit. These simulated gaps
+are not host delay recommendations.
+
+The follow-up used synthetic inputs and reconstructed settings. Neither
+physical interface was opened. No flashable image was produced. Another
+scan of the unchanged spare would leave the characters received at the
+PIC and the actual queue position unknown. A useful future comparison
+would independently count receive errors, discarded bytes and parser
+rejections alongside the host results. That instrumentation remains
+unqualified for hardware.
 
 ### Host verification tests
 
