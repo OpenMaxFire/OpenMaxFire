@@ -1,5 +1,10 @@
 # OpenMaxFire bench results, December 19, 2026
 
+**Update for 0.16.7.** The later [J3 investigation](#j3-investigation-with-0167)
+stopped before any settings write. The earlier 0.16.6 checksum failure
+below describes a different run on the same spare. Keep the spare out of
+service. Its last verified state was application 2.70 with format 04 settings.
+
 **The 2.02 → 2.70 program transfer passed. The settings migration failed.**
 The spare ran 2.70 after the J3 transfer. An independent J5 read confirmed
 every program word and all 254 settings bytes from A02 through AFF.
@@ -154,3 +159,91 @@ Only independent evidence of execution could establish handler completion.
 The follow-up used existing records and emulation only. The failed spare,
 original firmware and backups were preserved. Raw serial traces, device
 images and local review patches are outside this public report.
+
+## J3 investigation with 0.16.7
+
+### What the saved bench records show
+
+The designated spare was restored from its 2.02 backup before the 0.16.7
+trial. The 2.70 transfer through OMF-BL v1.1 completed. An independent J5
+comparison matched all 8,192 program words. The source settings scan
+missed ARA0, restarted once and missed AR2C. It stopped before the first
+settings write. All 57 differences from the planned image were in EEPROM.
+The old format 04 checksum was still valid for that layout. The host
+checksum write, migration to 07 and cold acceptance remain unverified.
+
+J5 exports bracketing the diagnostic scans agreed with the preserved
+post-stop image at all 8,453 compared locations. Ten scan attempts span
+nine host recordings because two scans shared a session.
+
+| Recorded check | Result |
+|---|---|
+| Complete scans | 2 of 10 |
+| Identity reads | 72 of 72 matched |
+| EEPROM reads | 1,178 of 1,186 matched, seven missing, one wrong address |
+| Missing replies | Telemetry continued during 5.25 seconds of extra listening |
+| Wrong address | AR57 received an AR77 response after 10.547 ms. Its value matched A77 in the independent backup. |
+
+The recording contains no earlier AR77 request in that session. A reordered
+scan later missed AR57 and another scan read it correctly. Longer waits
+and scheduling relative to telemetry did not reliably prevent the failures.
+Host timestamps include buffering and cannot establish which bytes arrived
+at the PIC or when.
+
+### What the offline replay established
+
+The offline pass checked the original evidence against its manifests and
+reproduced the archived experiments. It opened neither physical interface.
+The private inputs included the diagnostic recordings, the stopped
+migration, the program readback and the EEPROM reference. Raw captures,
+memory dumps, firmware images and local test patches are excluded here.
+
+In the 2.70 model, an interrupt can update the producer position between
+two foreground reads of queue state. The consumer then combines the old
+count with the new position. At one selected timing it read the last
+character twice and answered AR77. At another it read the count itself
+as a command character and sent no reply. Both occurred with all four
+request bytes delivered intact, without an active telemetry sender.
+Four different initial buffer contents gave the same outcomes.
+
+| Selected AR57 start offsets | Correct | AR77 | Silent |
+|---|---:|---:|---:|
+| Stock 2.70 | 28 | 15 | 8 |
+| In-memory count recheck | 51 | 0 | 0 |
+
+These 51 timings deliberately target the failure. They cannot estimate
+a bench failure rate. Omitting the third character also produced AR77
+in both models. A queue flush during dequeue could still underflow the
+count. Separate 2.71 instruction tests reproduced the earlier wrong-address
+patterns. A race is a credible explanation, but these records cannot
+identify the cause of each physical failure or the earlier checksum issue.
+
+### Host verification tests
+
+The proposed host changes inspect pending and partial replies at settings
+boundaries, including before a write, during settling and after the closing
+identity. They preserve the stop on contradictions and never repeat a
+settings write automatically. Replaying 218 migration reads and 94 reads
+from the wrong-address session stopped at the recorded failures with zero
+settings writes. Replay preserves byte order only.
+
+| Synthetic check | Outcome |
+|---|---|
+| 49 split replies | False verifications fell from 12 to zero with the fragment check. Six late matching replies also stopped. |
+| 1,274 broader arrival schedules | The follow-up checks reduced false verifications from 52 to two. No further write followed an observed fragment of the injected reply. |
+| 1,337 wrong addresses and 2,331 queue cases | Zero false approvals in either sweep |
+| 1,365 settings fault cases | Zero unexpected writes |
+| Local headless regression suite | 1,083 passed, 67 skipped, zero failures |
+
+In the two remaining false verifications the contradiction arrived only
+after both final checks. In ten other schedules one additional write
+preceded the first observable byte, then the host stopped. In a separate
+control for each of 256 addresses, a delayed matching response paired
+with a lost genuine reply could give the same host-visible transcript as
+a clean run. The protocol has no transaction identifier. Independent
+readback remains essential. These constructed cases overlap other test
+coverage and do not show that stale replies occurred on the bench.
+
+This is a documentation update only. The candidate remains local. No
+receiver correction has been qualified on the board, and no release,
+production lock or recovery requirement changed.
