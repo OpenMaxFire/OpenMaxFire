@@ -1,6 +1,24 @@
 # Research log
 
-## J5 and J3 bench results
+## 18 December 2026 · OMF-BL v1.1 on a spare
+
+The [test report](app/validation-20261218.md) covers six work areas,
+including a reversible image builder, separate external installation,
+loader recovery, J3 updates, programmer diagnostics and simulation-only
+application patches. The [session timeline](../research/hardware-validation/2026-12-18/README.md)
+lists 53 J5 operations and 31 J3 captures. Original logs and complete
+controller images remain private.
+
+This separate run used operator-reported isolated low-voltage DC. Four
+of five program transfers reached matching complete images. The failed
+2.02 → 2.70 settings migration stopped at AR04 before any settings
+write. J5 confirmed the old EEPROM, then restored the saved 2.06/v1.1
+image. The final application and full readback agreed. Only reset
+release was tested. The [handoff](app/bench-handoff-20261218.md) separates
+the remaining cold-boot, lost-reply and modeled startup questions from
+the independent stock-loader work.
+
+## Earlier undated J5 and J3 bench results
 
 The undated [bench report](../wiki/Bench-results.md) records a PICkit 3
 read, write and verification through main J5 using the supplied ribbon. The

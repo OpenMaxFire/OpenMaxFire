@@ -1,0 +1,54 @@
+OpenMaxFire 0.16.5 with OMF-BL v1.1 • local service preview
+
+The runnable preview is in downloads/OpenMaxFire-0.16.5-bench.zip in
+the full repository. See docs/app/bench-handoff-20261218.md for results.
+The separately extracted developer kit
+includes the source, PIC loader, verification report, service guides,
+application tests and the original corpus inputs for the service catalog.
+It excludes the wider research and preservation archive. Full repository
+audits and some unrelated tests need the complete checkout.
+
+See docs/app/service.md and firmware/openmaxfire/README.md. The loader
+HEX alone is incomplete. Use the service app to construct a verified
+target-specific image from a fresh backup. See the local validation report for the
+limited spare-chip test results. Preserve full controller backups privately.
+
+With Python 3.11+, a C99 compiler and gpasm, in the source folder
+    export PYTHONPATH=src:.:tests
+    python3 -m tools.verify_omf_readback --rebuild
+    python3 -m tools.build_service_catalog --check
+    python3 -m unittest test_service_readback test_service_cli test_app_activity
+
+For a portable build, install the build dependencies from pyproject.toml,
+Python build and pyserial 3.5 in the same virtual environment. Run
+    python3 -m build --wheel
+    python3 tools/build_app.py dist/openmaxfire-0.16.5-py3-none-any.whl
+
+The Bixby artifacts remain the property of their respective owners.
+Archived PICkit exports can contain identifiers and calibration data.
+Use these historical inputs only as fixtures, never as a target image.
+
+Local image-builder revision • 2026-12-18
+The default workspace starts disconnected. Use Python 3.11+ with pyserial
+3.5. The native window also needs Tk. MPLAB is optional.
+
+    export PYTHONPATH=src:.:tests
+    python3 -m openmaxfire image desktop
+    python3 -m openmaxfire image --help
+    python3 -m openmaxfire gui
+    python3 -m tools.verify_image_builder --output ./new-offline-proof
+    python3 -m unittest test_image_builder test_image_cli test_image_builder_web
+    python3 -m unittest test_image_builder_desktop
+    python3 -m tools.verify_loader_recovery --rebuild --full
+    python3 -m tools.compare_loader_startup --clear-2c --hello
+    python3 -m tools.verify_j3_matrix
+    OPENMAXFIRE_J3_PIC_TESTS=1 python3 -m unittest test_j3_service test_stock_loader_faults
+    python3 -m unittest test_programmer_interface test_programmer test_service_hardware
+    python3 -m tools.verify_omf_patch --jobs 4
+    python3 tools/smoke_app.py dist/OpenMaxFire.pyz
+
+Choose a new, writable private location for --output. The proof uses
+fixtures only. The loader and patch tests need a C99 compiler and gpasm.
+See docs/app/image-cli.md and docs/app/validation-20261218.md. The wider
+preservation archive is in the full checkout. New chip backups and raw
+captures are private and are excluded from both distributions.

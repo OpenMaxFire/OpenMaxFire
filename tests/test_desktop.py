@@ -23,7 +23,10 @@ def descendants(parent):
 
 
 @unittest.skipIf(tk is None, "Tk not installed")
-class DesktopTests(unittest.TestCase):
+class DesktopCase(unittest.TestCase):
+    simulate = True
+    workspace_options = {}
+
     def setUp(self):
         from openmaxfire.app.desktop.main import Desktop
         try:
@@ -32,7 +35,9 @@ class DesktopTests(unittest.TestCase):
             self.skipTest(str(exc))
         self.addCleanup(self.root.destroy)
         directory = self.enterContext(tempfile.TemporaryDirectory())
-        self.ws = self.enterContext(workspace.Workspace(Path(directory)))
+        self.ports = self.enterContext(patch.object(workspace, "list_serial_ports", return_value=[]))
+        self.ws = self.enterContext(workspace.Workspace(
+            Path(directory), simulate=self.simulate, **self.workspace_options))
         self.errors = []
         self.root.report_callback_exception = lambda _, e, tb: self.errors.append(e)
         self.enterContext(patch("tkinter.messagebox.showerror", side_effect=AssertionError))
@@ -62,6 +67,104 @@ class DesktopTests(unittest.TestCase):
                 return
         self.fail(f"Missing button {name}")
 
+
+class DesktopDisconnectedTests(DesktopCase):
+    simulate = False
+
+    def test_default_launch_does_not_discover_or_poll(self):
+        self.assertEqual(self.app.active, "overview")
+        self.assertFalse(self.app.connected)
+        self.assertFalse(self.app.waiting)
+        self.assertIsNone(self.app.status)
+        self.ports.assert_not_called()
+        self.ports.return_value = [SerialPortInfo("TEST", vid=0x0403, pid=0x6001)]
+        with patch.object(workspace, "SerialTransport") as transport:
+            for _ in range(2):
+                self.app._next = 0
+                self.root.after_cancel(self.app._timer)
+                self.app._timer_tick()
+                self.assertFalse(self.app.pending)
+                self.assertFalse(self.app._scanning)
+                self.assertFalse(self.app._polling)
+            self.ports.assert_not_called()
+            transport.assert_not_called()
+
+
+class DesktopStartupTests(DesktopCase):
+    simulate = False
+    workspace_options = {"auto_connect": True}
+
+    def test_waiting_during_native_combobox_grab(self):
+        from openmaxfire.app.desktop.widgets import modal_owner
+        if self.root.tk.call("tk", "windowingsystem") != "x11":
+            self.skipTest("The Tcl combobox popdown under test is an X11 widget")
+        self.app.connection_dialog()
+        self.wait()
+        dialog = self.root.grab_current()
+        speed = next(w for w in descendants(dialog) if isinstance(w, ttk.Combobox)
+                     and w.get() == "Auto baud")
+        self.app._next = 0
+        speed.tk.call("ttk::combobox::Post", speed)
+        try:
+            self.root.update()
+            owner = str(self.root.tk.call("grab", "current", self.root))
+            self.assertTrue(owner.startswith(str(speed) + "."))
+            self.assertIs(modal_owner(self.root), dialog)
+            event = tk.Event()
+            event.widget, event.keysym, event.state = owner, "F1", 0
+            self.assertIsNone(self.app._key(event))
+            for _ in range(2):
+                self.root.after_cancel(self.app._timer)
+                self.app._timer_tick()
+                self.assertFalse(self.app.pending)
+            self.assertEqual(str(self.root.tk.call("grab", "current", self.root)), owner)
+        finally:
+            speed.tk.call("ttk::combobox::Unpost", speed)
+            self.wait()
+        self.assertIs(self.root.grab_current(), dialog)
+        self.click("Cancel")
+        self.assertIsNone(self.root.grab_current())
+        self.root.after_cancel(self.app._timer)
+        self.app._timer_tick()
+        self.assertTrue(self.app._scanning)
+        self.wait()
+
+    def test_waiting_and_explicit_simulator(self):
+        self.assertTrue(self.app.waiting)
+        self.assertFalse(self.app.connection["simulated"])
+        self.assertIsNone(self.app.status)
+        self.app.connection_dialog()
+        self.wait()
+        dialog = self.root.grab_current()
+        tabs = next(w for w in descendants(dialog) if isinstance(w, ttk.Notebook))
+        self.assertEqual(tabs.tab("current", "text"), "Serial (read only)")
+        tabs.select(1)
+        self.click("Connect")
+        self.assertTrue(self.app.simulated)
+        self.assertEqual(self.app.connection["profile"], "2.06")
+
+    def test_auto_connect_on_overview_only(self):
+        transport = SimulatedTransportFactory("fw271-format07", port="TEST")
+        self.app.show("service")
+        self.wait()
+        self.ports.return_value = [SerialPortInfo("TEST", vid=0x0403, pid=0x6001)]
+        with patch.object(workspace, "SerialTransport", transport):
+            self.app._next = 0
+            self.root.after_cancel(self.app._timer)
+            self.app._timer_tick()
+            self.assertFalse(self.app.pending)
+            self.app.show("overview")
+            self.root.after_cancel(self.app._timer)
+            self.app._timer_tick()
+            self.wait()
+        self.assertTrue(self.app.connected)
+        self.assertFalse(self.app.simulated)
+        self.assertEqual(self.app.connection["profile"], "2.71")
+        self.assertTrue(self.app.connection["read_only"])
+        self.assertIsNotNone(self.app.status)
+
+
+class DesktopTests(DesktopCase):
     def test_help_displays_modification_risks_and_copyable_support_contacts(self):
         self.app.help()
         self.wait()
@@ -163,6 +266,26 @@ class DesktopTests(unittest.TestCase):
         for name in ("logs", "checkout"):
             self.app.show(name)
             self.wait()
+
+    def test_patch_result_cleared_on_switch_and_failed_open(self):
+        page = self.app.pages["monitor"]
+        initial = page.patch_result["text"]
+        page.check_patch.invoke()
+        self.wait()
+        self.assertNotEqual(page.patch_result["text"], initial)
+        self.app.switch("connect", profile="2.71")
+        self.wait()
+        page = self.app.pages["monitor"]
+        self.assertEqual(page.patch_result["text"], initial)
+        page.check_patch.invoke()
+        self.wait()
+        with patch.object(workspace, "SerialTransport", side_effect=OSError("busy")), patch.object(
+                workspace, "list_serial_ports", return_value=[SerialPortInfo("TEST")]):
+            self.app.switch("connect", port="TEST", ack_live=True)
+            self.wait()
+        self.assertFalse(self.app.connected)
+        self.assertNotIn("monitor", self.app.pages)
+        self.assertFalse(page.patch_result.winfo_exists())
 
     def test_live_is_preview_only_and_no_simulator_inputs(self):
         transport = SimulatedTransportFactory("fw271-format07", port="TEST")

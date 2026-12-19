@@ -120,16 +120,16 @@ def verify_omf1() -> None:
     application[0x1800:0x1802] = (0x0064, 0x2800)
     requests = packets("omf1")
     for index, (packet, expected) in enumerate(zip(requests, transfer(application), strict=True)):
-        require(packet == expected, f"Unexpected OMF-BL v1.0 packet {index}")
+        require(packet == expected, f"Unexpected OMF1 packet {index}")
         address = int.from_bytes(packet[2:4], "little")
         check_reply(address, exchange(cpu, packet, 4, 4_000_000 if address == COMMIT else 10_000))
         require(len(cpu.flash_writes) == (0 if index < 2 else index),
-                f"Unexpected write count at OMF-BL v1.0 reply {index}")
+                f"Unexpected write count at OMF1 reply {index}")
     check_idle(cpu, 0x1800)
     rows = [COMMIT, COMMIT + 4, *range(4, COMMIT, 4), COMMIT]
     check_memory(cpu, dict(enumerate(expected_flash(application))), initial.eeprom, rows)
     check_restarts(initial, cpu, 0x1800, requests[0])
-    print(f"PASS OMF-BL v1.0: {len(rows)} row commits, idle handoff, cold boot and re-entry")
+    print(f"PASS OMF1: {len(rows)} row commits, idle handoff, cold boot and re-entry")
 
 
 if __name__ == "__main__":

@@ -370,7 +370,11 @@ class SimulatedLoaderTransport:
         *,
         faults: SimulatedLoaderFaults | None = None,
         initial_program_words: Mapping[int, int] | None = None,
+        initial_eeprom: bytes | None = None,
     ):
+        if initial_eeprom is not None and (type(initial_eeprom) is not bytes or len(initial_eeprom) != 256):
+            raise ValueError("The loader EEPROM must contain 256 bytes")
+        self.eeprom = bytearray(initial_eeprom) if initial_eeprom is not None else None
         self.faults = faults or SimulatedLoaderFaults()
         self.incoming = bytearray()
         self.writes: list[bytes] = []
@@ -439,11 +443,13 @@ class SimulatedLoaderTransport:
         byte_count = frame[3]
         checksum = frame[4]
         data = frame[5:]
+        settings = (self.eeprom is not None and 0x2100 <= word_address
+                    and word_address + byte_count // 2 <= 0x2200 and not any(data[::2]))
         structurally_valid = (
             2 <= byte_count <= 32
             and byte_count % 2 == 0
             and len(data) == byte_count
-            and word_address + byte_count // 2 <= 0x2000
+            and (word_address + byte_count // 2 <= 0x2000 or settings)
         )
         if not structurally_valid:
             self.incoming.extend(b"\x00")
@@ -467,6 +473,13 @@ class SimulatedLoaderTransport:
         if write_failures:
             self.faults.write_failures[word_address] = write_failures - 1
             self.incoming.extend(LOADER_WRITE_FAILED_RESPONSE)
+            return
+
+        if settings:
+            offset = word_address - 0x2100
+            self.eeprom[offset:offset + byte_count // 2] = data[1::2]
+            self.blocks_accepted += 1
+            self.incoming.extend(LOADER_WRITE_VERIFIED_RESPONSE)
             return
 
         updates_by_row: dict[int, dict[int, int]] = {}

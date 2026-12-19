@@ -261,7 +261,7 @@ def main():
     args = parser.parse_args()
     if args.screens:
         args.screens.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as tmp, Workspace(Path(tmp)) as app, create_server(app) as server, sync_playwright() as p:
+    with TemporaryDirectory() as tmp, Workspace(Path(tmp), simulate=True) as app, create_server(app) as server, sync_playwright() as p:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         errors = []

@@ -41,6 +41,7 @@ openmaxfire = "openmaxfire.app.cli:main"
 maxfirectl = "openmaxfire.cli:main"
 
 [tool.setuptools.package-data]
+"openmaxfire" = ["service_catalog.dat", "dependencies.toml"]
 "openmaxfire.app" = ["static/*"]
 "openmaxfire.app.desktop" = ["*.png"]
 

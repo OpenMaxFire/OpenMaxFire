@@ -1,0 +1,11 @@
+# External dependency checked before application startup.
+# These are Microchip's installers, opened by request from a local interface.
+[pickit3]
+name = "Microchip MPLAB X IPE"
+version = "6.20"
+archive_url = "https://www.microchip.com/en-us/tools-resources/microcontroller-microprocessor-tools/archives/mplab-ecosystem"
+
+[pickit3.installers]
+linux = "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/MPLABX-v6.20-linux-installer.tar"
+win32 = "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/MPLABX-v6.20-windows-installer.exe"
+darwin = "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/MPLABX-v6.20-osx-installer.dmg"

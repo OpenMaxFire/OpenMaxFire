@@ -247,9 +247,18 @@ export function renderFaults(){
 
 export async function renderDiagnostics(){
   view(`<div class="stack">${card('Controller diagnostics',`<p>Read the controller identity, sensors and full 256-byte settings image. Check the link, checksum and format without changing settings.</p>
-    <div class="row">${button('Run diagnostics','pulse','id="diagnose"','primary')}${button('Connection details','chip','id="info"')}</div>`)}
+    <div class="row">${button('Run diagnostics','pulse','id="diagnose"','primary')}${button('Connection details','chip','id="info"')}${button('Check firmware patch','search','id="checkPatch"')}</div>
+    <div id="patchResult" role="status"></div>`)}
     <div id="diagnosis"></div></div>`);
   $('#info').onclick=()=>run(async()=>{const {history,...info}=await api('info');details('Connection details',info);});
+  $('#checkPatch').onclick=()=>run(async()=>{
+    const result=$('#patchResult');
+    result.textContent='Checking the firmware patch…';
+    try{
+      const d=await api('check-patch');
+      result.innerHTML=message(d.message,['detected','absent'].includes(d.status)?'info':'warn');
+    }catch(e){result.innerHTML=message('Patch check failed. '+e.message,'bad');}
+  });
   $('#diagnose').onclick=()=>run(async()=>{
     const panel=$('#diagnosis');
     panel.innerHTML=message('Reading the controller. A complete image can take a while over serial.');

@@ -4,6 +4,7 @@ from pathlib import Path
 from struct import pack
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from openmaxfire.firmware import FirmwareImage
 from openmaxfire.pickit import serialize_intel_hex
@@ -62,7 +63,7 @@ class BenchReadbackTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify("stock", self.before, self.export(altered))
 
-    def test_omf1_requires_correct_crc_and_full_idle_application(self):
+    def omf_idle_pair(self):
         original = dict(self.memory)
         original.update(enumerate(pack("<8192H", *blank_flash())))
         before = self.export(original, "before.hex")
@@ -71,6 +72,12 @@ class BenchReadbackTests(unittest.TestCase):
         app[0x1800:0x1802] = [0x0064, 0x2800]
         final = dict(original)
         final.update(enumerate(pack("<8192H", *expected_flash(app))))
+        return before, final
+
+    def test_omf1_requires_correct_crc_and_full_idle_application(self):
+        # The fixed idle diagnostic pins v1.0, while the build helper defaults to v1.1.
+        with patch("tools.verify_omf_loader.HEX", ROOT / "firmware/openmaxfire/v1.0/bootloader.hex"):
+            before, final = self.omf_idle_pair()
         self.assertTrue(verify("omf1", before, self.export(final))["matched_expected_readback"])
         with self.assertRaisesRegex(ValueError, "--full"):
             verify("omf1", before, self.export(final), full=True)
@@ -79,3 +86,8 @@ class BenchReadbackTests(unittest.TestCase):
             altered[word * 2] ^= 1
             with self.assertRaisesRegex(ValueError, "unexpected readback"):
                 verify("omf1", before, self.export(altered))
+
+    def test_omf1_rejects_v11_even_with_correct_idle_application(self):
+        before, final = self.omf_idle_pair()
+        with self.assertRaisesRegex(ValueError, "resident code does not match omf1"):
+            verify("omf1", before, self.export(final))

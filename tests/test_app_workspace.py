@@ -16,7 +16,7 @@ class WorkspaceTests(unittest.TestCase):
         self.directory = Path(self.enterContext(TemporaryDirectory())) / "data"
         self.clock = self.enterContext(patch.object(workspace, "time"))
         self.clock.monotonic.return_value = 20.0
-        self.app = self.enterContext(workspace.Workspace(self.directory))
+        self.app = self.enterContext(workspace.Workspace(self.directory, simulate=True))
 
     def run_action(self, action, **params):
         result = self.app.run(action, **params)
@@ -26,7 +26,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_startup_and_history_never_use_a_port_or_seed_the_audit(self):
         with patch.object(workspace, "SerialTransport") as port:
-            with workspace.Workspace(self.directory) as app:
+            with workspace.Workspace(self.directory, simulate=True) as app:
                 count = app.session.audit.checkpoint()
                 info = app.run("info")
                 self.assertEqual(info["connection"]["profile"], "2.06")
@@ -41,7 +41,40 @@ class WorkspaceTests(unittest.TestCase):
             port.assert_not_called()
             with self.assertRaises(RuntimeError):
                 app.run("connect")
-        self.assertFalse(self.directory.exists())
+        self.assertEqual(list(self.directory.iterdir()), [self.directory / "logs"])
+
+    def test_default_disconnected_no_hardware_discovery(self):
+        with patch.object(workspace, "list_serial_ports", side_effect=AssertionError), \
+                patch.object(workspace, "SerialTransport", side_effect=AssertionError), \
+                workspace.Workspace(self.directory) as app:
+            for _ in range(2):
+                state = app.run("info")["connection"]
+                self.assertFalse(state["connected"] or state["auto_connect"])
+
+    def test_opt_in_hotplug_selects_one_ftdi_and_disconnect_pauses_discovery(self):
+        factory = SimulatedTransportFactory("fw202-format04", port="J3")
+        ports = [SerialPortInfo("other")]
+        cable = SerialPortInfo("J3", vid=0x0403, pid=0x6001)
+        with patch.object(workspace, "list_serial_ports", return_value=ports), \
+                patch.object(workspace, "SerialTransport", factory), patch("time.sleep"), \
+                workspace.Workspace(self.directory, auto_connect=True) as app:
+            initial = app.run("info")
+            self.assertIsNone(initial["identity"])
+            self.assertFalse(initial["connection"]["simulated"])
+            self.assertTrue(initial["connection"]["auto_connect"])
+            self.assertIsNone(app.session)
+            ports.extend([cable, SerialPortInfo("extra", vid=0x0403, pid=0x6001)])
+            self.assertFalse(app.run("info")["connection"]["connected"])
+            self.assertEqual(len(factory.transports), 0)
+            ports.pop()
+            fresh = app.run("info")["connection"]
+            self.assertTrue(fresh["connected"] and fresh["read_only"])
+            self.assertEqual(fresh["profile"], "2.02")
+            self.assertNotEqual(initial["connection"]["session_id"], fresh["session_id"])
+            app.run("disconnect")
+            self.assertFalse(app.run("info")["connection"]["connected"])
+            self.assertTrue(app.run("connect", auto=True)["connection"]["connected"])
+            self.assertTrue(all(cmd[1:2] == b"R" for t in factory.transports for cmd in t.writes))
 
     def test_profiles_apply_and_verify_controls_through_real_session(self):
         for p in PROFILES:
@@ -93,7 +126,7 @@ class WorkspaceTests(unittest.TestCase):
                 self.assertEqual(on["after"]["operating_state"]["phase"], "prefill")
                 self.clock.monotonic.return_value += 9
                 self.assertEqual(self.run_action("status")["snapshot"]["current_heat_level"], 8)
-        self.assertFalse(self.directory.exists())
+        self.assertEqual(list(self.directory.iterdir()), [self.directory / "logs"])
 
     def test_refresh_retains_sample_ages_and_heat_changes_until_new_connection(self):
         first = self.run_action("info")["history"]
@@ -236,6 +269,7 @@ class WorkspaceTests(unittest.TestCase):
                 patch.object(workspace, "list_serial_ports", return_value=[SerialPortInfo("COM2")]):
             for action, cases in {
                 "info": [{"path": "secret"}], "firmware": [{}], "ports": [{"open": True}],
+                "check-patch": [{"apply": True}, {"address": 0}, {"expected_session_id": "old"}],
                 "connect": [{"profile": "2.73"}, {"port": "COM2"}, {"port": "COM2", "ack_live": 1},
                             {"ack_live": True, "port": "COM2", "profile": "2.06"},
                             {"ack_live": True, "port": "COM2", "baudrate": 9600.0},
@@ -273,6 +307,16 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(self.app.session.audit.checkpoint(), marker)
             self.assertNotIn("history", self.run_action("info"))
             port = factory.transports[-1]
+            self.assertFalse(any(cmd in (b"CRF0", b"CRF1") for t in factory.transports for cmd in t.writes))
+            port.controller.registers.update({("C", 0xF0): 0x4F, ("C", 0xF1): 0xA1})
+            before = len(port.writes)
+            result = self.run_action("check-patch")
+            self.assertEqual(port.writes[before:], [b"CRF0", b"CRF1"])
+            self.assertEqual((result["status"], result["version"]), ("detected", 1))
+            self.assertTrue(result["connection"]["read_only"])
+            self.assertEqual(result["session_features"], info["session_features"])
+            port.controller.faults.drop_reads.add(("C", 0xF1))
+            self.assertEqual(self.run_action("check-patch")["status"], "timeout")
             port.queue_incoming(b"CR04AA\n")
             port.controller.registers["C", 4] = 35
             marker = self.app.session.audit.checkpoint()
@@ -314,7 +358,7 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.app.run("control", command="up", apply=True, expected_session_id=first)
         self.assertEqual(self.run_action("status")["snapshot"]["target_heat_level"], 4)
-        self.assertFalse(self.directory.exists())
+        self.assertEqual(list(self.directory.iterdir()), [self.directory / "logs"])
 
     def test_failed_live_open_retires_simulator_instead_of_silently_reusing_it(self):
         token = self.run_action("info")["connection"]["session_id"]

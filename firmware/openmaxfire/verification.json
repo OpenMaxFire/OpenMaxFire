@@ -1,390 +1,43 @@
 {
-  "scope": "Offline PIC instruction simulation only",
+  "loader": "OMF-BL v1.1",
   "build": {
-    "asm_sha256": "b78261d91c1b7e2e9e62520299a92b2835a4976952e9b435f2decf7635b4ad0a",
-    "hex_sha256": "28401c5c06f49fe3df383926455c6e6dc0fa37680d3061432b95289a67137711",
-    "resident_code_words": 376,
+    "asm_sha256": "80b379f24dc95dda17f90f88211f8c968e2401f9a12d97e0427e349c1a036bf2",
+    "hex_sha256": "bf01ba5397baec77abc1e31ebd04be07d9f8e1caa6478af31c642fd794d7f8ce",
+    "resident_code_words": 374,
     "transaction_words": 8,
     "reserved_words": 384,
     "reset_words_outside_region": 4,
     "rebuilt": true
   },
-  "python": [
+  "scope": "C99 PIC interpreter and host adapter. No UART timing, hardware or EEPROM testing.",
+  "transfers": [
     {
-      "lineage": "5215",
-      "version": "2.02",
-      "logical_sha256": "426dc870f109ff39899922edcf3191755f66f04f9bc580682b45f0c31ef907ec",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0804",
-        "CR0b02",
-        "CR0c02"
-      ],
-      "loader_instructions_including_cold_reset": 9361754,
-      "handoff_and_cold_reset": "1800",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0804",
-        "CR0b02",
-        "CR0c02"
-      ],
-      "seeded_after_handoff": true
+      "from": "2.02",
+      "to": "2.06",
+      "matching_backup_reads": 2,
+      "write_count_during_backup": 0,
+      "rows": 1952,
+      "handoff": true,
+      "before_sha256": "16f9a4ce4d0358c1c464108fbf093669ff7a5167d4f9cce610d7ddab327de392",
+      "after_sha256": "261c4e9dc7d46d2e8eac2cffc0d511a891380080dcdb1c3a2326a8fec1ff4e51",
+      "program_words_compared": 8192
     },
     {
-      "lineage": "5215",
-      "version": "2.06",
-      "logical_sha256": "fb2b5e0ca7bacba2845ad5742fa6d879ad8109a66839fe04ad50d046c87bb1cb",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0805",
-        "CR0b02",
-        "CR0c06"
-      ],
-      "loader_instructions_including_cold_reset": 9359059,
-      "handoff_and_cold_reset": "1800",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0805",
-        "CR0b02",
-        "CR0c06"
-      ],
-      "seeded_after_handoff": false
-    },
-    {
-      "lineage": "5215",
-      "version": "2.70",
-      "logical_sha256": "7d5e57f61a258536d34c5e441309fd126178e3e5201a8f9dd4bd89b3463c5d45",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c70"
-      ],
-      "loader_instructions_including_cold_reset": 9349791,
-      "handoff_and_cold_reset": "1800",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c70"
-      ],
-      "seeded_after_handoff": false
-    },
-    {
-      "lineage": "5215",
-      "version": "2.71",
-      "logical_sha256": "850197bbf2d52fcb8c28850658deb060c44435d3aded870fe56e9fade292b72f",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c71"
-      ],
-      "loader_instructions_including_cold_reset": 9354495,
-      "handoff_and_cold_reset": "1825",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c71"
-      ],
-      "seeded_after_handoff": false
-    },
-    {
-      "lineage": "factory",
-      "version": "2.06",
-      "logical_sha256": "3f73412605e74b226249c07fa69f87c123b3d369e4ef7af09c1278d1ab27aa96",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0805",
-        "CR0b02",
-        "CR0c06"
-      ],
-      "loader_instructions_including_cold_reset": 9357946,
-      "handoff_and_cold_reset": "1800",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0805",
-        "CR0b02",
-        "CR0c06"
-      ],
-      "seeded_after_handoff": false
-    },
-    {
-      "lineage": "factory",
-      "version": "2.70",
-      "logical_sha256": "ff3a2b4e0ac659abbf680c2184bd5726e7ee3f319bb1016647a5ba40fb6acd15",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c70"
-      ],
-      "loader_instructions_including_cold_reset": 9352591,
-      "handoff_and_cold_reset": "1800",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c70"
-      ],
-      "seeded_after_handoff": false
-    },
-    {
-      "lineage": "factory",
-      "version": "2.71",
-      "logical_sha256": "340316de3e33891e948221aea20fdfcd1c4079d9258c9b4f916aad1f62fa4247",
-      "program_words_compared": 8192,
-      "application_rows": 1952,
-      "physical_row_commits": 1954,
-      "frames_checked": 1955,
-      "post_commit_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c71"
-      ],
-      "loader_instructions_including_cold_reset": 9353984,
-      "handoff_and_cold_reset": "1825",
-      "post_reset_reads": [
-        "CR0000",
-        "CR0807",
-        "CR0b02",
-        "CR0c71"
-      ],
-      "seeded_after_handoff": false
+      "from": "2.06",
+      "to": "2.02",
+      "matching_backup_reads": 2,
+      "write_count_during_backup": 0,
+      "rows": 1952,
+      "handoff": true,
+      "before_sha256": "261c4e9dc7d46d2e8eac2cffc0d511a891380080dcdb1c3a2326a8fec1ff4e51",
+      "after_sha256": "16f9a4ce4d0358c1c464108fbf093669ff7a5167d4f9cce610d7ddab327de392",
+      "program_words_compared": 8192
     }
   ],
-  "independent": {
-    "engine": "independent C99 PIC14 interpreter",
-    "transitions": [
-      [
-        "5215/2.02",
-        "5215/2.02"
-      ],
-      [
-        "5215/2.06",
-        "5215/2.02"
-      ],
-      [
-        "5215/2.70",
-        "5215/2.02"
-      ],
-      [
-        "5215/2.71",
-        "5215/2.02"
-      ],
-      [
-        "factory/2.06",
-        "5215/2.02"
-      ],
-      [
-        "factory/2.70",
-        "5215/2.02"
-      ],
-      [
-        "factory/2.71",
-        "5215/2.02"
-      ],
-      [
-        "5215/2.02",
-        "5215/2.06"
-      ],
-      [
-        "5215/2.06",
-        "5215/2.06"
-      ],
-      [
-        "5215/2.70",
-        "5215/2.06"
-      ],
-      [
-        "5215/2.71",
-        "5215/2.06"
-      ],
-      [
-        "factory/2.06",
-        "5215/2.06"
-      ],
-      [
-        "factory/2.70",
-        "5215/2.06"
-      ],
-      [
-        "factory/2.71",
-        "5215/2.06"
-      ],
-      [
-        "5215/2.02",
-        "5215/2.70"
-      ],
-      [
-        "5215/2.06",
-        "5215/2.70"
-      ],
-      [
-        "5215/2.70",
-        "5215/2.70"
-      ],
-      [
-        "5215/2.71",
-        "5215/2.70"
-      ],
-      [
-        "factory/2.06",
-        "5215/2.70"
-      ],
-      [
-        "factory/2.70",
-        "5215/2.70"
-      ],
-      [
-        "factory/2.71",
-        "5215/2.70"
-      ],
-      [
-        "5215/2.02",
-        "5215/2.71"
-      ],
-      [
-        "5215/2.06",
-        "5215/2.71"
-      ],
-      [
-        "5215/2.70",
-        "5215/2.71"
-      ],
-      [
-        "5215/2.71",
-        "5215/2.71"
-      ],
-      [
-        "factory/2.06",
-        "5215/2.71"
-      ],
-      [
-        "factory/2.70",
-        "5215/2.71"
-      ],
-      [
-        "factory/2.71",
-        "5215/2.71"
-      ],
-      [
-        "5215/2.02",
-        "factory/2.06"
-      ],
-      [
-        "5215/2.06",
-        "factory/2.06"
-      ],
-      [
-        "5215/2.70",
-        "factory/2.06"
-      ],
-      [
-        "5215/2.71",
-        "factory/2.06"
-      ],
-      [
-        "factory/2.06",
-        "factory/2.06"
-      ],
-      [
-        "factory/2.70",
-        "factory/2.06"
-      ],
-      [
-        "factory/2.71",
-        "factory/2.06"
-      ],
-      [
-        "5215/2.02",
-        "factory/2.70"
-      ],
-      [
-        "5215/2.06",
-        "factory/2.70"
-      ],
-      [
-        "5215/2.70",
-        "factory/2.70"
-      ],
-      [
-        "5215/2.71",
-        "factory/2.70"
-      ],
-      [
-        "factory/2.06",
-        "factory/2.70"
-      ],
-      [
-        "factory/2.70",
-        "factory/2.70"
-      ],
-      [
-        "factory/2.71",
-        "factory/2.70"
-      ],
-      [
-        "5215/2.02",
-        "factory/2.71"
-      ],
-      [
-        "5215/2.06",
-        "factory/2.71"
-      ],
-      [
-        "5215/2.70",
-        "factory/2.71"
-      ],
-      [
-        "5215/2.71",
-        "factory/2.71"
-      ],
-      [
-        "factory/2.06",
-        "factory/2.71"
-      ],
-      [
-        "factory/2.70",
-        "factory/2.71"
-      ],
-      [
-        "factory/2.71",
-        "factory/2.71"
-      ]
-    ],
-    "transitions_verified": 49,
-    "row_reset_probes": 13664,
-    "first_row_instruction_boundaries": 2631,
-    "single_bit_packet_faults": 128,
-    "illegal_address_probes": 393,
-    "corrupt_boot_probes": 63,
-    "bad_image_crc_rejected_then_restarted": 7
+  "interruption": {
+    "after_data_rows": 2,
+    "busy_read_rejected": true,
+    "recovery_backup_matched": true,
+    "full_resend_and_handoff": true
   }
 }

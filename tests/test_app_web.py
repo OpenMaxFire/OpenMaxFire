@@ -60,7 +60,7 @@ class BrowserBridgeTests(unittest.TestCase):
         for name in (
             "index.html", "app.js", "monitor.js", "ui.js", "chart.js", "checkout.js",
             "quick.js", "help.js", "instruments.js", "instruments.css", "controls.css",
-            "settings.js", "logs.js", "app.css", "settings.css", "checkout.css", "logs.css",
+            "settings.js", "logs.js", "service.js", "service.css", "app.css", "settings.css", "checkout.css", "logs.css",
             "Inter.woff2", "stove.svg", "mark.svg",
         ):
             with self.subTest(name=name):
@@ -69,6 +69,9 @@ class BrowserBridgeTests(unittest.TestCase):
                 self.assertTrue(content)
                 if name == "index.html":
                     self.assertIn(b'OpenMaxFire', content)
+                elif name == "instruments.js":
+                    self.assertIn(b"Check firmware patch", content)
+                    self.assertIn(b"api('check-patch')", content)
                 elif name == "help.js":
                     self.assertIn(b"bricked controller, fire", content)
                     self.assertIn(b"mailto:contact@openmaxfire.com", content)
@@ -145,15 +148,19 @@ class BrowserBridgeTests(unittest.TestCase):
 
     def test_workspace_guards_survive_http_dispatch(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.server.app = self.enterContext(Workspace(root))
+        self.server.app = self.enterContext(Workspace(root, simulate=True))
         serial = self.enterContext(patch("openmaxfire.app.workspace.SerialTransport"))
         ports = self.enterContext(patch("openmaxfire.app.workspace.list_serial_ports"))
         status, _, body = self.request(body=b'{"action":"info"}')
         self.assertEqual(status, 200)
         connection = json.loads(body)["data"]["connection"]
         self.assertTrue(connection["simulated"])
+        status, _, body = self.request(body=b'{"action":"check-patch"}')
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["data"]["status"], "absent")
         for action, params in (
             ("connect", {"port": "dummy", "ack_live": False}),
+            ("check-patch", {"apply": True}),
             ("control", {"expected_session_id": "obsolete", "command": "up", "apply": True}),
             ("replay", {"path": "capture.jsonl"}),
             ("backup", {"path": "backup.json"}),
@@ -165,7 +172,58 @@ class BrowserBridgeTests(unittest.TestCase):
                 self.assertFalse(json.loads(body)["ok"])
         ports.assert_not_called()
         serial.assert_not_called()
-        self.assertEqual(list(root.iterdir()), [])
+        self.assertEqual(list(root.iterdir()), [root / "logs"])
+
+    def test_service_preview_and_backup_lock_on_the_loopback_bridge(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.server.app = self.enterContext(Workspace(root, simulate=True))
+
+        def invoke(action, expected=200, **params):
+            raw = json.dumps({"action": action, "params": params}).encode()
+            status, _, body = self.request(body=raw)
+            self.assertEqual(status, expected, body[:300])
+            return json.loads(body).get("data")
+
+        state = invoke("service-info")
+        self.assertEqual(state["mode"], "sim")
+        self.assertFalse(state["can_flash"])
+        target = dict(version="2.71", loader="omf1", patch=True, route="j5")
+        invoke("service-plan", 400, **target)
+        self.assertFalse(invoke("service-backup", kind="settings")["can_flash"])
+        self.assertTrue(invoke("service-backup")["can_flash"])
+        preview = invoke("service-plan", **target)["plan"]
+        self.assertEqual(preview["migration"]["target_format"], 7)
+        confirmation = dict(token=preview["token"], ack=True, confirm=preview["confirm"])
+        invoke("service-flash", 400, **{**confirmation, "confirm": "wrong"})
+        invoke("service-flash", 400, **confirmation)
+        second = invoke("service-plan", **target)["plan"]
+        self.assertNotEqual(preview["token"], second["token"])
+        confirmation = dict(token=second["token"], ack=True, confirm=second["confirm"])
+        written = invoke("service-flash", **confirmation)
+        self.assertFalse(written["can_flash"])
+        self.assertEqual((written["version"], written["patch"], written["loader"]), ("2.71", 1, "omf1"))
+        invoke("service-flash", 400, **confirmation)
+        limited = invoke("service-open", mode="unknown", ack=True)
+        self.assertTrue(limited["connection"]["restricted"])
+        self.assertTrue(limited["unsupported"])
+        invoke("status", 400)
+        invoke("service-enter", 400)
+        self.assertFalse(limited["can_flash"])
+        self.assertTrue(invoke("service-backup")["can_flash"])
+
+    def test_stale_browser_cannot_probe_the_replacement_source(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.server.app = self.enterContext(Workspace(root, simulate=True))
+        _, _, body = self.request(body=b'{"action":"check-patch"}')
+        first_id = json.loads(body)["data"]["connection"]["session_id"]
+        _, _, body = self.request(body=b'{"action":"connect","params":{"profile":"2.71"}}')
+        self.assertNotEqual(first_id, json.loads(body)["data"]["connection"]["session_id"])
+        stale = {"action": "check-patch", "params": {"expected_session_id": first_id}}
+        with patch("openmaxfire.app.workspace.detect_firmware_patch") as probe:
+            status, _, body = self.request(body=json.dumps(stale).encode())
+            self.assertEqual(status, 400)
+            self.assertFalse(json.loads(body)["ok"])
+            probe.assert_not_called()
 
     def test_no_cross_site_access_or_token_fallback(self):
         for headers in (

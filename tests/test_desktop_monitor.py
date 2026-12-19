@@ -33,7 +33,7 @@ class MonitorTests(unittest.TestCase):
         from openmaxfire.app.desktop.monitor import MonitorPage
 
         directory = Path(self.enterContext(TemporaryDirectory()))
-        self.workspace = self.enterContext(Workspace(directory))
+        self.workspace = self.enterContext(Workspace(directory, simulate=True))
         self.errors = []
         self.root.report_callback_exception = lambda *error: self.errors.append(error)
         self.calls = []
@@ -109,6 +109,23 @@ class MonitorTests(unittest.TestCase):
         with patch("openmaxfire.app.desktop.monitor.save_file") as save:
             page.save_report.invoke()
             self.assertEqual(save.call_args.args[2]["backup_sha256"], page.report["backup_sha256"])
+
+    def test_patch_check_is_explicit_and_replaces_the_previous_result(self):
+        page = self.page
+        page.select("diagnostics")
+        page.tick(self.workspace.run("status"))
+        self.assertFalse(self.calls)
+        with patch("openmaxfire.app.workspace.detect_firmware_patch", side_effect=[
+            {"status": "detected", "message": "Patch detected."},
+            {"status": "timeout", "message": "Patch status unknown."},
+        ]):
+            page.check_patch.invoke()
+            self.assertEqual(page.patch_result.cget("text"), "Patch detected.")
+            page.check_patch.invoke()
+            self.assertEqual(page.patch_result.cget("text"), "Patch status unknown.")
+        self.assertEqual(self.calls, [("check-patch", {})] * 2)
+        self.assertFalse(page.check_patch.instate(["disabled"]))
+        self.assertTrue(page.save_report.instate(["disabled"]))
 
     def test_chart_inspection_keeps_sample_and_exports_missing_values_as_empty(self):
         page = self.page

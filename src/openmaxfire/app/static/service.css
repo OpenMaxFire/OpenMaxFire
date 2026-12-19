@@ -1,0 +1,57 @@
+.svc{container-type:inline-size}
+.svc-overview{padding:20px 23px;background:linear-gradient(115deg,#172c3a,#30495a);color:#fff;border-radius:var(--radius)}
+.svc-overview h2{font-size:19px}
+.svc-overview .btn{color:#fff;background:#ffffff10;border-color:#ffffff54}
+.svc-overview .btn:hover:not(:disabled){background:#ffffff22;border-color:#ffffff98}
+.svc-overview .icon{color:#ffae7f}
+.svc-phase{font-size:12px;padding:4px 9px;border-radius:20px;background:#ffffff18;color:#e1ebf1}
+.svc-facts,.svc-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc-facts{border-top:1px solid #ffffff24;padding-top:15px;margin-top:16px}
+.svc-facts span,.svc-counts span{display:block;color:#baccd8;font-size:12px}
+.svc-facts b,.svc-counts b{display:block;font-size:16px;margin-top:2px;overflow-wrap:anywhere}
+.svc-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;align-items:start}
+.svc .stack p{margin-bottom:0}
+.svc .card-body .stack{gap:14px}
+.svc .card-body h3+p,.svc .card-body h3+code,.svc .field+.tiny,.svc .row+.tiny{display:block;margin-top:5px}
+.svc .card-body h3+p,.svc .tiny{color:var(--muted)}
+.svc .card-body h3+p{font-size:13px}
+.svc .card-body p,.svc .card-body .row,.svc .card-body summary,.svc-source p{overflow-wrap:anywhere}
+.svc-path,.svc-counts{background:var(--soft);padding:12px 14px;border-radius:10px}
+.svc-path code{padding:0;user-select:all}
+.svc-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.svc-counts span{color:var(--muted)}
+.svc-line{font-size:13px;color:var(--muted)}
+.svc-tabs{max-width:100%}
+.svc-check{align-items:flex-start;flex-wrap:nowrap}
+.svc-check input{margin-top:2px}
+.svc-port{align-items:end}
+.svc-port .field{flex:1;min-width:120px}
+.svc-source .btn{justify-content:start}
+.svc-migration{border-top:1px solid var(--line);padding-top:14px}
+.svc-migration ul{margin:0;padding-left:20px;font-size:13px;overflow-wrap:anywhere}
+.svc-migration li+li{margin-top:6px}
+.svc details summary,#svcFlashForm summary{cursor:pointer;color:#485e70;font-size:13px;font-weight:580}
+.svc details[open] summary,#svcFlashForm details[open] summary{margin-bottom:10px}
+.svc .message a{color:inherit;font-weight:640}
+.svc .message p{margin:3px 0 0}
+.svc .btn,.svc-source .btn{max-width:100%}
+.svc [role=status]:empty,#svcSourceDetails:empty{display:none}
+.svc [role=status]:not(:empty){scroll-margin-top:15px}
+#svcProgress:not(:empty){font-weight:600;color:#394d5d}
+#svcReview{scroll-margin:18px;min-width:0}
+#svcPhrase{font-family:ui-monospace,monospace}
+@container (max-width:805px){
+  .svc-grid{grid-template-columns:minmax(0,1fr)}
+  .svc-tabs{width:100%}
+}
+@container (max-width:590px){
+  .svc-overview{padding:16px}
+  .svc-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-tabs button{padding-inline:3px;white-space:normal;text-align:center}
+  .svc-tabs button .icon{display:none}
+  .svc .grid2{grid-template-columns:minmax(0,1fr)}
+}
+.svc-fields{padding:12px 14px;background:var(--soft);border-radius:10px;max-height:240px;overflow:auto;overflow-wrap:anywhere}
+.svc-fields p{font-family:ui-monospace,monospace}
+.svc-fields p+h3{margin-top:10px}

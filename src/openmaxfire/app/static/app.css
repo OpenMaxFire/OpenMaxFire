@@ -40,6 +40,7 @@ a{color:var(--accent)}
 .tiny{font-size:12px}
 .muted{color:var(--muted)}
 .skip{position:fixed;z-index:10;top:-100px;background:white;padding:14px}
+.skip:not(:focus){clip-path:inset(50%)}
 .skip:focus{top:0}
 .bare{color:var(--muted);padding:4px;line-height:1}
 .bare:hover{color:var(--accent)}
@@ -88,6 +89,8 @@ body.loading::after{position:fixed;content:'';width:100%;top:0;left:0;height:3px
 .empty,.plot-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:var(--radius);min-height:225px;color:var(--muted);gap:12px}
 .empty{background:white;border:1px solid var(--line);padding:28px;text-align:center}
 .empty h2{color:var(--ink)}
+.empty .row{justify-content:center}
+#waiting{max-width:60ch;overflow-wrap:anywhere}
 /* Workspace */
 #rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:#14232e;color:#d9e4eb;padding:0 16px;
  display:flex;flex-direction:column;z-index:5;overflow-y:auto}

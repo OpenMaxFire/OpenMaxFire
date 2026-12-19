@@ -24,7 +24,7 @@ from tools import omf_protocol as omf
 
 
 # Stock logical row 0 relocates to 1E84. Set PCLATH, then CLRWDT/GOTO 1E86.
-# OMF-BL v1.0 needs all 7,808 application words and a valid commit. Its conventional
+# OMF1 needs all 7,808 application words and a valid commit. Its conventional
 # startup jumps to CLRWDT/GOTO 1800. Neither loop writes a port or EEPROM.
 STOCK_IDLE_ROW = (0x3018, 0x008A, 0x0064, 0x2E86)
 # Write the idle loop first and keep it independent of every later row.
@@ -54,7 +54,7 @@ def packets(loader: str, *, full: bool = False) -> tuple[bytes, ...]:
         return (*frames, b"\xed")
     if loader == "omf1":
         if full:
-            raise ValueError("--full is for stock only. OMF-BL v1.0 always replaces the entire application.")
+            raise ValueError("--full is for stock only. OMF1 always replaces the entire application.")
         return tuple(omf.transfer(OMF_IDLE_IMAGE))
     raise ValueError("Unsupported resident loader. No generic write is available.")
 
@@ -173,11 +173,10 @@ def run(args: argparse.Namespace) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--loader", required=True, choices=LOADERS,
-                        help="known installed loader (omf1 selects OMF-BL v1.0)")
+    parser.add_argument("--loader", required=True, choices=LOADERS, help="known installed loader")
     parser.add_argument("--full", action="store_true",
                         help="overwrite the entire stock application instead of just the startup row. "
-                             "OMF-BL v1.0 always replaces the entire application")
+                             "OMF1 always replaces the entire application")
     parser.add_argument("--spare-id", required=True, help="physical label on the disposable PIC")
     parser.add_argument("--session-dir", type=Path, required=True, help="new evidence directory")
     parser.add_argument("--port", required=True, help="isolated J3 USB serial port")

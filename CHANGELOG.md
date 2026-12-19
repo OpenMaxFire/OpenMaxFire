@@ -6,10 +6,91 @@ artifacts keep their original versions and are indexed separately in
 
 ## Unreleased
 
-- The OpenMaxFire bootloader is now called [OMF-BL v1.0](wiki/OMF1.md).
-  Its protocol and the `omf1` command-line option are unchanged.
-  [OMF-CFW v1.0](wiki/Custom-firmware.md) is reserved for the planned
-  OpenMaxFire custom firmware.
+### 0.16.5 bench work, 18 December 2026
+
+- Open, preserve, compare and rebuild complete PIC images offline in the
+  shared API, desktop, browser and CLI. Startup is disconnected. Only
+  PICkit integration requires IPE, superseding the 0.16.3 startup rule.
+- Separate programmer operations from J3 traffic. Preserve the full
+  backup, plan, program evidence and independent verification.
+- Distinguish stock, OMF-BL v1.0, the H1 variant and v1.1. The name
+  OMF-CFW v1.0 remains reserved for the [planned application](wiki/Custom-firmware.md).
+- Record four full matches, an incomplete settings migration and a verified
+  external restore on a spare. Show EEPROM layout mismatches. See the
+  [handoff](docs/app/bench-handoff-20261218.md) before continuing.
+
+### 0.16.5 local service preview
+
+- Add a session-only 5.0 V PICkit 3 option for a removed PIC16F877A in an
+  isolated socket. The desktop, web app and CLI default to external power.
+  The same power selection applies to every read, write and verification.
+- Report missing target VDD separately from USB failures. Preserve the
+  original IPECMD diagnostics and never retry with power enabled.
+- Log the power selection. Block J3 updates in a powered socket session.
+
+### 0.16.4 local service preview
+
+- Start Microchip's Linux IPECMD launcher in its installation directory
+  so it can find `../etc/mplab_ipe.conf`. Keep HEX files in private
+  temporary folders and pass their full paths to the script.
+- Failed PICkit 3 calls now show IPECMD's message alongside its exit code.
+  The desktop offers a selectable report when the tool printed diagnostics.
+  Activity logs keep the operation and exit code without copying tool output.
+  The app still requires a verified read and never retries a failed write.
+
+### 0.16.3 local service preview
+
+- OpenMaxFire now requires Microchip MPLAB X IPE 6.20 at startup, including
+  for J3 and simulation. The launcher check runs before any device connection.
+- The setup prompt and `service setup-pickit --directory-path` remember a
+  valid installation for the current user. Help, version and setup commands
+  remain available if IPE is missing.
+
+### 0.16.2 local service preview
+
+- The PICkit 3 adapter now declares Microchip MPLAB X IPE 6.20 as an
+  external dependency. Desktop, web and CLI setup offer the official
+  installer and a local recheck. Missing software leaves the current
+  session intact. J3 monitoring and simulation work without IPE.
+
+### 0.16.1 local service preview
+
+- Fixed the Tkinter dropdown crash on Debian. Open menus now pause discovery
+  without interrupting desktop timers or losing the active dialog.
+- Added automatic detection of Microchip MPLAB X IPE 6.20 in its standard
+  installation folder. The desktop can select a launcher for this session
+  and checks the path before connecting. PICkit 3 hardware remains untested.
+
+### 0.16.0 local service preview
+
+- OMF-BL v1.1 identifies itself separately from v1.0 and returns all 8,192
+  program words over J3. The app checks two backup reads, a fresh comparison
+  before writing and a full program read after commit.
+- The CLI, desktop and web app offer firmware only, bootloader only, combined
+  image and full backup restore. Only J5 can change a bootloader.
+- J3 settings migration can use an in-session application backup. Full PICkit
+  backups remain required for J5, stock J3 and OMF-BL v1.0 J3.
+- Added private activity logs and per-update records. [Bench guide](docs/app/service.md)
+  and [emulator checks](firmware/openmaxfire/verification.json). Hardware untested.
+
+### 0.15.0 local service preview
+
+- Added [Service](docs/app/service.md) to the desktop, browser, shell and CLI.
+  Every write in Service requires a fresh, verified full backup.
+- Added stock-only J3 and OMF1 J3 application transfers, optional custom
+  applications on OMF1 and experimental PICkit 3 integration for main J5.
+- Added migration previews for all pairs of 04, 05 and 07, plus restoration
+  from a matching target settings backup. The app simulator can apply the
+  migration and demonstrate patch v1 recovery.
+- Restricted unverified controllers to backup and firmware service.
+  Physical programming with this build remains untested.
+
+
+- Added an optional read-only application patch check in Diagnostics and
+  `check-patch` in the CLI and shell. Existing identity and access checks stay in place.
+- Added [emulator-only recovery guard prototypes](firmware/openmaxfire/patch/README.md)
+  for 2.02, 2.06, 2.70 and 2.71. Physical recovery by command remains disabled.
+
 - Added a [MaxFire owner and service Wiki](wiki/Home.md) with a two-way
   connector directory, troubleshooting, format comparisons and software guides.
 - Corrected the panel cable to main J7. Main J2 runs to auxiliary J3.
@@ -22,7 +103,7 @@ artifacts keep their original versions and are indexed separately in
   evidence. Missing, changed or failed evidence stops the operation.
 - `loader-rehearsal` remains available for optional repeatability tests.
 - Add a separate [destructive J3 test](docs/guides/disposable-spare-write-test.md)
-  for a labeled spare running a known stock loader or OMF-BL v1.0. It writes a
+  for a labeled spare running a known stock or OMF1 loader. It writes a
   fixed idle program with no rehearsal. Includes an offline emulator test
   and a separate whole-chip comparison.
 

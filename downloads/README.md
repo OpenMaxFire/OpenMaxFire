@@ -1,5 +1,20 @@
 # Portable OpenMaxFire
 
+## 0.16.5 bench preview
+
+[Download the bench ZIP](OpenMaxFire-0.16.5-bench.zip) · [SHA-256](SHA256SUMS) ·
+[Physical and offline results](../docs/app/validation-20261218.md)
+
+This branch build can program a controller through a separate service
+workflow. Keep it on an unloaded isolated bench. It opens disconnected.
+For file-only work, extract the ZIP and run
+`python3 OpenMaxFire.pyz image desktop` with Python 3.11+ and Tk.
+To practice offline use `python3 OpenMaxFire.pyz --simulate desktop`.
+The catalog includes program words from the project's preserved inputs.
+No new chip backup, EEPROM export or private session log is included.
+
+## Earlier 0.14.0 download
+
 [Download OpenMaxFire 0.14.0 for Windows, macOS or Linux](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip) · [SHA-256](SHA256SUMS) · [App guide](../docs/app/README.md)
 
 This development snapshot includes the Python application, pySerial 3.5,
@@ -41,8 +56,8 @@ empty `dist` directory. Use the actual wheel filename for other versions.
 ```sh
 python -m pip install build pyserial==3.5
 python -m build --wheel
-python tools/build_app.py dist/openmaxfire-0.14.0-py3-none-any.whl
-python -I -S dist/OpenMaxFire.pyz status --brief
+python tools/build_app.py dist/openmaxfire-0.16.5-py3-none-any.whl
+python -I -S dist/OpenMaxFire.pyz --simulate status --brief
 ```
 
 The wheel supplies the app and library. The bundle exposes only the

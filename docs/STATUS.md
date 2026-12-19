@@ -1,13 +1,30 @@
 # Research status
 
-Software checkpoint **0.14.0**. The latest archived cable logs are from
+## 0.16.5 bench preview, 18 December 2026
+
+[Handoff](app/bench-handoff-20261218.md) · [Validation](app/validation-20261218.md) ·
+[84 recorded operations](../research/hardware-validation/2026-12-18/README.md)
+
+On one unloaded 9067-0604 spare, four OMF-BL v1.1 transfers ended with
+matching complete images. A fifth committed 2.70 but left 2.02 settings.
+J5 restored 2.06 / 05 / 21 with v1.1. The final J5 export matched the
+earlier backup byte for byte. This run used reset release. A true cold
+boot and a physical **stock bootloader** update remain open.
+
+The [service preview](app/service.md) starts disconnected and offers an
+offline image builder. It includes real hardware adapters. Use only a
+qualified, isolated bench. Simulation requires an explicit selection.
+
+## Earlier 0.14.0 checkpoint
+
+The most recent archived cable logs at that checkpoint were from
 September 2026. A [later bench report](../wiki/Bench-results.md) describes
 a PICkit 3 read, write and verification through main J5 and entry into both
 bootloaders through J3. The board used 120 V AC wall power. No date or raw
 logs are available for this session. The report does not establish safe
 isolation, a reliable J3 update or an independent readback.
 
-## What an owner can use today
+### Owner features in 0.14.0
 
 The [app](app/README.md) includes native Tk, local browser and terminal
 interfaces. It defaults to simulation. Connected controllers are read-only
@@ -22,7 +39,7 @@ uses a fixed idle program for the stock loader or OMF-BL v1.0. It is
 destructive and requires a matching loader response. Only offline results
 are available.
 
-## Bootloader evidence
+## Earlier bootloader evidence
 
 The [stock loader](reverse-engineering/bootloader.md) and the
 [OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md) use different
@@ -59,7 +76,7 @@ OpenMaxFire separates the following kinds of evidence.
 - **Owner-reported**: observations reported for stove 5215 without independent
   measurement.
 
-## Current API work
+## 0.14.0 API work
 
 The [non-flashing API](api/verification.md) now supports an end-to-end
 application workflow on four profiles. Linux verification includes a real
@@ -94,14 +111,14 @@ run establishes both levels independently under load. Physical control
 remains blocked. Firmware writes are experimental and limited to isolated
 bench tests on expendable hardware.
 
-## Executive checkpoint
+## 0.14.0 executive checkpoint
 
 | Track | Status | Next gate |
 | --- | --- | --- |
 | Preservation/research | Strong, reproducible corpus; all four preserved firmware generations have external Archive.org items | Recover an authenticated 2.73 image or other missing factory material |
 | Python API/CLI | 0.14.0 app and API support simulation, replay and connected reads | More physical read fixtures and evidence-backed semantic coverage |
 | Physical control | Exact 2.02 button bytes worked, but high-level execution remains blocked | Prove level changes and bound post-ON UART recovery with machine-verifiable outcomes |
-| Physical J3 loader | Generic path remains disabled after the historical block-0 failure. A separate target-powered ADuM1201/manual-reset zero-write command and prototype writer with a single built-in rehearsal are implemented and simulator-tested for the current 2.06-to-2.70 transition | Verify electrical readiness and external recovery, then review the in-session rehearsal and independent readback on expendable hardware |
+| Physical stock J3 loader | Generic path remains disabled after the historical block-0 failure. A separate target-powered ADuM1201/manual-reset zero-write command and prototype writer with a single built-in rehearsal are implemented and simulator-tested for the current 2.06-to-2.70 transition | Verify electrical readiness and external recovery, then review the in-session rehearsal and independent readback on expendable hardware |
 | Minimal J3 cable | **Physical qualification pending.** P0 is assembled, J3-3 measured 4.95 VDC, isolated 2.06 identity/monitoring and two matching EEPROM backups passed, and FTDI control wires are parked | Characterize partial power and isolation. For an authorized disposable write, collect independent readback |
 | Combined service adapter | Preserved protected J3/J5 fallback; design-input package exists | Promote only if P0 electrical/logic gates fail or direct ICSP is required |
 | Full replacement controller | Paused engineering reference. [C1 and U608 overlap by 0.53 mm](../hardware/openmaxfire-controller/CURRENT_STATUS.md) in the placement check. Routing and fabrication remain blocked | Resume only after the portable adapter qualifies the shared J3/J5 boundary |
@@ -195,8 +212,8 @@ then booted normally and returned matching J3 identity and EEPROM data. No
 post-program whole-chip readback or IPE log was retained.
 J3-3 is passively traced through approximately 100 ohms to PIC VDD and measured
 4.95 VDC to J3-4 on the current controller. It powers only the ADuM target side
-in P0; current capacity and transition behavior remain unqualified. No J3
-update/recovery path has been proven on sacrificial hardware.
+in P0; current capacity and transition behavior remain unqualified. A complete stock-loader J3
+update and recovery remain unproven on sacrificial hardware.
 Configuration and Checkout actuators remain simulator-only. The corrected
 loader framing is not yet physically requalified. The bare-FTDI/BREAK and
 direct RTS#/diode reset paths are retired. The new fixture-specific software

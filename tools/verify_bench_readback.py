@@ -13,8 +13,8 @@ from tools.omf_protocol import metadata
 
 
 # SHA-256 of little-endian word pairs for the physical reset vector and
-# immutable loader code. Stock includes 1E80–83. OMF-BL v1.0 uses that row for CRC.
-# Derived from the preserved stock extract and OMF-BL v1.0 HEX.
+# immutable loader code. Stock includes 1E80–83. OMF1 uses that row for CRC.
+# Derived from the preserved stock extract and firmware/openmaxfire v1 HEX.
 LOADER_HASH = {
     "stock": "d5dcbcadc6f64901c67ea6d6150ed7201b3d7c1717f81a97916877afc52f5f07",
     "omf1": "c852130d9d0644ba164a66dd56fde0b5837b9f0fa0244338f5e2c044f8402468",
@@ -70,8 +70,7 @@ def verify(loader: str, before: Path, after: Path, *, full: bool = False) -> dic
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--loader", choices=LOADER_HASH, required=True,
-                        help="known installed loader (omf1 selects OMF-BL v1.0)")
+    parser.add_argument("--loader", choices=LOADER_HASH, required=True)
     parser.add_argument("--before", type=Path, required=True)
     parser.add_argument("--after", type=Path, required=True)
     parser.add_argument("--full", action="store_true",

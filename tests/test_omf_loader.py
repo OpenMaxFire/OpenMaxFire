@@ -66,7 +66,7 @@ class LoaderTests(unittest.TestCase):
 
     def test_idle_frames_cannot_modify_memory_or_arm_a_transfer(self):
         self.cpu.ram[SFR_TRISC] = 0x25
-        self.exchange(self.hello, wire.IDENT, wire.IDLE)
+        self.exchange(self.hello, wire.IDENT_11, wire.IDLE)
         self.assertEqual(self.cpu.ram[SFR_TRISC], 0xE5)
         self.assertEqual(self.cpu.ram[SFR_SPBRG], 0x40)
         self.assertEqual(self.cpu.ram[SFR_TXSTA] & 0x24, 0x24)
@@ -76,7 +76,7 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual(wrong_begin[-4:-2], self.begin[-4:-2])
         for request in (self.reset, self.commit, wrong_begin, wire.frame(wire.BEGIN), self.row4):
             self.exchange(request, wire.NAK, wire.IDLE)
-        self.exchange(wire.frame(wire.HELLO, b"anything"), wire.IDENT, wire.IDLE)
+        self.exchange(wire.frame(wire.HELLO, b"anything"), wire.IDENT_11, wire.IDLE)
         self.exchange(self.begin, wire.ACK, 0)
         self.assertEqual(self.cpu.flash_writes, [])
         self.assertEqual(self.cpu.words, self.image.words)
@@ -107,7 +107,7 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual(tuple(self.cpu.words[i] for i in range(4, 8)), self.application[4:8])
         for request in (self.reset, self.row4, wire.frame(4), self.commit):
             self.exchange(request, wire.NAK, 8)
-        self.exchange(self.hello, wire.IDENT, 8)
+        self.exchange(self.hello, wire.IDENT_11, 8)
         self.assertEqual(self.cpu.flash_writes, [MARKER, TRAMPOLINE, 4])
         self.exchange(self.row8, wire.ACK, 12)
         self.assertEqual(self.cpu.flash_writes, [MARKER, TRAMPOLINE, 4, 8])
@@ -129,7 +129,7 @@ class LoaderTests(unittest.TestCase):
         self.cpu.ram[SFR_RCSTA] |= 0x04
         self.partial(self.reset[-1:])
         self.cpu.ram[SFR_RCSTA] &= ~0x04
-        self.exchange(self.hello, wire.IDENT, 0)
+        self.exchange(self.hello, wire.IDENT_11, 0)
         self.partial(self.reset[:5])
         self.cpu.ram[SFR_RCSTA] |= 0x02
         self.cpu.run(500, until=lambda pic: not pic.ram[SFR_RCSTA] & 0x10)
@@ -156,6 +156,6 @@ class LoaderTests(unittest.TestCase):
                 self.cpu.fault = None
                 for late in (self.reset, self.row4, self.row8, self.commit):
                     self.exchange(late, wire.NAK, wire.IDLE)
-                self.exchange(self.hello, wire.IDENT, wire.IDLE)
+                self.exchange(self.hello, wire.IDENT_11, wire.IDLE)
                 self.assertEqual(self.cpu.words, before)
                 self.assertEqual(self.cpu.flash_writes, attempted)

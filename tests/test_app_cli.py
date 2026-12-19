@@ -4,6 +4,7 @@ import csv
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,9 +27,14 @@ class AppCliTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
+        # Direct invoke() cases omit --directory. Keep their activity log here too.
+        self.enterContext(patch.object(Path, "home", return_value=self.folder))
+        self.enterContext(patch.dict(os.environ, {"OPENMAXFIRE_IPECMD": str(self.folder / "missing")}))
 
     @staticmethod
     def invoke(*args, script=""):
+        if args and "--profile" not in args and "--port" not in args and "--simulate" not in args:
+            args = ("--simulate", *args)
         stdout, stderr = io.StringIO(), io.StringIO()
         with redirect_stdout(stdout), redirect_stderr(stderr), patch("sys.stdin", io.StringIO(script)):
             code = main(list(map(str, args)))
@@ -40,10 +46,12 @@ class AppCliTests(unittest.TestCase):
         return out
 
     def test_startup_help_and_gui(self):
-        default = self.invoke()
+        with patch("openmaxfire.app.workspace.list_serial_ports", side_effect=AssertionError):
+            default = self.invoke()
         self.assertEqual(default[0], 0)
-        self.assertIn("Simulator", default[1])
-        self.assertIn("2.06", default[1])
+        self.assertIn("Disconnected", default[1])
+        self.assertNotIn("2.06", default[1])
+        self.assertIn("Simulator", self.ok("--simulate", "overview"))
         self.assertIn("openmaxfire gui", default[1])
         self.assertIn("openmaxfire shell", self.ok("--help"))
         self.assertIn("--apply", self.ok("control", "--help"))
@@ -147,10 +155,22 @@ class AppCliTests(unittest.TestCase):
         self.assertIn("telemetry.board_temperature_c", self.ok("fields", "temperature"))
         self.assertIn("telemetry_bytes.T08", self.ok("fields", "T08"))
 
+    def test_check_patch_console_shell_and_inconclusive_exit(self):
+        result = json.loads(self.ok("check-patch", "--json"))
+        self.assertEqual(result["status"], "absent")
+        self.assertEqual(result["marker"], [0, 0])
+        self.assertIn(result["message"], self.ok("shell", script="check-patch\nexit\n"))
+        with patch("openmaxfire.app.workspace.detect_firmware_patch",
+                   return_value={"status": "timeout", "message": "Patch status unknown."}):
+            code, out, _ = self.invoke("check-patch")
+            self.assertEqual(code, 1)
+            self.assertIn("Patch status unknown.", out)
+
     def test_refuse_live_access_before_port_enumeration_and_forbid_raw_writes(self):
         with patch("openmaxfire.app.workspace.list_serial_ports") as ports:
             for args in (
                 ("--port", "COM3", "status"),
+                ("--port", "COM3", "check-patch"),
                 ("--port", "COM3", "--ack-live", "control", "on", "--apply"),
                 ("--port", "COM3", "--ack-live", "start"),
                 ("--port", "COM3", "--ack-live", "stop"),
@@ -293,7 +313,7 @@ class AppCliTests(unittest.TestCase):
                 self.assertFalse(result["preflight"]["valid"])
                 self.assertIsNone(result["execution"])
                 self.assertFalse(result["applied"])
-        self.assertEqual(list(self.folder.iterdir()), [path])
+        self.assertCountEqual(self.folder.iterdir(), [path, self.folder / "logs"])
 
     def test_blocked_control_preview_and_execution_fail_but_noop_succeeds(self):
         for action in ("up", "up --apply"):

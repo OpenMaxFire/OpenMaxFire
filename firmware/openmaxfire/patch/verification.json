@@ -1,0 +1,411 @@
+{
+  "cases": [
+    {
+      "application_sha256": "b5f625aa3744484c6b6cabec8125141268f90787d9322983bd2ab9c298481654",
+      "changed_words": 90,
+      "firmware": "2.02",
+      "identity": [
+        "CR0000",
+        "CR0804",
+        "CR0b02",
+        "CR0c02"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "5215",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 270,
+        "ring_positions": 30
+      },
+      "patched_positions": 91,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 13,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 22,
+        "out_of_range_cr_step_delta_max": 73,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": true,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "d6d6aaa78a9370aec6f73ac815eb7f5ff6f163b652d32369647248bb496bfc4e",
+      "changed_words": 88,
+      "firmware": "2.06",
+      "identity": [
+        "CR0000",
+        "CR0805",
+        "CR0b02",
+        "CR0c06"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "5215",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 30,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "d3f0b58d9e0aa1178af35f16e8a91a240c07afca0292e98fadd2628db2d7598a",
+      "changed_words": 88,
+      "firmware": "2.70",
+      "identity": [
+        "CR0000",
+        "CR0807",
+        "CR0b02",
+        "CR0c70"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "5215",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 30,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "c970b3a53290f7a431f287b9f023d67468bc3c63daf823c07438e9e97136eb3a",
+      "changed_words": 88,
+      "firmware": "2.71",
+      "identity": [
+        "CR0000",
+        "CR0807",
+        "CR0b02",
+        "CR0c71"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "5215",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 31,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "8577322fcb8d54706bea88dd9b6b07c1f1670b2403af9bbb2cb4028ca8ab093b",
+      "changed_words": 88,
+      "firmware": "2.06",
+      "identity": [
+        "CR0000",
+        "CR0805",
+        "CR0b02",
+        "CR0c06"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "factory",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 30,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "d24791854b79c7bdd623309b031e3ac1de858ced9f4b5f500fa7b20be20027ec",
+      "changed_words": 88,
+      "firmware": "2.70",
+      "identity": [
+        "CR0000",
+        "CR0807",
+        "CR0b02",
+        "CR0c70"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "factory",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 30,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    },
+    {
+      "application_sha256": "00bc600a6e81786ffb024e7ae8a7f0edc387270a7e2e714a58b44c5077bedc98",
+      "changed_words": 88,
+      "firmware": "2.71",
+      "identity": [
+        "CR0000",
+        "CR0807",
+        "CR0b02",
+        "CR0c71"
+      ],
+      "instrument_denials": 25,
+      "interrupt_boundary_denials": 65,
+      "lineage": "factory",
+      "marker": [
+        79,
+        161
+      ],
+      "native_denials": 759,
+      "parser": {
+        "invalid_or_truncated": 261,
+        "ring_positions": 29
+      },
+      "patched_positions": 89,
+      "regression": {
+        "cr_identical_replies": 254,
+        "cr_marker_replies": 2,
+        "cr_supported_identical_execution": 15,
+        "cw_bounded_identical": 2,
+        "cw_completed_identical": 24,
+        "cw_step_limit": 50000,
+        "eeprom_identical_reads": 256,
+        "forced_telemetry_slots_identical": 31,
+        "out_of_range_cr_step_delta_max": 8,
+        "out_of_range_cr_step_delta_min": 6,
+        "panel_buttons": 4,
+        "post_marker_identity_reads": 3
+      },
+      "seeded_first_dispatch": false,
+      "sensors": {
+        "adc_paths": 10,
+        "cold_observations": 4,
+        "cooldown_branches": 40,
+        "tach_latches": 3,
+        "tach_ticks": 92
+      },
+      "warm_hello": "b149ffff",
+      "warm_reversion": {
+        "row_writes": 1954,
+        "stock_marker": [
+          0,
+          0
+        ],
+        "words_compared": 8192
+      }
+    }
+  ],
+  "guard_asm_sha256": "3cd280241be124c2c3bd49026ae8fd6f4a2793ab2b5151000b59b86ef3dc00d1",
+  "loader": {
+    "asm_sha256": "b78261d91c1b7e2e9e62520299a92b2835a4976952e9b435f2decf7635b4ad0a",
+    "hex_sha256": "28401c5c06f49fe3df383926455c6e6dc0fa37680d3061432b95289a67137711",
+    "rebuilt": true,
+    "reserved_words": 384,
+    "reset_words_outside_region": 4,
+    "resident_code_words": 376,
+    "transaction_words": 8
+  },
+  "patch_version": 1,
+  "scope": "Emulator only. No physical cold authorization. No device programming.",
+  "transfer_tests": {
+    "bad_image_crc_rejected_then_recovered": 7,
+    "engine": "C99 PIC14 interpreter, OMF1 v1",
+    "interrupted_then_recovered_by_full_resend": 56,
+    "patched_to_patched": 49,
+    "patched_to_stock": 7,
+    "physical_words_compared_per_image": 8192,
+    "post_commit_corruptions_blocked": 7,
+    "stock_to_patched": 7
+  }
+}

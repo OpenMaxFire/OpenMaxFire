@@ -1,4 +1,4 @@
-; OpenMaxFire loader v1 | PIC16F877A, 10 MHz | emulator prototype
+; OMF-BL v1.1 | PIC16F877A, 10 MHz | emulator prototype
 ; No configuration, ID, EEPROM, application, or manifest records in this file.
 ; Reset stub stays at 0000. The interrupt vector at 0004 belongs to the app.
 ; 1E80..83 is the validity row. 1E84..87 holds the application reset row.
@@ -70,7 +70,6 @@ init_zero:
         goto init_zero
 ; A fresh full-image check precedes every application launch after reset.
         call manifest_addr
-        call point_body
 load_manifest:
         call read_word
         movf EEDATA,w
@@ -184,17 +183,13 @@ accumulate:
         btfsc nextL,7
         goto check_end
 check_width:
-        movlw body+1
-        movwf FSR
-width:
-        movf INDF,w
+        movf body+1,w
+        iorwf body+3,w
+        iorwf body+5,w
+        iorwf body+7,w
         andlw 0xc0
         btfss STATUS,Z
         goto reject
-        incf FSR,f
-        incf FSR,f
-        btfsc FSR,3         ; 29,2B,2D,2F
-        goto width
         movf nextL,w
         iorwf nextH,w
         btfss STATUS,Z
@@ -229,7 +224,6 @@ check_end:
         btfss STATUS,Z
         goto failed
         call manifest_addr
-        call point_body
         call write_row
         btfss STATUS,Z
         goto failed
@@ -243,23 +237,20 @@ control:
         goto identify
         xorlw 0xff
         btfss STATUS,Z
-        goto reject
+        goto dump_check
         ; BEGIN requires the fixed BEGIN CRC (A5 5A FE FF "OMF1BOOT") in addition
         ; to a valid 32-bit frame CRC. This is a noise guard, not a secret.
-        movf pkt+0c,w
-        xorlw 75
-        btfss STATUS,Z
-        goto reject
-        movf pkt+0d,w
-        xorlw 10
-        btfss STATUS,Z
-        goto reject
-        movf pkt+0e,w
-        xorlw 46
-        btfss STATUS,Z
-        goto reject
-        movf pkt+0f,w
-        xorlw 87
+        movlw 75
+        xorwf pkt+0c,f
+        movlw 10
+        xorwf pkt+0d,f
+        movlw 46
+        xorwf pkt+0e,f
+        movlw 87
+        xorwf pkt+0f,w
+        iorwf pkt+0e,w
+        iorwf pkt+0d,w
+        iorwf pkt+0c,w
         btfss STATUS,Z
         goto reject
         clrf nextL
@@ -275,7 +266,7 @@ reject:
         movlw 15
         goto reply
 identify:
-        movlw 49
+        movlw 4a            ; distinguish v1.1 from v1.0 (49)
 reply:
         movwf response
         movlw 0xb1
@@ -323,10 +314,8 @@ tags:
         btfsc FSR,3
         goto tags
         call crc_init
-        movlw 84
-        movwf addrL
-        movlw 1e
-        movwf addrH
+        call manifest_addr
+        bsf addrL,2
 scan:
         call read_word
         movf EEDATA,w
@@ -337,22 +326,24 @@ scan:
         xorlw 1e
         btfss STATUS,Z
         goto scan
-        movf addrL,w
-        xorlw 88
-        btfsc STATUS,Z
-        goto wrap
-        xorlw 08            ; (addrL ^ 88) ^ 08 tests for 80
-        btfss STATUS,Z
+        ; Postincrement reaches 1E85..87 (bit 2), wraps at 1E88
+        ; (bit 3), then stops at 1E80 after reading 0004..1E7F.
+        btfss addrL,7
         goto scan
+        btfsc addrL,2
+        goto scan
+        btfsc addrL,3
+        goto wrap
         bcf STATUS,RP1
-        movf body,w
+; manifest_addr also selects body. read_word and crc_byte preserve FSR.
+; Fold only the four low bytes into the CRC, skipping marker tags.
+digest:
+        movf INDF,w
         call crc_byte
-        movf body+2,w
-        call crc_byte
-        movf body+4,w
-        call crc_byte
-        movf body+6,w
-        call crc_byte
+        incf FSR,f
+        incf FSR,f
+        btfsc FSR,3
+        goto digest
         goto residue
 wrap:
         clrf addrH
@@ -360,12 +351,12 @@ wrap:
         movwf addrL
         goto scan
 
+; Both the marker address and its buffer. Fall through to point_body.
 manifest_addr:
         movlw 80
         movwf addrL
         movlw 1e
         movwf addrH
-        return
 point_body:
         movlw body
         movwf FSR
@@ -414,9 +405,7 @@ write_row:
         nop
         bcf EECON1,2
         bcf STATUS,RP0
-        movf addrL,w
-        andlw 03
-        btfss STATUS,Z
+        btfsc FSR,3
         goto write_row
         movlw 04
         subwf addrL,f
@@ -435,10 +424,8 @@ verify_row:
         xorwf EEDATH,w
         btfss STATUS,Z
         goto verify_return
-        incf FSR,f
-        movf addrL,w
-        andlw 03
-        btfss STATUS,Z
+        incfsz FSR,f        ; keep Z from the high-byte comparison
+        btfsc FSR,3
         goto verify_row
 verify_return:
         bcf STATUS,RP1
@@ -475,22 +462,45 @@ next_bit:
         decfsz nbits,f
         goto shift
         return
+; Destructive final comparison. The next frame or scan starts with crc_init.
 residue:
-        movf crc0,w
-        xorlw 0xe3
+        movlw 0xe3
+        xorwf crc0,f
+        movlw 20
+        xorwf crc1,f
+        movlw 0xbb
+        xorwf crc2,f
+        movlw 0xde
+        xorwf crc3,w
+        iorwf crc2,w
+        iorwf crc1,w
+        iorwf crc0,w
+        return
+; After INCF and XORLW FF, W=01 selects FFFD. Only the disarmed
+; state (nextH=FF) allows reads. There is no host-supplied address.
+; Stream all 8192 physical words little-endian. No EEPROM or config.
+; A complete stream restarts the normal window for a second read.
+dump_check:
+        xorlw 01
         btfss STATUS,Z
-        return
-        movf crc1,w
-        xorlw 20
-        btfss STATUS,Z
-        return
-        movf crc2,w
-        xorlw 0xbb
-        btfss STATUS,Z
-        return
-        movf crc3,w
-        xorlw 0xde
-        return
+        goto reject
+        incfsz nextH,w
+        goto reject
+        clrf addrL
+        clrf addrH
+send_word:
+        clrwdt
+        call read_word
+        movf EEDATA,w
+        bcf STATUS,RP1
+        call put
+        bsf STATUS,RP1
+        movf EEDATH,w
+        bcf STATUS,RP1
+        call put
+        btfss addrH,5
+        goto send_word
+        goto window
 end_code:
         if end_code > 2000
         error "loader exceeds protected page"

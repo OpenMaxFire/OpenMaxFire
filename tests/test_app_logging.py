@@ -13,7 +13,7 @@ from openmaxfire.app.workspace import Workspace
 class LogPresetTests(unittest.TestCase):
     def setUp(self):
         folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.app = self.enterContext(Workspace(folder))
+        self.app = self.enterContext(Workspace(folder, simulate=True))
 
     def log(self, operation, **params):
         return self.app.run("log", operation=operation, **params)

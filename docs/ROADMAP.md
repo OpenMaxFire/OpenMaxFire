@@ -2,6 +2,23 @@
 
 ## Current priorities
 
+The [18 December bench handoff](app/bench-handoff-20261218.md) records
+the 0.16.5 preview and links the test evidence.
+
+- [x] Build and reverse a loader replacement offline. Separate complete
+  external installation from J3 application transfers.
+- [x] Verify OMF-BL v1.1 installation, application transfers and J5
+  restoration on one unloaded spare using full readbacks.
+- [ ] Observe a supervised true cold boot without a loader probe.
+- [ ] Explain intermittent J3 read loss, including the missing AR04
+  reply during 2.02 → 2.70. Preserve the mixed image as evidence only.
+- [ ] Investigate the startup RAM and ADC differences in simulation.
+  Keep fault injection and custom firmware in the model.
+- [ ] Qualify the original stock loader independently. Retain the
+  existing production locks and external recovery requirements.
+
+## Earlier 0.14.0 plan
+
 - [x] Deliver the [desktop, local browser and command-line app](app/README.md)
   on the [non-flashing API baseline](api/verification.md). Preserve
   [BixCheck comparisons and verification records](reviews/README.md).

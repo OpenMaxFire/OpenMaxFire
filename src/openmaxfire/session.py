@@ -146,6 +146,7 @@ class ControllerSession:
         self.client.on_stream_gap = self.monitor.discard_incomplete_pairs
         self.audit = audit
         self._closed = False
+        self._transport_released = False
         self._link_status = LinkStatus.RESPONDING
         self._workflow_lock = _SessionAccess()
         self._last_control_monotonic: float | None = None
@@ -438,7 +439,11 @@ class ControllerSession:
             self.client.on_stream_gap = None
             self._closed = True
             self._link_status = LinkStatus.CLOSED
+        # A failed close retires this session, but cannot certify that the
+        # OS handle was released. A later explicit switch must finish closing.
+        if not self._transport_released:
             self.client.close()
+            self._transport_released = True
 
     def __enter__(self) -> "ControllerSession":
         self._ensure_open()

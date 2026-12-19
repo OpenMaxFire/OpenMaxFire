@@ -2,7 +2,8 @@ import {S,$,modal,toast,esc} from './ui.js';
 
 const guides={
   overview:['Stove controls',
-    'Choose Start or Stop. While running, tap a heat level from 1 to 8 or use − and +. The thermostat can lower the current heat while keeping your selection.',
+    'Image builder works offline with Intel HEX files. Choose connection lets you select a serial port or start the simulator. For PICkit 3, open Firmware service.',
+    'In the simulator, choose Start or Stop. While running, tap a heat level from 1 to 8 or use − and +. The thermostat can lower the current heat while keeping your selection.',
     'Under Fuel & airflow, adjust one level at a time. Switch fuel or change the simulated thermostat in Stove status.'],
   settings:['Fuel settings','Choose Fuel A or B. Set fan, feed and ash values for each heat level. Review the changes together before applying them.',
     'An automatic backup lets you restore the previous settings. Switching tables leaves the stove’s fuel switch alone.'],
@@ -12,8 +13,16 @@ const guides={
   faults:['Fault history','Check current warnings first. A past warning can stay in the history after the condition clears.'],
   logs:['Data logging','Choose a set of readings and start logging. Leave the app open. Stop and save to keep a copy. Pausing readings also pauses new samples.'],
   replay:['Replay','Open a saved recording to step through readings without changing the stove. Use Data logging for a saved table.'],
-  diagnostics:['Diagnostics','Run the checks and save the results. A missing reading can mean the firmware does not report it.'],
+  diagnostics:['Diagnostics','Run the checks and save the results. Check firmware patch reads the application marker on request. It cannot identify the bootloader or authorize an update.'],
   checkout:['Checkout','Follow the guided checks or choose a single test. Save the report before changing sources. Simulated results cannot confirm hardware performance.'],
+  builder:['Image builder',
+    'Start with a complete read of the target PIC. Inspecting a file preserves its original bytes and a report in your private workspace. Unknown or partial files can be archived.',
+    'Choose an operation, preview changed addresses and review settings before exporting. Use offline fixture mode only for software tests. Never program a fixture or standalone loader.',
+    'To compare after programming, open the expected full image and select a separate fresh readback. Matching file contents cannot establish the origin of a file.'],
+  service:['Firmware service',
+    'Make a fresh backup before each flash. A full J5 backup with PICkit 3 lets you update firmware, replace the bootloader, install both or restore a full backup.',
+    'OMF-BL v1.1 can read back program memory over J3 for a firmware update. Save settings from the running application on that same port first if converting formats. Stock and OMF-BL v1.0 need a full J5 backup.',
+    'Patch v1 and its software recovery request are simulator experiments. Real boards need the normal bootloader entry window.'],
   backups:['Backups & reports','Save a backup before making changes. Use a report to compare settings, or load a backup to review a restore.']
 };
 const rates=[1,2,5,10];
@@ -62,7 +71,7 @@ export function help(){
         <a href="https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>.
         Include the model and exact version for review. Omit serial numbers and private details.</p></details>
     <details><summary>About OpenMaxFire ${esc(S.version)}</summary>
-      <p>For Bixby MaxFire 110 and 115. Real serial connections are read-only. Simulated readings and timing are illustrative. Save files before changing sources.</p>
+      <p>For Bixby MaxFire 110 and 115. Normal serial connections are read-only. Firmware service uses separate, explicitly confirmed programming actions. Simulated readings and timing are illustrative. Save files before changing sources.</p>
       <p>Firmware 2.06 corresponds to BixCheck 5.0.21, 2.70 to 5.5.00 and 2.71 to 5.5.01. Version 2.02 has limited support and no matching preset calculator.</p></details>
     </div>`);
   const bind=(key,selector,initial,apply)=>{

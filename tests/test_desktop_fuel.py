@@ -53,7 +53,7 @@ class NativeFuelTests(unittest.TestCase):
         self.addCleanup(self.assertEqual, self.errors, [])
         ttk.Style(self.root).theme_use("clam")
         directory = self.enterContext(tempfile.TemporaryDirectory())
-        self.work = self.enterContext(Workspace(Path(directory)))
+        self.work = self.enterContext(Workspace(Path(directory), simulate=True))
         self.app = _App(self.root, self.work)
         self.settings = self.app.pages["settings"] = fuel.SettingsPage(self.root, self.app)
         self.backups = self.app.pages["backups"] = fuel.BackupsPage(self.root, self.app)

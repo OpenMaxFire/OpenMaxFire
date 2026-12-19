@@ -15,18 +15,34 @@ All three interfaces use the same [open-source Python library](docs/api/README.m
 [Flashing lights](wiki/Fault-lights.md) ·
 [Find a symptom](wiki/Troubleshooting.md) ·
 [Firmware and settings](wiki/Data-formats.md) ·
-[Bootloader · OMF-BL v1.0](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+[OpenMaxFire Bootloader](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
 ## Get the app
+
+**[0.16.5 bench preview](downloads/OpenMaxFire-0.16.5-bench.zip)** ·
+[SHA-256](downloads/SHA256SUMS) · [Bench handoff](docs/app/bench-handoff-20261218.md) ·
+[Validation report](docs/app/validation-20261218.md)
+
+Use this preview for offline files or an isolated, unloaded bench.
+The 2.02 → 2.70 test left the old EEPROM format after a missed reply.
+J5 restored the verified 2.06 backup. Read the [service guide](docs/app/service.md)
+before working with any hardware.
+
+Run `python3 OpenMaxFire.pyz image desktop` or choose **Image builder** in the browser.
+The [file workflow](docs/app/image-cli.md) is independent of MPLAB and hardware.
+[Microchip MPLAB X IPE 6.20](docs/app/programmer.md#local-software) is optional for PICkit integration.
+The previous download below is a separate 0.14.0 build.
 
 **[Download OpenMaxFire 0.14.0](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip)** ·
 [Getting started](docs/app/README.md) · [Try the simulator](#try-it-without-hardware) ·
 [All guides](wiki/Home.md) · [Technical library](docs/README.md) · [Research status](docs/STATUS.md)
 
 > [!IMPORTANT]
-> The app starts with a simulated 2.06 controller. Start, stop, heat changes,
-> configuration writes and actuator tests run in simulation only. Real
-> serial connections in the app are read-only. It has no firmware flasher.
+> The local preview starts disconnected. Use `--simulate` for offline practice.
+> The published 0.14.0 app starts with simulated 2.06. Start, stop, heat changes,
+> normal configuration edits and actuator tests run in simulation only.
+> The local preview adds a separate bench programming workflow with
+> mandatory backup. Ordinary serial monitoring stays read-only.
 > Keep all factory safety systems in place. Read [SAFETY.md](SAFETY.md)
 > before connecting equipment.
 
@@ -45,8 +61,10 @@ All three interfaces use the same [open-source Python library](docs/api/README.m
 ## Try it without hardware
 
 Install Python 3.11 or newer and extract the [portable ZIP](downloads/README.md).
-Open the **OpenMaxFire Desktop** launcher or run one of these commands in
-the extracted folder. On Windows, use `py` in place of `python3`.
+For the published 0.14.0 ZIP, open **OpenMaxFire Desktop** or run one of
+these commands in the extracted folder. For the bench preview, insert
+`--simulate` directly after `OpenMaxFire.pyz`. Simulation needs no MPLAB installation.
+On Windows, use `py` in place of `python3`.
 
 | I want to… | Command |
 | --- | --- |
@@ -61,28 +79,41 @@ use `heat 6`, `overview`, `stop`, then `start`. A separate invocation creates
 a fresh session. The [app guide](docs/app/README.md) also covers logging,
 saved sessions, both fuel banks, backups and factory Checkout.
 
-[![OpenMaxFire Bootloader (OMF-BL v1.0) prototype for the MaxFire 110 and 115.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
+[![OpenMaxFire Bootloader for the MaxFire 110 and 115. OMF1 prototype.](docs/omf1.svg)](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)
 
 **What happens if a firmware update stops halfway through?** The bootloader
 runs first when power returns. In a simulated interruption, the factory
-bootloader tried to run a mix of old and new code. **OMF-BL v1.0**, the OpenMaxFire
-bootloader, detected the incomplete update and waited for a fresh copy.
+bootloader tried to run a mix of old and new code. **OpenMaxFire Bootloader
+v1 (OMF1)** detected the incomplete update and waited for a fresh copy.
 
 [Early tests with the factory bootloader](wiki/Stock-loader.md) exposed a
 short connection window and a byte-order error in the original flashing
-tool. OMF-BL v1.0 gives the computer more time to connect, checks each block
+tool. OMF1 gives the computer more time to connect, checks each block
 after writing it and checks the whole program again at startup.
 
-OMF-BL v1.0 responded after **all 95,648 simulated interruptions**. At **588** of
+The original v1.0 build responded after **all 95,648 simulated interruptions**. At **588** of
 those points, the tests also retried the full transfer. **All 588 succeeded.**
 
-**Prototype status.** A complete update through J3 and a successful restart
-still need verification on a real board. The app has no flasher. Keep
-the factory bootloader for everyday use.
+**OMF-BL v1.1** adds a J3 backup of the firmware and bootloader.
+The app compares two reads before saving, checks the installed program again
+before programming, and verifies all 8,192 words after an update.
+[Version 1.1 emulator results](firmware/openmaxfire/verification.json) cover
+a focused upgrade, downgrade and interrupted transfer.
+
+**Bench status.** Four OMF-BL v1.1 J3 transfers ended with a matching
+full-chip readback. A fifth committed the program and failed during the
+settings check. The [bench record](docs/app/validation-20261218.md)
+separates startup, settings, program and recovery results. Power-cycle
+qualification and physical stock-loader updates remain open.
 
 **[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
 [Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
 [Compare with stock](wiki/Bootloaders.md) · [View the source](firmware/openmaxfire/)
+
+To check the application patch version, use **Check firmware patch** in
+Diagnostics or run `python3 OpenMaxFire.pyz check-patch`. The check is
+read-only. [Patch v1](wiki/Patches-and-recovery.md) is an emulator experiment.
+The local preview can request warm entry only in its simulator.
 
 ## Where the project stands
 
@@ -98,13 +129,13 @@ the same library.
 | Protocol | The A/C/D register grammar, identity reads, EEPROM access, normal front-panel commands, telemetry framing, configuration checksum, and major version differences are reconstructed. |
 | Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
 | Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
-| OMF-BL v1.0 | [How the bootloader recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
-| OMF-CFW v1.0 | Planned [OpenMaxFire custom firmware](wiki/Custom-firmware.md) to run the stove. No firmware image is available yet. |
+| OMF-CFW v1.0 | Planned [custom firmware](wiki/Custom-firmware.md). No stove application release. |
+| OMF-BL v1.0 and v1.1 | [How OMF1 recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
-| J3 firmware loader | The generic path is simulator/planning-only. The [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) runs one verified zero-write rehearsal internally. No earlier sessions are required. Physical recovery via J3 remains disabled. |
+| J3 firmware loader | See the [v1.1 bench results](docs/app/validation-20261218.md). The independent [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) remains experimental. Generic production flashing stays locked. |
 | Disposable spare write test | The separate [J3 diagnostic](docs/guides/disposable-spare-write-test.md) needs no rehearsal or working application. It writes an idle loop and disables normal startup. Tested in emulation only. |
-| Minimal J3 cable | **Electrical qualification is pending.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked. The RTS/diode MCLR experiment is retired. No successful physical write has been verified. |
+| Minimal J3 cable | **Electrical qualification is pending.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked. The RTS/diode MCLR experiment is retired. Electrical qualification remains fixture-specific. |
 | Combined service adapter | Preserved as the protected J3/J5/PICkit option if P0 partial-power or logic-margin tests fail. It remains design-only. |
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
@@ -112,7 +143,7 @@ the same library.
 [Settings and calibration](docs/api/configuration.md) cover both fuel banks
 on four profiles. [Replay ten archived backups](examples/replay_configuration.py)
 or [simulate an edit, restore and interrupted recovery](examples/simulate_configuration.py).
-Physical configuration writes stay disabled.
+Ordinary configuration writes stay disabled. The separate service workflow can migrate EEPROM during a reviewed update.
 
 [Normal control](docs/api/control.md) covers power and selected heat levels.
 Run the [simulator](examples/simulate_control.py) to see delayed and ignored
@@ -140,7 +171,7 @@ distinguish reported J5 programming and J3 loader entry from the archived
 | Firmware 2.71 / BixCheck 5.5.01 | [Service package](https://archive.org/details/bixby-maxfire-110-115-firmware-2.71-bixcheck-5.5.01) |
 
 The [stock bootloader](https://archive.org/details/bixby-maxfire-110-115-stock-bootloader)
-is preserved separately from the [OMF-BL v1.0 prototype](firmware/openmaxfire/README.md).
+is preserved separately from the [OpenMaxFire prototype](firmware/openmaxfire/README.md).
 
 Repository copies, exact provenance, contents, and SHA-256 values are indexed
 in [`preservation/MANIFEST.md`](preservation/MANIFEST.md). Recovered vendor

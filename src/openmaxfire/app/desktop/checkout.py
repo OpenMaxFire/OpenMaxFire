@@ -7,7 +7,7 @@ import json
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from .widgets import Table, enabled, open_file, popup, save_file, show_text
+from .widgets import Table, enabled, modal_owner, open_file, popup, save_file, show_text
 
 
 RESULTS = {"pass": "Passed", "fail": "Failed", "indeterminate": "Unclear", "not_run": "Not run"}
@@ -194,7 +194,7 @@ class CheckoutPage(ttk.Frame):
             if self.winfo_exists():
                 self.busy = False
                 self._buttons()
-                messagebox.showerror("Checkout", message, parent=self.grab_current() or self)
+                messagebox.showerror("Checkout", message, parent=modal_owner(self) or self)
 
         self.busy = True
         self._buttons()

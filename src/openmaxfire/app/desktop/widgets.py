@@ -15,13 +15,35 @@ def enabled(widget, flag):
     widget.state(["!disabled" if flag else "disabled"])
 
 
+def has_grab(widget):
+    """Include Tcl-owned dropdowns, which Tkinter's grab_current cannot resolve."""
+    return bool(widget.tk.call("grab", "current", widget))
+
+
+def modal_owner(widget):
+    """Find the Python dialog behind a grab, including a nested ttk popdown."""
+    name = str(widget.tk.call("grab", "current", widget))
+    while name:
+        try:
+            window = widget.nametowidget(name)
+        except KeyError:
+            # Tk creates internal windows without registering Python widgets.
+            pass
+        else:
+            if isinstance(window, (tk.Toplevel, tk.Tk)):
+                return window
+        name = name.rpartition(".")[0]
+    return None
+
+
 def popup(parent, title):
     win = tk.Toplevel(parent)
     win.title(title)
     win.transient(parent.winfo_toplevel())
     win.configure(background="white")
-    previous = parent.grab_current()
-    win.bind("<Escape>", lambda event: win.destroy() if event.widget.winfo_toplevel() == win else None)
+    previous = modal_owner(parent)
+    win.bind("<Escape>", lambda event: win.destroy() if isinstance(event.widget, tk.Misc)
+             and event.widget.winfo_toplevel() == win else None)
 
     def on_close(event):
         if event.widget is win and previous and previous.winfo_exists() and previous.winfo_viewable():
@@ -98,7 +120,7 @@ def show_text(parent, title, value, filename=None):
     """A selectable, read-only report with save and local print options."""
     text = _text(value)
     owner = parent.winfo_toplevel()
-    win = popup(parent, title) if parent.grab_current() else tk.Toplevel(parent)
+    win = popup(parent, title) if modal_owner(parent) else tk.Toplevel(parent)
     win.title(title)
     win.transient(owner)
     win.bind("<Escape>", lambda _e: win.destroy())

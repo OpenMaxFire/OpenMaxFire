@@ -58,12 +58,27 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 - Never connect a loose controller to mains through an improvised power cord.
   A fuse, wire color or plug blade width cannot establish the connector pinout.
   See the [power input reference](docs/hardware/maxfire-motherboard-pinout.md#power-input-and-repeated-labels).
-- Do not attach a PICkit to an installed or energized appliance or combine
-  it with J3. A five-contact main-board J5 trace does not qualify in-circuit
-  programming. The igniter board also uses J5 for a mains circuit. See the
-  [J5 service guide](docs/guides/j5-service-safety.md).
-- The [desktop, browser and terminal app](docs/app/README.md) uses a simulator
-  by default and limits physical connections to read-only operation. A
+- Never attach the PICkit to an installed appliance. Keep discovery off
+  and do not probe, reset or program a mains-connected controller. Use a
+  removed spare in an isolated socket or a cold, isolated low-voltage
+  bench fixture with all loads disconnected. Disconnect all power and USB
+  before changing any connection. The PIC needs power during reads and
+  writes. Keep PICkit target power off on a board or any externally
+  powered target. Reserve programmer power for a removed chip alone in an
+  isolated socket with no other supply.
+- On the 9067-0604 main board, the 40-pin PIC16F877A uses DIP pins 25
+  and 26 for J3 serial data and 40 and 39 for J5 programming data and
+  clock. Separate pins prove neither electrical isolation nor safe joint
+  attachment. Follow the fixture's electrical requirements. Both cables
+  may stay attached only on a fixture qualified for both. Stop J3 traffic
+  before PICkit operations. The programmer can hold the PIC in reset.
+  Finish those operations and confirm reset is released before using J3.
+  Closing a port provides no electrical isolation. A traced connector
+  alone cannot qualify in-circuit programming. The igniter board also
+  uses J5 for a mains circuit. See the [J5 service guide](docs/guides/j5-service-safety.md).
+- The [desktop, browser and terminal app](docs/app/README.md) starts disconnected.
+  Ordinary monitoring is read-only. Dedicated Service actions can erase and
+  write a physical PIC. The image builder works offline without device access. A
   successful simulated action cannot confirm safe operation of a real stove.
 - Both [bootloader extracts and prototype builds](docs/reverse-engineering/bootloader.md)
   are partial images. Never program one as a complete chip. The custom loader
@@ -74,8 +89,8 @@ This project interacts with a mains-powered solid-fuel appliance containing hot 
 
 The source-only [J3 write test](docs/guides/disposable-spare-write-test.md)
 overwrites a labeled spare with a fixed idle loop, without application
-preflight or a rehearsal. It requires a known stock loader or OMF-BL v1.0,
-a cold, load-free isolated bench with no mains connection, stable power and explicit
+preflight or a rehearsal. It requires a known stock or OMF1 loader, a cold
+load-free isolated bench with no mains connection, stable power and explicit
 operator consent. No recovery history or calibration plan is needed for a
 spare designated for destruction.
 Keep the original chip out of the fixture. Treat the spare as unusable

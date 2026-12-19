@@ -569,6 +569,11 @@ class MonitorPage(ttk.Frame):
         self.progress.configure(
             text="Read the controller identity, sensors and all 256 settings bytes. This leaves settings unchanged."
         )
+        patch_row = _bar(parent)
+        self.check_patch = _button(patch_row, "Check firmware patch", self._check_patch, side="left")
+        self.patch_result = ttk.Label(patch_row, text="Optional read-only check for the OpenMaxFire patch.",
+                                      style="Muted.TLabel", wraplength=545)
+        self.patch_result.pack(side="left", fill="x", expand=True)
         self.identity = _line(parent, True)
         self.checks = Table(parent, (("Check", 238), ("Result", 75), ("Evidence", 450)), height=3)
         self.checks.pack(fill="x")
@@ -577,6 +582,16 @@ class MonitorPage(ttk.Frame):
         self.sensors = Table(parent, _READING_COLUMNS, height=4)
         self.sensors.pack(fill="both", expand=True)
         self._report_buttons()
+
+    def _check_patch(self):
+        def finish(message, warning=False):
+            enabled(self.check_patch, True)
+            self.patch_result.configure(text=message, style="Warn.TLabel" if warning else "TLabel")
+
+        enabled(self.check_patch, False)
+        self.patch_result.configure(text="Checking the firmware patch...", style="Muted.TLabel")
+        self.app.call("check-patch", lambda d: finish(d["message"], d["status"] not in ("detected", "absent")),
+                      on_error=lambda message: finish("Patch check failed. " + message, True))
 
     def _info(self):
         def show(data):

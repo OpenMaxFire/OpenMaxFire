@@ -1,15 +1,18 @@
-# OpenMaxFire Bootloader (OMF-BL v1.0)
+# OpenMaxFire Bootloader v1.1
 
 **[Why change the bootloader?](../../wiki/OMF1.md#why-change-the-bootloader)** ·
 [Compare it with stock](../../wiki/Bootloaders.md) ·
 [Run the offline demo](#reproduce-offline)
 
-OMF-BL v1.0 gives the computer more time to connect at startup and checks
+OMF1 gives the computer more time to connect at startup and checks
 the entire stove program before it runs.
 If an update is incomplete and the loader is intact, it waits for the
 computer to send the program again from the beginning.
 
-**Emulator prototype for the PIC16F877A in the MaxFire 110/115.**
+**Bench prototype for the PIC16F877A in the MaxFire 110/115.**
+The [December bench results](../../docs/app/validation-20261218.md) cover
+one spare on a MaxFire 115. The [earlier v1.0 code](v1.0/bootloader.asm)
+and [report](v1.0/verification.json) remain available separately.
 The [assembly](bootloader.asm) builds to a [partial Intel HEX](bootloader.hex).
 It contains only the reset stub and loader instructions. **Do not program
 this file into a controller.** It omits the application, its startup row,
@@ -29,15 +32,35 @@ alone over a stock controller would leave it in recovery.
 For the archived [stock loader](../../docs/reverse-engineering/bootloader.md)
 and the later [two-build stress tests](../../research/bootloader/README.md),
 see the separate evidence pages. The optimized study is a temporary experiment.
-The source, HEX and figures below refer only to OMF-BL v1.0.
+The original [v1.0 assembly](v1.0/bootloader.asm), [HEX](v1.0/bootloader.hex)
+and [results](v1.0/verification.json) are retained separately.
+
+## OMF-BL v1.1 program readback
+
+With the new loader installed through J5, the app can read firmware and
+bootloader over J3. It compares two complete reads for backup, checks the
+source again immediately before programming, then reads back the entire program
+after commit. See the [service guide](../../docs/app/service.md) for the
+separate settings capture. Chip configuration and user IDs still require J5.
+
+The [v1.1 report](verification.json) records a focused PIC instruction test of
+2.02 → 2.06 and back. Both backups matched the installed program without
+writes. Each transfer matched all 8,192 words and reached application entry.
+A read during an active transfer was rejected. After a simulated interruption
+at two rows, a read of the damaged image and a full resend succeeded.
+These results cover program memory in the simulator. Real serial timing,
+power loss during erase and controller operation remain untested.
+
+Run `PYTHONPATH=src:. python -m tools.verify_omf_readback --rebuild` on Linux
+or macOS with gpasm and a C99 compiler. Omit `--rebuild` to use the bundled HEX.
 
 The separate [disposable spare test](../../docs/guides/disposable-spare-write-test.md)
-can send a fixed idle image to an installed copy of OMF-BL v1.0. This
+can send a fixed idle image to an already installed v1 loader. This
 destructive diagnostic has only been tested in software.
 
-## What passed
+## Historical v1.0 test results
 
-The [verification report](verification.json) records the build digests,
+The [v1.0 verification report](v1.0/verification.json) records the build digests,
 actual program word counts, firmware identities and update matrix. Both
 interpreters execute the assembled PIC instructions. Tests compare all
 8,192 words, including the physical reset vector and resident code.
@@ -94,7 +117,7 @@ All addresses are hexadecimal PIC word addresses. Four instructions at
 0000–0003 retain the stock physical reset stub. The application owns the
 interrupt vector at 0004. The complete 384-word reservation consists of
 four validity words at 1E80–1E83, four relocated application startup words
-at 1E84–1E87 and 376 executable words at 1E88–1FFF. No application gaps are
+at 1E84–1E87, 374 executable words at 1E88–1FFD and two erased words at 1FFE–1FFF. No application gaps are
 used. The serial protocol cannot replace the loader. Loader installation
 and revision remain external-programmer work.
 
@@ -115,7 +138,7 @@ verifies the supplied digest before writing and checking the validity row
 last. No rollback copy is available. Power loss during an update therefore
 requires another complete transfer. A lost reply must never count as success.
 
-The C sweep reboots at all 1,952 application row boundaries for each of the
+The historical v1.0 C sweep reboots at all 1,952 application row boundaries for each of the
 seven layouts and checks that each still answers identification after the
 normal window. It also enumerates the instruction boundaries during the first
 row of a 2.02 to 2.71 transfer, checks damaged images and torn markers, and
@@ -127,11 +150,8 @@ readback, including all program words and EEPROM bytes.
 
 ## OMF1 wire format
 
-OMF-BL v1.0 retains the `OMF1` protocol name used in earlier reports and
-the `omf1` command-line value. It uses a stop-and-wait protocol at 9,600
-baud, 8N1. Stock BixCheck and the existing vendor flashing tools do not
-support this protocol. The Python codec is offline only. Every request
-is 16 bytes.
+OMF1 uses a custom stop-and-wait protocol at 9,600 baud, 8N1. Stock BixCheck
+and the existing vendor flashing tools do not speak OMF1. The app uses a dedicated serial adapter for this protocol. Every request is 16 bytes.
 
 | Bytes | Content |
 | --- | --- |
@@ -140,16 +160,34 @@ is 16 bytes.
 | 4–11 | Eight payload bytes, four 14-bit words in little-endian containers for data |
 | 12–15 | CRC-32/ISO-HDLC of bytes 0–11, little-endian |
 
-FFFF identifies the loader. FFFE arms the transfer using the fixed BEGIN
+FFFF identifies the loader. An idle reply of `B1 4A FF FF` selects v1.1.
+An idle v1.1 loader accepts FFFD with a normal request CRC. The host sends
+eight zero payload bytes. The reply is an unframed stream of exactly 16,384
+bytes, two little-endian bytes per physical word from 0000 through 1FFF.
+There is no address parameter, extra acknowledgement or wire checksum on the
+stream. The host checks length, word width, resident code and both reads.
+Application validity is reported separately so a failed update can still be
+archived. An idle read restarts the normal window and never arms programming.
+A v1.0 loader has no readback command.
+
+FFFE arms the transfer using the fixed BEGIN
 frame CRC for the payload `OMF1BOOT`. Only the next expected aligned row is
 accepted. Logical zero maps to 1E84 and the subsequent addresses run from
 0004 through 1E7C. Commit at 1E80 supplies four 2Axx words. Their low bytes
 hold the little-endian CRC-32 of all 7,808 logical words including the
-application startup row. Each reply contains B1, a status and the next
+application startup row. Each four-byte reply contains B1, a status and the next
 logical address in little-endian order. FFFF indicates an idle session.
-Statuses are 49 for identify, 06 for accepted, 15 for rejected, 18 for
+Statuses are 49 for v1.0 identification, 4A for v1.1, 06 for accepted, 15 for rejected, 18 for
 verification failure and 43 for committed. Only request packets carry a
 CRC. The host checks the entire expected response at each step.
+
+## Application patch experiment
+
+The separate [v1 application patch](patch/README.md) adds a read-only
+version marker and tests guarded warm entry to this loader in the PIC
+emulator. It leaves the 384-word reservation intact. Only a virtual test
+instrument can supply the final cold indication. No patch installer or
+physical recovery request is available.
 
 ## Remaining limits
 

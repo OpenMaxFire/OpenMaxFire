@@ -17,6 +17,7 @@ from ..compatibility import CLI_NOTICES
 from ..errors import OpenMaxFireError
 from .log_presets import log_presets
 from .workspace import Workspace
+from . import image_cli, service_cli
 
 
 _PROFILES = ("2.02", "2.06", "2.70", "2.71")
@@ -29,19 +30,25 @@ _FUEL_LEVEL = {"fan": "fan", "feed": "feed", "ash": "ash_increment"}
 _PAIRINGS = ("Firmware 2.06 pairs with BixCheck 5.0.21, 2.70 with 5.5.00 and 2.71 with 5.5.01. "
              "2.02 has no paired host.")
 _EXAMPLES = """Examples
+  openmaxfire image inspect controller.hex
+  openmaxfire image preview controller.hex --operation bootloader --loader omf11
+  openmaxfire service setup-pickit --directory-path "/opt/microchip/mplabx/v6.20"
   openmaxfire desktop
   openmaxfire gui
   openmaxfire shell
-  openmaxfire heat 6
-  openmaxfire fuel B --level 4
+  openmaxfire --simulate service backup
+  openmaxfire --simulate service update --route j5 --operation bootloader --loader omf11
+  openmaxfire --simulate heat 6
+  openmaxfire --simulate fuel B --level 4
   openmaxfire --profile 2.71 diagnostics -o diagnostics.json
-  openmaxfire watch --count 5 --interval 1 -o readings.csv
-  openmaxfire checkout simulate --apply
+  openmaxfire --simulate watch --count 5 --interval 1 -o readings.csv
+  openmaxfire --simulate checkout simulate --apply
   openmaxfire --port COM3 --baud 9600 --ack-live status
 
 Each invocation starts fresh. Use shell to keep a session and its results.
 Run openmaxfire COMMAND --help for command options."""
-_SHELL_HELP = """Examples
+_SHELL_HELP = """Simulator examples
+  simulator 2.06
   overview
   heat 6
   heat down
@@ -58,6 +65,8 @@ _SHELL_HELP = """Examples
   backup -o "before changes.json"
   edit fuel_a.fan.level_1=71 --apply
   restore "before changes.json" --apply
+  service backup
+  service plan --route j5 --operation bootloader --loader omf11
 
 Export a stopped log before starting a new one or switching sessions.
 Use help COMMAND for details and exit to close the session."""
@@ -100,8 +109,9 @@ def _parser(shell=False):
     parser = _Parser(
         prog="openmaxfire",
         description="OpenMaxFire  |  MaxFire 110 / 115\n"
-                    "Start, stop and change heat directly in the simulator. Use --preview to plan first.\n"
-                    "Serial connections are read-only. Use --apply for reviewed simulator settings.",
+                    "Use image for offline HEX files without MPLAB or hardware.\n"
+                    "Starts disconnected. Use --simulate for offline practice.\n"
+                    "Ordinary serial connections are read-only. Use service for backup and flashing.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(_SHELL_HELP if shell else _EXAMPLES) + "\n\n" + CLI_NOTICES,
     )
@@ -109,8 +119,11 @@ def _parser(shell=False):
     parser.add_argument("--version", action="version", version=f"OpenMaxFire {__version__}")
     if not shell:
         source = parser.add_mutually_exclusive_group()
-        source.add_argument("--profile", choices=_PROFILES, help="simulator firmware, default 2.06")
+        source.add_argument("--simulate", action="store_true", help="start the 2.06 simulator without probing ports")
+        source.add_argument("--profile", choices=_PROFILES, help="explicitly simulate a firmware version")
         source.add_argument("--port", metavar="DEVICE", help="serial device, requires --ack-live")
+        source.add_argument("--auto-connect", action="store_true",
+                            help="try a single FTDI J3 adapter for read-only monitoring, requires --ack-live")
         _serial_options(parser)
         parser.add_argument("--directory", type=Path, help="workspace folder for generated files")
     commands = parser.add_subparsers(dest="command", title="commands", metavar="COMMAND")
@@ -182,7 +195,13 @@ def _parser(shell=False):
         p.add_argument("--listen-port", type=int, default=0, help="local HTTP port, default automatic")
         p.add_argument("--no-browser", action="store_true", help="print the address without opening it")
         add("shell", "Keep one session for multiple commands and logging")
+        for name in ("desktop", "gui", "shell"):
+            commands.choices[name].add_argument("--simulate", action="store_true", default=argparse.SUPPRESS,
+                                               help="start a simulator session")
 
+    image_cli.configure(add("image", "Inspect, preserve, build and compare PIC images offline"), _PROFILES,
+                        shell=shell)
+    service_cli.configure(add("service", "Back up, inspect and program controller firmware"), _PROFILES)
     add("ports", "List serial devices without probing")
     add("info", "Show connection, features and simulator profiles")
     p = add("status", "Poll once for state, heat, sensors and alarms", aliases=("telemetry",),
@@ -203,6 +222,7 @@ def _parser(shell=False):
     p.add_argument("--all", action="store_true", help="include individual raw addresses and sample times")
     p.add_argument("--preset", choices=_PRESETS, help="list the columns in a preset")
     add("diagnostics", "Read identity, settings, checksums and sensors", output="diagnostics JSON")
+    add("check-patch", "Check for the OpenMaxFire firmware patch using read-only queries CRF0 and CRF1")
     p = add("read", "Read one named register, for example CR02, A40 or DR01")
     p.add_argument("register")
     add("audit", "Summarize session traffic or save a replayable capture", output="traffic JSONL")
@@ -451,6 +471,10 @@ def _demo(app, args):
 
 def _run(app, args):
     cmd = args.command
+    if cmd == "image":
+        return image_cli.run(app, args)
+    if cmd == "service":
+        return service_cli.run(app, args)
     if _is_button(args):
         button = args.target if cmd == "heat" else {"start": "on", "stop": "off"}.get(cmd, cmd)
         params = {"command": button, "apply": not args.preview}
@@ -584,7 +608,7 @@ def _table(headers, rows):
 def _connection(result):
     c = result["connection"]
     if not c["connected"]:
-        return "Disconnected"
+        return c.get("auto_message") or "Disconnected"
     label = "Simulator" if c["simulated"] else f"Read only  |  {_text(c['port'])} at {c['baudrate']} baud"
     return f"{label}  |  Firmware {c['profile']}  |  Format {c['format']}  |  {c['link_status']}"
 
@@ -857,6 +881,10 @@ def _setting_row(field):
 
 def _show(data, args):
     cmd = args.command
+    if cmd == "image":
+        return image_cli.display(data, _text)
+    if cmd == "service":
+        return service_cli.display(data)
     if cmd == "checkout" and args.mode == "print":
         if not args.output:
             print(data["print_text"].replace("\r\n", "\n"), end="")
@@ -875,6 +903,8 @@ def _show(data, args):
         _show_fuel(data, args)
     elif cmd in ("status", "alarms", "replay", "diagnostics"):
         _show_snapshot(data, args)
+    elif cmd == "check-patch":
+        print(data["message"])
     elif cmd == "info":
         if features := data["session_features"]:
             _table(("Feature", "Availability"), [(k.replace("_", " "), v) for k, v in features.items()])
@@ -996,7 +1026,7 @@ def _execute(app, args):
         _watch(app, args)
         return 0
     data = _run(app, args)
-    if args.output:
+    if args.output and args.command != "image":
         key = {"backup": "document", "checkout": "report", "report": "text", "log": "text", "audit": "jsonl"}
         if args.command == "checkout" and args.mode == "print":
             key["checkout"] = "print_text"
@@ -1008,8 +1038,16 @@ def _execute(app, args):
         _json(data["document"] if args.command == "backup" else data)
     else:
         _show(data, args)
+    if args.command == "image" and args.step == "compare":
+        return 0 if data["matches"] else 1
     if args.command in ("settings", "fuel") and "fields" in data:
         return 0 if data["validation"]["valid"] else 1
+    if args.command == "service" and args.step == "setup-pickit":
+        return 0 if data["pickit"]["found"] else 1
+    if args.command == "service" and data["plan"] and not data["plan"]["allowed"]:
+        return 1
+    if args.command == "check-patch":
+        return 0 if data["status"] in ("detected", "absent") else 1
     if args.command in ("edit", "restore", "fuel", "checksum") or (
         args.command == "calibration" and args.bank
     ):
@@ -1069,6 +1107,8 @@ def _shell(app, json_output):
                 words = [*words[1:], "--help"]
             args = parser.parse_args(words)
             args.json |= json_output
+            if args.command in ("overview", "status", "watch", "diagnostics", "check-patch", "settings", "backup"):
+                app.run("info")
             result = _execute(app, args)
         except SystemExit as exc:
             result = int(exc.code or 0)
@@ -1081,46 +1121,73 @@ def _shell(app, json_output):
     return status
 
 
+def _launch_desktop(app, *, images=False):
+    try:
+        if images:
+            from .desktop import launch_image_builder as launch
+        else:
+            from .desktop import launch
+        launch(app)
+    except ImportError as exc:
+        if (exc.name or "").split(".")[0] not in ("tkinter", "_tkinter"):
+            raise
+        raise RuntimeError(
+            "The desktop needs Python with Tk 8.6 or newer. Check with python -m tkinter "
+            "or run the gui command to use the browser."
+        ) from exc
+    return 0
+
+
 def main(argv=None) -> int:
     """Run an application command, returning a conventional process exit status."""
     words = list(sys.argv[1:] if argv is None else argv)
     try:
         args = _parser().parse_args(words)
+        if not words:
+            print("Disconnected. Try 'openmaxfire image --help', 'openmaxfire desktop', "
+                  "'openmaxfire gui', 'openmaxfire shell' or 'openmaxfire --simulate'.")
+            return 0
+        if args.command == "image":
+            if any((args.port is not None, args.baud is not None, args.ack_live, args.simulate,
+                    args.profile, args.auto_connect)):
+                raise _UsageError("Image commands use files only. Remove connection and simulator flags. "
+                                  "Add --fixture after the image step for offline test files.")
+            with Workspace(directory=args.directory, auto_connect=False) as app:
+                if args.step == "desktop":
+                    return _launch_desktop(app, images=True)
+                return _execute(app, args)
         if args.command == "gui" and not 0 <= args.listen_port <= 65535:
             raise _UsageError("--listen-port must be between 0 and 65535")
-        if args.port is not None:
+        if args.simulate and (args.port is not None or args.profile or args.auto_connect):
+            raise _UsageError("Choose one of --simulate, --profile, --port or --auto-connect")
+        setup = args.command == "service" and args.step == "setup-pickit"
+        if args.baud is not None and args.port is None:
+            raise _UsageError("--baud requires --port DEVICE")
+        if args.port is not None or args.auto_connect:
             options = _live_options(args)
-            if args.command in ("ports", "replay", "review", "fields"):
-                raise _UsageError(f"{args.command} does not use --port")
-        elif args.ack_live or args.baud is not None:
-            raise _UsageError("--baud and --ack-live require --port DEVICE")
+            if args.command in ("ports", "replay", "review", "fields") or setup:
+                raise _UsageError(f"{args.command} does not use a serial connection")
+            if args.command == "service" and (args.auto_connect or args.step == "pickit"
+                                              or getattr(args, "pickit", False)):
+                raise _UsageError("Run serial traffic and programmer operations in sequence. Remove --auto-connect or --port for this command.")
+        elif args.ack_live:
+            raise _UsageError("--ack-live requires --port DEVICE or --auto-connect")
         else:
             options = {"profile": args.profile or "2.06"}
-        with Workspace(directory=args.directory) as app:
-            if args.port is not None or args.profile:
+        # PICkit operations and explicit setup resolve IPECMD on demand.
+        with Workspace(directory=args.directory, auto_connect=args.auto_connect) as app:
+            if not setup and (args.port is not None or args.profile or args.simulate):
                 app.run("connect", **options)
+            elif args.auto_connect and args.command not in ("gui", "desktop", "shell", "info"):
+                app.run("info")
             if args.command == "desktop":
-                try:
-                    from .desktop import launch
-                    launch(app)
-                except ImportError as exc:
-                    if (exc.name or "").split(".")[0] not in ("tkinter", "_tkinter"):
-                        raise
-                    raise RuntimeError(
-                        "The desktop needs Python with Tk 8.6 or newer. Check with python -m tkinter "
-                        "or run the gui command to use the browser."
-                    ) from exc
-                return 0
+                return _launch_desktop(app)
             if args.command == "gui":
                 from .web import launch
                 return launch(app, port=args.listen_port, open_browser=not args.no_browser)
             if args.command == "shell":
                 return _shell(app, args.json)
-            status = _execute(app, args)
-            if not words:
-                print("\nTry 'openmaxfire desktop', 'openmaxfire gui' for the browser "
-                      "or 'openmaxfire shell' for a session.")
-            return status
+            return _execute(app, args)
     except SystemExit as exc:
         return int(exc.code or 0)
     except KeyboardInterrupt:

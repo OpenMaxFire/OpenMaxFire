@@ -16,12 +16,19 @@ from ..audit import AuditTrail
 from ..control import ControlOutcome, plan_control
 from ..control_runner import execute_control
 from ..diagnostics import session_features
+from ..discovery import detect_controller
+from ..errors import OpenMaxFireError, UnsupportedControllerError
+from ..programmer import ProgrammerFactory, pickit_dependency
+from ..service_images import split_dump
+from .service import SerialRelease, Service
+from ..firmware_patch import detect_firmware_patch
 from ..profiles import PROFILES, PROFILES_BY_KEY
 from ..protocol import decode_register_request
 from ..session import ControllerSession
 from ..simulator import SimulatedTransport
 from ..transport import RecordingTransport, SerialTransport, list_serial_ports
 from . import settings
+from .activity import Activity
 from .checkout import Checkout
 from .demo import DemoController
 from .telemetry import Telemetry
@@ -33,7 +40,9 @@ _AUDIT_LIMIT = 16_000
 class _ReadOnlyPort:
     """Restrict even delegated workflows and discovery to single register reads."""
 
-    def __init__(self, settings):
+    def __init__(self, settings, release):
+        self.release = release
+        self.release.finish()
         self.port = SerialTransport(settings)
 
     def write(self, data: bytes) -> None:
@@ -49,7 +58,7 @@ class _ReadOnlyPort:
         return self.port.read_available()
 
     def close(self) -> None:
-        self.port.close()
+        self.release.close(self.port)
 
 
 def _point(snapshot: dict) -> dict:
@@ -110,12 +119,61 @@ def _control(session, params):
 class Workspace:
     """One serialized connection, with isolated telemetry, reports and audit."""
 
-    def __init__(self, directory: Path | None = None):
+    def __init__(self, directory: Path | None = None, *, simulate=False, auto_connect=False,
+                 programmer_factory: ProgrammerFactory | None = None):
         self.directory = Path(directory) if directory is not None else Path.home() / ".openmaxfire"
         self._lock = threading.Lock()
         self._closed = False
         self.session: ControllerSession | None = None
-        self._connect({"profile": "2.06"})
+        self._session_id = str(uuid.uuid4())
+        self._demo = None
+        self.telemetry = Telemetry()
+        self.checkout = Checkout()
+        self._release = SerialRelease()
+        self.service = Service(self.directory, release=self._release)
+        # Trusted native selection only. Never accept executable paths from a request.
+        self.ipecmd: Path | None = None
+        self._programmer_factory = programmer_factory
+        self._auto = auto_connect and not simulate
+        self._auto_message = ""
+        self._last_probe = None
+        if simulate:
+            self._connect({"profile": "2.06"})
+
+    def _discover(self):
+        """Only probe a single matching FTDI using read-only identity requests."""
+        try:
+            devices = [d for d in list_serial_ports() if (d.vid, d.pid) == (0x0403, 0x6001)]
+            if len(devices) != 1:
+                self._last_probe = None
+                self._auto_message = ("Multiple FTDI adapters. Select the J3 port manually." if devices else
+                                      "Waiting for a J3 FTDI adapter. Select other ports manually or use Service for PICkit 3.")
+                return
+            port = devices[0].device
+            # Opening a serial port can toggle modem lines. Don't continuously
+            # reopen an unresponsive device while the UI waits for a new cable.
+            if self._last_probe == port:
+                return
+            self._last_probe = port
+            self._connect({"port": port, "ack_live": True})
+        except (OSError, OpenMaxFireError, ValueError, ImportError) as exc:
+            self._auto_message = f"Could not auto-connect. {exc}. Select the port manually to retry."
+        else:
+            self._auto = False
+            self._auto_message = ""
+
+    def _stop_discovery(self):
+        self._auto = False
+        self._auto_message = ""
+        self._last_probe = None
+
+    def _monitor_port(self, settings):
+        return _ReadOnlyPort(settings, self._release)
+
+    def _close_serial(self):
+        if self.session is not None:
+            self.session.close()
+        self._release.finish()
 
     def _connect(self, params):
         if "port" in params:
@@ -130,20 +188,30 @@ class Workspace:
             demo = None
         else:
             _only(params, "profile")
-            key = params.get("profile", "2.06")
+            key = params.get("profile")
             profile = next((p for p in PROFILES if key in (p.key, p.firmware_version)), None)
             if profile is None:
                 raise ValueError("Unknown simulator profile")
             demo = DemoController(profile, clock=time.monotonic)
 
-        if self.session is not None:
-            self.session.close()
-            self._session_id = str(uuid.uuid4())  # A failed open still retired the previous link.
+        self._session_id = str(uuid.uuid4())  # A failed open still retired the previous link.
+        self._close_serial()
+        self.service = Service(self.directory, release=self._release)
         audit = AuditTrail(metadata={"simulated": demo is not None})
         if demo is None:
-            session = ControllerSession.connect(
-                port, baudrate=baud, transport_factory=_ReadOnlyPort, audit=audit,
-            )
+            try:
+                session = ControllerSession.connect(
+                    port, baudrate=baud, transport_factory=self._monitor_port, audit=audit,
+                )
+            except UnsupportedControllerError:
+                # No nearest-version fallback. Retain only an identified read-only endpoint.
+                source = detect_controller(port, baudrates=(baud,) if baud else (9600, 19200),
+                                           transport_factory=self._monitor_port)
+                if source.identity is None or source.profile:
+                    raise
+                self.service.unknown_serial(source, self._monitor_port)
+                self._demo = None
+                return
         else:
             session = ControllerSession.simulated(controller=demo, audit=audit)
         audit.metadata.update(profile_key=session.profile.key, **session.connection.to_dict())
@@ -164,6 +232,53 @@ class Workspace:
                                  for seconds, point in _history(session.profile.key))
         self.telemetry = Telemetry()
         self.checkout = Checkout()
+        self.service.running(session, demo)
+
+    def _release_for_service(self):
+        self._stop_discovery()
+        self._demo = None
+        self._session_id = str(uuid.uuid4())
+        self.service = Service(self.directory, release=self._release)
+        self._close_serial()
+
+    def _service_action(self, action, params):
+        if action == "service-dependencies":
+            _only(params)
+            return {"pickit": pickit_dependency(self.ipecmd)}
+        if action == "service-open":
+            if params.get("ack") is not True or params.get("mode") not in ("pickit", "unknown", "loader"):
+                raise PermissionError("Confirm the service connection first.")
+            previous = self.service
+            current = Service(self.directory, release=self._release)
+            current.open(params, ipecmd=self.ipecmd, before_connect=self._release_for_service,
+                         programmer_factory=self._programmer_factory)
+            # Only a same-port, in-session application capture can accompany
+            # a later J3 program read. Never transfer a previous write grant.
+            current.pair_settings(previous)
+            self.service = current
+            return current.status()
+        service = self.service
+        try:
+            result = service.handle(action, params)
+        except Exception:
+            service.plan = None
+            raise
+        if action == "service-flash" and service.simulated:
+            # Only a verified stock profile can be attached to normal controls.
+            if not service.unsupported:
+                self._connect({"profile": service.version})
+                raw, _ = split_dump(service.image)
+                self._demo.service_restart(raw, service.patch)
+                service.session, service.demo = self.session, self._demo
+                service.port = self.session.connection.port
+                self._samples.clear()
+                self.service = service
+            else:
+                self.session.close()
+                service.session = service.demo = self._demo = None
+                self._session_id = str(uuid.uuid4())
+            return service.status()
+        return result
 
     def _prepare_action(self, session):
         # Rotate only between workflows so every per-action audit span is intact.
@@ -180,37 +295,60 @@ class Workspace:
                 del endpoint.transport.controller.requests[:-256]
 
     def _dispatch(self, action, params):
+        if action.startswith("image-"):
+            from .image_builder import ImageBuilder
+            return ImageBuilder(self.directory).run(action, **params)
         if action in ("info", "ports", "audit", "disconnect"):
             _only(params)
         if action == "connect":
-            self._connect(params)
+            if params.get("auto") is True:
+                _only(params, "auto")
+                self._dispatch("disconnect", {})
+                self._auto = True
+                self._discover()
+            else:
+                self._stop_discovery()
+                self._connect(params)
+        elif action == "info" and self._auto:
+            self._discover()
+        if action.startswith("service-"):
+            return self._service_action(action, params)
         session = self.session
+        closed = session is None or session.closed
         if action == "disconnect":
-            if not session.closed:
-                session.close()
+            self._stop_discovery()
+            if not closed or self.service.mode != "disconnected":
                 self._session_id = str(uuid.uuid4())
+            self.service = Service(self.directory, release=self._release)
+            self._close_serial()
             return {}
         if action in ("info", "connect"):
             info = {"version": __version__, "profiles": [p.to_dict() for p in PROFILES],
-                    "identity": None if session.closed else session.identity.to_dict()}
-            if not session.closed and session.simulated_backend:
+                    "identity": None if closed else session.identity.to_dict()}
+            if self.service.restricted:
+                info.update(identity=None, service=self.service.status())
+            elif not closed and session.simulated_backend:
                 now = time.monotonic()
                 info["history"] = [{**point, "elapsed_seconds": observed - now}
                                    for observed, point in self._samples]
             return info
         if action == "ports":
             return {"ports": [p.to_dict() for p in list_serial_ports()]}
+        if self.service.restricted:
+            raise PermissionError("Use Service for backups and flashing. Regular controller actions are unavailable.")
         if action == "audit":
+            if session is None:
+                raise ValueError("No session to export yet.")
             audit = session.audit
             data = audit.to_dict()
             lines = [audit.session_document(), *data["events"]]
             return {"audit": data, "jsonl": "".join(json.dumps(row) + "\n" for row in lines)}
         if action in ("replay", "log"):
-            return self.telemetry.handle(None if session.closed else session, action, params, self.directory)
-        if session.closed:
+            return self.telemetry.handle(None if closed else session, action, params, self.directory)
+        if closed:
             if action == "checkout":
                 return self.checkout.handle(None, action, params, self.directory)
-            raise ValueError("Connect to a controller or simulator first")
+            raise ValueError(self._auto_message or "Connect to a controller or simulator first")
         if action == "demo":
             if self._demo is None or not session.simulated_backend:
                 raise PermissionError("Demo inputs require the simulator")
@@ -219,6 +357,10 @@ class Workspace:
         if action == "control":
             self._prepare_action(session)
             return _control(session, params)
+        if action == "check-patch":
+            _only(params)
+            self._prepare_action(session)
+            return detect_firmware_patch(session.client)
         if action in ("status", "read", "diagnostics"):
             handler = self.telemetry
         elif action == "checkout":
@@ -236,7 +378,7 @@ class Workspace:
         return response
 
     def run(self, action: str, **params) -> dict:
-        with self._lock:
+        with self._lock, Activity(self.directory, action, params, self.service) as activity:
             if self._closed:
                 raise RuntimeError("Workspace is closed")
             if not isinstance(action, str):
@@ -245,27 +387,38 @@ class Workspace:
                 raise ValueError("Connection changed. Refresh before trying again.")
             response = self._dispatch(action, params)
             session = self.session
-            if (action in ("demo", "info", "connect", "status") and not session.closed
+            active = session is not None and not session.closed
+            if (not self.service.restricted and action in ("demo", "info", "connect", "status") and active
                     and self._demo is not None and session.simulated_backend):
                 response.update(demo=asdict(self._demo.inputs), panel_led_mask=self._demo.panel_led_mask)
             connection = {
-                **session.connection.to_dict(),
-                "session_id": self._session_id,
-                "connected": not session.closed,
-                "link_status": session.link_status.value,
-                "profile": session.profile.firmware_version,
-                "profile_key": session.profile.key,
-                "format": f"{session.profile.data_format:02X}",
-                "read_only": session.closed or not session.simulated_backend,
+                "session_id": self._session_id, "connected": active,
+                "port": None, "baudrate": None, "timeout": None, "simulated": False,
+                "link_status": "disconnected", "profile": None, "profile_key": None,
+                "format": None, "read_only": True,
+                "auto_connect": self._auto, "auto_message": self._auto_message,
             }
+            if active:
+                connection.update(session.connection.to_dict(), link_status=session.link_status.value,
+                                  profile=session.profile.firmware_version, profile_key=session.profile.key,
+                                  format=f"{session.profile.data_format:02X}", read_only=not session.simulated_backend)
+            service = self.service
+            connection["restricted"] = service.restricted
+            if service.restricted:
+                connection.update(connected=False, read_only=True, simulated=service.simulated,
+                                  profile=service.version or "Unknown", profile_key=None,
+                                  port=service.port or "Service", link_status="service",
+                                  format=f"{service.format:02X}" if service.format is not None else "—",
+                                  baudrate=9600 if service.mode == "loader" else None)
+            activity.result(service, response)
             return {**response, "connection": connection,
-                    "session_features": None if session.closed else session_features(session).to_dict()}
+                    "session_features": None if not active or service.restricted else session_features(session).to_dict()}
 
     def close(self) -> None:
         with self._lock:
             self._closed = True
             try:
-                self.session.close()
+                self._close_serial()
             finally:
                 self.telemetry.close()
 

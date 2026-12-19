@@ -1,0 +1,135 @@
+{
+  "scope": "PIC emulator only. No operating values or physical updates verified.",
+  "fixtures": "Archived 2.02 and repaired 2.06, simulated QuickCal 2.70 and 2.71.",
+  "limitation": "2.02 uses an Off seed and cloned 32-byte read batches.",
+  "cases": [
+    {
+      "source": "2.02",
+      "target": "2.02",
+      "format": 4,
+      "checksum": "EFCE",
+      "bytes_matched": 256,
+      "sha256": "5ceb73151c785a4561f37abe5f379bd1f94d3b6833fc83636453d82124174f0e"
+    },
+    {
+      "source": "2.02",
+      "target": "2.06",
+      "format": 5,
+      "checksum": "8CC5",
+      "bytes_matched": 256,
+      "sha256": "9e946d861fd14d863c0d6b4b795d05bdca202a62b09236e2d3299a88d6d02b57"
+    },
+    {
+      "source": "2.02",
+      "target": "2.70",
+      "format": 7,
+      "checksum": "848F",
+      "bytes_matched": 256,
+      "sha256": "a0c23875aac8ef8aded063cfee26d16481179fadf5c0763a99ca0c43efb1334e"
+    },
+    {
+      "source": "2.02",
+      "target": "2.71",
+      "format": 7,
+      "checksum": "892F",
+      "bytes_matched": 256,
+      "sha256": "baf81d22eddc6116a04c3bad7230371bab87bf916b6b902ac0eb557f27a84b86"
+    },
+    {
+      "source": "2.06",
+      "target": "2.02",
+      "format": 4,
+      "checksum": "EB3B",
+      "bytes_matched": 256,
+      "sha256": "0d1e544641e6123677b537a4a90569582735788a31c6c59a0f1bc79d85063fe0"
+    },
+    {
+      "source": "2.06",
+      "target": "2.06",
+      "format": 5,
+      "checksum": "576B",
+      "bytes_matched": 256,
+      "sha256": "5416b4acecd2e4b0f7dbc3d2bc76e6c4a846d96e55e7e404c94e7f0614d27ff2"
+    },
+    {
+      "source": "2.06",
+      "target": "2.70",
+      "format": 7,
+      "checksum": "D944",
+      "bytes_matched": 256,
+      "sha256": "dd2e43156825561515bfc6e5c2396591d3e6af3da4ce2ae73ca99b8d15ec5b20"
+    },
+    {
+      "source": "2.06",
+      "target": "2.71",
+      "format": 7,
+      "checksum": "DDE4",
+      "bytes_matched": 256,
+      "sha256": "bae08cf295e5cffbf41c425de071f196261b9d990a89ae3d027bba80084bf01c"
+    },
+    {
+      "source": "2.70",
+      "target": "2.02",
+      "format": 4,
+      "checksum": "AB31",
+      "bytes_matched": 256,
+      "sha256": "642c868f89d6b4ed6bfeedeb8d6a62485fd264a05059c62cb8e6c17d8ff86334"
+    },
+    {
+      "source": "2.70",
+      "target": "2.06",
+      "format": 5,
+      "checksum": "0DB0",
+      "bytes_matched": 256,
+      "sha256": "3579031684d73ee0037aa9d22c7aae080fa3eff5d540d0d4e19a34d135f19302"
+    },
+    {
+      "source": "2.70",
+      "target": "2.70",
+      "format": 7,
+      "checksum": "04E2",
+      "bytes_matched": 256,
+      "sha256": "97e6d68dd880ca60ee073da66ddd4b79beab8dcbd3a04cd754ab1f5f4e7c97ce"
+    },
+    {
+      "source": "2.70",
+      "target": "2.71",
+      "format": 7,
+      "checksum": "04E2",
+      "bytes_matched": 256,
+      "sha256": "97e6d68dd880ca60ee073da66ddd4b79beab8dcbd3a04cd754ab1f5f4e7c97ce"
+    },
+    {
+      "source": "2.71",
+      "target": "2.02",
+      "format": 4,
+      "checksum": "AB31",
+      "bytes_matched": 256,
+      "sha256": "1af8e6badde6a9a580b99c79d8d535d03471ad95e7ee69013e7e4573e7cc5042"
+    },
+    {
+      "source": "2.71",
+      "target": "2.06",
+      "format": 5,
+      "checksum": "8DC2",
+      "bytes_matched": 256,
+      "sha256": "8ab8118e60eee76384379e6f9fa36af8a67e7f209490d88b3975e130182735fd"
+    },
+    {
+      "source": "2.71",
+      "target": "2.70",
+      "format": 7,
+      "checksum": "0982",
+      "bytes_matched": 256,
+      "sha256": "4d8f05ee93414cada2005fd9c8a8de3834b38be0b2f46bae27419eb08abdb7bc"
+    },
+    {
+      "source": "2.71",
+      "target": "2.71",
+      "format": 7,
+      "checksum": "0982",
+      "bytes_matched": 256,
+      "sha256": "4d8f05ee93414cada2005fd9c8a8de3834b38be0b2f46bae27419eb08abdb7bc"
+    }
+  ]
+}

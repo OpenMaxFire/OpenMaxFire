@@ -61,6 +61,25 @@ class DemoController(SimulatedController):
         self._history = [112, 110, 108, 105, 107, 111, 109, 110]
         self._index = 7
         self.panel_led_mask = 0
+        self._cold_fixture = False
+
+    def service_restart(self, settings: bytes, patch: int):
+        """Install the virtual service fixture only after a simulated flash."""
+        self.registers.update({("A", i): b for i, b in enumerate(settings)})
+        self.registers["C", 0xF0], self.registers["C", 0xF1] = (0x4F, 0xA1) if patch else (0, 0)
+        self.telemetry[self.state] = 0x20
+        self._cold_fixture = True
+        self._board, self._tc = 21, 5
+        self._sample(0)
+
+    def service_cold(self):
+        """Simulation only. Ordinary Off and a single low reading are insufficient."""
+        t = self.telemetry
+        board, tc, fan, blower = (1, 2, 6, 7) if self.early else (0, 1, 4, 6)
+        return (self._cold_fixture and t[self.state] == 0x20 and not self.inputs.door_open
+                and not self.inputs.drawer_open and 1 <= t[board] <= 21 and 1 <= t[tc] <= 6
+                and not t[fan] and not t[blower] and not self.registers["C", 5]
+                and not self.registers["C", 3] & 1)
 
     def image(self) -> ConfigurationImage:
         return ConfigurationImage(bytes(self.registers["A", i] for i in range(256)))
@@ -76,7 +95,10 @@ class DemoController(SimulatedController):
 
     def handle(self, command: bytes) -> bytes:
         if command != b"CR00":
-            return super().handle(command)
+            result = super().handle(command)
+            if self.telemetry[self.state] != 0x20:
+                self._cold_fixture = False
+            return result
         # Emit auxiliary controller responses along with the normal T sweep.
         # They are never requests sent to a serial port.
         elapsed = self.virtual_seconds
@@ -137,6 +159,10 @@ class DemoController(SimulatedController):
         self._board += (25 + 3 * level - self._board) * (1 - exp(-dt / 45))
         self._tc += (22 + 22 * level - self._tc) * (1 - exp(-dt / 12))
         board, points = round(self._board + 1.8 * drift), round(self._tc + 6 * drift)
+        if t[self.state] != 0x20:
+            self._cold_fixture = False
+        if self._cold_fixture:
+            board, points = 21, 5
         target = min(148, round((62 + 8 * level) * fan_scale)) if level else 0
         fan = min(150, max(0, round(target + 3 * drift + 2 * sin(elapsed)))) if target else 0
         convection = min(100, max(0, round(25 + (points - 50) * 0.625))) if level else 0

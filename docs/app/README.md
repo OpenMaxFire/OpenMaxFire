@@ -1,15 +1,20 @@
-# OpenMaxFire 0.14.0
+# OpenMaxFire 0.16.5
 
-Try the MaxFire 110 or 115 controls in the simulator with
-**no stove, cable or account**.
+Launch normally for a controller or add `--simulate` to practice offline.
+Open [the bench guide](service.md) before using a programmer.
 Choose the desktop app, the local browser dashboard or the terminal. All three
 use the same [workspace](../../src/openmaxfire/app/workspace.py) and
 [Python API](../api/README.md). Each launch starts a separate session.
 
-**Real serial connections in these three clients are read-only.** Start, Stop,
-heat changes, edits and output demonstrations run in simulation. None of these
-clients programs firmware. Read the [safety policy](../../SAFETY.md) before
-connecting any equipment.
+**[Service in the local 0.16.5 preview](service.md)** adds full backups,
+bootloader detection, settings conversion previews and firmware updates.
+[Main-board J5 with PICkit 3](programmer.md) can change loaders. The
+[J3 loader](j3-service.md) accepts stock applications on all three loaders
+and compatible custom applications on OMF-BL. Version 1.1 adds verified J3
+program backups. See the [CLI examples](service-cli.md). See the [local validation report](validation-20261218.md) for bench results and limits.
+Ordinary monitoring stays read-only. Start, Stop, heat changes and actuator
+demonstrations run in simulation. Read the [safety policy](../../SAFETY.md)
+before connecting any equipment.
 
 > **Stove modifications are at your own risk.** To the extent permitted by law,
 > OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
@@ -22,6 +27,10 @@ connecting any equipment.
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
 ## Get started
+
+Start disconnected with `python3 OpenMaxFire.pyz image desktop` for files only,
+or choose **Image builder** in the desktop or browser. See the [image commands](image-cli.md).
+[Set up IPE](programmer.md#local-software) only to use the integrated PICkit adapter.
 
 ### From a source checkout
 
@@ -70,7 +79,7 @@ the browser. Keep the launcher and archive together.
 
 ### Try the controls
 
-1. Confirm the header says **Simulator**. A fresh session starts on firmware
+1. Launch with `--simulate desktop`. Confirm **Simulator** and firmware
    2.06, operating at level 4 with fuel B.
 2. On **Overview**, choose heat **6**, then step down once. Compare **Current
    heat** with the selected level. The stove can have a selected level even
@@ -116,9 +125,17 @@ pages in the sidebar. The terminal examples below run inside `openmaxfire shell`
 | Sensor values and graphs | Monitor | Telemetry | `status`, `watch --count 5` |
 | Warnings and alarms | Monitor | Flue monitor, Fault history | `flue`, `alarms` |
 | Configuration and sensor checks | Monitor | Diagnostics | `diagnostics`, `read CR02` |
+| Check for an OpenMaxFire application patch | Monitor → Diagnostics | Diagnostics | `check-patch` |
 | Record, plot or replay | Logs & replay | Data logging, Replay | `log`, `review`, `audit`, `replay` |
 | Factory tests | Checkout | Checkout | `checkout guide` |
 | Save, compare and restore | Backups & reports | Backups & reports | `backup`, `report`, `restore` |
+
+**Check firmware patch** reads two registers only when requested. Run
+`openmaxfire check-patch` or `python3 OpenMaxFire.pyz check-patch` for the
+same result. The regular simulator defaults to no marker. A detected patch
+version identifies the application only. A missing reply leaves the result
+unknown. Neither outcome verifies the bootloader or permits recovery.
+See [patch status](../../wiki/Patches-and-recovery.md).
 
 Use **Connection** on desktop or the source selector in the browser to
 change profiles. Export your work before switching. A new connection starts
@@ -138,9 +155,9 @@ targets the four 2.x profiles listed above.
 
 ## Terminal walkthroughs
 
-Run `openmaxfire shell` and type the lines in each block inside that shell.
+Run `openmaxfire --simulate shell` and type the lines in each block inside that shell.
 Type `help`, `help checkout` or `exit`. For a single command outside the shell,
-prefix it with `openmaxfire`. Two separate invocations will each start a new
+prefix it with `openmaxfire --simulate`. Two separate invocations will each start a new
 simulator. Use `--json` for machine-readable output or `-o` where offered
 to save a file. Choose a new filename each time. Run `openmaxfire --help`
 outside the shell for the complete command list. For example,
@@ -247,8 +264,8 @@ a port can reset attached hardware even for a read. Review the
 first. Only use a qualified connection. Keep the simulator selected if
 the setup is uncertain.
 
-A serial session requires selecting an available device and acknowledging
-read-only access. The terminal requires `--port DEVICE --ack-live` before
+Startup leaves discovery disabled. Explicit `--auto-connect --ack-live`
+enables read-only discovery for a single FTDI 0403:6001. To choose a port in the terminal, use `--port DEVICE --ack-live` before
 the command. Baud detection is automatic unless you also provide
 `--baud 9600` or `--baud 19200`. The workspace allows only register reads on
 this transport and refuses `--apply`. A stale reading, a failed checksum
@@ -256,25 +273,28 @@ or an unidentified controller requires investigation.
 
 [The separate maxfirectl research CLI](../cli/cross-platform-service-tool.md)
 has its own command syntax and hardware policy. The portable ZIP excludes
-that entry point. [OMF-BL v1.0 bootloader experiments](../../firmware/openmaxfire/README.md)
+that entry point. [OpenMaxFire bootloader experiments](../../firmware/openmaxfire/README.md)
 run offline, separately from the application.
 
 ## Build and verify the portable app
 
 From the checkout root in a clean virtual environment, with an empty
-`dist` folder, use the following commands for 0.14.0.
+`dist` folder, use the following commands for 0.16.5.
 
 ```sh
 python -m pip install "build>=1.2" "pyserial==3.5"
 python -m build --wheel
-python tools/build_app.py dist/openmaxfire-0.14.0-py3-none-any.whl
-python -I -S dist/OpenMaxFire.pyz status --brief
-python -I -S dist/OpenMaxFire.pyz checkout simulate --apply
+python tools/build_app.py dist/openmaxfire-0.16.5-py3-none-any.whl
+python -I -S dist/OpenMaxFire.pyz image --help
+python -I -S dist/OpenMaxFire.pyz --simulate status --brief
+python -I -S dist/OpenMaxFire.pyz --simulate checkout simulate --apply
 ```
 
 The [builder](../../tools/build_app.py) creates a Python archive and
-`dist/OpenMaxFire-0.14.0.zip` with launchers, licenses, instructions
-and a sample capture. It bundles pySerial 3.5. Python and Tk remain
-host dependencies for the native app. See the [verification guide](../api/verification.md)
+`dist/OpenMaxFire-0.16.5.zip` with launchers, licenses, instructions
+and a sample capture. It bundles pySerial 3.5 and the pinned application
+and loader catalog. This is a local preview. Keep Bixby firmware private.
+Install Python separately. Only PICkit service requires IPE. The desktop also needs Tk.
+See the [verification guide](../api/verification.md)
 and [platform test matrix](../../.github/workflows/cross-platform-tests.yml)
 for additional checks. Emulator results cannot establish safe stove operation.

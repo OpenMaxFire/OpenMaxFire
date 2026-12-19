@@ -1,8 +1,18 @@
 # What worked on an actual board?
 
-**The latest bench report describes a successful PICkit 3 read, write and verification through main-board J5.** It also describes reaching both bootloaders through J3. A complete J3 firmware update remains unverified.
+## 18 December 2026 · Isolated DC bench
 
-## Latest bench report
+A spare PIC16F877A on a bare 9067-0604 board finished on application
+2.06 with OMF-BL v1.1. Four J3 transfers ended in matching complete
+images. A fifth transferred 2.70 from 2.02 but left the old settings.
+A J5 backup restored the spare exactly. The stock bootloader and a true
+power cycle still need separate tests. The owner reported isolated DC
+and all loads removed.
+
+Read the [bench handoff](../docs/app/bench-handoff-20261218.md) and
+[session timeline](../research/hardware-validation/2026-12-18/README.md).
+
+## Earlier undated bench report
 
 This account comes from memory. No session date, programmer logs or independent chip images from before and after the test are available. The power source listed below corrects the earlier description of a separate bench supply.
 

@@ -103,6 +103,9 @@ export async function api(action,params={}) {
   }
   const result=await response.json();
   if(S.sound)S.notify?.(result.ok,action);
+  // A second tab can change the source. A rejected stale request has no connection details.
+  if(!result.ok || (result.data?.connection && result.data.connection.session_id!==S.connection.session_id))
+    $('#patchResult')?.replaceChildren();
   if(!result.ok) throw new Error(result.error||'The request failed.');
   const d=result.data;
   if(d.connection) S.connection=d.connection;

@@ -14,7 +14,11 @@ target-power, fuse-setting, or safety-lock-bypass procedure.
 >
 > [Report unsupported firmware by email or GitHub issue](../../SUPPORT.md#report-unsupported-firmware).
 
-A [later bench report](../../wiki/Bench-results.md) records
+The [18 December isolated DC run](../app/validation-20261218.md) verified
+full readback and restoration on one unloaded spare. Supply voltage and
+current were not recorded. A technician must qualify each fixture separately.
+
+An [earlier undated bench report](../../wiki/Bench-results.md) records
 a PICkit 3 read, write and verification. It provides no isolation test or
 repeatable in-circuit service procedure. The safety guidance below still applies.
 
