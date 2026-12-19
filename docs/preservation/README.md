@@ -22,6 +22,13 @@ records how each copy was obtained.
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
+## Factory service documents
+
+The [MaxFire repair-kit archive entry](../manuals/maxfire-repair-kit-instructions.md)
+indexes the factory packet and standalone igniter sheets. See the
+[manuals and downloads index](../../wiki/Archive.md) for the owner manual and
+other documents.
+
 ## Identity checks
 
 Each of the four applications produced the following replies in the PIC

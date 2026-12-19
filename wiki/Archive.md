@@ -5,6 +5,7 @@
 ## At the stove
 
 - [Model 115 owner manual, 2020866 Rev. A](../preservation/original/manuals/7346103.pdf) · [Readable summary](../docs/manuals/maxfire-owner-manual-2020866-rev-a.md). Use the printed page numbers for fault charts on pp. 29–30 and wiring Figure 37 on p. 31. The PDF includes two front pages.
+- [Factory repair-kit instructions](../docs/manuals/maxfire-repair-kit-instructions.md) · Full packet and standalone igniter sheets, including drawing `4000436` Rev. C for kit `4000080`.
 - [Installed photographs](../docs/hardware/installed-controller-photographs.md) · [Controller front and back](../docs/hardware/bare-controller-photographs.md) · [Photo and connector lookup](Connector-directory.md).
 - [Related 9067-0404 drawing](../preservation/original/diagrams/maxfire-mother-board-pinout.jpg). The photographed board is 9067-0604. See [differences and unknowns](Main-board.md).
 - [BixCheck service manual](../preservation/original/manuals/1394047.pdf) · [Which features correspond to which version?](BixCheck.md)
