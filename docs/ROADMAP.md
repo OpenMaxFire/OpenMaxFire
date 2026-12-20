@@ -218,6 +218,14 @@ protocol or controller logic.
 
 ## Phase 6 - firmware servicing
 
+- [x] Test stock format 05 crossings on an isolated unloaded spare and
+  separate transfer, stored contents and startup in the
+  [December qualification](app/stock-qualification-20261220.md).
+- [ ] Measure repeatability beyond one spare and investigate the timing
+  of missing loader acknowledgments separately from application read gaps.
+- [ ] Establish whether stock firmware can be identified and recovered
+  adequately without J5 before enabling a cable-only update.
+
 - [x] Decode Downloader/PICkit identify and program-block framing; confirm
   reset-time `EA`/`EB` in emulation.
 - [ ] Resolve erase/program acknowledgement semantics and validate recovery on

@@ -1,5 +1,11 @@
 # Research status
 
+The [20 December 2026 stock qualification](app/stock-qualification-20261220.md)
+records physical transfers, read failures and independent comparisons on
+one detached Model 115 using private 0.16.9 builds. Stock programming
+still requires a full J5 backup. The public app described below remains
+a separate checkpoint. The earlier 120 V session used a different setup.
+
 Software checkpoint **0.14.0**. The latest archived cable logs are from
 September 2026. A [later bench report](../wiki/Bench-results.md) describes
 a PICkit 3 read, write and verification through main J5 and entry into both
