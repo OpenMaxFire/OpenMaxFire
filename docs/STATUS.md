@@ -24,6 +24,12 @@ are available.
 
 ## Bootloader evidence
 
+The [December 19 development qualification](app/qualification-20261219.md)
+rechecked three earlier stock J3 transfers on one spare and exercised all
+16 application pairs offline. The tested workflow requires a full J5
+backup. No new hardware test ran. See the [route matrix](app/qualification-matrix-20261219.md)
+for the separate limits on stock, OMF-BL, conversion and recovery.
+
 The [stock loader](reverse-engineering/bootloader.md) and the
 [OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md) use different
 protocols. Neither provides a supported serial replacement of its own code.
