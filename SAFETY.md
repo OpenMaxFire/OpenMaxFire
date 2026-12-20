@@ -2,6 +2,8 @@
 
 > [!CAUTION]
 > **Fire, carbon monoxide poisoning, electric shock, serious injury, death, and property damage are possible.** Read the [assumption of risk and release of claims](RELEASE_TERMS.md) before connecting equipment or modifying a stove. These risks apply to stock firmware service as well as custom firmware and bootloaders.
+>
+> **You are responsible for work you perform or authorize on your stove.** To the fullest extent permitted by law, OpenMaxFire's creator, maintainers, authors, and contributors disclaim liability for bricked controllers, fire, injury, and property damage arising from use or modification. This includes stock firmware updates and custom firmware changes.
 
 This project interacts with a mains-powered solid-fuel appliance containing hot surfaces, moving mechanisms, igniters, fans, and combustion-safety logic. Reverse-engineering evidence is not a substitute for appliance-service training or the factory manual. The preserved [MaxFire Model 115 owner manual](preservation/original/manuals/7346103.pdf) remains the primary source for factory installation, operation, maintenance, clearances, and venting instructions.
 

@@ -52,6 +52,13 @@ python -m build
 
 ## Review and publication
 
+- [ ] The official download and launch agreement flows use the versioned
+      [release terms](../RELEASE_TERMS.md#acceptance-and-open-source-rights).
+      Verify that missing or declined acceptance prevents continuing in those
+      flows, and that acceptance records identify the terms version, app
+      build, and time. Keep the tested prompt with the release records.
+- [ ] Tester agreements are retained separately from app-local receipts when
+      testers receive builds under a signed agreement.
 - [ ] Check Windows, Linux and macOS CI for all supported Python versions.
 - [ ] Review skipped GUI tests, run the Tk suite with a display, rebuild the
       [portable bundle](../downloads/README.md) and check its hash and example recording.

@@ -2,6 +2,10 @@
 
 > [!CAUTION]
 > **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../SAFETY.md) and [release of claims](../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+>
+> **You are responsible for work you perform or authorize on your stove.** To the fullest extent permitted by law, OpenMaxFire's creator, maintainers, authors, and contributors disclaim liability for bricked controllers, fire, injury, and property damage arising from use or modification. This includes stock firmware updates and custom firmware changes.
+>
+> Read the [acceptance wording](../RELEASE_TERMS.md#acceptance-and-open-source-rights) before downloading. A direct GitHub download provides the file without recording agreement.
 
 [Download OpenMaxFire 0.14.0 for Windows, macOS or Linux](https://github.com/OpenMaxFire/OpenMaxFire/raw/main/downloads/OpenMaxFire-0.14.0.zip) · [SHA-256](SHA256SUMS) · [App guide](../docs/app/README.md)
 

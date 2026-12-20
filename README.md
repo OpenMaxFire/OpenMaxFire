@@ -2,6 +2,8 @@
 
 > [!CAUTION]
 > **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](SAFETY.md) and [release of claims](RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+>
+> **You are responsible for work you perform or authorize on your stove.** To the fullest extent permitted by law, OpenMaxFire's creator, maintainers, authors, and contributors disclaim liability for bricked controllers, fire, injury, and property damage arising from use or modification. This includes stock firmware updates and custom firmware changes.
 
 [![OpenMaxFire Software for the Bixby MaxFire 110 and 115. Live readings, diagnostics and simulation.](docs/openmaxfire.svg)](#get-the-app)
 
