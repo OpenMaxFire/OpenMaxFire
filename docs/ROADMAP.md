@@ -3,8 +3,9 @@
 ## Current priorities
 
 - [ ] Close the [stock J3 qualification gaps](app/qualification-matrix-20261219.md)
-  on a freshly qualified spare. Verify reinstalls, outstanding direction
-  changes and true cold acceptance independently. Resolve the format 05
+  after the 2.70 backup and cold checks. Resolve intermittent identity
+  replies and verify reinstalls and remaining directions with fresh
+  per-operation approval, full readback and cold acceptance. Resolve the format 05
   thermostat field before crossing layouts. Track OMF-BL and J5 recovery
   [separately](app/qualification-20261219.md).
 

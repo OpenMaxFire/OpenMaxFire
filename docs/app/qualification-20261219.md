@@ -15,27 +15,174 @@ does not establish safe operation in an installed stove.
 
 | Evidence | Attempts and outcome |
 | --- | --- |
-| Current physical qualification | 0 boards tested, 0 programmer or serial sessions, 0 writes, 0 cycles. The switch reported off. Board voltage and installed contents remain unconfirmed. |
+| Current physical qualification | One unloaded spare, stock 2.70. Full backups, cold acceptance and read-only loader entry verified. No new programming attempts. |
 | Earlier physical stock J3, 0.16.8+stock.1 | One unloaded spare. Three transfers, three full immediate comparisons, three post-cycle comparisons and three eventual cold acceptances. Two of 16 distinct pairs. |
 | First cold scan after each stock transfer | One of three passed. Both upgrades needed a new cold start for uninterrupted first-scan evidence. |
 | All eight earlier 2.70 scans after the upgrades | Three completed. Two stopped for missing replies and three for wrong addresses. The original failures remain in the record. |
 | Current offline checks, 0.16.8+stock.2 | Both supplied archives and all 27 review files verified. All 111 packaged application files matched the source. The combined patch was applied once to the matching stock.1 tree. |
-| Private corrections, 0.16.8+stock.3 through stock.5 | Test builds only. No physical validation. Stock binaries and catalog unchanged. |
+| Private corrections, 0.16.8+stock.3 through stock.6 | Stock.5 and stock.6 ran read-only bench checks. Stock binaries and catalog unchanged. |
 
-The operator confirmed isolated low-voltage DC only at the board,
-unattended power suitability and both leads connected. This resolves
-the earlier conflicting descriptions of the power source for this run.
-Both adapters were visible and idle. A read-only check of the mapped
-switch reported off. No switch command was issued.
+The operator confirmed the designated spare on a detached, unloaded
+board, isolated low-voltage DC only, the isolated serial link and a
+dedicated supply suitable for unattended switching. Both cables stayed
+connected. Serial and programmer activity ran separately. IPE 6.20 used
+the PICkit 3 with target power disabled. A separate programmer read
+requested reset release before returning to J3. The target was detected.
+Voltage and current were not measured. Supply states and times below
+come from switch reports.
 
-The remaining physical checks include current identification of the
-designated spare, absence of appliance loads, the isolated serial path,
-dedicated supply connection and disabled programmer power. The IPE 6.20
-PICkit profile stores a voltage value. The earlier external-sense command
-did not request target power. An enabled flag in a separate profile
-belongs to another programmer. None of these observations measures the
-present output. The serial and programmer interfaces stayed closed.
-There are no fresh starting or final reads and no restore was attempted.
+### Physical backup and comparison
+
+Two full exports in different power windows agreed with the previous
+stock 2.70 image. All further exports agreed at all 8,453 writable
+locations. Record grouping sometimes changed the file digest. Two
+independent decoders confirmed identical contents. Both protection
+checks indicated off. IPE identified the expected silicon separately.
+The device ID was absent from the files.
+
+Service made two full J5 backups. A running-application export on J3
+completed 274 reads in one session. Three identity groups and all
+256 settings replies agreed with the expected application and J5
+contents. Reopening the archive verified the manifest, checksum and
+41 controls per fuel bank. Recombining the J5 application, resident,
+settings, IDs and configuration reproduced every location. The two
+backup routes have different scope.
+
+The same spare supplied 27 checked previews. All matched independent
+expectations. Three stock J3 plans covered reinstalling 2.70, upgrading
+to 2.71 and downgrading to 2.02. Each projected 489 program blocks.
+The first two retained all settings. The downgrade changed 35 bytes.
+Restoring the saved original 2.02 would change 45 bytes. The 24 J5
+previews included three loader selections, three firmware selections,
+nine catalog images, three supplied application images and six full
+restores. A restore preview does not prove recovery from a failed write.
+
+Service requires an exact confirmation tied to each reviewed plan
+and current backup. No plan-specific operator response was supplied
+for this run. All sessions closed without using a confirmation or
+submitting a firmware or settings write. No plan can be resumed.
+
+### Cold starts and read failures
+
+A genuine unprobed start was tested separately from a programmer reset.
+The first two attempts on the initial start stopped at the first identity
+request. One encountered malformed input and one received no reply.
+A subsequent programmer release alone did not immediately restore reads.
+Another normal start produced a complete export and a successful rotated
+scan after the first paired session timed out. An independent paired
+check then stopped during identification despite background traffic.
+
+On three selected fresh starts the first queries began about 68–69 seconds
+after the reported power transition. Ascending and rotated each passed
+all 268 requests on their first attempt. The two status samples on each
+had the expected settings bits. The separate alarm indication on this
+unloaded fixture was evaluated independently. The paired run failed
+on its last identity request, number 536. All 1,024 settings replies
+across those three sessions matched, but only 47 of 48 identity replies
+did. Even two complete sets of settings cannot rescue the failed pair.
+No result combines responses across sessions. These observations do
+not establish a minimum startup delay.
+
+The last reply repeated the second address digit in place of the first
+and returned a different value. The earlier wrong settings replies
+instead lost their high digit to zero. If the initial index were zero
+and every request contributed four characters, the new fault would
+begin at position 23 of 29. All 36 reads at inferred position 26 passed
+in this subset. A successful read of the same identity had almost the
+same response gap and latency. Host timestamps cannot determine the
+controller's actual queue position.
+
+In a separate unchanged stock PIC model, 27 of 783 selected interrupt
+placements reproduced the address substitution. All 29 post-load
+controls passed. Two of 146 distinct selected timings reproduced it with
+all four characters received and no overrun. The model consumed the
+final character twice. This supports the hypothesis. The physical cause
+and failure frequency remain unknown.
+
+### Stock loader and standalone verifier
+
+The stock loader acknowledged identification and exit in **two of five**
+fresh windows. The host sent zero programming blocks. The first session
+stopped on extra input, even though an identification byte was present.
+The second received no response during a short 400 ms diagnostic.
+Later attempts used the normal loader timeout. Attempts three and five
+each passed with one probe. Attempt four timed out. A separate passive
+check with the supply reported off also found unexpected input. Three
+fresh passive observations were silent. No transfer discarded input.
+
+The host began the last three checks about 181, 179 and 170 ms after the
+respective reported switch changes. These were software timestamps.
+The middle attempt missed entry. A switch report cannot establish a
+reliable reset window. After the first acknowledged exit a paired scan
+missed a closing identity reply. A separate ascending scan then passed.
+After the second acknowledged exit the first ascending scan passed.
+Full independent J5 checks after both matched the starting image.
+
+Stock.5 received a partial unsolicited message immediately
+after the last identity response. One diagnostic reached all 536
+requests and stopped on that incomplete ending. In the private stock.6
+standalone verifier, a recognizable partial display or telemetry frame
+can finish on the same link within a 50 ms limit. The parser must see a
+valid line and then an empty snapshot. Nothing is retransmitted.
+Register mismatches and incomplete frames still fail. Backup and write
+paths retain their existing rules.
+
+Nineteen valid synthetic splits that stock.5 rejected completed under
+stock.6. The original truncated capture remained rejected. A separate
+test injected twelve missing, wrong, duplicate or malformed responses
+into a successful cold trace. All stopped. Three matching stale
+substitutes with lost genuine replies were indistinguishable.
+
+### Running application results
+
+One physical board and one designated spare were used. Twenty full J5
+reads agreed, including the last one. There were 15 reported on periods,
+each ending in a confirmed off report, and 14 intervening off-to-on
+returns. Both interfaces were idle at close. The installed stock image
+and settings remained unchanged. Restoring identical contents was
+unnecessary.
+
+| Standalone source check | Stock.5 complete / tried | Stock.6 complete / tried |
+| --- | ---: | ---: |
+| Ascending | 3 / 6 | No attempt |
+| Rotated | 2 / 3 | 1 / 1 |
+| Paired, normal pacing | 0 / 6 | 0 / 5 |
+| Paired, no extra inter-request delay in a separate diagnostic | 0 / 1 | 1 / 2 |
+
+Each order failed on its first attempt across this series. Of 24
+independent sessions, seven completed. Thirteen timed out, two returned
+a different identity address, one stopped on malformed startup input
+and one ended with partial telemetry. The two wrong addresses occurred
+during closing identity checks at request 536 and request 267. Both
+repeated the final address digit. An independent first-pass miss also
+occurred away from the predicted wrap region. The controls used different
+order, pacing and startup conditions. These fractions do not compare
+build reliability. The successful paired diagnostic checked all 536
+requests. Its next independent no-delay run missed a reply. No
+freshness or reliability guarantee follows from changing the delay.
+
+An additional J3 Service settings backup succeeded on the first attempt.
+The source checks produced no backup or grant. Separately there were
+three powered passive observations and seven passive observations with
+the supply reported off. These observations were excluded from the
+source and loader denominators.
+
+The 25 application sessions contained 5,352 read requests including
+5,090 EEPROM requests. Eight EEPROM replies were missing. Four of
+537 requests predicted to cross the receive queue boundary had a miss,
+as did four of 4,553 other requests. Three of the four crossing misses
+occurred in one stock.6 power interval. The next interval had two
+misses away from this boundary. The inference assumes all request characters arrived and
+the queue position carried across serial opens. Different arrival
+assumptions move the predicted positions. All six observed transitions
+from the last settings address to the first succeeded.
+
+The stock.6 development suite passed 1,204 of 1,269 discovered tests
+after correcting a missing versioned handoff file and rerunning the
+affected 187-test group. The same 65 graphical tests were excluded.
+The private portable application passed 198 focused tests and 20
+virtual serial cases. Two corrected builds produced identical portable
+archives. The incomplete first package was excluded.
 
 The [original stock record](https://github.com/OpenMaxFire/OpenMaxFire/blob/47f378ba82f7f4211c92d38688ce3fed58688d71/docs/app/stock-j3-20261219.md)
 and the [earlier settings investigation](https://github.com/OpenMaxFire/OpenMaxFire/blob/47f378ba82f7f4211c92d38688ce3fed58688d71/docs/app/validation-20261219.md)
@@ -74,9 +221,9 @@ addressed responses. No failed scan contributed bytes to a passing one.
 | Capability | Strongest evidence | Remaining limit |
 | --- | --- | --- |
 | Original stock J3 | Two directions previously verified. All 16 ordered pairs passed the stock PIC model and Service simulations. | No other direction or reinstall has full physical evidence. J5 required. |
-| J5 | 48 firmware migration cases across three residents with a mocked programmer. Earlier installations and a full restore have independent storage checks. | Current controller, power and post-cycle behavior remain unverified. |
+| J5 | 48 firmware migration cases across three residents with a mocked programmer. Earlier installations and a full restore have independent storage checks. | Current backups and previews passed. No new physical programmer write. |
 | OMF-BL v1.0 and v1.1 | Each passed 16 application pairs offline. Earlier v1.1 transfers had mixed outcomes. | No complete physical result for the current 04 → 07 host checksum method. |
-| Backups | Twenty simulated combinations covered both fuel banks, exports, reopen and reconstruction. | A current same-target physical backup is mandatory. An identical stale reply can evade detection. |
+| Backups | Twenty simulated combinations covered both fuel banks, exports, reopen and reconstruction. | Live export and reconstruction verified on stock 2.70 only in this run. An identical stale reply can evade detection. |
 | Conversion | Independent all-byte checks across 16 pairs. Earlier stock hardware covered 04 ↔ 07. | Six format 05 crossings need independent calibration and field review. |
 | Standalone settings repair | Offline diagnosis and simulated repair. Same-version J5 firmware plans can logically correct only settings. | No supported live EEPROM-only repair. Whole-chip programming and full restore are separate. |
 | Recovery | Prior external restoration, simulated failures and complete resends. | Preserve unknown programs. No general serial rescue or unattended recovery claim. |
@@ -84,7 +231,7 @@ addressed responses. No failed scan contributed bytes to a passing one.
 ### Backup coverage
 
 The running application supplies settings and identity only. Ascending,
-rotated and paired comparisons passed on all four profiles. Eight injected
+rotated and paired comparisons passed in simulation on all four profiles. Eight injected
 wrong addresses stopped paired verification at the first anomaly. A
 comparison produces no backup or write grant. Stock and v1.0 lack full J3
 program readback. The v1.1 tests paired a separate settings capture with
@@ -230,8 +377,8 @@ The commands below use the matching private development checkout and
 review kit. The public repository alone does not contain those builds.
 Use a disposable offline workspace with Python 3.13.5, pySerial 3.5,
 Unicorn 2.1.4 for the calculator, gpasm 1.5.2 and a C99 compiler.
-The earlier hardware record used MPLAB IPE 6.20 and PICkit 3. No programmer
-was invoked for this qualification.
+The hardware checks used MPLAB IPE 6.20 and PICkit 3. The following
+commands exercise only offline cases.
 
 On stock.2 both the source and supplied portable passed 102 focused
 tests and 20 virtual serial cases each. The stock.5 portable passed 187
@@ -248,6 +395,8 @@ suite counts, separate from the public repository checks.
 ```sh
 export PYTHONPATH=src:tests:.
 python3 -B -m unittest test_source_freshness test_stock_cold_complete test_client test_settings_addresses test_settings_boundaries test_settings_fragments test_settings_preflight_cli test_source_orders
+# On stock.6 also run the terminal fragment regressions
+python3 -B -m unittest test_source_terminal
 python3 -B "$REVIEW/pty_checks.py"
 python3 -B -m tools.build_service_catalog --check
 for check in stock_conversion stock_eeprom stock_202_timing stock_ack_faults j3_matrix j5_migrations migration settings_fields settings_faults configuration calculator
@@ -278,9 +427,9 @@ must not be added together as distinct transfers.
 
 ## Next evidence needed
 
-1. Requalify the actual fixture and the spare. Obtain two independent
+1. For the next programming session, recheck the fixture and obtain two
    complete reads in separate sessions, check the backup against the
-   expected controller and preserve the reviewed plan before any write.
+   expected controller and obtain the exact confirmation for the new plan.
    Keep the interfaces sequential and programmer power disabled.
 2. Prioritize a stock 2.70 reinstall and the untested 07 direction changes
    from that starting state only if the new reads confirm it. Reassess

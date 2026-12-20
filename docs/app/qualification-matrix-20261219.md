@@ -4,11 +4,13 @@ See the [qualification report](qualification-20261219.md) for builds, acceptance
 Rows are the installed application. Columns are the requested application.
 Moving right upgrades, moving left downgrades, and the diagonal reinstalls.
 
-**No physical operation was attempted in this run.** Every live row needs a
-current fixture check, two matching fresh full reads, a recovery image from
-that controller, and the applicable Service authorization. Every crossing
-into or out of 2.06 also needs the format 05 review below. No live grant
-carries over from an earlier trial.
+**Current hardware coverage is limited to one stock 2.70 spare.** Two
+independent initial reads matched. The running application exported its
+settings and Service saved full J5 backups. All three stock targets in
+the 2.70 row other than 2.06 reached preview. No write was attempted.
+Each write needs a fresh backup and exact plan confirmation. Every
+crossing into or out of 2.06 also needs the format 05 review below.
+No live grant carries over from an earlier trial.
 
 ## Stock J3 with original resident and unmodified application
 
@@ -74,6 +76,7 @@ chip even for a logical one-region change.
 | Firmware only | Keep resident code. Check body, relocated startup, version-specific integrity record and settings. |
 | Full image | Check all nine resident combinations across all 16 application pairs. Select a catalog or recognized supplied application. A Downloader payload, application extract or resident extract alone is insufficient for a complete device. |
 | Restore | Reopen a verified full backup from the same synthetic controller in a different state. Check the exact saved image, including all unused settings bytes. |
+| Current hardware | From stock 2.70, full backups and read-only plans covered all four Service modes. The separate settings export agreed with J5. No mode received new physical write credit. |
 | Physical history | Earlier full-image installation of stock 2.02 and earlier OMF restoration provide separate evidence. There is no complete physical J5 matrix. |
 
 ## Custom J3 with an unmodified application
@@ -129,6 +132,13 @@ conversion drops it and uses the target default even when the old value
 looks plausible. Entry to 05 uses the archived representation. The
 legacy value stays in the unused tail on a downgrade to 04. Preserve
 the original and independently verify calibration before any crossing.
+
+The saved 2.06 settings matched the factory sample byte for byte. They
+supply no independent calibration. A second emulator study of 17 code
+fragments recorded 68 of 71 editor addresses in 76 probes. The Fuel B
+thermostat address was absent. A further 80 checks of 2.70 and 2.71
+showed a conditional read and arithmetic use of the selected value.
+The later behavior does not establish its meaning on 2.06.
 
 ## Diagnosis, repair and recovery
 

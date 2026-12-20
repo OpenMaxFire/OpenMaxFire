@@ -27,8 +27,11 @@ are available.
 The [December 19 development qualification](app/qualification-20261219.md)
 rechecked three earlier stock J3 transfers on one spare and exercised all
 16 application pairs offline. The tested workflow requires a full J5
-backup. No new hardware test ran. See the [route matrix](app/qualification-matrix-20261219.md)
-for the separate limits on stock, OMF-BL, conversion and recovery.
+backup. On that same spare, the private stock.5 build reopened a live
+2.70 settings export and matched every byte against J5. Independent
+cold scans passed, but other sessions missed or contradicted identity
+replies. No new firmware write was confirmed or attempted. See the
+[route matrix](app/qualification-matrix-20261219.md) for scope.
 
 The [stock loader](reverse-engineering/bootloader.md) and the
 [OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md) use different
@@ -153,7 +156,7 @@ bench tests on expendable hardware.
 | Board diagram | Online-found MaxFire pinout labels J3 and board subsystems; pictured PCB is 9067-0404 | Preserved image plus visible silkscreen; related-family evidence |
 | Factory wiring | Owner-manual page 31 independently labels J3 and the major switches/sensors but gives no J3 pin functions or electrical levels | Vendor-documented; not a J3 electrical pinout |
 | Input mux | CR01 button mux recovered; burn-drive switch=CR02.0; fuel selector=CR02.2 (`1`=Fuel A/corn, `0`=Fuel B/wood) | Equivalent 2.02/2.06/2.70/2.71 scanners with version-specific RAM staging, configuration-bank flow, BixCheck predicates, diagram labels |
-| Python API | The 0.14.0 package retains the exact-identity policy. Generic loader execution stays simulator-only. A separate manual-reset module adds a structurally zero-write rehearsal and an exact-transport prototype writer gated by one fresh evidence-checked rehearsal, durable recovery state, sleep inhibition, and exact image confirmations | Unit/integration tests simulate one-handle 2.02→2.06 and current 2.06→2.70 lifecycles through all 476/481 blocks, baud handoff, and post-flash verification; physical loader traffic remains untested |
+| Python API | The 0.14.0 package retains the exact-identity policy. Generic loader execution stays simulator-only. A separate manual-reset module adds a structurally zero-write rehearsal and an exact-transport prototype writer gated by one fresh evidence-checked rehearsal, durable recovery state, sleep inhibition, and exact image confirmations | Unit/integration tests simulate one-handle 2.02→2.06 and current 2.06→2.70 lifecycles through all 476/481 blocks, baud handoff, and post-flash verification. Physical loader traffic remains untested for this legacy API |
 | Minimal J3 service/loader cable | P0 is physically assembled: external FTDI, one J3-powered ADuM1201 breakout, J3 only, and manual reset. J3-3 measured 4.95 VDC. Isolated 2.06 identity, ten monitor cycles, and two matching checksum-valid EEPROM backups passed. No optocoupler or J5 branch is fitted | Inspect the verified rehearsal. Repeat testing is optional for reliability studies |
 | Combined service adapter | Preserved second option with protected isolated J3 and direct external-PICkit J5 pass-through | Design-input package exists; use if the minimum cable fails partial-power qualification or ICSP is needed |
 | Full-controller hardware | The four-layer tscircuit Rev A source implements ESP32-S3, complete J3/FTDI and provisional main-board J5/PICkit service paths, hardware watchdog/latch, thermostat fail-back, protected power, USB, and isolated expansion I/O. Its last two-airwire route predates safety corrections and is obsolete. The track is paused and is not fabrication-ready | Preserve as reference; resume routing and physical qualification only after service hardware closes the shared interface unknowns |
@@ -179,7 +182,7 @@ bench tests on expendable hardware.
 | Table-only telemetry | [5.5.01 formats TFD–TFF from DW data](reverse-engineering/auxiliary-telemetry.md). T20 is a display change event on later firmware | Check a 5.5.01 log and screen against simultaneous traffic |
 | EEPROM semantics | Live format-04 backup/checksum/identity are preserved; stored serial/date differ from the appliance nameplate and many calibration meanings rely on labels | Compare another format-04 unit or recovered 2.02 BixCheck/firmware |
 | Checkout thresholds | Buttons, pots, doors, thermostat, exhaust CR05, feeder CR07, and igniter result bits are mapped; several engineering units/state meanings remain unresolved | Trace remaining manual/no-op cases and conversions |
-| Downloader | First physical block returned `E7` then no `E4`; PICkit readback proved byte-swapped words. Original 2.02 has been restored and boots normally. The corrected frame has never been transmitted physically because later runs missed entry | Build a target-power-safe UART/hardware-reset fixture, verify one fresh zero-write return, then perform one corrected update and PICkit readback on expendable hardware |
+| Downloader | The first physical block lacked a final acknowledgment. PICkit readback proved byte-swapped words. Original 2.02 has been restored and boots normally. Later private Service testing verified three [stock transfers](app/qualification-20261219.md) on one spare | Keep legacy Downloader evidence separate. Verify remaining directions and reinstalls with independent storage and cold checks |
 | Minimal J3 cable | P0 is built and isolated UART/EEPROM communication is established on 2.06, but module identity, under-load current, partial-power behavior, 5 V logic margin, and manual-reset loader repeatability remain unresolved | Run one zero-write rehearsal; keep RTS#/CTS# and J5 absent, and verify the electrical limits |
 | Combined service adapter | Architecture is documented but the independent J5 confirmation, protected power measurements, exact schematic, reviewed parts/footprints, PCB, enclosure, and first articles remain open | Preserve as fallback; close measurements before schematic capture if promoted |
 | Full-controller Rev A | The last corrected route reached two airwires with zero multi-net pins and zero cross-net clearance findings, but it predates later safety corrections and is obsolete. Exact footprints, native KiCad DRC, harnesses, enclosure, and first-article tests remain open | Keep paused until service hardware qualifies the shared interface; no board order |
@@ -201,10 +204,11 @@ then booted normally and returned matching J3 identity and EEPROM data. No
 post-program whole-chip readback or IPE log was retained.
 J3-3 is passively traced through approximately 100 ohms to PIC VDD and measured
 4.95 VDC to J3-4 on the current controller. It powers only the ADuM target side
-in P0; current capacity and transition behavior remain unqualified. No J3
-update/recovery path has been proven on sacrificial hardware.
-Configuration and Checkout actuators remain simulator-only. The corrected
-loader framing is not yet physically requalified. The bare-FTDI/BREAK and
+in P0. Current capacity and transition behavior remain unqualified. The
+later private Service workflow verified stock updates on one spare with
+PICkit backups and full readback. J3-only recovery remains unproven.
+Configuration and Checkout actuators remain simulator-only. The legacy
+manual-reset writer still lacks independent physical qualification. The bare-FTDI/BREAK and
 direct RTS#/diode reset paths are retired. The new fixture-specific software
 retains one handle, never controls reset, and remains behind the documented
 no-backpower, fresh rehearsal, recovery and readback checks. A matching
