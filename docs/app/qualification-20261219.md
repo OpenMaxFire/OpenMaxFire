@@ -15,21 +15,27 @@ does not establish safe operation in an installed stove.
 
 | Evidence | Attempts and outcome |
 | --- | --- |
-| Current physical qualification | 0 boards tested, 0 sessions, 0 writes, 0 cycles. Power and installed contents are unconfirmed. |
+| Current physical qualification | 0 boards tested, 0 programmer or serial sessions, 0 writes, 0 cycles. The switch reported off. Board voltage and installed contents remain unconfirmed. |
 | Earlier physical stock J3, 0.16.8+stock.1 | One unloaded spare. Three transfers, three full immediate comparisons, three post-cycle comparisons and three eventual cold acceptances. Two of 16 distinct pairs. |
 | First cold scan after each stock transfer | One of three passed. Both upgrades needed a new cold start for uninterrupted first-scan evidence. |
 | All eight earlier 2.70 scans after the upgrades | Three completed. Two stopped for missing replies and three for wrong addresses. The original failures remain in the record. |
 | Current offline checks, 0.16.8+stock.2 | Both supplied archives and all 27 review files verified. All 111 packaged application files matched the source. The combined patch was applied once to the matching stock.1 tree. |
 | Private corrections, 0.16.8+stock.3 through stock.5 | Test builds only. No physical validation. Stock binaries and catalog unchanged. |
 
-The current report of attached leads did not resolve contradictory power
-histories. There was no fresh evidence tying the designated spare to the
-isolated low-voltage supply, absence of mains and loads, suitable supply
-capacity, dedicated switch, isolated J3, permissible joint connection,
-disabled programmer power and unattended operating conditions. A previous
-signoff or relay indication cannot establish the present wiring. No
-interface or power control was used. A new starting backup and a final
-read were therefore unavailable. No restore was attempted.
+The operator confirmed isolated low-voltage DC only at the board,
+unattended power suitability and both leads connected. This resolves
+the earlier conflicting descriptions of the power source for this run.
+Both adapters were visible and idle. A read-only check of the mapped
+switch reported off. No switch command was issued.
+
+The remaining physical checks include current identification of the
+designated spare, absence of appliance loads, the isolated serial path,
+dedicated supply connection and disabled programmer power. The IPE 6.20
+PICkit profile stores a voltage value. The earlier external-sense command
+did not request target power. An enabled flag in a separate profile
+belongs to another programmer. None of these observations measures the
+present output. The serial and programmer interfaces stayed closed.
+There are no fresh starting or final reads and no restore was attempted.
 
 The [original stock record](https://github.com/OpenMaxFire/OpenMaxFire/blob/47f378ba82f7f4211c92d38688ce3fed58688d71/docs/app/stock-j3-20261219.md)
 and the [earlier settings investigation](https://github.com/OpenMaxFire/OpenMaxFire/blob/47f378ba82f7f4211c92d38688ce3fed58688d71/docs/app/validation-20261219.md)
