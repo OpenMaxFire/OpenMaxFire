@@ -13,9 +13,14 @@ does not establish safe operation in an installed stove.
 
 ## Evidence boundary
 
+This report records the preliminary study. The
+[subsequent physical programming run](programming-20261219.md)
+used new full backups and individually reviewed plans. Counts below
+exclude that run.
+
 | Evidence | Attempts and outcome |
 | --- | --- |
-| Current physical qualification | One unloaded spare, stock 2.70. Full backups, cold acceptance and read-only loader entry verified. No new programming attempts. |
+| Preliminary physical qualification | One unloaded spare, stock 2.70. Full backups, cold acceptance and read-only loader entry verified. No new programming attempts. |
 | Earlier physical stock J3, 0.16.8+stock.1 | One unloaded spare. Three transfers, three full immediate comparisons, three post-cycle comparisons and three eventual cold acceptances. Two of 16 distinct pairs. |
 | First cold scan after each stock transfer | One of three passed. Both upgrades needed a new cold start for uninterrupted first-scan evidence. |
 | All eight earlier 2.70 scans after the upgrades | Three completed. Two stopped for missing replies and three for wrong addresses. The original failures remain in the record. |
@@ -216,7 +221,10 @@ reader reassembles unsolicited telemetry and compares hexadecimal digits
 case-insensitively. It still rejects missing, repeated and conflicting
 addressed responses. No failed scan contributed bytes to a passing one.
 
-## Feature results
+## Preliminary feature results
+
+The limitations in this table describe the read-only pass. See the
+[programming follow-up](programming-20261219.md) for subsequent results.
 
 | Capability | Strongest evidence | Remaining limit |
 | --- | --- | --- |
@@ -425,7 +433,9 @@ directories on the import path. The private supplemental harnesses use
 saved records or synthetic adapters. Counts from overlapping suites
 must not be added together as distinct transfers.
 
-## Next evidence needed
+## Plan at the end of the preliminary study
+
+The [physical follow-up](programming-20261219.md) records which items were completed.
 
 1. For the next programming session, recheck the fixture and obtain two
    complete reads in separate sessions, check the backup against the

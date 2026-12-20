@@ -4,27 +4,28 @@ See the [qualification report](qualification-20261219.md) for builds, acceptance
 Rows are the installed application. Columns are the requested application.
 Moving right upgrades, moving left downgrades, and the diagonal reinstalls.
 
-**Current hardware coverage is limited to one stock 2.70 spare.** Two
-independent initial reads matched. The running application exported its
-settings and Service saved full J5 backups. All three stock targets in
-the 2.70 row other than 2.06 reached preview. No write was attempted.
-Each write needs a fresh backup and exact plan confirmation. Every
-crossing into or out of 2.06 also needs the format 05 review below.
-No live grant carries over from an earlier trial.
+[Physical programming results](programming-20261219.md) extend the
+preliminary study on the same unloaded spare. The new stock rows use
+private build stock.6. The report identifies later custom builds.
+Every live programming operation required a new full J5
+backup and plan confirmation. Model results use simulated devices.
 
 ## Stock J3 with original resident and unmodified application
 
 | From / to | 2.02 | 2.06 | 2.70 | 2.71 |
 | --- | --- | --- | --- | --- |
-| **2.02** | Model | Model 05 | Prior ×2 | Model |
-| **2.06** | Model 05 | Model | Model 05 | Model 05 |
-| **2.70** | Prior ×1 | Model 05 | Model | Model |
-| **2.71** | Model | Model 05 | Model | Model |
+| **2.02** | New | Model 05 | Prior ×2 | New |
+| **2.06** | Model 05 | Locked | Model 05 | Model 05 |
+| **2.70** | Prior ×1 | Model 05 | New | New |
+| **2.71** | New | Model 05 | New | New |
 
-All 16 passed in simulation. **Prior** also passed complete physical
-comparison and cold acceptance on one spare with stock.1. Both prior
-directions used a full PICkit backup. The other 14 have no equivalent
-hardware result. The 05 label applies to the six crossings only.
+All 16 passed in simulation. **Prior** means a stock.1 transfer and
+**New** means a stock.6 transfer. Both required independent full reads
+immediately and after cycling, followed by separate cold acceptance.
+**Model 05** marks six held layout changes. **Locked** marks the
+reinstall that would first require a stock 2.06 baseline. Reconstructing
+that baseline from the available backup produced an archived reference
+image that Service refuses to program.
 
 The ordered model exercise started from the last archived stock 2.70
 image. Each leg used the preceding modeled result, a fresh virtual backup
@@ -76,32 +77,37 @@ chip even for a logical one-region change.
 | Firmware only | Keep resident code. Check body, relocated startup, version-specific integrity record and settings. |
 | Full image | Check all nine resident combinations across all 16 application pairs. Select a catalog or recognized supplied application. A Downloader payload, application extract or resident extract alone is insufficient for a complete device. |
 | Restore | Reopen a verified full backup from the same synthetic controller in a different state. Check the exact saved image, including all unused settings bytes. |
-| Current hardware | From stock 2.70, full backups and read-only plans covered all four Service modes. The separate settings export agreed with J5. No mode received new physical write credit. |
+| Current hardware | All four modes were physically programmed and independently verified on one spare. Firmware-only covered a conversion and two logical settings corrections. Four complete restorations recovered invalid checksums. See the [operation log](programming-20261219.md) for versions, failures and build boundaries. |
 | Physical history | Earlier full-image installation of stock 2.02 and earlier OMF restoration provide separate evidence. There is no complete physical J5 matrix. |
 
 ## Custom J3 with an unmodified application
 
 Each cell shows **OMF-BL v1.0 / v1.1**. **M** means simulation only.
 **P** adds previous v1.1 storage evidence with earlier software.
-**F** adds previous failed v1.1 settings attempts. Every cell passed
-the offline application matrix with each loader. The same six 05
-crossings remain on hold. Neither the historical checks nor the model
-qualify a current custom-loader upgrade.
+**Partial** means verified storage with a failed final scan.
+**Pass** is a complete new transfer, immediate and post-cycle comparisons and cold acceptance.
+**Fail** is an incomplete settings operation despite program commit.
+The report records any further attempt from the same source. Every cell passed
+the offline application matrix with each loader. The same six automatic format 05
+conversions remain on hold. Full same-controller restores to and from
+2.06 are separate operations. Neither the historical checks nor the model
+alone qualify a current custom-loader upgrade.
 
 | From / to | 2.02 | 2.06 | 2.70 | 2.71 |
 | --- | --- | --- | --- | --- |
-| **2.02** | M / M | M / M | M / F | M / M |
-| **2.06** | M / M | M / P | M / P | M / M |
-| **2.70** | M / M | M / M | M / M | M / P |
-| **2.71** | M / M | M / P | M / M | M / M |
+| **2.02** | M / M | M / M | M / Partial and two failures | Fail / M |
+| **2.06** | M / M | Pass / Pass | M / P | M / M |
+| **2.70** | M / Fail twice | M / M | M / M | M / Pass |
+| **2.71** | Fail then Pass / M | M / P | M / Pass | Pass / M |
 
+The 2.02 to 2.70 cell shows the three new trials.
 The earlier v1.1 evidence includes a 2.06 reinstall. The first
 2.06 → 2.70 attempt stopped at identification before application
 transmission. A separate attempt stored the expected image. The
-2.02 → 2.70 failures occurred after program transfer. Two attempts
+older 2.02 → 2.70 failures occurred after program transfer. Two attempts
 stopped during source scans before settings writes. One wrote the fields
-but left both checksum bytes stale. The current host-calculated method
-still needs physical proof. The older H1 derivative is a separate build.
+but left both checksum bytes stale. The [new trials](programming-20261219.md)
+separate host checksum storage from a complete serial verification. The older H1 derivative is a separate build.
 
 ## Settings compatibility
 
@@ -124,7 +130,8 @@ identity, spare bits and unassigned bytes. Field locations and encoding
 tests do not establish safe operating values.
 
 **Format 05 Fuel B thermostat.** BixCheck 5.0.21 names the field at
-A9A but omits it in its calculator. Factory and archived samples share
+A9A. Its numeric lookup and display omit this entry. Its checksum
+includes the byte. Factory and archived samples share
 a sentinel. The examined 2.06 Fuel B routine did not read that field
 in 1,024 trials covering 256 possible values and four branch conditions.
 Other uses and the sentinel's meaning remain unresolved. A 05 → 07
@@ -145,9 +152,9 @@ The later behavior does not establish its meaning on 2.06.
 | Starting condition | Supported response and evidence |
 | --- | --- |
 | Correct layout and valid data | Keep unchanged. No repair or reinstall credit for an unchanged preview. |
-| Recognized program, valid older or newer layout | Diagnose separately. J3 refused the replacement. A J5 same-version firmware plan with verified saved target settings corrected the modeled layout by rewriting a complete image. |
+| Recognized program, valid older or newer layout | Diagnose separately. J3 refused the replacement. A J5 same-version firmware plan with verified saved target settings corrected the layout in simulation and on the spare in both directions. J5 rewrote the entire chip. |
 | Unknown settings layout | Preserve and investigate. A saved, independently justified target was required in the modeled J5 cases. The source has no applicable checksum rule. |
-| Stale checksum, interrupted conversion or unexplained field changes | With a known layout and invalid checksum, Service allows only a verified matching full J5 restore. A new checksum cannot validate unknown fields. Offline journal recovery applies only to known write prefixes. |
+| Stale checksum, interrupted conversion or unexplained field changes | With a known layout and invalid checksum, Service allows only a verified matching full J5 restore. Four physical restores recovered these states. A new checksum cannot validate unknown fields. Offline journal recovery applies only to known write prefixes. |
 | Valid same-controller settings file | Offline comparison and simulation are supported. No standalone live EEPROM-only application action was qualified. A full restore remains a separate operation. |
 | Foreign identity, invalid model, bad checksum, truncated backup or incompatible target | Reject before transmission. Matching identity and plausible ranges alone cannot prove calibration provenance. |
 | Unknown code, including possible 2.73 | Preserve only. An answering loader provides insufficient evidence for an overwrite. |

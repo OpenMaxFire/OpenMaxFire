@@ -2,12 +2,13 @@
 
 ## Current priorities
 
-- [ ] Close the [stock J3 qualification gaps](app/qualification-matrix-20261219.md)
-  after the 2.70 backup and cold checks. Resolve intermittent identity
-  replies and verify reinstalls and remaining directions with fresh
-  per-operation approval, full readback and cold acceptance. Resolve the format 05
-  thermostat field before crossing layouts. Track OMF-BL and J5 recovery
-  [separately](app/qualification-20261219.md).
+- [x] Verify all nine [stock J3 directions](app/programming-20261219.md)
+  among 2.02, 2.70 and 2.71 on one unloaded spare, including reinstalls.
+- [ ] Determine the format 05 thermostat semantics and calibration source.
+  Preserve the archive lock on the stock 2.06 reference. Investigate
+  intermittent reads and repeat acceptance on independent fixtures.
+  Track [custom transfers and recovery](app/qualification-matrix-20261219.md)
+  separately.
 
 - [x] Deliver the [desktop, local browser and command-line app](app/README.md)
   on the [non-flashing API baseline](api/verification.md). Preserve

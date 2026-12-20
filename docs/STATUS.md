@@ -24,14 +24,13 @@ are available.
 
 ## Bootloader evidence
 
-The [December 19 development qualification](app/qualification-20261219.md)
-rechecked three earlier stock J3 transfers on one spare and exercised all
-16 application pairs offline. The tested workflow requires a full J5
-backup. On that same spare, the private stock.5 build reopened a live
-2.70 settings export and matched every byte against J5. Independent
-cold scans passed, but other sessions missed or contradicted identity
-replies. No new firmware write was confirmed or attempted. See the
-[route matrix](app/qualification-matrix-20261219.md) for scope.
+The [December 19–20 programming report](app/programming-20261219.md)
+records seven verified stock J3 transfers on one unloaded spare with
+private build 0.16.8+stock.6. Together with three earlier transfers
+these cover all nine ordered pairs among 2.02, 2.70 and 2.71. The
+tested stock workflow needs a full J5 backup. Some application reads
+still fail. See the [earlier read-only study](app/qualification-20261219.md)
+and [coverage by route](app/qualification-matrix-20261219.md).
 
 The [stock loader](reverse-engineering/bootloader.md) and the
 [OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md) use different
@@ -182,7 +181,7 @@ bench tests on expendable hardware.
 | Table-only telemetry | [5.5.01 formats TFD–TFF from DW data](reverse-engineering/auxiliary-telemetry.md). T20 is a display change event on later firmware | Check a 5.5.01 log and screen against simultaneous traffic |
 | EEPROM semantics | Live format-04 backup/checksum/identity are preserved; stored serial/date differ from the appliance nameplate and many calibration meanings rely on labels | Compare another format-04 unit or recovered 2.02 BixCheck/firmware |
 | Checkout thresholds | Buttons, pots, doors, thermostat, exhaust CR05, feeder CR07, and igniter result bits are mapped; several engineering units/state meanings remain unresolved | Trace remaining manual/no-op cases and conversions |
-| Downloader | The first physical block lacked a final acknowledgment. PICkit readback proved byte-swapped words. Original 2.02 has been restored and boots normally. Later private Service testing verified three [stock transfers](app/qualification-20261219.md) on one spare | Keep legacy Downloader evidence separate. Verify remaining directions and reinstalls with independent storage and cold checks |
+| Downloader | The first physical block lacked a final acknowledgment. PICkit readback proved byte-swapped words. Original 2.02 has been restored and boots normally. Private Service verified three earlier and seven new [stock transfers](app/programming-20261219.md) covering nine ordered pairs on one spare | Keep legacy Downloader evidence separate. Resolve the 2.06 constraints and repeat on independent fixtures |
 | Minimal J3 cable | P0 is built and isolated UART/EEPROM communication is established on 2.06, but module identity, under-load current, partial-power behavior, 5 V logic margin, and manual-reset loader repeatability remain unresolved | Run one zero-write rehearsal; keep RTS#/CTS# and J5 absent, and verify the electrical limits |
 | Combined service adapter | Architecture is documented but the independent J5 confirmation, protected power measurements, exact schematic, reviewed parts/footprints, PCB, enclosure, and first articles remain open | Preserve as fallback; close measurements before schematic capture if promoted |
 | Full-controller Rev A | The last corrected route reached two airwires with zero multi-net pins and zero cross-net clearance findings, but it predates later safety corrections and is obsolete. Exact footprints, native KiCad DRC, harnesses, enclosure, and first-article tests remain open | Keep paused until service hardware qualifies the shared interface; no board order |
