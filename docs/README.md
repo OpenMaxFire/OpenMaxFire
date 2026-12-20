@@ -35,6 +35,7 @@ files remain under `preservation/original/`; raw live evidence remains under
 | Document | Purpose |
 | --- | --- |
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
+| [Pass Two bench results](app/pass-two-20261220.md) | Stock FTDI upgrade and downgrade, OMF-BL program readback, host settings checks and J5 recovery |
 | [Project roadmap](ROADMAP.md) | Preservation, software, minimal/combined service hardware, and paused full-controller work |
 | [Research log](RESEARCH_LOG.md) | Chronological record of findings and implementation milestones |
 | [Latest isolated-cable evidence](../research/live/2026-09-09-isolated-cable/README.md) | Live 2.06 identity/monitor/EEPROM result, rejected RTS/diode reset branch, raw hashes, and evidence limits |
