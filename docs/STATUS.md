@@ -22,6 +22,16 @@ uses a fixed idle program for the stock loader or OMF-BL v1.0. It is
 destructive and requires a matching loader response. Only offline results
 are available.
 
+## Settings research
+
+The [EEPROM audit](reverse-engineering/eeprom.md) accounts for 256 positions on each
+of four stock firmware images. Of 293 named fuel setting entries, 282 changed a
+local result in the emulator. Seven had no control read in the tested paths.
+Four shared-byte flags had no observed effect on the tested decisions.
+BixCheck 5.0.21 creates 70 normal editor settings from 71 named records.
+Keep format 05 A9A intact. Its original meaning and independent calibration
+remain open. The audit changes no controller behavior or write eligibility.
+
 ## Bootloader evidence
 
 The [stock loader](reverse-engineering/bootloader.md) and the

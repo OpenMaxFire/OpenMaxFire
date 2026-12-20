@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>OpenMaxFire · EEPROM explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f37;background:#f4f5f2;font:15px/1.48 system-ui,sans-serif}
+main,.top{max-width:1220px;padding:0 28px;margin:auto}header{background:#142c34;color:#f4f7f7}
+.top{padding-block:17px;display:flex;align-items:center;gap:12px;font-weight:700}.tag{margin-left:auto;color:#b0c8cc;font-size:12px;font-weight:500}
+.logo{background:#ffc35c;color:#132b32;padding:3px 8px;border-radius:5px;font-weight:900;letter-spacing:-.5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.3px;line-height:1.14;margin:26px 0 7px}h2{font-size:21px;letter-spacing:-.5px}
+.sub{color:#50666d;font-size:14px}button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c7d3d2;background:white;border-radius:7px;padding:8px 13px}
+button:hover{border-color:#375e65}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ab5300;outline-offset:2px}button.sel{background:#173d47;color:white}
+#versions,.choices,.legend,.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#versions{margin:19px 0 12px}#versions button{font-weight:670;flex:auto}
+#versions small{font-weight:400;margin-left:7px}.columns{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+.panel{background:white;border:1px solid #dce3e2;border-radius:13px;padding:21px;min-width:0}
+.choices{margin-bottom:15px}input{min-width:110px;flex:1;cursor:text}select{max-width:100%}
+.line{justify-content:space-between}#map{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:15px 0}
+#map button{border:1px solid transparent;padding:0;aspect-ratio:1.17;font:600 clamp(10px,1vw,13px) ui-monospace,monospace;border-radius:4px}
+#map button:hover,#map .picked{outline:2px solid #183c45;outline-offset:1px}
+#map .picked{box-shadow:inset 0 0 0 2px white}#map button.dim{opacity:.27}
+.head{background:#dde5f9;color:#274884}.fuel{background:#b9e6dc;color:#11534d}.question{background:#ffe2a7;color:#7b4200}.reserved{background:#e1e5e8;color:#485967}.tail{background:#f5f6f6;color:#6b777b}
+.legend{column-gap:15px;row-gap:6px;font-size:12px}.legend span:before{content:"";width:11px;height:11px;border-radius:2px;background:var(--c);display:inline-block;vertical-align:-1px;margin-right:5px;border:1px solid #0001}
+.lab{font-size:11px;letter-spacing:1.1px;font-weight:750;color:#557076;text-transform:uppercase}#number{font:bold 32px ui-monospace,monospace}
+#note{margin:12px 0 5px}.field{border-top:1px solid #dee5e3;margin-top:15px;padding-top:15px}h3{font-size:18px;line-height:1.35;margin:7px 0}p+p{margin-top:7px}
+.badge{display:inline-block;border-radius:5px;padding:4px 7px;font-size:12px;font-weight:650}code{color:#335761;overflow-wrap:anywhere;font-size:12px}
+details{font-size:13px;margin-top:10px}summary{font-weight:650;cursor:pointer}details p{margin-top:6px}
+h4{margin:19px 0 6px}.compare{display:grid;width:100%;grid-template-columns:43px 35px 1fr;gap:8px;font-size:13px;text-align:left;align-items:center;border:0;border-top:1px solid #e2e7e7;border-radius:0;padding:8px 0}
+.compare b{color:#146561}.compare span:last-child{overflow-wrap:anywhere}.here{background:#f4f8f7}
+footer{font-size:13px;color:#50666d;padding:20px 0 30px}.tips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.tips button{font-size:13px;padding:6px 9px}#count{font-size:12px}
+@media(max-width:880px){.columns{grid-template-columns:1fr}main,.top{padding-inline:14px}.panel{padding:15px}.tag{font-size:11px}#map{gap:3px}#map button{font-size:clamp(9px,2.6vw,13px)}}
+</style>
+<header><div class="top"><span class="logo">OMF</span>OpenMaxFire <span class="tag">MaxFire 110 / 115 · Offline reference</span></div></header>
+<main>
+<h1>EEPROM explorer</h1><p class="sub">Choose a firmware and an address to see how the controller uses it. Each square represents one byte.</p>
+<div id="versions" aria-label="Firmware"></div>
+<div class="columns">
+<section class="panel">
+<div class="choices"><input id="query" type="search" aria-label="Find settings or address" placeholder="Search address or setting"><select id="filter" aria-label="Show"><option value="">All bytes</option><option value="question">Open questions</option><option value="fuel">Measured effects</option><option value="head">Header</option><option value="reserved">Reserved / unnamed</option><option value="tail">Outside checksum</option></select></div>
+<div class="line"><span class="lab" id="maplabel"></span><span id="count" aria-live="polite"></span></div>
+<div id="map"></div>
+<div class="legend"><span style="--c:#b9e6dc">Effect measured</span><span style="--c:#ffe2a7">Open question</span><span style="--c:#dde5f9">Header</span><span style="--c:#e1e5e8">Reserved / unnamed</span><span style="--c:#f5f6f6">Outside checksum</span></div>
+<p class="sub" style="margin-top:12px">A square turns amber if any named field at the address has an unresolved effect. The other field can still be active.</p>
+<div class="tips"><button data-jump="2.06 A9A">Thermostat</button><button data-jump="2.70 A6E">Restart flag</button><button data-jump="2.71 A5A">Startup time</button><button data-jump="2.02 A40">Address reuse</button></div>
+</section>
+<section class="panel" aria-live="polite" id="info"></section></div>
+<footer>Evidence comes from stock firmware in a PIC emulator and preserved BixCheck data. A measured effect means a calculation or branch changed in the tested code. Calibration and physical operation remain unverified. This file has no connection to a stove.</footer>
+</main>
+<script>
+"use strict";
+const [cells,fields]=__PAYLOAD__;
+const byId=id=>document.getElementById(id), versions=["2.02","2.06","2.70","2.71"], groups=new Map();
+const escapeHTML=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const pretty=n=>n.replace(/^fuel_([ab])\./,(_,bank)=>"Fuel "+bank.toUpperCase()+" · ").replaceAll("_"," ").replaceAll("."," ");
+const statuses={"local effect":"Local effect measured","read without local change":"Byte read, no effect seen","no read seen":"No control read seen"};
+const notes={checksum:"Stored checksum. A00 holds the high byte and A01 the low byte. Writing a setting does not automatically save a new checksum.",format:"The settings layout recorded in EEPROM. Compare it with the format requested by the running firmware.",identity:"A byte of stored identity text. The index starts at zero. Keep all original padding.",reserved:"BixCheck marks these 13 bytes as spare. They still count towards the checksum.",unassigned:"This byte affects the checksum. No setting is assigned here in this map. Preserve the original value.",tail:"Outside this firmware’s checksum range. A prior version may have stored a value here. Preserve it in the backup.",fuel:""};
+for(const f of fields){let k=f.version+f.address;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f)}
+const at=c=>groups.get(c.version+c.address)||[], name=c=>c.name?c.name.split(" | ").map(pretty).join(" / "):c.category==="tail"?"Outside checksum":"Unassigned";
+const color=c=>c.category==="fuel"?(at(c).some(f=>f.result!=="local effect")?"question":"fuel"):["identity","format","checksum"].includes(c.category)?"head":c.category==="tail"?"tail":"reserved";
+let v="2.06",addr="A9A";
+function jump(ver,where,reset=true){v=ver;addr=where;if(reset){byId("query").value="";byId("filter").value=""}render()}
+function render(){
+ const rows=cells.filter(c=>c.version===v), q=byId("query").value.toLowerCase().trim().replaceAll("_"," "), filter=byId("filter").value;
+ const matches=c=>(!filter||color(c)===filter||(filter==="fuel"&&at(c).some(f=>f.result==="local effect")))&&(!q||[c.address,name(c),...at(c).map(f=>f.role)].join(" ").toLowerCase().includes(q));
+ const visible=rows.filter(matches);if(!visible.some(c=>c.address===addr)&&visible.length)addr=visible[0].address;
+ byId("versions").innerHTML=versions.map((ver,i)=>'<button data-v="'+ver+'" class="'+(v===ver?"sel":"")+'" aria-pressed="'+(v===ver)+'">'+ver+' <small>Format '+["04","05","07","07"][i]+'</small></button>').join("");
+ byId("maplabel").textContent="Firmware "+v+" · A00 – AFF";byId("count").textContent=visible.length+" of 256 bytes";
+ byId("map").innerHTML=rows.map(c=>'<button class="'+color(c)+(matches(c)?"":" dim")+(c.address===addr&&matches(c)?" picked":"")+'" data-a="'+c.address+'" title="'+escapeHTML(c.address+' · '+name(c))+'" aria-label="'+escapeHTML(c.address+' · '+name(c))+'">'+c.address.slice(1)+'</button>').join("");
+ const c=visible.find(c=>c.address===addr);
+ if(!c){byId("info").innerHTML='<h2>No matching bytes</h2><p>Try a different search or clear the filter.</p><button id="reset">Clear filters</button>';byId("reset").onclick=()=>jump(v,addr);return}
+ const title='<div class="line"><span id="number">'+addr+'</span><span class="lab">Format '+c.format+' · '+v+'</span></div>';
+ const location='<p class="sub">Checksum · '+({input:"included",outside:"outside span"}[c.checksum]||c.checksum)+' &nbsp; / &nbsp; Service read at '+c.service_read_pc+'</p>';
+ const rowsHtml=at(c).map(f=>'<div class="field"><div class="line"><span class="badge '+(f.result==="local effect"?"fuel":"question")+'">'+statuses[f.result]+'</span><code>'+(f.mask==="FF"?"Whole byte":"Mask "+f.mask)+'</code></div><h3>'+escapeHTML(pretty(f.field))+'</h3><p>'+escapeHTML(f.role)+'</p><p class="sub">'+(f.editor==="unpaired"?"No matching BixCheck recovered":"BixCheck "+f.editor+" · "+f.form_control)+'</p><details><summary>Trace and conditions</summary><p>'+escapeHTML(f.condition)+'</p><p>'+escapeHTML(f.evidence)+'</p><p>Control read PC · '+(f.read_pc||"none observed")+'</p><code>'+f.field+'</code></details></div>').join("");
+ byId("info").innerHTML=title+location+(rowsHtml||'<h3>'+escapeHTML(name(c))+'</h3><p id="note">'+notes[c.category]+'</p>')+(c.spare_mask==="FC"?'<p class="sub" style="margin-top:12px">Bits 2–7 have no assigned setting. Preserve them.</p>':"")+'<h4>'+addr+' across releases</h4>'+cells.filter(x=>x.address===addr).map(x=>'<button class="compare '+(x.version===v?"here":"")+'" data-v="'+x.version+'"><b>'+x.version+'</b><span>'+x.format+'</span><span>'+escapeHTML(name(x))+'</span></button>').join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.v)jump(d.v,addr);if(d.a){jump(v,d.a,b.classList.contains("dim"));byId("map").querySelector(".picked").focus({preventScroll:true})}if(d.jump)jump(...d.jump.split(" "))});
+byId("query").oninput=render;byId("filter").onchange=render;render();
+</script>
+</html>

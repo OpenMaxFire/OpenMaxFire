@@ -1,0 +1,15 @@
+{
+  "firmware": "2.06",
+  "source_sha256": "2adb6dca20a0318662aa73d96b700d5f83a76b36779596fa0e9db8a26db357d4",
+  "fields": 71,
+  "observed": 68,
+  "unique_raw_trials": 18176,
+  "invalid_config_controls": 71,
+  "branch_groups": 140,
+  "branch_probes": 2112,
+  "stimulus_addresses_unread": [
+    "A5A",
+    "A8A",
+    "A9A"
+  ]
+}

@@ -40,6 +40,10 @@ The output identifies BixCheck 5.5.01 and puts Fuel A and Fuel B side by side. C
 
 An independent emulator comparison matched **28,080 displayed values across 720 cases**. That tests the calculator arithmetic. The results do not establish safe operating values or confirm every selector choice is available in the original interface. A mismatch after an update needs [a separate settings review](Upgrades-and-migration.md).
 
+## How much do the labels tell me?
+
+The [settings audit](../docs/reverse-engineering/eeprom.md) compares what BixCheck calls a setting with what each firmware reads. The two 5.5 programs allow the same lean-burn fields. At one matched test point the controllers calculated different thresholds. Matching the displayed percentages is insufficient to establish matching behavior.
+
 ## Evidence
 
 [QuickCal, Individualize and Format](../docs/reverse-engineering/individualization.md) · [Fuel choices by version](../docs/reverse-engineering/calibration-calculator.md) · [Calculator validation](../docs/reverse-engineering/calculator-validation.md) · [Simulator implementation](../src/openmaxfire/app/settings.py)

@@ -20,6 +20,16 @@ need independent hardware verification.
 The counts exclude identity, format and spare fields. Two pairs of format-07
 flags share addresses, so the 82 adjustments occupy 80 bytes.
 
+## Field names and behavior
+
+A field may be editable in an offline image even when a particular
+application ignores it. The [firmware audit](../reverse-engineering/eeprom.md)
+distinguishes a named field, an editor control, a read and a measured effect.
+For example, the normal 5.0.21 Fuel Monitor creates 70 controls. Its final
+table entry is absent from the form. On the two 07 versions the restart
+checkbox changes bit 1 in storage, but the two tested decisions do not
+distinguish that bit. Retain unknown bits during edits.
+
 ## Try the workflows offline
 
 With the package installed, run these from the repository root.

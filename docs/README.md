@@ -93,6 +93,15 @@ and safety rules belong in the API. Home Assistant remains a separate future cli
 | Firmware 2.02 live session | [Live format-04 report](reverse-engineering/live-fw202-format04.md) |
 | Guided physical validation | [Live-validation session](research/live-validation-session.md) |
 
+## EEPROM and firmware differences
+
+| Question | Reference |
+| --- | --- |
+| What does each fuel setting change? | [Findings by firmware](reverse-engineering/eeprom.md) · [293 setting entries](../reverse-engineering/eeprom/settings.csv) |
+| Why did fields disappear on downgrade? | [Conversion rules for 16 pairs](../reverse-engineering/eeprom/conversions/README.md) |
+| Does the controller use a BixCheck field? | [Editor evidence](../reverse-engineering/eeprom/bixcheck/README.md) · [11 exceptions](../reverse-engineering/eeprom/exceptions.csv) |
+| What is included in the checksum? | [All addresses](../reverse-engineering/eeprom/addresses.csv) · [Storage and verification](../reverse-engineering/eeprom/storage/README.md) |
+
 ## Static analysis and hardware
 
 | Topic | Entry point |

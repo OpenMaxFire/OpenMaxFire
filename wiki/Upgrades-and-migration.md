@@ -1,6 +1,6 @@
 # Does a firmware update convert my settings?
 
-**No automatic conversion takes place during the application updates studied here.** The MaxFire 110/115 keeps program instructions and EEPROM settings in separate memory. A new application can respond correctly while the settings still follow the old layout.
+**Starting a different firmware does not, by itself, translate the settings.** The MaxFire 110/115 keeps program instructions and EEPROM settings in separate memory. A new application can respond correctly while the settings still follow the old layout.
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
@@ -20,7 +20,13 @@ The rows describe starting images and target applications. They do not establish
 
 **Example.** After the simulated 2.06 to 2.70 change, the reply `CR0C70` identified the new minor version. The firmware asked for format 07 (`CR0807`) while the settings said 05 (`AR0205`). A checksum repair cannot supply missing thermostat or lean-burn settings. Changing the format marker alone also leaves every other byte in place. See the [settings map](Settings-map.md).
 
-## Which updates does the software recognize?
+## Why did a downgrade drop 24 settings?
+
+Each 07 fuel bank has 41 named settings. Format 04 has 29. That leaves 12 per bank, or 24 in total, with no corresponding field. In the offline conversion model, six locations acquire new jobs. Another 18 settings survive only as inactive data in 16 bytes beyond A69. The reverse conversion supplies defaults for all 24. Keep your original backup if you want the original values back.
+
+A shared layout also matters. Going directly from 2.02 to 2.71 and going via 2.70 can produce four different lean-burn defaults. Compare the [offline conversion tables](../reverse-engineering/eeprom/conversions/README.md) before treating two backups as equivalent.
+
+## Which updates does the public workflow recognize?
 
 The experimental stock J3 workflow recognizes only adjacent forward transitions. Separate electrical, recovery and verification requirements still apply.
 

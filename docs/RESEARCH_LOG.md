@@ -1,5 +1,14 @@
 # Research log
 
+## Four-firmware EEPROM audit
+
+The [field study](reverse-engineering/eeprom.md) connects BixCheck labels to
+individual instruction traces, independent calculations, checksum scope
+and offline conversions. The controller models used synthetic settings.
+The normal 5.0.21 form omits its last adjustment record, A9A. That
+corrects an earlier description based on the presence of a table row.
+See [tests and input provenance](../reverse-engineering/eeprom/README.md).
+
 ## J5 and J3 bench results
 
 The undated [bench report](../wiki/Bench-results.md) records a PICkit 3

@@ -109,6 +109,10 @@ the same library.
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
 
+**[What do the settings actually change?](docs/reverse-engineering/eeprom.md)**
+Compare the four firmware releases, look up [any EEPROM address](reverse-engineering/eeprom/addresses.csv)
+or see [which settings survive an upgrade or downgrade](reverse-engineering/eeprom/conversions/README.md).
+
 [Settings and calibration](docs/api/configuration.md) cover both fuel banks
 on four profiles. [Replay ten archived backups](examples/replay_configuration.py)
 or [simulate an edit, restore and interrupted recovery](examples/simulate_configuration.py).

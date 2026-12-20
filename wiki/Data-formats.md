@@ -11,6 +11,8 @@
 
 These pairings cover the recovered PIC16F877A [firmware](Firmware.md). Other releases exist. If yours is missing, [report it by email or GitHub issue](Contribute.md#report-unsupported-firmware) before choosing a settings layout.
 
+Counts include named entries even if the editor skips them. BixCheck 5.0.21 creates 70 normal adjustments from 71 table records. The two 07 builds share a layout, but a [lean-burn comparison](../reverse-engineering/eeprom/fw07/README.md) found different calculations with matching inputs.
+
 ## Read a pair of answers
 
 Look for two replies in a saved capture, or try the example below in the [OpenMaxFire simulator](OpenMaxFire.md).

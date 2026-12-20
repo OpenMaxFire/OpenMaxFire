@@ -36,10 +36,12 @@ PIC at 9,600 baud.
 
 5.0.21 has 71 adjustment records. It contains the two eight-level fuel tables,
 startup and ash-dump settings, but not the later lean-burn fields A6B-A6E and
-A9B-A9E. It exposes the thermostat heat-level field only at A9A; the 5.5
-generation contains corresponding A6A and A9A records.
+A9B-A9E. Record 70 names a Fuel B thermostat at A9A. The [editor replay](../../reverse-engineering/eeprom/bixcheck/README.md)
+created only 35 adjustments in each bank. Neither the normal form nor
+initialization reached that last record. The 5.5 builds create controls
+for both A6A and A9A.
 
-Most numeric records in this build leave the explicit UI maximum/minimum fields
+All adjustment records in this build leave the explicit UI maximum/minimum fields
 zero. BixCheck 5.5 adds populated bounds and stronger range-check helpers.
 
 The checksum algorithm is the same add-then-rotate-left-16 core. This build
