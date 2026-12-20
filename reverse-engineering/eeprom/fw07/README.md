@@ -1,5 +1,7 @@
 # Format 07 in 2.70 and 2.71
 
+[Follow-up on all 11 exceptions and their code references](../references/README.md)
+
 **78 of 82 named settings per version changed a measured local result.** Two startup-time fields were never selected in the tested timing paths. Two auto-restart flags reside in bytes the application reads, but neither flag changed the tested decisions. All four are inside the checksum region. Preserve them.
 
 ## Four exceptions in each version

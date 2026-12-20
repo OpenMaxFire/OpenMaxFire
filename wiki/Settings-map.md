@@ -20,16 +20,18 @@ Each range includes both ends. The first address in each eight-value row is leve
 
 ## Does the stove use every setting?
 
-**A label alone cannot tell you.** In the tested 2.02 routines the startup factor affects igniter cutoff. On all three later versions, the tested timers read the igniter-time setting. Changing the adjacent startup-time value by itself made no difference there.
+**Seven entries are stored without controlling the stove.** Six are the two startup-time fields on 2.06, 2.70 and 2.71. These releases use the neighboring igniter-time setting in both calculations. The seventh is the Fuel B thermostat field on 2.06. All seven affect the checksum, so preserve them.
+
+Firmware 2.02 is different. Its two startup-time fields affect timing and igniter cutoff. A5A is an active feed adjustment in that version.
 
 The 2.06 thermostat request takes the target to level 1 unless the ash sequence takes priority in the tested code. BixCheck 5.0.21 names A9A in its data but skips it when building the normal editor. Both 07 versions actually read the selected thermostat value.
 
-**Do not rely on the disable-auto-restart checkbox.** The two candidate decisions in each 07 version took the same branch with every possible options byte. These are software tests. An actual restart was not tested. [Read the findings](../docs/reverse-engineering/eeprom.md) or look up [all 11 exceptions](../reverse-engineering/eeprom/exceptions.csv).
+**Do not rely on the disable-auto-restart checkbox.** The two candidate decisions in each 07 version took the same branch with every possible options byte. These are software tests. An actual restart was not tested. [Read the findings](../docs/reverse-engineering/eeprom.md), [follow the code references](../reverse-engineering/eeprom/references/README.md) or look up [all 11 exceptions](../reverse-engineering/eeprom/exceptions.csv).
 
 ## What changed?
 
 - **04** has 29 settings per bank. PIC instruction traces identify the locations. The safe operating ranges and a matching BixCheck editor remain unknown. Locations A6A–AFF are unassigned in this map.
-- **05** adds igniter timing, ash dump controls and convection temperature points. Of 71 named settings, 70 support simulator edits. The remaining entry, Fuel B thermostat at A9A, reads `FF` on the archived 2.06 controller. Its function is unresolved, so OpenMaxFire preserves it.
+- **05** adds igniter timing, ash dump controls and convection temperature points. Of 71 named settings, 70 support simulator edits. The remaining entry, Fuel B thermostat at A9A, reads `FF` in the factory programmer file. It is the final checksum input. The application has no operating lookup for it. OpenMaxFire preserves it.
 - **07** includes thermostat levels at A6A and A9A, lean-burn values at A6B–A6D and A9B–A9D, and two flags per bank. At A6E and A9E, bit 0 selects trim mode and bit 1 stores the disable-auto-restart checkbox. The other six bits stay intact. Sharing those two bytes lets 82 settings fit in 80 bytes.
 
 ## What else is in a backup?

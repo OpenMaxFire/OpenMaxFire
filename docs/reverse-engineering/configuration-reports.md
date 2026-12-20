@@ -10,6 +10,14 @@
 
 The grouped export has an OpenMaxFire title. Its body follows the vendor reader. The header identifies the intended pairing and lets OpenMaxFire check it on import. No historical 5.0.21 Monitor save file was available to establish a native title. Firmware 2.02 has no pairing in this set.
 
+## Factory Checkout limitation
+
+The Factory Checkout writer has a separate layout. In all three archived
+programs its “Fan Speed Adjustments B” row requests the same A68 and A69
+values as the A row. The report cannot confirm Fuel B points A98 and A99.
+See the [Windows replay and report comparison](../../reverse-engineering/eeprom/references/bixcheck/README.md).
+These observations do not change the Monitor or grouped parser.
+
 ## Offline use
 
 Given an existing `ConfigurationImage` and its exact `ControllerProfile`, the default layout is `"monitor"` for the two 5.5 builds and `"loader"` for 5.0.21. This layout name only refers to loading a text report into a form. It has no connection to flashing.

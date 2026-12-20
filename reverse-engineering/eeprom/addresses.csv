@@ -1,1025 +1,1025 @@
-version,format,address,category,name,checksum,fuel_mask,spare_mask,traced_result,service_read_pc,service_write_pc
-2.02,04,A00,checksum,checksum.high,stored high,,,,129A,124D
-2.02,04,A01,checksum,checksum.low,stored low,,,,129A,124D
-2.02,04,A02,format,data_format,input,,,,129A,124D
-2.02,04,A03,identity,serial_number[0],input,,,,129A,124D
-2.02,04,A04,identity,serial_number[1],input,,,,129A,124D
-2.02,04,A05,identity,serial_number[2],input,,,,129A,124D
-2.02,04,A06,identity,serial_number[3],input,,,,129A,124D
-2.02,04,A07,identity,serial_number[4],input,,,,129A,124D
-2.02,04,A08,identity,serial_number[5],input,,,,129A,124D
-2.02,04,A09,identity,serial_number[6],input,,,,129A,124D
-2.02,04,A0A,identity,serial_number[7],input,,,,129A,124D
-2.02,04,A0B,identity,production_date[0],input,,,,129A,124D
-2.02,04,A0C,identity,production_date[1],input,,,,129A,124D
-2.02,04,A0D,identity,production_date[2],input,,,,129A,124D
-2.02,04,A0E,identity,production_date[3],input,,,,129A,124D
-2.02,04,A0F,identity,production_date[4],input,,,,129A,124D
-2.02,04,A10,identity,production_date[5],input,,,,129A,124D
-2.02,04,A11,identity,production_date[6],input,,,,129A,124D
-2.02,04,A12,identity,production_date[7],input,,,,129A,124D
-2.02,04,A13,identity,model_name[0],input,,,,129A,124D
-2.02,04,A14,identity,model_name[1],input,,,,129A,124D
-2.02,04,A15,identity,model_name[2],input,,,,129A,124D
-2.02,04,A16,identity,model_name[3],input,,,,129A,124D
-2.02,04,A17,identity,model_name[4],input,,,,129A,124D
-2.02,04,A18,identity,model_name[5],input,,,,129A,124D
-2.02,04,A19,identity,model_name[6],input,,,,129A,124D
-2.02,04,A1A,identity,model_name[7],input,,,,129A,124D
-2.02,04,A1B,identity,model_name[8],input,,,,129A,124D
-2.02,04,A1C,identity,model_name[9],input,,,,129A,124D
-2.02,04,A1D,identity,model_name[10],input,,,,129A,124D
-2.02,04,A1E,identity,model_name[11],input,,,,129A,124D
-2.02,04,A1F,identity,model_name[12],input,,,,129A,124D
-2.02,04,A20,identity,model_name[13],input,,,,129A,124D
-2.02,04,A21,identity,model_name[14],input,,,,129A,124D
-2.02,04,A22,identity,model_name[15],input,,,,129A,124D
-2.02,04,A23,reserved,individualization_spare[0],input,,FF,,129A,124D
-2.02,04,A24,reserved,individualization_spare[1],input,,FF,,129A,124D
-2.02,04,A25,reserved,individualization_spare[2],input,,FF,,129A,124D
-2.02,04,A26,reserved,individualization_spare[3],input,,FF,,129A,124D
-2.02,04,A27,reserved,individualization_spare[4],input,,FF,,129A,124D
-2.02,04,A28,reserved,individualization_spare[5],input,,FF,,129A,124D
-2.02,04,A29,reserved,individualization_spare[6],input,,FF,,129A,124D
-2.02,04,A2A,reserved,individualization_spare[7],input,,FF,,129A,124D
-2.02,04,A2B,reserved,individualization_spare[8],input,,FF,,129A,124D
-2.02,04,A2C,reserved,individualization_spare[9],input,,FF,,129A,124D
-2.02,04,A2D,reserved,individualization_spare[10],input,,FF,,129A,124D
-2.02,04,A2E,reserved,individualization_spare[11],input,,FF,,129A,124D
-2.02,04,A2F,reserved,individualization_spare[12],input,,FF,,129A,124D
-2.02,04,A30,fuel,fuel_a.fan.level_1,input,FF,,local effect,129A,124D
-2.02,04,A31,fuel,fuel_a.fan.level_2,input,FF,,local effect,129A,124D
-2.02,04,A32,fuel,fuel_a.fan.level_3,input,FF,,local effect,129A,124D
-2.02,04,A33,fuel,fuel_a.fan.level_4,input,FF,,local effect,129A,124D
-2.02,04,A34,fuel,fuel_a.fan.level_5,input,FF,,local effect,129A,124D
-2.02,04,A35,fuel,fuel_a.fan.level_6,input,FF,,local effect,129A,124D
-2.02,04,A36,fuel,fuel_a.fan.level_7,input,FF,,local effect,129A,124D
-2.02,04,A37,fuel,fuel_a.fan.level_8,input,FF,,local effect,129A,124D
-2.02,04,A38,fuel,fuel_a.feed.level_1,input,FF,,local effect,129A,124D
-2.02,04,A39,fuel,fuel_a.feed.level_2,input,FF,,local effect,129A,124D
-2.02,04,A3A,fuel,fuel_a.feed.level_3,input,FF,,local effect,129A,124D
-2.02,04,A3B,fuel,fuel_a.feed.level_4,input,FF,,local effect,129A,124D
-2.02,04,A3C,fuel,fuel_a.feed.level_5,input,FF,,local effect,129A,124D
-2.02,04,A3D,fuel,fuel_a.feed.level_6,input,FF,,local effect,129A,124D
-2.02,04,A3E,fuel,fuel_a.feed.level_7,input,FF,,local effect,129A,124D
-2.02,04,A3F,fuel,fuel_a.feed.level_8,input,FF,,local effect,129A,124D
-2.02,04,A40,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,129A,124D
-2.02,04,A41,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,129A,124D
-2.02,04,A42,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,129A,124D
-2.02,04,A43,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,129A,124D
-2.02,04,A44,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,129A,124D
-2.02,04,A45,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,129A,124D
-2.02,04,A46,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,129A,124D
-2.02,04,A47,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,129A,124D
-2.02,04,A48,fuel,fuel_a.startup_fan,input,FF,,local effect,129A,124D
-2.02,04,A49,fuel,fuel_a.startup_feed,input,FF,,local effect,129A,124D
-2.02,04,A4A,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,129A,124D
-2.02,04,A4B,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,129A,124D
-2.02,04,A4C,fuel,fuel_a.startup_time_percent,input,FF,,local effect,129A,124D
-2.02,04,A4D,fuel,fuel_b.fan.level_1,input,FF,,local effect,129A,124D
-2.02,04,A4E,fuel,fuel_b.fan.level_2,input,FF,,local effect,129A,124D
-2.02,04,A4F,fuel,fuel_b.fan.level_3,input,FF,,local effect,129A,124D
-2.02,04,A50,fuel,fuel_b.fan.level_4,input,FF,,local effect,129A,124D
-2.02,04,A51,fuel,fuel_b.fan.level_5,input,FF,,local effect,129A,124D
-2.02,04,A52,fuel,fuel_b.fan.level_6,input,FF,,local effect,129A,124D
-2.02,04,A53,fuel,fuel_b.fan.level_7,input,FF,,local effect,129A,124D
-2.02,04,A54,fuel,fuel_b.fan.level_8,input,FF,,local effect,129A,124D
-2.02,04,A55,fuel,fuel_b.feed.level_1,input,FF,,local effect,129A,124D
-2.02,04,A56,fuel,fuel_b.feed.level_2,input,FF,,local effect,129A,124D
-2.02,04,A57,fuel,fuel_b.feed.level_3,input,FF,,local effect,129A,124D
-2.02,04,A58,fuel,fuel_b.feed.level_4,input,FF,,local effect,129A,124D
-2.02,04,A59,fuel,fuel_b.feed.level_5,input,FF,,local effect,129A,124D
-2.02,04,A5A,fuel,fuel_b.feed.level_6,input,FF,,local effect,129A,124D
-2.02,04,A5B,fuel,fuel_b.feed.level_7,input,FF,,local effect,129A,124D
-2.02,04,A5C,fuel,fuel_b.feed.level_8,input,FF,,local effect,129A,124D
-2.02,04,A5D,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,129A,124D
-2.02,04,A5E,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,129A,124D
-2.02,04,A5F,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,129A,124D
-2.02,04,A60,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,129A,124D
-2.02,04,A61,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,129A,124D
-2.02,04,A62,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,129A,124D
-2.02,04,A63,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,129A,124D
-2.02,04,A64,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,129A,124D
-2.02,04,A65,fuel,fuel_b.startup_fan,input,FF,,local effect,129A,124D
-2.02,04,A66,fuel,fuel_b.startup_feed,input,FF,,local effect,129A,124D
-2.02,04,A67,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,129A,124D
-2.02,04,A68,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,129A,124D
-2.02,04,A69,fuel,fuel_b.startup_time_percent,input,FF,,local effect,129A,124D
-2.02,04,A6A,tail,,outside,,FF,,129A,124D
-2.02,04,A6B,tail,,outside,,FF,,129A,124D
-2.02,04,A6C,tail,,outside,,FF,,129A,124D
-2.02,04,A6D,tail,,outside,,FF,,129A,124D
-2.02,04,A6E,tail,,outside,,FF,,129A,124D
-2.02,04,A6F,tail,,outside,,FF,,129A,124D
-2.02,04,A70,tail,,outside,,FF,,129A,124D
-2.02,04,A71,tail,,outside,,FF,,129A,124D
-2.02,04,A72,tail,,outside,,FF,,129A,124D
-2.02,04,A73,tail,,outside,,FF,,129A,124D
-2.02,04,A74,tail,,outside,,FF,,129A,124D
-2.02,04,A75,tail,,outside,,FF,,129A,124D
-2.02,04,A76,tail,,outside,,FF,,129A,124D
-2.02,04,A77,tail,,outside,,FF,,129A,124D
-2.02,04,A78,tail,,outside,,FF,,129A,124D
-2.02,04,A79,tail,,outside,,FF,,129A,124D
-2.02,04,A7A,tail,,outside,,FF,,129A,124D
-2.02,04,A7B,tail,,outside,,FF,,129A,124D
-2.02,04,A7C,tail,,outside,,FF,,129A,124D
-2.02,04,A7D,tail,,outside,,FF,,129A,124D
-2.02,04,A7E,tail,,outside,,FF,,129A,124D
-2.02,04,A7F,tail,,outside,,FF,,129A,124D
-2.02,04,A80,tail,,outside,,FF,,129A,124D
-2.02,04,A81,tail,,outside,,FF,,129A,124D
-2.02,04,A82,tail,,outside,,FF,,129A,124D
-2.02,04,A83,tail,,outside,,FF,,129A,124D
-2.02,04,A84,tail,,outside,,FF,,129A,124D
-2.02,04,A85,tail,,outside,,FF,,129A,124D
-2.02,04,A86,tail,,outside,,FF,,129A,124D
-2.02,04,A87,tail,,outside,,FF,,129A,124D
-2.02,04,A88,tail,,outside,,FF,,129A,124D
-2.02,04,A89,tail,,outside,,FF,,129A,124D
-2.02,04,A8A,tail,,outside,,FF,,129A,124D
-2.02,04,A8B,tail,,outside,,FF,,129A,124D
-2.02,04,A8C,tail,,outside,,FF,,129A,124D
-2.02,04,A8D,tail,,outside,,FF,,129A,124D
-2.02,04,A8E,tail,,outside,,FF,,129A,124D
-2.02,04,A8F,tail,,outside,,FF,,129A,124D
-2.02,04,A90,tail,,outside,,FF,,129A,124D
-2.02,04,A91,tail,,outside,,FF,,129A,124D
-2.02,04,A92,tail,,outside,,FF,,129A,124D
-2.02,04,A93,tail,,outside,,FF,,129A,124D
-2.02,04,A94,tail,,outside,,FF,,129A,124D
-2.02,04,A95,tail,,outside,,FF,,129A,124D
-2.02,04,A96,tail,,outside,,FF,,129A,124D
-2.02,04,A97,tail,,outside,,FF,,129A,124D
-2.02,04,A98,tail,,outside,,FF,,129A,124D
-2.02,04,A99,tail,,outside,,FF,,129A,124D
-2.02,04,A9A,tail,,outside,,FF,,129A,124D
-2.02,04,A9B,tail,,outside,,FF,,129A,124D
-2.02,04,A9C,tail,,outside,,FF,,129A,124D
-2.02,04,A9D,tail,,outside,,FF,,129A,124D
-2.02,04,A9E,tail,,outside,,FF,,129A,124D
-2.02,04,A9F,tail,,outside,,FF,,129A,124D
-2.02,04,AA0,tail,,outside,,FF,,129A,124D
-2.02,04,AA1,tail,,outside,,FF,,129A,124D
-2.02,04,AA2,tail,,outside,,FF,,129A,124D
-2.02,04,AA3,tail,,outside,,FF,,129A,124D
-2.02,04,AA4,tail,,outside,,FF,,129A,124D
-2.02,04,AA5,tail,,outside,,FF,,129A,124D
-2.02,04,AA6,tail,,outside,,FF,,129A,124D
-2.02,04,AA7,tail,,outside,,FF,,129A,124D
-2.02,04,AA8,tail,,outside,,FF,,129A,124D
-2.02,04,AA9,tail,,outside,,FF,,129A,124D
-2.02,04,AAA,tail,,outside,,FF,,129A,124D
-2.02,04,AAB,tail,,outside,,FF,,129A,124D
-2.02,04,AAC,tail,,outside,,FF,,129A,124D
-2.02,04,AAD,tail,,outside,,FF,,129A,124D
-2.02,04,AAE,tail,,outside,,FF,,129A,124D
-2.02,04,AAF,tail,,outside,,FF,,129A,124D
-2.02,04,AB0,tail,,outside,,FF,,129A,124D
-2.02,04,AB1,tail,,outside,,FF,,129A,124D
-2.02,04,AB2,tail,,outside,,FF,,129A,124D
-2.02,04,AB3,tail,,outside,,FF,,129A,124D
-2.02,04,AB4,tail,,outside,,FF,,129A,124D
-2.02,04,AB5,tail,,outside,,FF,,129A,124D
-2.02,04,AB6,tail,,outside,,FF,,129A,124D
-2.02,04,AB7,tail,,outside,,FF,,129A,124D
-2.02,04,AB8,tail,,outside,,FF,,129A,124D
-2.02,04,AB9,tail,,outside,,FF,,129A,124D
-2.02,04,ABA,tail,,outside,,FF,,129A,124D
-2.02,04,ABB,tail,,outside,,FF,,129A,124D
-2.02,04,ABC,tail,,outside,,FF,,129A,124D
-2.02,04,ABD,tail,,outside,,FF,,129A,124D
-2.02,04,ABE,tail,,outside,,FF,,129A,124D
-2.02,04,ABF,tail,,outside,,FF,,129A,124D
-2.02,04,AC0,tail,,outside,,FF,,129A,124D
-2.02,04,AC1,tail,,outside,,FF,,129A,124D
-2.02,04,AC2,tail,,outside,,FF,,129A,124D
-2.02,04,AC3,tail,,outside,,FF,,129A,124D
-2.02,04,AC4,tail,,outside,,FF,,129A,124D
-2.02,04,AC5,tail,,outside,,FF,,129A,124D
-2.02,04,AC6,tail,,outside,,FF,,129A,124D
-2.02,04,AC7,tail,,outside,,FF,,129A,124D
-2.02,04,AC8,tail,,outside,,FF,,129A,124D
-2.02,04,AC9,tail,,outside,,FF,,129A,124D
-2.02,04,ACA,tail,,outside,,FF,,129A,124D
-2.02,04,ACB,tail,,outside,,FF,,129A,124D
-2.02,04,ACC,tail,,outside,,FF,,129A,124D
-2.02,04,ACD,tail,,outside,,FF,,129A,124D
-2.02,04,ACE,tail,,outside,,FF,,129A,124D
-2.02,04,ACF,tail,,outside,,FF,,129A,124D
-2.02,04,AD0,tail,,outside,,FF,,129A,124D
-2.02,04,AD1,tail,,outside,,FF,,129A,124D
-2.02,04,AD2,tail,,outside,,FF,,129A,124D
-2.02,04,AD3,tail,,outside,,FF,,129A,124D
-2.02,04,AD4,tail,,outside,,FF,,129A,124D
-2.02,04,AD5,tail,,outside,,FF,,129A,124D
-2.02,04,AD6,tail,,outside,,FF,,129A,124D
-2.02,04,AD7,tail,,outside,,FF,,129A,124D
-2.02,04,AD8,tail,,outside,,FF,,129A,124D
-2.02,04,AD9,tail,,outside,,FF,,129A,124D
-2.02,04,ADA,tail,,outside,,FF,,129A,124D
-2.02,04,ADB,tail,,outside,,FF,,129A,124D
-2.02,04,ADC,tail,,outside,,FF,,129A,124D
-2.02,04,ADD,tail,,outside,,FF,,129A,124D
-2.02,04,ADE,tail,,outside,,FF,,129A,124D
-2.02,04,ADF,tail,,outside,,FF,,129A,124D
-2.02,04,AE0,tail,,outside,,FF,,129A,124D
-2.02,04,AE1,tail,,outside,,FF,,129A,124D
-2.02,04,AE2,tail,,outside,,FF,,129A,124D
-2.02,04,AE3,tail,,outside,,FF,,129A,124D
-2.02,04,AE4,tail,,outside,,FF,,129A,124D
-2.02,04,AE5,tail,,outside,,FF,,129A,124D
-2.02,04,AE6,tail,,outside,,FF,,129A,124D
-2.02,04,AE7,tail,,outside,,FF,,129A,124D
-2.02,04,AE8,tail,,outside,,FF,,129A,124D
-2.02,04,AE9,tail,,outside,,FF,,129A,124D
-2.02,04,AEA,tail,,outside,,FF,,129A,124D
-2.02,04,AEB,tail,,outside,,FF,,129A,124D
-2.02,04,AEC,tail,,outside,,FF,,129A,124D
-2.02,04,AED,tail,,outside,,FF,,129A,124D
-2.02,04,AEE,tail,,outside,,FF,,129A,124D
-2.02,04,AEF,tail,,outside,,FF,,129A,124D
-2.02,04,AF0,tail,,outside,,FF,,129A,124D
-2.02,04,AF1,tail,,outside,,FF,,129A,124D
-2.02,04,AF2,tail,,outside,,FF,,129A,124D
-2.02,04,AF3,tail,,outside,,FF,,129A,124D
-2.02,04,AF4,tail,,outside,,FF,,129A,124D
-2.02,04,AF5,tail,,outside,,FF,,129A,124D
-2.02,04,AF6,tail,,outside,,FF,,129A,124D
-2.02,04,AF7,tail,,outside,,FF,,129A,124D
-2.02,04,AF8,tail,,outside,,FF,,129A,124D
-2.02,04,AF9,tail,,outside,,FF,,129A,124D
-2.02,04,AFA,tail,,outside,,FF,,129A,124D
-2.02,04,AFB,tail,,outside,,FF,,129A,124D
-2.02,04,AFC,tail,,outside,,FF,,129A,124D
-2.02,04,AFD,tail,,outside,,FF,,129A,124D
-2.02,04,AFE,tail,,outside,,FF,,129A,124D
-2.02,04,AFF,tail,,outside,,FF,,129A,124D
-2.06,05,A00,checksum,checksum.high,stored high,,,,125D,122F
-2.06,05,A01,checksum,checksum.low,stored low,,,,125D,122F
-2.06,05,A02,format,data_format,input,,,,125D,122F
-2.06,05,A03,identity,serial_number[0],input,,,,125D,122F
-2.06,05,A04,identity,serial_number[1],input,,,,125D,122F
-2.06,05,A05,identity,serial_number[2],input,,,,125D,122F
-2.06,05,A06,identity,serial_number[3],input,,,,125D,122F
-2.06,05,A07,identity,serial_number[4],input,,,,125D,122F
-2.06,05,A08,identity,serial_number[5],input,,,,125D,122F
-2.06,05,A09,identity,serial_number[6],input,,,,125D,122F
-2.06,05,A0A,identity,serial_number[7],input,,,,125D,122F
-2.06,05,A0B,identity,production_date[0],input,,,,125D,122F
-2.06,05,A0C,identity,production_date[1],input,,,,125D,122F
-2.06,05,A0D,identity,production_date[2],input,,,,125D,122F
-2.06,05,A0E,identity,production_date[3],input,,,,125D,122F
-2.06,05,A0F,identity,production_date[4],input,,,,125D,122F
-2.06,05,A10,identity,production_date[5],input,,,,125D,122F
-2.06,05,A11,identity,production_date[6],input,,,,125D,122F
-2.06,05,A12,identity,production_date[7],input,,,,125D,122F
-2.06,05,A13,identity,model_name[0],input,,,,125D,122F
-2.06,05,A14,identity,model_name[1],input,,,,125D,122F
-2.06,05,A15,identity,model_name[2],input,,,,125D,122F
-2.06,05,A16,identity,model_name[3],input,,,,125D,122F
-2.06,05,A17,identity,model_name[4],input,,,,125D,122F
-2.06,05,A18,identity,model_name[5],input,,,,125D,122F
-2.06,05,A19,identity,model_name[6],input,,,,125D,122F
-2.06,05,A1A,identity,model_name[7],input,,,,125D,122F
-2.06,05,A1B,identity,model_name[8],input,,,,125D,122F
-2.06,05,A1C,identity,model_name[9],input,,,,125D,122F
-2.06,05,A1D,identity,model_name[10],input,,,,125D,122F
-2.06,05,A1E,identity,model_name[11],input,,,,125D,122F
-2.06,05,A1F,identity,model_name[12],input,,,,125D,122F
-2.06,05,A20,identity,model_name[13],input,,,,125D,122F
-2.06,05,A21,identity,model_name[14],input,,,,125D,122F
-2.06,05,A22,identity,model_name[15],input,,,,125D,122F
-2.06,05,A23,reserved,individualization_spare[0],input,,FF,,125D,122F
-2.06,05,A24,reserved,individualization_spare[1],input,,FF,,125D,122F
-2.06,05,A25,reserved,individualization_spare[2],input,,FF,,125D,122F
-2.06,05,A26,reserved,individualization_spare[3],input,,FF,,125D,122F
-2.06,05,A27,reserved,individualization_spare[4],input,,FF,,125D,122F
-2.06,05,A28,reserved,individualization_spare[5],input,,FF,,125D,122F
-2.06,05,A29,reserved,individualization_spare[6],input,,FF,,125D,122F
-2.06,05,A2A,reserved,individualization_spare[7],input,,FF,,125D,122F
-2.06,05,A2B,reserved,individualization_spare[8],input,,FF,,125D,122F
-2.06,05,A2C,reserved,individualization_spare[9],input,,FF,,125D,122F
-2.06,05,A2D,reserved,individualization_spare[10],input,,FF,,125D,122F
-2.06,05,A2E,reserved,individualization_spare[11],input,,FF,,125D,122F
-2.06,05,A2F,reserved,individualization_spare[12],input,,FF,,125D,122F
-2.06,05,A30,unassigned,,input,,FF,,125D,122F
-2.06,05,A31,unassigned,,input,,FF,,125D,122F
-2.06,05,A32,unassigned,,input,,FF,,125D,122F
-2.06,05,A33,unassigned,,input,,FF,,125D,122F
-2.06,05,A34,unassigned,,input,,FF,,125D,122F
-2.06,05,A35,unassigned,,input,,FF,,125D,122F
-2.06,05,A36,unassigned,,input,,FF,,125D,122F
-2.06,05,A37,unassigned,,input,,FF,,125D,122F
-2.06,05,A38,unassigned,,input,,FF,,125D,122F
-2.06,05,A39,unassigned,,input,,FF,,125D,122F
-2.06,05,A3A,unassigned,,input,,FF,,125D,122F
-2.06,05,A3B,unassigned,,input,,FF,,125D,122F
-2.06,05,A3C,unassigned,,input,,FF,,125D,122F
-2.06,05,A3D,unassigned,,input,,FF,,125D,122F
-2.06,05,A3E,unassigned,,input,,FF,,125D,122F
-2.06,05,A3F,unassigned,,input,,FF,,125D,122F
-2.06,05,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,125D,122F
-2.06,05,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,125D,122F
-2.06,05,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,125D,122F
-2.06,05,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,125D,122F
-2.06,05,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,125D,122F
-2.06,05,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,125D,122F
-2.06,05,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,125D,122F
-2.06,05,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,125D,122F
-2.06,05,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,125D,122F
-2.06,05,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,125D,122F
-2.06,05,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,125D,122F
-2.06,05,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,125D,122F
-2.06,05,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,125D,122F
-2.06,05,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,125D,122F
-2.06,05,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,125D,122F
-2.06,05,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,125D,122F
-2.06,05,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,125D,122F
-2.06,05,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,125D,122F
-2.06,05,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,125D,122F
-2.06,05,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,125D,122F
-2.06,05,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,125D,122F
-2.06,05,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,125D,122F
-2.06,05,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,125D,122F
-2.06,05,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,125D,122F
-2.06,05,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,125D,122F
-2.06,05,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,125D,122F
-2.06,05,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,125D,122F
-2.06,05,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,125D,122F
-2.06,05,A5C,unassigned,,input,,FF,,125D,122F
-2.06,05,A5D,unassigned,,input,,FF,,125D,122F
-2.06,05,A5E,unassigned,,input,,FF,,125D,122F
-2.06,05,A5F,unassigned,,input,,FF,,125D,122F
-2.06,05,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,125D,122F
-2.06,05,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,125D,122F
-2.06,05,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,125D,122F
-2.06,05,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,125D,122F
-2.06,05,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,125D,122F
-2.06,05,A65,unassigned,,input,,FF,,125D,122F
-2.06,05,A66,unassigned,,input,,FF,,125D,122F
-2.06,05,A67,unassigned,,input,,FF,,125D,122F
-2.06,05,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,125D,122F
-2.06,05,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,125D,122F
-2.06,05,A6A,unassigned,,input,,FF,,125D,122F
-2.06,05,A6B,unassigned,,input,,FF,,125D,122F
-2.06,05,A6C,unassigned,,input,,FF,,125D,122F
-2.06,05,A6D,unassigned,,input,,FF,,125D,122F
-2.06,05,A6E,unassigned,,input,,FF,,125D,122F
-2.06,05,A6F,unassigned,,input,,FF,,125D,122F
-2.06,05,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,125D,122F
-2.06,05,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,125D,122F
-2.06,05,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,125D,122F
-2.06,05,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,125D,122F
-2.06,05,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,125D,122F
-2.06,05,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,125D,122F
-2.06,05,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,125D,122F
-2.06,05,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,125D,122F
-2.06,05,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,125D,122F
-2.06,05,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,125D,122F
-2.06,05,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,125D,122F
-2.06,05,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,125D,122F
-2.06,05,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,125D,122F
-2.06,05,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,125D,122F
-2.06,05,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,125D,122F
-2.06,05,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,125D,122F
-2.06,05,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,125D,122F
-2.06,05,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,125D,122F
-2.06,05,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,125D,122F
-2.06,05,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,125D,122F
-2.06,05,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,125D,122F
-2.06,05,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,125D,122F
-2.06,05,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,125D,122F
-2.06,05,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,125D,122F
-2.06,05,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,125D,122F
-2.06,05,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,125D,122F
-2.06,05,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,125D,122F
-2.06,05,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,125D,122F
-2.06,05,A8C,unassigned,,input,,FF,,125D,122F
-2.06,05,A8D,unassigned,,input,,FF,,125D,122F
-2.06,05,A8E,unassigned,,input,,FF,,125D,122F
-2.06,05,A8F,unassigned,,input,,FF,,125D,122F
-2.06,05,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,125D,122F
-2.06,05,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,125D,122F
-2.06,05,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,125D,122F
-2.06,05,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,125D,122F
-2.06,05,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,125D,122F
-2.06,05,A95,unassigned,,input,,FF,,125D,122F
-2.06,05,A96,unassigned,,input,,FF,,125D,122F
-2.06,05,A97,unassigned,,input,,FF,,125D,122F
-2.06,05,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,125D,122F
-2.06,05,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,125D,122F
-2.06,05,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,no read seen,125D,122F
-2.06,05,A9B,tail,,outside,,FF,,125D,122F
-2.06,05,A9C,tail,,outside,,FF,,125D,122F
-2.06,05,A9D,tail,,outside,,FF,,125D,122F
-2.06,05,A9E,tail,,outside,,FF,,125D,122F
-2.06,05,A9F,tail,,outside,,FF,,125D,122F
-2.06,05,AA0,tail,,outside,,FF,,125D,122F
-2.06,05,AA1,tail,,outside,,FF,,125D,122F
-2.06,05,AA2,tail,,outside,,FF,,125D,122F
-2.06,05,AA3,tail,,outside,,FF,,125D,122F
-2.06,05,AA4,tail,,outside,,FF,,125D,122F
-2.06,05,AA5,tail,,outside,,FF,,125D,122F
-2.06,05,AA6,tail,,outside,,FF,,125D,122F
-2.06,05,AA7,tail,,outside,,FF,,125D,122F
-2.06,05,AA8,tail,,outside,,FF,,125D,122F
-2.06,05,AA9,tail,,outside,,FF,,125D,122F
-2.06,05,AAA,tail,,outside,,FF,,125D,122F
-2.06,05,AAB,tail,,outside,,FF,,125D,122F
-2.06,05,AAC,tail,,outside,,FF,,125D,122F
-2.06,05,AAD,tail,,outside,,FF,,125D,122F
-2.06,05,AAE,tail,,outside,,FF,,125D,122F
-2.06,05,AAF,tail,,outside,,FF,,125D,122F
-2.06,05,AB0,tail,,outside,,FF,,125D,122F
-2.06,05,AB1,tail,,outside,,FF,,125D,122F
-2.06,05,AB2,tail,,outside,,FF,,125D,122F
-2.06,05,AB3,tail,,outside,,FF,,125D,122F
-2.06,05,AB4,tail,,outside,,FF,,125D,122F
-2.06,05,AB5,tail,,outside,,FF,,125D,122F
-2.06,05,AB6,tail,,outside,,FF,,125D,122F
-2.06,05,AB7,tail,,outside,,FF,,125D,122F
-2.06,05,AB8,tail,,outside,,FF,,125D,122F
-2.06,05,AB9,tail,,outside,,FF,,125D,122F
-2.06,05,ABA,tail,,outside,,FF,,125D,122F
-2.06,05,ABB,tail,,outside,,FF,,125D,122F
-2.06,05,ABC,tail,,outside,,FF,,125D,122F
-2.06,05,ABD,tail,,outside,,FF,,125D,122F
-2.06,05,ABE,tail,,outside,,FF,,125D,122F
-2.06,05,ABF,tail,,outside,,FF,,125D,122F
-2.06,05,AC0,tail,,outside,,FF,,125D,122F
-2.06,05,AC1,tail,,outside,,FF,,125D,122F
-2.06,05,AC2,tail,,outside,,FF,,125D,122F
-2.06,05,AC3,tail,,outside,,FF,,125D,122F
-2.06,05,AC4,tail,,outside,,FF,,125D,122F
-2.06,05,AC5,tail,,outside,,FF,,125D,122F
-2.06,05,AC6,tail,,outside,,FF,,125D,122F
-2.06,05,AC7,tail,,outside,,FF,,125D,122F
-2.06,05,AC8,tail,,outside,,FF,,125D,122F
-2.06,05,AC9,tail,,outside,,FF,,125D,122F
-2.06,05,ACA,tail,,outside,,FF,,125D,122F
-2.06,05,ACB,tail,,outside,,FF,,125D,122F
-2.06,05,ACC,tail,,outside,,FF,,125D,122F
-2.06,05,ACD,tail,,outside,,FF,,125D,122F
-2.06,05,ACE,tail,,outside,,FF,,125D,122F
-2.06,05,ACF,tail,,outside,,FF,,125D,122F
-2.06,05,AD0,tail,,outside,,FF,,125D,122F
-2.06,05,AD1,tail,,outside,,FF,,125D,122F
-2.06,05,AD2,tail,,outside,,FF,,125D,122F
-2.06,05,AD3,tail,,outside,,FF,,125D,122F
-2.06,05,AD4,tail,,outside,,FF,,125D,122F
-2.06,05,AD5,tail,,outside,,FF,,125D,122F
-2.06,05,AD6,tail,,outside,,FF,,125D,122F
-2.06,05,AD7,tail,,outside,,FF,,125D,122F
-2.06,05,AD8,tail,,outside,,FF,,125D,122F
-2.06,05,AD9,tail,,outside,,FF,,125D,122F
-2.06,05,ADA,tail,,outside,,FF,,125D,122F
-2.06,05,ADB,tail,,outside,,FF,,125D,122F
-2.06,05,ADC,tail,,outside,,FF,,125D,122F
-2.06,05,ADD,tail,,outside,,FF,,125D,122F
-2.06,05,ADE,tail,,outside,,FF,,125D,122F
-2.06,05,ADF,tail,,outside,,FF,,125D,122F
-2.06,05,AE0,tail,,outside,,FF,,125D,122F
-2.06,05,AE1,tail,,outside,,FF,,125D,122F
-2.06,05,AE2,tail,,outside,,FF,,125D,122F
-2.06,05,AE3,tail,,outside,,FF,,125D,122F
-2.06,05,AE4,tail,,outside,,FF,,125D,122F
-2.06,05,AE5,tail,,outside,,FF,,125D,122F
-2.06,05,AE6,tail,,outside,,FF,,125D,122F
-2.06,05,AE7,tail,,outside,,FF,,125D,122F
-2.06,05,AE8,tail,,outside,,FF,,125D,122F
-2.06,05,AE9,tail,,outside,,FF,,125D,122F
-2.06,05,AEA,tail,,outside,,FF,,125D,122F
-2.06,05,AEB,tail,,outside,,FF,,125D,122F
-2.06,05,AEC,tail,,outside,,FF,,125D,122F
-2.06,05,AED,tail,,outside,,FF,,125D,122F
-2.06,05,AEE,tail,,outside,,FF,,125D,122F
-2.06,05,AEF,tail,,outside,,FF,,125D,122F
-2.06,05,AF0,tail,,outside,,FF,,125D,122F
-2.06,05,AF1,tail,,outside,,FF,,125D,122F
-2.06,05,AF2,tail,,outside,,FF,,125D,122F
-2.06,05,AF3,tail,,outside,,FF,,125D,122F
-2.06,05,AF4,tail,,outside,,FF,,125D,122F
-2.06,05,AF5,tail,,outside,,FF,,125D,122F
-2.06,05,AF6,tail,,outside,,FF,,125D,122F
-2.06,05,AF7,tail,,outside,,FF,,125D,122F
-2.06,05,AF8,tail,,outside,,FF,,125D,122F
-2.06,05,AF9,tail,,outside,,FF,,125D,122F
-2.06,05,AFA,tail,,outside,,FF,,125D,122F
-2.06,05,AFB,tail,,outside,,FF,,125D,122F
-2.06,05,AFC,tail,,outside,,FF,,125D,122F
-2.06,05,AFD,tail,,outside,,FF,,125D,122F
-2.06,05,AFE,tail,,outside,,FF,,125D,122F
-2.06,05,AFF,tail,,outside,,FF,,125D,122F
-2.70,07,A00,checksum,checksum.high,stored high,,,,134A,131C
-2.70,07,A01,checksum,checksum.low,stored low,,,,134A,131C
-2.70,07,A02,format,data_format,input,,,,134A,131C
-2.70,07,A03,identity,serial_number[0],input,,,,134A,131C
-2.70,07,A04,identity,serial_number[1],input,,,,134A,131C
-2.70,07,A05,identity,serial_number[2],input,,,,134A,131C
-2.70,07,A06,identity,serial_number[3],input,,,,134A,131C
-2.70,07,A07,identity,serial_number[4],input,,,,134A,131C
-2.70,07,A08,identity,serial_number[5],input,,,,134A,131C
-2.70,07,A09,identity,serial_number[6],input,,,,134A,131C
-2.70,07,A0A,identity,serial_number[7],input,,,,134A,131C
-2.70,07,A0B,identity,production_date[0],input,,,,134A,131C
-2.70,07,A0C,identity,production_date[1],input,,,,134A,131C
-2.70,07,A0D,identity,production_date[2],input,,,,134A,131C
-2.70,07,A0E,identity,production_date[3],input,,,,134A,131C
-2.70,07,A0F,identity,production_date[4],input,,,,134A,131C
-2.70,07,A10,identity,production_date[5],input,,,,134A,131C
-2.70,07,A11,identity,production_date[6],input,,,,134A,131C
-2.70,07,A12,identity,production_date[7],input,,,,134A,131C
-2.70,07,A13,identity,model_name[0],input,,,,134A,131C
-2.70,07,A14,identity,model_name[1],input,,,,134A,131C
-2.70,07,A15,identity,model_name[2],input,,,,134A,131C
-2.70,07,A16,identity,model_name[3],input,,,,134A,131C
-2.70,07,A17,identity,model_name[4],input,,,,134A,131C
-2.70,07,A18,identity,model_name[5],input,,,,134A,131C
-2.70,07,A19,identity,model_name[6],input,,,,134A,131C
-2.70,07,A1A,identity,model_name[7],input,,,,134A,131C
-2.70,07,A1B,identity,model_name[8],input,,,,134A,131C
-2.70,07,A1C,identity,model_name[9],input,,,,134A,131C
-2.70,07,A1D,identity,model_name[10],input,,,,134A,131C
-2.70,07,A1E,identity,model_name[11],input,,,,134A,131C
-2.70,07,A1F,identity,model_name[12],input,,,,134A,131C
-2.70,07,A20,identity,model_name[13],input,,,,134A,131C
-2.70,07,A21,identity,model_name[14],input,,,,134A,131C
-2.70,07,A22,identity,model_name[15],input,,,,134A,131C
-2.70,07,A23,reserved,individualization_spare[0],input,,FF,,134A,131C
-2.70,07,A24,reserved,individualization_spare[1],input,,FF,,134A,131C
-2.70,07,A25,reserved,individualization_spare[2],input,,FF,,134A,131C
-2.70,07,A26,reserved,individualization_spare[3],input,,FF,,134A,131C
-2.70,07,A27,reserved,individualization_spare[4],input,,FF,,134A,131C
-2.70,07,A28,reserved,individualization_spare[5],input,,FF,,134A,131C
-2.70,07,A29,reserved,individualization_spare[6],input,,FF,,134A,131C
-2.70,07,A2A,reserved,individualization_spare[7],input,,FF,,134A,131C
-2.70,07,A2B,reserved,individualization_spare[8],input,,FF,,134A,131C
-2.70,07,A2C,reserved,individualization_spare[9],input,,FF,,134A,131C
-2.70,07,A2D,reserved,individualization_spare[10],input,,FF,,134A,131C
-2.70,07,A2E,reserved,individualization_spare[11],input,,FF,,134A,131C
-2.70,07,A2F,reserved,individualization_spare[12],input,,FF,,134A,131C
-2.70,07,A30,unassigned,,input,,FF,,134A,131C
-2.70,07,A31,unassigned,,input,,FF,,134A,131C
-2.70,07,A32,unassigned,,input,,FF,,134A,131C
-2.70,07,A33,unassigned,,input,,FF,,134A,131C
-2.70,07,A34,unassigned,,input,,FF,,134A,131C
-2.70,07,A35,unassigned,,input,,FF,,134A,131C
-2.70,07,A36,unassigned,,input,,FF,,134A,131C
-2.70,07,A37,unassigned,,input,,FF,,134A,131C
-2.70,07,A38,unassigned,,input,,FF,,134A,131C
-2.70,07,A39,unassigned,,input,,FF,,134A,131C
-2.70,07,A3A,unassigned,,input,,FF,,134A,131C
-2.70,07,A3B,unassigned,,input,,FF,,134A,131C
-2.70,07,A3C,unassigned,,input,,FF,,134A,131C
-2.70,07,A3D,unassigned,,input,,FF,,134A,131C
-2.70,07,A3E,unassigned,,input,,FF,,134A,131C
-2.70,07,A3F,unassigned,,input,,FF,,134A,131C
-2.70,07,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,134A,131C
-2.70,07,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,134A,131C
-2.70,07,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,134A,131C
-2.70,07,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,134A,131C
-2.70,07,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,134A,131C
-2.70,07,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,134A,131C
-2.70,07,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,134A,131C
-2.70,07,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,134A,131C
-2.70,07,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,134A,131C
-2.70,07,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,134A,131C
-2.70,07,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,134A,131C
-2.70,07,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,134A,131C
-2.70,07,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,134A,131C
-2.70,07,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,134A,131C
-2.70,07,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,134A,131C
-2.70,07,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,134A,131C
-2.70,07,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,134A,131C
-2.70,07,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,134A,131C
-2.70,07,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,134A,131C
-2.70,07,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,134A,131C
-2.70,07,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,134A,131C
-2.70,07,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,134A,131C
-2.70,07,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,134A,131C
-2.70,07,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,134A,131C
-2.70,07,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,134A,131C
-2.70,07,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,134A,131C
-2.70,07,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,134A,131C
-2.70,07,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,134A,131C
-2.70,07,A5C,unassigned,,input,,FF,,134A,131C
-2.70,07,A5D,unassigned,,input,,FF,,134A,131C
-2.70,07,A5E,unassigned,,input,,FF,,134A,131C
-2.70,07,A5F,unassigned,,input,,FF,,134A,131C
-2.70,07,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,134A,131C
-2.70,07,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,134A,131C
-2.70,07,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,134A,131C
-2.70,07,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,134A,131C
-2.70,07,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,134A,131C
-2.70,07,A65,unassigned,,input,,FF,,134A,131C
-2.70,07,A66,unassigned,,input,,FF,,134A,131C
-2.70,07,A67,unassigned,,input,,FF,,134A,131C
-2.70,07,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,134A,131C
-2.70,07,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,134A,131C
-2.70,07,A6A,fuel,fuel_a.thermostat_heat_level,input,FF,,local effect,134A,131C
-2.70,07,A6B,fuel,fuel_a.lean_burn_threshold_percent,input,FF,,local effect,134A,131C
-2.70,07,A6C,fuel,fuel_a.lean_burn_fan_percent,input,FF,,local effect,134A,131C
-2.70,07,A6D,fuel,fuel_a.lean_burn_feed_percent,input,FF,,local effect,134A,131C
-2.70,07,A6E,fuel,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,input,03,FC,local effect | read without local change,134A,131C
-2.70,07,A6F,unassigned,,input,,FF,,134A,131C
-2.70,07,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,134A,131C
-2.70,07,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,134A,131C
-2.70,07,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,134A,131C
-2.70,07,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,134A,131C
-2.70,07,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,134A,131C
-2.70,07,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,134A,131C
-2.70,07,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,134A,131C
-2.70,07,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,134A,131C
-2.70,07,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,134A,131C
-2.70,07,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,134A,131C
-2.70,07,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,134A,131C
-2.70,07,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,134A,131C
-2.70,07,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,134A,131C
-2.70,07,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,134A,131C
-2.70,07,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,134A,131C
-2.70,07,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,134A,131C
-2.70,07,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,134A,131C
-2.70,07,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,134A,131C
-2.70,07,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,134A,131C
-2.70,07,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,134A,131C
-2.70,07,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,134A,131C
-2.70,07,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,134A,131C
-2.70,07,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,134A,131C
-2.70,07,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,134A,131C
-2.70,07,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,134A,131C
-2.70,07,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,134A,131C
-2.70,07,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,134A,131C
-2.70,07,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,134A,131C
-2.70,07,A8C,unassigned,,input,,FF,,134A,131C
-2.70,07,A8D,unassigned,,input,,FF,,134A,131C
-2.70,07,A8E,unassigned,,input,,FF,,134A,131C
-2.70,07,A8F,unassigned,,input,,FF,,134A,131C
-2.70,07,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,134A,131C
-2.70,07,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,134A,131C
-2.70,07,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,134A,131C
-2.70,07,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,134A,131C
-2.70,07,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,134A,131C
-2.70,07,A95,unassigned,,input,,FF,,134A,131C
-2.70,07,A96,unassigned,,input,,FF,,134A,131C
-2.70,07,A97,unassigned,,input,,FF,,134A,131C
-2.70,07,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,134A,131C
-2.70,07,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,134A,131C
-2.70,07,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,local effect,134A,131C
-2.70,07,A9B,fuel,fuel_b.lean_burn_threshold_percent,input,FF,,local effect,134A,131C
-2.70,07,A9C,fuel,fuel_b.lean_burn_fan_percent,input,FF,,local effect,134A,131C
-2.70,07,A9D,fuel,fuel_b.lean_burn_feed_percent,input,FF,,local effect,134A,131C
-2.70,07,A9E,fuel,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,input,03,FC,local effect | read without local change,134A,131C
-2.70,07,A9F,unassigned,,input,,FF,,134A,131C
-2.70,07,AA0,unassigned,,input,,FF,,134A,131C
-2.70,07,AA1,unassigned,,input,,FF,,134A,131C
-2.70,07,AA2,unassigned,,input,,FF,,134A,131C
-2.70,07,AA3,unassigned,,input,,FF,,134A,131C
-2.70,07,AA4,unassigned,,input,,FF,,134A,131C
-2.70,07,AA5,unassigned,,input,,FF,,134A,131C
-2.70,07,AA6,unassigned,,input,,FF,,134A,131C
-2.70,07,AA7,unassigned,,input,,FF,,134A,131C
-2.70,07,AA8,unassigned,,input,,FF,,134A,131C
-2.70,07,AA9,unassigned,,input,,FF,,134A,131C
-2.70,07,AAA,unassigned,,input,,FF,,134A,131C
-2.70,07,AAB,unassigned,,input,,FF,,134A,131C
-2.70,07,AAC,unassigned,,input,,FF,,134A,131C
-2.70,07,AAD,unassigned,,input,,FF,,134A,131C
-2.70,07,AAE,unassigned,,input,,FF,,134A,131C
-2.70,07,AAF,unassigned,,input,,FF,,134A,131C
-2.70,07,AB0,unassigned,,input,,FF,,134A,131C
-2.70,07,AB1,unassigned,,input,,FF,,134A,131C
-2.70,07,AB2,unassigned,,input,,FF,,134A,131C
-2.70,07,AB3,unassigned,,input,,FF,,134A,131C
-2.70,07,AB4,unassigned,,input,,FF,,134A,131C
-2.70,07,AB5,unassigned,,input,,FF,,134A,131C
-2.70,07,AB6,unassigned,,input,,FF,,134A,131C
-2.70,07,AB7,unassigned,,input,,FF,,134A,131C
-2.70,07,AB8,unassigned,,input,,FF,,134A,131C
-2.70,07,AB9,unassigned,,input,,FF,,134A,131C
-2.70,07,ABA,unassigned,,input,,FF,,134A,131C
-2.70,07,ABB,unassigned,,input,,FF,,134A,131C
-2.70,07,ABC,unassigned,,input,,FF,,134A,131C
-2.70,07,ABD,unassigned,,input,,FF,,134A,131C
-2.70,07,ABE,unassigned,,input,,FF,,134A,131C
-2.70,07,ABF,unassigned,,input,,FF,,134A,131C
-2.70,07,AC0,unassigned,,input,,FF,,134A,131C
-2.70,07,AC1,unassigned,,input,,FF,,134A,131C
-2.70,07,AC2,unassigned,,input,,FF,,134A,131C
-2.70,07,AC3,unassigned,,input,,FF,,134A,131C
-2.70,07,AC4,unassigned,,input,,FF,,134A,131C
-2.70,07,AC5,unassigned,,input,,FF,,134A,131C
-2.70,07,AC6,unassigned,,input,,FF,,134A,131C
-2.70,07,AC7,unassigned,,input,,FF,,134A,131C
-2.70,07,AC8,unassigned,,input,,FF,,134A,131C
-2.70,07,AC9,unassigned,,input,,FF,,134A,131C
-2.70,07,ACA,unassigned,,input,,FF,,134A,131C
-2.70,07,ACB,unassigned,,input,,FF,,134A,131C
-2.70,07,ACC,unassigned,,input,,FF,,134A,131C
-2.70,07,ACD,unassigned,,input,,FF,,134A,131C
-2.70,07,ACE,unassigned,,input,,FF,,134A,131C
-2.70,07,ACF,unassigned,,input,,FF,,134A,131C
-2.70,07,AD0,unassigned,,input,,FF,,134A,131C
-2.70,07,AD1,unassigned,,input,,FF,,134A,131C
-2.70,07,AD2,unassigned,,input,,FF,,134A,131C
-2.70,07,AD3,unassigned,,input,,FF,,134A,131C
-2.70,07,AD4,unassigned,,input,,FF,,134A,131C
-2.70,07,AD5,unassigned,,input,,FF,,134A,131C
-2.70,07,AD6,unassigned,,input,,FF,,134A,131C
-2.70,07,AD7,unassigned,,input,,FF,,134A,131C
-2.70,07,AD8,unassigned,,input,,FF,,134A,131C
-2.70,07,AD9,unassigned,,input,,FF,,134A,131C
-2.70,07,ADA,unassigned,,input,,FF,,134A,131C
-2.70,07,ADB,unassigned,,input,,FF,,134A,131C
-2.70,07,ADC,unassigned,,input,,FF,,134A,131C
-2.70,07,ADD,unassigned,,input,,FF,,134A,131C
-2.70,07,ADE,unassigned,,input,,FF,,134A,131C
-2.70,07,ADF,unassigned,,input,,FF,,134A,131C
-2.70,07,AE0,unassigned,,input,,FF,,134A,131C
-2.70,07,AE1,unassigned,,input,,FF,,134A,131C
-2.70,07,AE2,unassigned,,input,,FF,,134A,131C
-2.70,07,AE3,unassigned,,input,,FF,,134A,131C
-2.70,07,AE4,unassigned,,input,,FF,,134A,131C
-2.70,07,AE5,unassigned,,input,,FF,,134A,131C
-2.70,07,AE6,unassigned,,input,,FF,,134A,131C
-2.70,07,AE7,unassigned,,input,,FF,,134A,131C
-2.70,07,AE8,unassigned,,input,,FF,,134A,131C
-2.70,07,AE9,unassigned,,input,,FF,,134A,131C
-2.70,07,AEA,unassigned,,input,,FF,,134A,131C
-2.70,07,AEB,unassigned,,input,,FF,,134A,131C
-2.70,07,AEC,unassigned,,input,,FF,,134A,131C
-2.70,07,AED,unassigned,,input,,FF,,134A,131C
-2.70,07,AEE,unassigned,,input,,FF,,134A,131C
-2.70,07,AEF,unassigned,,input,,FF,,134A,131C
-2.70,07,AF0,unassigned,,input,,FF,,134A,131C
-2.70,07,AF1,unassigned,,input,,FF,,134A,131C
-2.70,07,AF2,unassigned,,input,,FF,,134A,131C
-2.70,07,AF3,unassigned,,input,,FF,,134A,131C
-2.70,07,AF4,unassigned,,input,,FF,,134A,131C
-2.70,07,AF5,unassigned,,input,,FF,,134A,131C
-2.70,07,AF6,unassigned,,input,,FF,,134A,131C
-2.70,07,AF7,unassigned,,input,,FF,,134A,131C
-2.70,07,AF8,unassigned,,input,,FF,,134A,131C
-2.70,07,AF9,unassigned,,input,,FF,,134A,131C
-2.70,07,AFA,unassigned,,input,,FF,,134A,131C
-2.70,07,AFB,unassigned,,input,,FF,,134A,131C
-2.70,07,AFC,unassigned,,input,,FF,,134A,131C
-2.70,07,AFD,unassigned,,input,,FF,,134A,131C
-2.70,07,AFE,unassigned,,input,,FF,,134A,131C
-2.70,07,AFF,unassigned,,input,,FF,,134A,131C
-2.71,07,A00,checksum,checksum.high,stored high,,,,1327,12F9
-2.71,07,A01,checksum,checksum.low,stored low,,,,1327,12F9
-2.71,07,A02,format,data_format,input,,,,1327,12F9
-2.71,07,A03,identity,serial_number[0],input,,,,1327,12F9
-2.71,07,A04,identity,serial_number[1],input,,,,1327,12F9
-2.71,07,A05,identity,serial_number[2],input,,,,1327,12F9
-2.71,07,A06,identity,serial_number[3],input,,,,1327,12F9
-2.71,07,A07,identity,serial_number[4],input,,,,1327,12F9
-2.71,07,A08,identity,serial_number[5],input,,,,1327,12F9
-2.71,07,A09,identity,serial_number[6],input,,,,1327,12F9
-2.71,07,A0A,identity,serial_number[7],input,,,,1327,12F9
-2.71,07,A0B,identity,production_date[0],input,,,,1327,12F9
-2.71,07,A0C,identity,production_date[1],input,,,,1327,12F9
-2.71,07,A0D,identity,production_date[2],input,,,,1327,12F9
-2.71,07,A0E,identity,production_date[3],input,,,,1327,12F9
-2.71,07,A0F,identity,production_date[4],input,,,,1327,12F9
-2.71,07,A10,identity,production_date[5],input,,,,1327,12F9
-2.71,07,A11,identity,production_date[6],input,,,,1327,12F9
-2.71,07,A12,identity,production_date[7],input,,,,1327,12F9
-2.71,07,A13,identity,model_name[0],input,,,,1327,12F9
-2.71,07,A14,identity,model_name[1],input,,,,1327,12F9
-2.71,07,A15,identity,model_name[2],input,,,,1327,12F9
-2.71,07,A16,identity,model_name[3],input,,,,1327,12F9
-2.71,07,A17,identity,model_name[4],input,,,,1327,12F9
-2.71,07,A18,identity,model_name[5],input,,,,1327,12F9
-2.71,07,A19,identity,model_name[6],input,,,,1327,12F9
-2.71,07,A1A,identity,model_name[7],input,,,,1327,12F9
-2.71,07,A1B,identity,model_name[8],input,,,,1327,12F9
-2.71,07,A1C,identity,model_name[9],input,,,,1327,12F9
-2.71,07,A1D,identity,model_name[10],input,,,,1327,12F9
-2.71,07,A1E,identity,model_name[11],input,,,,1327,12F9
-2.71,07,A1F,identity,model_name[12],input,,,,1327,12F9
-2.71,07,A20,identity,model_name[13],input,,,,1327,12F9
-2.71,07,A21,identity,model_name[14],input,,,,1327,12F9
-2.71,07,A22,identity,model_name[15],input,,,,1327,12F9
-2.71,07,A23,reserved,individualization_spare[0],input,,FF,,1327,12F9
-2.71,07,A24,reserved,individualization_spare[1],input,,FF,,1327,12F9
-2.71,07,A25,reserved,individualization_spare[2],input,,FF,,1327,12F9
-2.71,07,A26,reserved,individualization_spare[3],input,,FF,,1327,12F9
-2.71,07,A27,reserved,individualization_spare[4],input,,FF,,1327,12F9
-2.71,07,A28,reserved,individualization_spare[5],input,,FF,,1327,12F9
-2.71,07,A29,reserved,individualization_spare[6],input,,FF,,1327,12F9
-2.71,07,A2A,reserved,individualization_spare[7],input,,FF,,1327,12F9
-2.71,07,A2B,reserved,individualization_spare[8],input,,FF,,1327,12F9
-2.71,07,A2C,reserved,individualization_spare[9],input,,FF,,1327,12F9
-2.71,07,A2D,reserved,individualization_spare[10],input,,FF,,1327,12F9
-2.71,07,A2E,reserved,individualization_spare[11],input,,FF,,1327,12F9
-2.71,07,A2F,reserved,individualization_spare[12],input,,FF,,1327,12F9
-2.71,07,A30,unassigned,,input,,FF,,1327,12F9
-2.71,07,A31,unassigned,,input,,FF,,1327,12F9
-2.71,07,A32,unassigned,,input,,FF,,1327,12F9
-2.71,07,A33,unassigned,,input,,FF,,1327,12F9
-2.71,07,A34,unassigned,,input,,FF,,1327,12F9
-2.71,07,A35,unassigned,,input,,FF,,1327,12F9
-2.71,07,A36,unassigned,,input,,FF,,1327,12F9
-2.71,07,A37,unassigned,,input,,FF,,1327,12F9
-2.71,07,A38,unassigned,,input,,FF,,1327,12F9
-2.71,07,A39,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3A,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3B,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3C,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3D,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3E,unassigned,,input,,FF,,1327,12F9
-2.71,07,A3F,unassigned,,input,,FF,,1327,12F9
-2.71,07,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,1327,12F9
-2.71,07,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,1327,12F9
-2.71,07,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,1327,12F9
-2.71,07,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,1327,12F9
-2.71,07,A5C,unassigned,,input,,FF,,1327,12F9
-2.71,07,A5D,unassigned,,input,,FF,,1327,12F9
-2.71,07,A5E,unassigned,,input,,FF,,1327,12F9
-2.71,07,A5F,unassigned,,input,,FF,,1327,12F9
-2.71,07,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,1327,12F9
-2.71,07,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,1327,12F9
-2.71,07,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,1327,12F9
-2.71,07,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,1327,12F9
-2.71,07,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,1327,12F9
-2.71,07,A65,unassigned,,input,,FF,,1327,12F9
-2.71,07,A66,unassigned,,input,,FF,,1327,12F9
-2.71,07,A67,unassigned,,input,,FF,,1327,12F9
-2.71,07,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,1327,12F9
-2.71,07,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,1327,12F9
-2.71,07,A6A,fuel,fuel_a.thermostat_heat_level,input,FF,,local effect,1327,12F9
-2.71,07,A6B,fuel,fuel_a.lean_burn_threshold_percent,input,FF,,local effect,1327,12F9
-2.71,07,A6C,fuel,fuel_a.lean_burn_fan_percent,input,FF,,local effect,1327,12F9
-2.71,07,A6D,fuel,fuel_a.lean_burn_feed_percent,input,FF,,local effect,1327,12F9
-2.71,07,A6E,fuel,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,input,03,FC,local effect | read without local change,1327,12F9
-2.71,07,A6F,unassigned,,input,,FF,,1327,12F9
-2.71,07,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,1327,12F9
-2.71,07,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,1327,12F9
-2.71,07,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,1327,12F9
-2.71,07,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,1327,12F9
-2.71,07,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,1327,12F9
-2.71,07,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,1327,12F9
-2.71,07,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,1327,12F9
-2.71,07,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,1327,12F9
-2.71,07,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,1327,12F9
-2.71,07,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,1327,12F9
-2.71,07,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,1327,12F9
-2.71,07,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,1327,12F9
-2.71,07,A8C,unassigned,,input,,FF,,1327,12F9
-2.71,07,A8D,unassigned,,input,,FF,,1327,12F9
-2.71,07,A8E,unassigned,,input,,FF,,1327,12F9
-2.71,07,A8F,unassigned,,input,,FF,,1327,12F9
-2.71,07,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,1327,12F9
-2.71,07,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,1327,12F9
-2.71,07,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,1327,12F9
-2.71,07,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,1327,12F9
-2.71,07,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,1327,12F9
-2.71,07,A95,unassigned,,input,,FF,,1327,12F9
-2.71,07,A96,unassigned,,input,,FF,,1327,12F9
-2.71,07,A97,unassigned,,input,,FF,,1327,12F9
-2.71,07,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,1327,12F9
-2.71,07,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,1327,12F9
-2.71,07,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,local effect,1327,12F9
-2.71,07,A9B,fuel,fuel_b.lean_burn_threshold_percent,input,FF,,local effect,1327,12F9
-2.71,07,A9C,fuel,fuel_b.lean_burn_fan_percent,input,FF,,local effect,1327,12F9
-2.71,07,A9D,fuel,fuel_b.lean_burn_feed_percent,input,FF,,local effect,1327,12F9
-2.71,07,A9E,fuel,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,input,03,FC,local effect | read without local change,1327,12F9
-2.71,07,A9F,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AA9,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAA,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAB,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAC,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAD,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAE,unassigned,,input,,FF,,1327,12F9
-2.71,07,AAF,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AB9,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABA,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABB,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABC,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABD,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABE,unassigned,,input,,FF,,1327,12F9
-2.71,07,ABF,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AC9,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACA,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACB,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACC,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACD,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACE,unassigned,,input,,FF,,1327,12F9
-2.71,07,ACF,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AD9,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADA,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADB,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADC,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADD,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADE,unassigned,,input,,FF,,1327,12F9
-2.71,07,ADF,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AE9,unassigned,,input,,FF,,1327,12F9
-2.71,07,AEA,unassigned,,input,,FF,,1327,12F9
-2.71,07,AEB,unassigned,,input,,FF,,1327,12F9
-2.71,07,AEC,unassigned,,input,,FF,,1327,12F9
-2.71,07,AED,unassigned,,input,,FF,,1327,12F9
-2.71,07,AEE,unassigned,,input,,FF,,1327,12F9
-2.71,07,AEF,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF0,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF1,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF2,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF3,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF4,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF5,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF6,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF7,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF8,unassigned,,input,,FF,,1327,12F9
-2.71,07,AF9,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFA,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFB,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFC,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFD,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFE,unassigned,,input,,FF,,1327,12F9
-2.71,07,AFF,unassigned,,input,,FF,,1327,12F9
+version,format,address,category,name,checksum,fuel_mask,spare_mask,traced_result,firmware_use,control_pc,checksum_pc,header_pc,service_read_pc,service_write_pc
+2.02,04,A00,checksum,checksum.high,stored high,,,,header comparison,,,07E1,129A,124D
+2.02,04,A01,checksum,checksum.low,stored low,,,,header comparison,,,07E1,129A,124D
+2.02,04,A02,format,data_format,input,,,,header comparison,,07E1,07E1,129A,124D
+2.02,04,A03,identity,serial_number[0],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A04,identity,serial_number[1],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A05,identity,serial_number[2],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A06,identity,serial_number[3],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A07,identity,serial_number[4],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A08,identity,serial_number[5],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A09,identity,serial_number[6],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0A,identity,serial_number[7],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0B,identity,production_date[0],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0C,identity,production_date[1],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0D,identity,production_date[2],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0E,identity,production_date[3],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A0F,identity,production_date[4],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A10,identity,production_date[5],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A11,identity,production_date[6],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A12,identity,production_date[7],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A13,identity,model_name[0],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A14,identity,model_name[1],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A15,identity,model_name[2],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A16,identity,model_name[3],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A17,identity,model_name[4],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A18,identity,model_name[5],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A19,identity,model_name[6],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1A,identity,model_name[7],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1B,identity,model_name[8],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1C,identity,model_name[9],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1D,identity,model_name[10],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1E,identity,model_name[11],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A1F,identity,model_name[12],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A20,identity,model_name[13],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A21,identity,model_name[14],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A22,identity,model_name[15],input,,,,checksum and service only,,07E1,,129A,124D
+2.02,04,A23,reserved,individualization_spare[0],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A24,reserved,individualization_spare[1],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A25,reserved,individualization_spare[2],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A26,reserved,individualization_spare[3],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A27,reserved,individualization_spare[4],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A28,reserved,individualization_spare[5],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A29,reserved,individualization_spare[6],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2A,reserved,individualization_spare[7],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2B,reserved,individualization_spare[8],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2C,reserved,individualization_spare[9],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2D,reserved,individualization_spare[10],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2E,reserved,individualization_spare[11],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A2F,reserved,individualization_spare[12],input,,FF,,checksum and service only,,07E1,,129A,124D
+2.02,04,A30,fuel,fuel_a.fan.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A31,fuel,fuel_a.fan.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A32,fuel,fuel_a.fan.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A33,fuel,fuel_a.fan.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A34,fuel,fuel_a.fan.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A35,fuel,fuel_a.fan.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A36,fuel,fuel_a.fan.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A37,fuel,fuel_a.fan.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A38,fuel,fuel_a.feed.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A39,fuel,fuel_a.feed.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3A,fuel,fuel_a.feed.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3B,fuel,fuel_a.feed.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3C,fuel,fuel_a.feed.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3D,fuel,fuel_a.feed.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3E,fuel,fuel_a.feed.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A3F,fuel,fuel_a.feed.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A40,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A41,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A42,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A43,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A44,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A45,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A46,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A47,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A48,fuel,fuel_a.startup_fan,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A49,fuel,fuel_a.startup_feed,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4A,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4B,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4C,fuel,fuel_a.startup_time_percent,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4D,fuel,fuel_b.fan.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4E,fuel,fuel_b.fan.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A4F,fuel,fuel_b.fan.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A50,fuel,fuel_b.fan.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A51,fuel,fuel_b.fan.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A52,fuel,fuel_b.fan.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A53,fuel,fuel_b.fan.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A54,fuel,fuel_b.fan.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A55,fuel,fuel_b.feed.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A56,fuel,fuel_b.feed.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A57,fuel,fuel_b.feed.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A58,fuel,fuel_b.feed.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A59,fuel,fuel_b.feed.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5A,fuel,fuel_b.feed.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5B,fuel,fuel_b.feed.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5C,fuel,fuel_b.feed.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5D,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5E,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A5F,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A60,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A61,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A62,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A63,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A64,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A65,fuel,fuel_b.startup_fan,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A66,fuel,fuel_b.startup_feed,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A67,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A68,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A69,fuel,fuel_b.startup_time_percent,input,FF,,local effect,operating lookup,04C8,07E1,,129A,124D
+2.02,04,A6A,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A6B,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A6C,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A6D,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A6E,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A6F,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A70,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A71,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A72,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A73,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A74,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A75,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A76,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A77,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A78,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A79,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7A,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7B,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7C,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7D,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7E,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A7F,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A80,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A81,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A82,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A83,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A84,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A85,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A86,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A87,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A88,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A89,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8A,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8B,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8C,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8D,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8E,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A8F,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A90,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A91,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A92,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A93,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A94,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A95,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A96,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A97,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A98,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A99,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9A,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9B,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9C,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9D,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9E,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,A9F,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AA9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAD,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AAF,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AB9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABD,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ABF,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AC9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACD,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ACF,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AD9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADD,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,ADF,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AE9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AEA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AEB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AEC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AED,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AEE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AEF,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF0,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF1,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF2,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF3,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF4,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF5,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF6,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF7,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF8,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AF9,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFA,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFB,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFC,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFD,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFE,tail,,outside,,FF,,service only,,,,129A,124D
+2.02,04,AFF,tail,,outside,,FF,,service only,,,,129A,124D
+2.06,05,A00,checksum,checksum.high,stored high,,,,header comparison,,,072C,125D,122F
+2.06,05,A01,checksum,checksum.low,stored low,,,,header comparison,,,073C,125D,122F
+2.06,05,A02,format,data_format,input,,,,header comparison,,070C,074C,125D,122F
+2.06,05,A03,identity,serial_number[0],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A04,identity,serial_number[1],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A05,identity,serial_number[2],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A06,identity,serial_number[3],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A07,identity,serial_number[4],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A08,identity,serial_number[5],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A09,identity,serial_number[6],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0A,identity,serial_number[7],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0B,identity,production_date[0],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0C,identity,production_date[1],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0D,identity,production_date[2],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0E,identity,production_date[3],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A0F,identity,production_date[4],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A10,identity,production_date[5],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A11,identity,production_date[6],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A12,identity,production_date[7],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A13,identity,model_name[0],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A14,identity,model_name[1],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A15,identity,model_name[2],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A16,identity,model_name[3],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A17,identity,model_name[4],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A18,identity,model_name[5],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A19,identity,model_name[6],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1A,identity,model_name[7],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1B,identity,model_name[8],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1C,identity,model_name[9],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1D,identity,model_name[10],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1E,identity,model_name[11],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A1F,identity,model_name[12],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A20,identity,model_name[13],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A21,identity,model_name[14],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A22,identity,model_name[15],input,,,,checksum and service only,,070C,,125D,122F
+2.06,05,A23,reserved,individualization_spare[0],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A24,reserved,individualization_spare[1],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A25,reserved,individualization_spare[2],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A26,reserved,individualization_spare[3],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A27,reserved,individualization_spare[4],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A28,reserved,individualization_spare[5],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A29,reserved,individualization_spare[6],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2A,reserved,individualization_spare[7],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2B,reserved,individualization_spare[8],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2C,reserved,individualization_spare[9],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2D,reserved,individualization_spare[10],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2E,reserved,individualization_spare[11],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A2F,reserved,individualization_spare[12],input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A30,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A31,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A32,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A33,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A34,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A35,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A36,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A37,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A38,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A39,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3A,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3B,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3C,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3D,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3E,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A3F,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,checksum and service only,,070C,,125D,122F
+2.06,05,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A5C,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A5D,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A5E,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A5F,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,operating lookup,07A9,070C,,125D,122F
+2.06,05,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,operating lookup,160A,070C,,125D,122F
+2.06,05,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,operating lookup,07A9,070C,,125D,122F
+2.06,05,A65,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A66,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A67,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,operating lookup,0C54,070C,,125D,122F
+2.06,05,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,operating lookup,0C62,070C,,125D,122F
+2.06,05,A6A,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A6B,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A6C,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A6D,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A6E,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A6F,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,checksum and service only,,070C,,125D,122F
+2.06,05,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A8C,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A8D,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A8E,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A8F,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,operating lookup,040C,070C,,125D,122F
+2.06,05,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,operating lookup,07A9,070C,,125D,122F
+2.06,05,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,operating lookup,160A,070C,,125D,122F
+2.06,05,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,operating lookup,07A9,070C,,125D,122F
+2.06,05,A95,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A96,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A97,unassigned,,input,,FF,,checksum and service only,,070C,,125D,122F
+2.06,05,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,operating lookup,0C54,070C,,125D,122F
+2.06,05,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,operating lookup,0C62,070C,,125D,122F
+2.06,05,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,no read seen,checksum and service only,,070C,,125D,122F
+2.06,05,A9B,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,A9C,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,A9D,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,A9E,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,A9F,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AA9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAD,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AAF,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AB9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABD,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ABF,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AC9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACD,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ACF,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AD9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADD,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,ADF,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AE9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AEA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AEB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AEC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AED,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AEE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AEF,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF0,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF1,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF2,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF3,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF4,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF5,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF6,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF7,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF8,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AF9,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFA,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFB,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFC,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFD,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFE,tail,,outside,,FF,,service only,,,,125D,122F
+2.06,05,AFF,tail,,outside,,FF,,service only,,,,125D,122F
+2.70,07,A00,checksum,checksum.high,stored high,,,,header comparison,,,0726,134A,131C
+2.70,07,A01,checksum,checksum.low,stored low,,,,header comparison,,,0736,134A,131C
+2.70,07,A02,format,data_format,input,,,,header comparison,,0706,0746,134A,131C
+2.70,07,A03,identity,serial_number[0],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A04,identity,serial_number[1],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A05,identity,serial_number[2],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A06,identity,serial_number[3],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A07,identity,serial_number[4],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A08,identity,serial_number[5],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A09,identity,serial_number[6],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0A,identity,serial_number[7],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0B,identity,production_date[0],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0C,identity,production_date[1],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0D,identity,production_date[2],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0E,identity,production_date[3],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A0F,identity,production_date[4],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A10,identity,production_date[5],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A11,identity,production_date[6],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A12,identity,production_date[7],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A13,identity,model_name[0],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A14,identity,model_name[1],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A15,identity,model_name[2],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A16,identity,model_name[3],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A17,identity,model_name[4],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A18,identity,model_name[5],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A19,identity,model_name[6],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1A,identity,model_name[7],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1B,identity,model_name[8],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1C,identity,model_name[9],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1D,identity,model_name[10],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1E,identity,model_name[11],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A1F,identity,model_name[12],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A20,identity,model_name[13],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A21,identity,model_name[14],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A22,identity,model_name[15],input,,,,checksum and service only,,0706,,134A,131C
+2.70,07,A23,reserved,individualization_spare[0],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A24,reserved,individualization_spare[1],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A25,reserved,individualization_spare[2],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A26,reserved,individualization_spare[3],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A27,reserved,individualization_spare[4],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A28,reserved,individualization_spare[5],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A29,reserved,individualization_spare[6],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2A,reserved,individualization_spare[7],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2B,reserved,individualization_spare[8],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2C,reserved,individualization_spare[9],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2D,reserved,individualization_spare[10],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2E,reserved,individualization_spare[11],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A2F,reserved,individualization_spare[12],input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A30,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A31,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A32,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A33,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A34,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A35,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A36,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A37,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A38,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A39,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3A,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3B,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3C,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3D,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3E,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A3F,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,checksum and service only,,0706,,134A,131C
+2.70,07,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A5C,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A5D,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A5E,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A5F,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A65,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A66,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A67,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6A,fuel,fuel_a.thermostat_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6B,fuel,fuel_a.lean_burn_threshold_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6C,fuel,fuel_a.lean_burn_fan_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6D,fuel,fuel_a.lean_burn_feed_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6E,fuel,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,input,03,FC,local effect | read without local change,operating lookup,03DD,0706,,134A,131C
+2.70,07,A6F,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,checksum and service only,,0706,,134A,131C
+2.70,07,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A8C,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A8D,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A8E,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A8F,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A95,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A96,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A97,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9B,fuel,fuel_b.lean_burn_threshold_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9C,fuel,fuel_b.lean_burn_fan_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9D,fuel,fuel_b.lean_burn_feed_percent,input,FF,,local effect,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9E,fuel,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,input,03,FC,local effect | read without local change,operating lookup,03DD,0706,,134A,131C
+2.70,07,A9F,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AA9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAD,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AAF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AB9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABD,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ABF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AC9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACD,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ACF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AD9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADD,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,ADF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AE9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AEA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AEB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AEC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AED,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AEE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AEF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF0,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF1,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF2,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF3,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF4,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF5,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF6,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF7,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF8,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AF9,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFA,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFB,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFC,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFD,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFE,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.70,07,AFF,unassigned,,input,,FF,,checksum and service only,,0706,,134A,131C
+2.71,07,A00,checksum,checksum.high,stored high,,,,header comparison,,,0726,1327,12F9
+2.71,07,A01,checksum,checksum.low,stored low,,,,header comparison,,,0736,1327,12F9
+2.71,07,A02,format,data_format,input,,,,header comparison,,0706,0746,1327,12F9
+2.71,07,A03,identity,serial_number[0],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A04,identity,serial_number[1],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A05,identity,serial_number[2],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A06,identity,serial_number[3],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A07,identity,serial_number[4],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A08,identity,serial_number[5],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A09,identity,serial_number[6],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0A,identity,serial_number[7],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0B,identity,production_date[0],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0C,identity,production_date[1],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0D,identity,production_date[2],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0E,identity,production_date[3],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A0F,identity,production_date[4],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A10,identity,production_date[5],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A11,identity,production_date[6],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A12,identity,production_date[7],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A13,identity,model_name[0],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A14,identity,model_name[1],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A15,identity,model_name[2],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A16,identity,model_name[3],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A17,identity,model_name[4],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A18,identity,model_name[5],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A19,identity,model_name[6],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1A,identity,model_name[7],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1B,identity,model_name[8],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1C,identity,model_name[9],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1D,identity,model_name[10],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1E,identity,model_name[11],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A1F,identity,model_name[12],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A20,identity,model_name[13],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A21,identity,model_name[14],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A22,identity,model_name[15],input,,,,checksum and service only,,0706,,1327,12F9
+2.71,07,A23,reserved,individualization_spare[0],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A24,reserved,individualization_spare[1],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A25,reserved,individualization_spare[2],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A26,reserved,individualization_spare[3],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A27,reserved,individualization_spare[4],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A28,reserved,individualization_spare[5],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A29,reserved,individualization_spare[6],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2A,reserved,individualization_spare[7],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2B,reserved,individualization_spare[8],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2C,reserved,individualization_spare[9],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2D,reserved,individualization_spare[10],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2E,reserved,individualization_spare[11],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A2F,reserved,individualization_spare[12],input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A30,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A31,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A32,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A33,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A34,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A35,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A36,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A37,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A38,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A39,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3A,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3B,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3C,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3D,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3E,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A3F,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A40,fuel,fuel_a.fan.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A41,fuel,fuel_a.fan.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A42,fuel,fuel_a.fan.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A43,fuel,fuel_a.fan.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A44,fuel,fuel_a.fan.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A45,fuel,fuel_a.fan.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A46,fuel,fuel_a.fan.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A47,fuel,fuel_a.fan.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A48,fuel,fuel_a.feed.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A49,fuel,fuel_a.feed.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4A,fuel,fuel_a.feed.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4B,fuel,fuel_a.feed.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4C,fuel,fuel_a.feed.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4D,fuel,fuel_a.feed.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4E,fuel,fuel_a.feed.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A4F,fuel,fuel_a.feed.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A50,fuel,fuel_a.ash_increment.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A51,fuel,fuel_a.ash_increment.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A52,fuel,fuel_a.ash_increment.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A53,fuel,fuel_a.ash_increment.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A54,fuel,fuel_a.ash_increment.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A55,fuel,fuel_a.ash_increment.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A56,fuel,fuel_a.ash_increment.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A57,fuel,fuel_a.ash_increment.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A58,fuel,fuel_a.startup_fan,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A59,fuel,fuel_a.startup_feed,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A5A,fuel,fuel_a.startup_time_percent,input,FF,,no read seen,checksum and service only,,0706,,1327,12F9
+2.71,07,A5B,fuel,fuel_a.igniter_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A5C,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A5D,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A5E,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A5F,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A60,fuel,fuel_a.ash_dump_fan,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A61,fuel,fuel_a.ash_dump_feed,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A62,fuel,fuel_a.ash_dump_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A63,fuel,fuel_a.ash_dump_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A64,fuel,fuel_a.ash_dump_target_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A65,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A66,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A67,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A68,fuel,fuel_a.convection_tc_25_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A69,fuel,fuel_a.convection_tc_100_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6A,fuel,fuel_a.thermostat_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6B,fuel,fuel_a.lean_burn_threshold_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6C,fuel,fuel_a.lean_burn_fan_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6D,fuel,fuel_a.lean_burn_feed_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6E,fuel,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,input,03,FC,local effect | read without local change,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A6F,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A70,fuel,fuel_b.fan.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A71,fuel,fuel_b.fan.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A72,fuel,fuel_b.fan.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A73,fuel,fuel_b.fan.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A74,fuel,fuel_b.fan.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A75,fuel,fuel_b.fan.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A76,fuel,fuel_b.fan.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A77,fuel,fuel_b.fan.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A78,fuel,fuel_b.feed.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A79,fuel,fuel_b.feed.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7A,fuel,fuel_b.feed.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7B,fuel,fuel_b.feed.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7C,fuel,fuel_b.feed.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7D,fuel,fuel_b.feed.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7E,fuel,fuel_b.feed.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A7F,fuel,fuel_b.feed.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A80,fuel,fuel_b.ash_increment.level_1,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A81,fuel,fuel_b.ash_increment.level_2,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A82,fuel,fuel_b.ash_increment.level_3,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A83,fuel,fuel_b.ash_increment.level_4,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A84,fuel,fuel_b.ash_increment.level_5,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A85,fuel,fuel_b.ash_increment.level_6,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A86,fuel,fuel_b.ash_increment.level_7,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A87,fuel,fuel_b.ash_increment.level_8,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A88,fuel,fuel_b.startup_fan,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A89,fuel,fuel_b.startup_feed,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A8A,fuel,fuel_b.startup_time_percent,input,FF,,no read seen,checksum and service only,,0706,,1327,12F9
+2.71,07,A8B,fuel,fuel_b.igniter_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A8C,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A8D,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A8E,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A8F,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A90,fuel,fuel_b.ash_dump_fan,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A91,fuel,fuel_b.ash_dump_feed,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A92,fuel,fuel_b.ash_dump_time_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A93,fuel,fuel_b.ash_dump_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A94,fuel,fuel_b.ash_dump_target_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A95,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A96,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A97,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,A98,fuel,fuel_b.convection_tc_25_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A99,fuel,fuel_b.convection_tc_100_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9A,fuel,fuel_b.thermostat_heat_level,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9B,fuel,fuel_b.lean_burn_threshold_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9C,fuel,fuel_b.lean_burn_fan_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9D,fuel,fuel_b.lean_burn_feed_percent,input,FF,,local effect,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9E,fuel,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,input,03,FC,local effect | read without local change,operating lookup,03DD,0706,,1327,12F9
+2.71,07,A9F,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AA9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAD,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AAF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AB9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABD,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ABF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AC9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACD,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ACF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AD9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADD,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,ADF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AE9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AEA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AEB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AEC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AED,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AEE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AEF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF0,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF1,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF2,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF3,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF4,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF5,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF6,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF7,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF8,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AF9,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFA,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFB,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFC,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFD,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFE,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9
+2.71,07,AFF,unassigned,,input,,FF,,checksum and service only,,0706,,1327,12F9

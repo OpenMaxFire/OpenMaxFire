@@ -1,5 +1,7 @@
 # Firmware 2.06 · format 05
 
+[Follow-up on all 11 exceptions and their code references](../references/README.md)
+
 **68 of 71 named fuel settings changed a calculated result.** Three BixCheck 5.0.21 labels did not have a corresponding consumer in the tested control paths. All three remain covered by the settings checksum. None should be treated as free space.
 
 | BixCheck field | What the application did |

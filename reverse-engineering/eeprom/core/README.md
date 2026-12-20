@@ -1,5 +1,7 @@
 # Thermostat and address coverage
 
+[Follow-up on all 11 exceptions and their code references](../references/README.md)
+
 The thermostat selection behaves differently in the two layouts even when the label and address match. This test isolates the dispatch decision, including a positive control in each later application. All EEPROM and RAM inputs are synthetic. Program references use PIC instruction word addresses.
 
 ## Format 05

@@ -9,6 +9,7 @@ This directory maps the four archived MaxFire applications to their editor defin
 | Question | Evidence |
 | --- | --- |
 | What is at A40, A9A or any other byte? | [1,024 byte positions](addresses.csv), sorted by firmware and address |
+| Is this stored value used in operation? | [Reference audit](references/README.md), [reader sites](references/reads.csv) and [host reports](references/bixcheck/README.md) |
 | Where is this setting read and what changed? | [293 named entries](settings.csv) and [11 with no measured effect](exceptions.csv) |
 | What happens on 2.02? | [Format 04](fw04/README.md), [trim](fw04/trim.md), [field outputs](fw04/fields.csv) |
 | What happens on 2.06? | [Format 05](fw05/README.md), [field outputs](fw05/fields.csv), [thermostat selection](core/README.md) |
@@ -19,7 +20,7 @@ This directory maps the four archived MaxFire applications to their editor defin
 
 ## Read the evidence
 
-A service read returns a stored value to the host. A control read supplies a value to a firmware calculation. The two operations have different instruction addresses. Program addresses are hexadecimal PIC word addresses. A blank control PC means no corresponding control read was observed. A shared flag byte can have a read even if its named bit makes no difference to the tested decision.
+A service read returns a stored value to the host. A control read supplies a value to a firmware calculation. The two operations have different instruction addresses. Program addresses are hexadecimal PIC word addresses. The field table keeps the original emulator result and a separate `firmware_use` column for the code review. The address table also gives the instruction for each control, checksum and header read. A blank control PC means the stock selection logic has no operating lookup for this position under the [documented assumptions](references/README.md). A shared flag byte can have a read even if its named bit makes no difference to the tested decision.
 
 - **Local effect** means a measured register, branch or calculation changed in a selected fragment. Each row gives the condition. The classification includes conditional uses.
 - **Read without local change** means a byte containing the named bit was read. Across the tested inputs, changing that bit did not affect the decision. These are the four restart flags.
@@ -66,6 +67,7 @@ python3 -B "$audit/storage/audit.py" --check
 python3 -B "$audit/storage/recheck.py" --check
 python3 -B "$audit/storage/reply.py" --check
 python3 -B "$audit/conversions/audit.py" --output "$audit/conversions"
+python3 -B "$audit/references/references.py" --check
 python3 -B "$audit/index.py" --check
 ```
 

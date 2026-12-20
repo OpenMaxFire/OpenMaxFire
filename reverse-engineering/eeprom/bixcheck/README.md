@@ -1,5 +1,7 @@
 # What the BixCheck fuel editor actually uses
 
+[Follow-up on all 11 exceptions and their code references](../references/README.md)
+
 **The 2.06 Fuel B thermostat has a name in the table and no control in the normal Fuel Monitor.** BixCheck 5.0.21 has 71 adjustment records. Its two Fuel Monitor panels create 35 settings each, covering indices 0 through 69. Record 70 names A9A as “Thermostat heat level.” No label, edit widget or field button for that record was created in the replay. Neither bank initializer selected it. The calculator and grouped report reader also stop before that record.
 
 This distinction matters for conversions. A9A participates in the format 05 checksum. The evidence does not give a thermostat interpretation to its stored value. Preserve the byte on unrelated edits. A9A does have a control in the two format 07 builds. Its later behavior cannot establish what the older application did.

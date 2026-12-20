@@ -96,8 +96,9 @@ recompute the checksum and never changes any settings.
   29 fields from PIC address traces. Their 0–255 raw byte range describes
   storage. A matching vendor editor, its limits and calculator remain unknown.
 - In format 05 the archived Fuel B thermostat byte A9A reads FF. The vendor
-  calculator skips it and the checked firmware path ignores it. The API
-  preserves it as read-only. Its meaning is unresolved.
+  calculator skips it. The [reference review](../../reverse-engineering/eeprom/references/format05/README.md)
+  identifies it as the last checksum input with no operating lookup. The API
+  preserves it as read-only. No thermostat translation follows from that value.
 - The [BixCheck manual](../../preservation/original/manuals/1394047.pdf)
   gives a 0–100% ash dump target on page 9. Edits on 05 and 07 use that
   limit even though the 5.5 metadata permits a byte. Existing values survive

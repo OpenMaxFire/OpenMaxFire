@@ -26,11 +26,12 @@ are available.
 
 The [EEPROM audit](reverse-engineering/eeprom.md) accounts for 256 positions on each
 of four stock firmware images. Of 293 named fuel setting entries, 282 changed a
-local result in the emulator. Seven had no control read in the tested paths.
-Four shared-byte flags had no observed effect on the tested decisions.
+local result in the emulator. The [reference inventory](../reverse-engineering/eeprom/references/README.md)
+accounts for 29 EEPROM read instructions. Seven entries have no operating lookup.
+Four shared-byte restart flags leave both decisions unchanged.
 BixCheck 5.0.21 creates 70 normal editor settings from 71 named records.
-Keep format 05 A9A intact. Its original meaning and independent calibration
-remain open. The audit changes no controller behavior or write eligibility.
+Keep format 05 A9A intact as the final checksum input. Independent calibration
+remains open. The audit changes no controller behavior or write eligibility.
 
 ## Bootloader evidence
 

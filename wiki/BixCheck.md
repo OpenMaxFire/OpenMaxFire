@@ -11,6 +11,10 @@ BixCheck is Bixby’s Windows service program. **Match the program to the contro
 
 **Why four additional records but only one more T field?** BixCheck can log derived values and data from auxiliary messages. Its table sizes of 30, 30 and 34 include entries that have no matching T number. See [flue history](Flue-monitor.md).
 
+## Can I trust a printed report for Fuel B?
+
+**Check the original settings backup for the two Fuel B convection points.** All three Factory Checkout reports request Fuel A’s values again on the Fuel B fan-speed line. This finding is specific to that report. The [report comparison](../reverse-engineering/eeprom/references/bixcheck/README.md) explains what each type of file contains.
+
 ## Where did that BixCheck function go?
 
 | Task | OpenMaxFire desktop | Browser or terminal |

@@ -1,5 +1,15 @@
 # Research log
 
+## Follow-up on the 11 settings exceptions
+
+The [reference inventory](../reverse-engineering/eeprom/references/README.md)
+matches the operating addresses from the four emulator runs. Seven named
+entries have no stock operating lookup. The four restart flags cannot change
+the two decisions in either 07 release. The [format 05 controls](../reverse-engineering/eeprom/references/format05/README.md)
+distinguish the fixed end of the checksum from the FF byte stored there.
+The [Windows report replay](../reverse-engineering/eeprom/references/bixcheck/README.md)
+also shows why a Factory Checkout report cannot validate Fuel B convection points.
+
 ## Four-firmware EEPROM audit
 
 The [field study](reverse-engineering/eeprom.md) connects BixCheck labels to

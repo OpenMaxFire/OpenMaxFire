@@ -1,0 +1,1365 @@
+{
+  "2.70": {
+    "experiments": {
+      "A6E": {
+        "0669": {
+          "stop_pc": "06A6",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "10C"
+          ],
+          "output_bit0_clear": 912,
+          "output_bit0_set": 925
+        },
+        "0930": {
+          "stop_pc": "09D0",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "0DB",
+            "10C"
+          ],
+          "output_bit0_clear": 16000,
+          "output_bit0_set": 12250
+        },
+        "1B66": {
+          "stop_pc": "18FC",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1B6F",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "1C3D": {
+          "stop_pc": "18FC",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1C46",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "T0C": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 62,
+          "output_bit0_set": 47
+        },
+        "T0D": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 128,
+          "output_bit0_set": 218
+        },
+        "T17": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 4,
+          "output_bit0_set": 3
+        },
+        "T19": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 22,
+          "output_bit0_set": 18
+        },
+        "other_periodic_slots_compared_at_values_0_to_3": 26
+      },
+      "A9E": {
+        "0669": {
+          "stop_pc": "06A6",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "10C"
+          ],
+          "output_bit0_clear": 912,
+          "output_bit0_set": 925
+        },
+        "0930": {
+          "stop_pc": "09D0",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "0DB",
+            "10C"
+          ],
+          "output_bit0_clear": 16000,
+          "output_bit0_set": 12250
+        },
+        "1B66": {
+          "stop_pc": "18FC",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1B6F",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "1C3D": {
+          "stop_pc": "18FC",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1C46",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "T0C": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 62,
+          "output_bit0_set": 47
+        },
+        "T0D": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 128,
+          "output_bit0_set": 218
+        },
+        "T17": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 4,
+          "output_bit0_set": 3
+        },
+        "T19": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 22,
+          "output_bit0_set": 18
+        },
+        "other_periodic_slots_compared_at_values_0_to_3": 26
+      }
+    },
+    "multiply_runs": 512,
+    "service_checks": {
+      "generic_AR_runs": 512,
+      "checksum_validation_runs": 16
+    },
+    "static": {
+      "source_sha256": "c6decc8173cadd13f59743df416d783c6de22e55cc9636f5f79dd22dec3e7bca",
+      "states": 89148,
+      "distinct_pc": 7645,
+      "max_modelled_call_depth": 9,
+      "outside_graph_by_opcode": {
+        "bcf": 8,
+        "bsf": 14,
+        "clrf": 1,
+        "goto": 11,
+        "nop": 1,
+        "sleep": 1
+      },
+      "computed_tables": [
+        "0048",
+        "0057",
+        "0063",
+        "006F",
+        "0075",
+        "007D",
+        "0091",
+        "009B",
+        "00A5",
+        "1380",
+        "1394"
+      ],
+      "eeprom_read_instructions": [
+        "03DD",
+        "0706",
+        "0726",
+        "0736",
+        "0746",
+        "132B",
+        "134A"
+      ],
+      "eedata_direct_reads": [
+        "03DF",
+        "0708",
+        "0728",
+        "0738",
+        "0748",
+        "132D",
+        "134C"
+      ],
+      "fuel_reader_calls": [
+        "0429",
+        "050A",
+        "0669",
+        "08D1",
+        "0930",
+        "0BB9",
+        "0CB9",
+        "0CC3",
+        "0EB0",
+        "0EC6",
+        "14DC",
+        "14FA",
+        "16AE",
+        "198C",
+        "1B66",
+        "1C3D",
+        "1C7C"
+      ],
+      "option_literals": [
+        "0666",
+        "092C",
+        "1B60",
+        "1C37"
+      ],
+      "indirect_read_groups": {
+        "fixed_8C": [
+          "001F",
+          "0025"
+        ],
+        "fixed_CE": [
+          "05CE",
+          "05DE"
+        ],
+        "indexed_63": [
+          "0ADB",
+          "0B2E",
+          "0B47",
+          "0B68",
+          "0B97",
+          "0D60",
+          "0F33",
+          "170B",
+          "1710",
+          "1722",
+          "173A",
+          "175B",
+          "1763",
+          "1782",
+          "178D"
+        ],
+        "indexed_A3": [
+          "0F89"
+        ]
+      },
+      "ash_target_calls": [
+        "09F8",
+        "0C1B",
+        "0C29",
+        "0D8E",
+        "0E4F",
+        "0E60",
+        "1439",
+        "144A",
+        "1DF2",
+        "1E01"
+      ],
+      "first_use": {
+        "trim": {
+          "078": {
+            "direct_reads": [],
+            "overwrites": [
+              "041D"
+            ],
+            "indirect_read_sites": []
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "066E",
+              "0684"
+            ],
+            "indirect_read_sites": []
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "114A",
+              "130D",
+              "134A"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0ADB",
+              "0D60",
+              "0F33",
+              "0F89",
+              "170B",
+              "1710",
+              "1722",
+              "173A",
+              "175B",
+              "1763",
+              "1782",
+              "178D"
+            ]
+          }
+        },
+        "ash_target": {
+          "078": {
+            "direct_reads": [],
+            "overwrites": [
+              "041D",
+              "09CC"
+            ],
+            "indirect_read_sites": []
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "03E2",
+              "0548",
+              "0659",
+              "093C",
+              "0963",
+              "17B0"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0ADB",
+              "0B2E",
+              "0B47",
+              "0B68",
+              "0B97",
+              "0D60",
+              "0F33",
+              "0F89",
+              "170B",
+              "1710",
+              "1722",
+              "173A",
+              "175B",
+              "1763",
+              "1782",
+              "178D"
+            ]
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "114A",
+              "130D",
+              "134A"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0ADB",
+              "0B2E",
+              "0B47",
+              "0B68",
+              "0B97",
+              "0D60",
+              "0F33",
+              "0F89",
+              "170B",
+              "1710",
+              "1722",
+              "173A",
+              "175B",
+              "1763",
+              "1782",
+              "178D"
+            ]
+          }
+        },
+        "state_join": {
+          "078": {
+            "direct_reads": [
+              "03CB"
+            ],
+            "overwrites": [
+              "02E5",
+              "03E4",
+              "041D",
+              "04A2",
+              "08E2",
+              "09F2",
+              "0BC4",
+              "0D78",
+              "0D82",
+              "0DB7",
+              "0F5E",
+              "145F",
+              "1466",
+              "1473",
+              "147C",
+              "147F"
+            ],
+            "indirect_read_sites": [
+              "0ADB",
+              "0D60",
+              "0F33"
+            ]
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "03E2",
+              "0548",
+              "0659"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0ADB",
+              "0D60",
+              "0F33",
+              "0F89",
+              "170B",
+              "1710",
+              "1722",
+              "173A",
+              "175B",
+              "1763",
+              "1782",
+              "178D"
+            ]
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "114A",
+              "130D",
+              "134A"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0ADB",
+              "0D60",
+              "0F33",
+              "0F89",
+              "170B",
+              "1710",
+              "1722",
+              "173A",
+              "175B",
+              "1763",
+              "1782",
+              "178D"
+            ]
+          }
+        },
+        "multiply_return": {
+          "0D6": {
+            "direct_reads": [],
+            "overwrites": [
+              "0443",
+              "0524",
+              "0D2D"
+            ],
+            "indirect_read_sites": []
+          },
+          "0D7": {
+            "direct_reads": [],
+            "overwrites": [
+              "0441",
+              "0522",
+              "0D2B"
+            ],
+            "indirect_read_sites": []
+          }
+        }
+      },
+      "stale_multiply_callers": [
+        "0480",
+        "0D19"
+      ]
+    }
+  },
+  "2.71": {
+    "experiments": {
+      "A6E": {
+        "0669": {
+          "stop_pc": "06A6",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "10C"
+          ],
+          "output_bit0_clear": 912,
+          "output_bit0_set": 925
+        },
+        "0930": {
+          "stop_pc": "09D0",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "0DB",
+            "10C"
+          ],
+          "output_bit0_clear": 16000,
+          "output_bit0_set": 12250
+        },
+        "1B8B": {
+          "stop_pc": "1921",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1B94",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "1C62": {
+          "stop_pc": "1921",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1C6B",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "T0C": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 62,
+          "output_bit0_set": 47
+        },
+        "T0D": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 128,
+          "output_bit0_set": 218
+        },
+        "T19": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 35,
+          "output_bit0_set": 31
+        },
+        "T1E": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 6,
+          "output_bit0_set": 5
+        },
+        "other_periodic_slots_compared_at_values_0_to_3": 27
+      },
+      "A9E": {
+        "0669": {
+          "stop_pc": "06A6",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "10C"
+          ],
+          "output_bit0_clear": 912,
+          "output_bit0_set": 925
+        },
+        "0930": {
+          "stop_pc": "09D0",
+          "values_tested": 256,
+          "distinct_outputs": 2,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "0DB",
+            "10C"
+          ],
+          "output_bit0_clear": 16000,
+          "output_bit0_set": 12250
+        },
+        "1B8B": {
+          "stop_pc": "1921",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1B94",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "1C62": {
+          "stop_pc": "1921",
+          "values_tested": 256,
+          "distinct_outputs": 1,
+          "toggle_effects_by_bit": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ram_differences_for_bit1": [
+            "078",
+            "0DB",
+            "10C"
+          ],
+          "mask_pc": "1C6B",
+          "cycles_zero": 11,
+          "cycles_nonzero": 12,
+          "timing_effects_by_bit": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "T0C": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 62,
+          "output_bit0_set": 47
+        },
+        "T0D": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 128,
+          "output_bit0_set": 218
+        },
+        "T19": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 35,
+          "output_bit0_set": 31
+        },
+        "T1E": {
+          "values_tested": 256,
+          "toggle_effects_by_bit": [
+            128,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_bit0_clear": 6,
+          "output_bit0_set": 5
+        },
+        "other_periodic_slots_compared_at_values_0_to_3": 27
+      }
+    },
+    "multiply_runs": 512,
+    "service_checks": {
+      "generic_AR_runs": 512,
+      "checksum_validation_runs": 16
+    },
+    "static": {
+      "source_sha256": "dc4dcf7aeb83c95525053018e010194c55498796b0b65c0ff26a11eb695e556b",
+      "states": 89276,
+      "distinct_pc": 7718,
+      "max_modelled_call_depth": 9,
+      "outside_graph_by_opcode": {
+        "bcf": 8,
+        "bsf": 15,
+        "clrf": 1,
+        "goto": 11,
+        "nop": 1,
+        "sleep": 1
+      },
+      "computed_tables": [
+        "0048",
+        "0057",
+        "0063",
+        "006F",
+        "0075",
+        "007D",
+        "0091",
+        "009B",
+        "00A5",
+        "135D",
+        "1371"
+      ],
+      "eeprom_read_instructions": [
+        "03DD",
+        "0706",
+        "0726",
+        "0736",
+        "0746",
+        "1308",
+        "1327"
+      ],
+      "eedata_direct_reads": [
+        "03DF",
+        "0708",
+        "0728",
+        "0738",
+        "0748",
+        "130A",
+        "1329"
+      ],
+      "fuel_reader_calls": [
+        "0429",
+        "050A",
+        "0669",
+        "08D1",
+        "0930",
+        "0C0B",
+        "0D0B",
+        "0D15",
+        "0EE1",
+        "14B5",
+        "14D3",
+        "168B",
+        "19B1",
+        "1B8B",
+        "1C62",
+        "1CA1"
+      ],
+      "option_literals": [
+        "0666",
+        "092C",
+        "1B85",
+        "1C5C"
+      ],
+      "indirect_read_groups": {
+        "fixed_8C": [
+          "001F",
+          "0025"
+        ],
+        "fixed_CE": [
+          "05CE",
+          "05DE"
+        ],
+        "indexed_63": [
+          "0AC3",
+          "0AD1",
+          "0B5D",
+          "0B76",
+          "0BBA",
+          "0BE9",
+          "16B7",
+          "1755",
+          "175A",
+          "176C",
+          "1784",
+          "17A5",
+          "17AD",
+          "17CC",
+          "17D7"
+        ],
+        "indexed_A3": [
+          "0F54"
+        ]
+      },
+      "ash_target_calls": [
+        "0A06",
+        "0C6D",
+        "0C7B",
+        "0E35",
+        "0E46",
+        "1412",
+        "1423",
+        "16E7",
+        "1E13",
+        "1E22"
+      ],
+      "first_use": {
+        "trim": {
+          "078": {
+            "direct_reads": [],
+            "overwrites": [
+              "041D"
+            ],
+            "indirect_read_sites": []
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "066E",
+              "0684"
+            ],
+            "indirect_read_sites": []
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "1120",
+              "12EA",
+              "1327"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0AC3",
+              "0AD1",
+              "0F54",
+              "16B7",
+              "1755",
+              "175A",
+              "176C",
+              "1784",
+              "17A5",
+              "17AD",
+              "17CC",
+              "17D7"
+            ]
+          }
+        },
+        "ash_target": {
+          "078": {
+            "direct_reads": [],
+            "overwrites": [
+              "041D",
+              "09CC"
+            ],
+            "indirect_read_sites": []
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "03E2",
+              "0548",
+              "0659",
+              "093C",
+              "0963",
+              "1807"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0AC3",
+              "0AD1",
+              "0B5D",
+              "0B76",
+              "0BBA",
+              "0BE9",
+              "0F54",
+              "16B7",
+              "1755",
+              "175A",
+              "176C",
+              "1784",
+              "17A5",
+              "17AD",
+              "17CC",
+              "17D7"
+            ]
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "1120",
+              "12EA",
+              "1327"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0AC3",
+              "0AD1",
+              "0B5D",
+              "0B76",
+              "0BBA",
+              "0BE9",
+              "0F54",
+              "16B7",
+              "1755",
+              "175A",
+              "176C",
+              "1784",
+              "17A5",
+              "17AD",
+              "17CC",
+              "17D7"
+            ]
+          }
+        },
+        "state_join": {
+          "078": {
+            "direct_reads": [
+              "03CB"
+            ],
+            "overwrites": [
+              "02E5",
+              "03E4",
+              "041D",
+              "04A2",
+              "08E2",
+              "09F2",
+              "0C16",
+              "0F29",
+              "1438",
+              "143F",
+              "144C",
+              "1455",
+              "1458"
+            ],
+            "indirect_read_sites": [
+              "0AC3",
+              "0AD1"
+            ]
+          },
+          "0DB": {
+            "direct_reads": [],
+            "overwrites": [
+              "03E2",
+              "0548",
+              "0659"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0AC3",
+              "0AD1",
+              "0F54",
+              "16B7",
+              "1755",
+              "175A",
+              "176C",
+              "1784",
+              "17A5",
+              "17AD",
+              "17CC",
+              "17D7"
+            ]
+          },
+          "10C": {
+            "direct_reads": [],
+            "overwrites": [
+              "03DD",
+              "0706",
+              "0726",
+              "1120",
+              "12EA",
+              "1327"
+            ],
+            "indirect_read_sites": [
+              "05CE",
+              "05DE",
+              "0AC3",
+              "0AD1",
+              "0F54",
+              "16B7",
+              "1755",
+              "175A",
+              "176C",
+              "1784",
+              "17A5",
+              "17AD",
+              "17CC",
+              "17D7"
+            ]
+          }
+        },
+        "multiply_return": {
+          "0D6": {
+            "direct_reads": [],
+            "overwrites": [
+              "0443",
+              "0524",
+              "0D7F"
+            ],
+            "indirect_read_sites": []
+          },
+          "0D7": {
+            "direct_reads": [],
+            "overwrites": [
+              "0441",
+              "0522",
+              "0D7D"
+            ],
+            "indirect_read_sites": []
+          }
+        }
+      },
+      "stale_multiply_callers": [
+        "0480",
+        "0D6B"
+      ]
+    }
+  }
+}

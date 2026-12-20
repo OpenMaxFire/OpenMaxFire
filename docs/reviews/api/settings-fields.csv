@@ -137,7 +137,7 @@ fw206-format05,5.0.21,A93,,1,fuel_b.ash_dump_heat_level,uint8,yes,0,8,,static Bi
 fw206-format05,5.0.21,A94,,1,fuel_b.ash_dump_target_percent,uint8,yes,0,100,Manual page 9. Preserve legacy values on unrelated edits.,static BixCheck table
 fw206-format05,5.0.21,A98,,1,fuel_b.convection_tc_25_percent,uint8,yes,0,130,Raw points. Must be at least 40 below the high point.,static BixCheck table
 fw206-format05,5.0.21,A99,,1,fuel_b.convection_tc_100_percent,uint8,yes,40,255,Raw points. Must be at least 40 above the low point.,static BixCheck table
-fw206-format05,5.0.21,A9A,,1,fuel_b.thermostat_heat_level,uint8,no,,,Protected during edits and ordinary restores.,"BixCheck 5.0.21 names A9A but omits its normal editor control. Controller use unproven"
+fw206-format05,5.0.21,A9A,,1,fuel_b.thermostat_heat_level,uint8,no,,,Protected during edits and ordinary restores.,"BixCheck 5.0.21 omits the A9A control. Final checksum input with no operating lookup in 2.06"
 fw270-format07,5.5.00,A02,,1,data_format,uint8,no,,,Protected during edits and ordinary restores.,static BixCheck table
 fw270-format07,5.5.00,A03,,8,serial_number,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
 fw270-format07,5.5.00,A0B,,8,production_date,string,no,,,Protected during edits and ordinary restores.,static BixCheck table
