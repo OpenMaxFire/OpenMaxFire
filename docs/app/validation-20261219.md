@@ -1,9 +1,15 @@
 # OpenMaxFire bench results, December 19, 2026
 
+**Later stock tests.** After preserving these results, the team used the
+same spare for a [separate stock loader study](stock-j3-20261219.md).
+Three stock transfers passed full readback and cold acceptance. The last
+verified state was stock 2.70 with format 07. The mixed state below
+belongs to the earlier OMF-BL work.
+
 **Update for 0.16.7.** The later [J3 investigation](#j3-investigation-with-0167)
 stopped before any settings write. The earlier 0.16.6 checksum failure
 below describes a different run on the same spare. Keep the spare out of
-service. Its last verified state was application 2.70 with format 04 settings.
+service. At the end of that run it held 2.70 with format 04 settings.
 The [receiver follow-up](#j3-receive-buffer-race-in-270-and-271) reproduces
 missing and wrong-address replies in both stock application models.
 
@@ -11,8 +17,8 @@ missing and wrong-address replies in both stock application models.
 The spare ran 2.70 after the J3 transfer. An independent J5 read confirmed
 every program word and all 254 settings bytes from A02 through AFF.
 The two checksum bytes still held `77BA` from 2.02. The new settings
-required `F8E7`. Preserve this specimen for diagnosis. Its settings are
-invalid for recovery or appliance use.
+required `F8E7`. The preserved failed image is diagnostic evidence.
+Its settings are invalid for recovery or appliance use.
 
 These results concern a **0.16.6 bench build with OMF-BL v1.1** on one
 detached board. The factory bootloader and the OMF-BL v1.0 prototype in

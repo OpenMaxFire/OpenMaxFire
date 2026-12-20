@@ -8,6 +8,11 @@
 - [x] Preserve the [original bootloader](preservation/README.md#maxfire-110115-stock-bootloader).
 - [x] Rebuild the [384-word OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md)
   and compare both builds in [offline interruption tests](../research/bootloader/README.md).
+- [x] Verify [stock J3 upgrades and a downgrade](app/stock-j3-20261219.md)
+  between 2.02 and 2.70 on one spare with J5 readback and cold acceptance.
+- [ ] Resolve intermittent 2.70 application reads. Distinguish delivery
+  errors from queue handling before extending the physical stock matrix.
+  Review the format 05 Fuel B thermostat field before 2.06 trials.
 - [ ] Investigate the [2.70 settings checksum failure](app/validation-20261219.md).
   Compare adapter output with a simulated peer before considering another
   board trial. Keep program verification and settings verification separate.
@@ -285,7 +290,7 @@ protocol or controller logic.
   backups are preserved in the September 9 evidence set.
 - [x] Exercise [disposable spare writes](guides/disposable-spare-write-test.md)
   on both stock loaders and OMF-BL v1.0 in the instruction emulator.
-- [ ] Capture an independently verified physical write on an isolated spare.
+- [ ] Capture an independently verified physical write using the minimal P0 cable alone.
 - [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
 - [ ] Study entry reliability across repeated cycles as an independent
   hardware study. The bench writer needs no previous sessions.

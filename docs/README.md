@@ -37,7 +37,8 @@ files remain under `preservation/original/`; raw live evidence remains under
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
 | [Project roadmap](ROADMAP.md) | Preservation, software, minimal/combined service hardware, and paused full-controller work |
 | [Research log](RESEARCH_LOG.md) | Chronological record of findings and implementation milestones |
-| [December 19 bench results](app/validation-20261219.md) | OMF-BL v1.1 transfer, independent J5 readback, settings checksum failure and offline investigation |
+| [December 19 stock loader results](app/stock-j3-20261219.md) | Three J3 transfers, full J5 comparisons, cold starts and intermittent 2.70 settings reads |
+| [Earlier December 19 bench results](app/validation-20261219.md) | OMF-BL v1.1 transfer, settings checksum failure and receiver investigation |
 | [September isolated-cable evidence](../research/live/2026-09-09-isolated-cable/README.md) | Live 2.06 identity/monitor/EEPROM result, rejected RTS/diode reset branch, raw hashes, and evidence limits |
 | [Minimal J3 service/loader cable](../hardware/openmaxfire-j3-service-cable/README.md) | Selected P0 prototype: target-powered ADuM1201 UART isolation, no J5 lead, and manual target reset |
 | [Combined service-adapter package](../hardware/openmaxfire-service-adapter/README.md) | Larger protected J3 plus direct J5/PICkit option |

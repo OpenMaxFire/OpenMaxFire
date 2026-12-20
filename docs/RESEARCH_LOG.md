@@ -1,5 +1,20 @@
 # Research log
 
+## December 19, 2026 · Stock J3 round trip and repeat upgrade
+
+The [stock Service study](app/stock-j3-20261219.md) used a separate
+0.16.8+stock.1 build on one unloaded MaxFire 115 spare. All three
+transfers between 2.02 and 2.70 passed immediate and post-cycle J5
+comparison and a separate cold start. The resident programmed the
+host-calculated settings and checksum directly. The downgrade kept ten
+unused bytes beyond the format 04 checksum span.
+
+Two 2.70 scans missed an answer and three returned the wrong address.
+The two upgrades produced identical stored images. A receive-queue
+timing model reproduced the substitutions. The actual cause on hardware
+is open. The proposed host check detected mismatches earlier in replay
+and left all five incomplete scans classified as failures.
+
 ## December 19, 2026 · 2.70 program verified, settings checksum stale
 
 The [0.16.6 bench report](app/validation-20261219.md) compares the

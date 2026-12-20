@@ -81,6 +81,11 @@ factory bootloader for everyday use. In a separate [OMF-BL v1.1 bench
 test](docs/app/validation-20261219.md), J5 verified all 8,192 program
 words after a J3 transfer to 2.70. The settings checksum failed.
 
+**Factory loader bench results.** A separate [development build](docs/app/stock-j3-20261219.md)
+completed 2.02 → 2.70 → 2.02 → 2.70 on one unloaded spare. All three
+updates passed full J5 readback and cold startup. Some settings reads
+from the running 2.70 application still failed.
+
 **[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
 [Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
 [Compare with stock](wiki/Bootloaders.md) · [View the source](firmware/openmaxfire/)

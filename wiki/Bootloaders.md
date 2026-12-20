@@ -2,7 +2,7 @@
 
 A **bootloader** is the first program to run when the controller powers up. It can accept an update or start the main program that runs the stove. The [OpenMaxFire Bootloader (OMF-BL v1.0)](OMF1.md) adds a way to retry an interrupted update.
 
-**Do I need to change mine?** Keep the stock loader for everyday use. You can use OpenMaxFire for monitoring and diagnostics without replacing it. OMF-BL v1.0 is a prototype for MaxFire 110/115 controllers with the PIC16F877A. A complete J3 update and restart have yet to be verified on hardware for either path.
+**Do I need to change mine?** Keep the stock loader for everyday use. You can use OpenMaxFire for monitoring and diagnostics without replacing it. OMF-BL v1.0 is a prototype for MaxFire 110/115 controllers with the PIC16F877A. The [factory loader completed three updates and restarts](Bench-results.md) on one spare. A full transfer and restart with OMF-BL v1.0 still need hardware verification.
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 

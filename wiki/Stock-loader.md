@@ -24,7 +24,9 @@ The stock loader listens at **9,600 baud** for about **0.2 seconds** after reset
 
 The old computer tool reversed the two bytes of each word. Adding the bytes gives the same sum in either order. The archived 2.02 logs contain 12 first-block attempts, three `E7` replies and **no block completion**. An independent PICkit read found three changed startup words. The resident loader and EEPROM were intact.
 
-The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The archived physical sessions never tested the corrected frames. The ten recorded exits without a write are separate [bench results](Bench-results.md).
+The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The August sessions ended before testing the corrected frames. Their ten recorded exits had no program writes.
+
+In December a separate [development build](../docs/app/stock-j3-20261219.md) completed three physical transfers between 2.02 and 2.70. It also converted the settings. Independent J5 reads confirmed the stored data. Some 2.70 application reads still failed after startup.
 
 **[OMF-BL v1.0](OMF1.md)** addresses two problems from early testing. It allows more time to connect at startup and supports a fresh transfer after an interruption, even if the main stove program can no longer start.
 

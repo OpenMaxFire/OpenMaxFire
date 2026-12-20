@@ -1,5 +1,19 @@
 # What worked on an actual board?
 
+## December 2026 · Factory bootloader
+
+**Three J3 updates passed on one unloaded MaxFire 115 spare.** A
+development build took the application from 2.02 to 2.70, back to 2.02
+and up to 2.70 again. Independent J5 reads matched the entire chip before
+and after a power cycle for each update. Each version also passed a
+separate cold start.
+
+In eight scans of the running 2.70 application, three finished, two
+missed a reply and three received a different address. An extra J5 read
+confirmed unchanged memory. The [stock bench report](../docs/app/stock-j3-20261219.md)
+explains the settings conversion and why the receive queue is under
+investigation. The released app has no firmware installer.
+
 ## December 2026 · OMF-BL v1.1
 
 **The program verified. The settings failed.** On December 19 an unloaded
@@ -10,7 +24,7 @@ still held the old value. The team stopped before a cold restart.
 The [bench report and offline investigation](../docs/app/validation-20261219.md)
 compare this failure with four complete image matches on December 18.
 These tests used an experimental loader and operator-reported isolated
-low-voltage DC. Stock bootloader qualification remains open.
+low-voltage DC. The later factory loader tests used a different settings procedure.
 
 ## Earlier undated report
 
