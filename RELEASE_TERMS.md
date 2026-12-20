@@ -1,6 +1,6 @@
 # Assumption of risk and release of claims
 
-Terms version 2026-12-20
+Terms version 2026-12-20, revision 2
 
 > [!CAUTION]
 > **Fire, carbon monoxide poisoning, electric shock, serious injury, death, and property damage are possible.** Read these terms and the [safety guidance](SAFETY.md) before connecting to, operating, or modifying any stove.
@@ -17,9 +17,11 @@ OpenMaxFire materials are provided as is under their applicable licenses. Test r
 
 ## Assumption of risk and release
 
-**If you expressly accept these terms, you acknowledge the risks described above and voluntarily assume them. To the fullest extent permitted by applicable law, you release the OpenMaxFire maintainers, authors, and contributors from your claims arising out of your installation, operation, modification, or other use of these materials, including claims based on their ordinary negligence and claims for injury, death, or property damage.**
+**By expressly accepting these terms, you knowingly and voluntarily assume the risks described above.**
 
-This release covers only your own claims that you can lawfully waive. Claims based on gross negligence or willful misconduct and any other liability that applicable law prohibits waiving are outside the scope of this release.
+**To the fullest extent permitted by applicable law, you release and discharge OpenMaxFire and its maintainers, authors, and contributors from all claims, demands, and liability arising out of or relating to your download, assembly, installation, testing, operation, modification, or other use of the covered materials. This includes claims for personal injury, death, property damage, equipment damage, and financial loss, whether brought under contract, tort, or another legal theory. This release expressly covers claims based on the released parties’ own ordinary negligence.**
+
+If any part of this release is held unenforceable, the remaining provisions continue in effect to the fullest extent permitted by applicable law.
 
 ## Acceptance and open-source rights
 
