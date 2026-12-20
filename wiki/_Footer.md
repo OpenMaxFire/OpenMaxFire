@@ -1,3 +1,3 @@
-**Modify your stove at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for malfunctions, a bricked controller, stove damage, fire, injury or property damage caused by tampering with or modifying a stove, its wiring or its firmware.
+**Stove safety and release of claims.** Read the [safety guidance](../SAFETY.md) and [release of claims](../RELEASE_TERMS.md) before connecting to, operating, or modifying a stove.
 
 **Unsupported firmware?** Some Bixby releases are missing from the archive. Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml) with your model and firmware version to request support. Leave out serial numbers.

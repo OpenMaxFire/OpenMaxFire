@@ -1,5 +1,8 @@
 # OpenMaxFire
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](SAFETY.md) and [release of claims](RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 [![OpenMaxFire Software for the Bixby MaxFire 110 and 115. Live readings, diagnostics and simulation.](docs/openmaxfire.svg)](#get-the-app)
 
 **OpenMaxFire is an open-source alternative to BixCheck for the Bixby MaxFire 110 and 115.**
@@ -30,11 +33,6 @@ All three interfaces use the same [open-source Python library](docs/api/README.m
 > Keep all factory safety systems in place. Read [SAFETY.md](SAFETY.md)
 > before connecting equipment.
 
-> **Modify your stove at your own risk.** To the extent permitted by law,
-> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
-> stove damage, fire, injury or property damage caused by tampering with or
-> modifying a stove, its wiring or its firmware.
->
 > **Unsupported firmware?** Some Bixby releases are missing from the archive.
 > Email [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)

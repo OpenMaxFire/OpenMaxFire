@@ -1,5 +1,8 @@
 # Install and launch OpenMaxFire
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../SAFETY.md) and [release of claims](../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 **Start with the portable ZIP.** It runs on Windows, macOS and Linux with Python 3.11 or newer. No stove, service cable or account is needed for the simulator.
 
 ## Open the portable app

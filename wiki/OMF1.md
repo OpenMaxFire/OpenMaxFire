@@ -1,5 +1,8 @@
 # OpenMaxFire Bootloader (OMF-BL v1.0)
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../SAFETY.md) and [release of claims](../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 **If a firmware update stops halfway through, OMF-BL v1.0 lets the computer start the transfer again.** This prototype is for the Bixby MaxFire 110 and 115. The offline demo shows how recovery works without connecting a stove.
 
 [Why change the bootloader?](#why-change-the-bootloader) · [How recovery works](#what-if-the-power-goes-out) · [Try the demo](#try-it-without-a-stove) · [Test results](#how-far-did-the-tests-get)
@@ -36,7 +39,6 @@ In a [simulated update from 2.02 to 2.06](../docs/reverse-engineering/bootloader
 - **First installation or repair** requires an external programmer such as a PICkit. The [published HEX file](../firmware/openmaxfire/README.md) contains just part of the chip. **Do not program it as a complete image.**
 - **Later updates** depend on a working bootloader already on the chip. OMF-BL v1.0 listens through [J3](J3-and-J5.md) at startup. It cannot take over while the stove is running. Never interrupt operation or cooldown to attempt an update.
 
-> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
 ## Try it without a stove
 

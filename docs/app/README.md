@@ -1,5 +1,8 @@
 # OpenMaxFire 0.14.0
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../../SAFETY.md) and [release of claims](../../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 Try the MaxFire 110 or 115 controls in the simulator with
 **no stove, cable or account**.
 Choose the desktop app, the local browser dashboard or the terminal. All three
@@ -11,11 +14,6 @@ heat changes, edits and output demonstrations run in simulation. None of these
 clients programs firmware. Read the [safety policy](../../SAFETY.md) before
 connecting any equipment.
 
-> **Stove modifications are at your own risk.** To the extent permitted by law,
-> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
-> stove damage, fire, injury or property damage caused by tampering or
-> modifications. [Safety guidance](../../SAFETY.md).
->
 > **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)

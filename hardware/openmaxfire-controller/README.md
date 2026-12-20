@@ -7,7 +7,8 @@
 > validation. Do not order, assemble,
 > install, or connect this board to a stove. See the dated
 > [hardware checkpoint](CURRENT_STATUS.md) for exact progress and remaining
-> gates.
+> gates. Read the [safety guidance](../../SAFETY.md) and
+> [release of claims](../../RELEASE_TERMS.md) before using this design.
 
 This directory is the fresh source of truth for the full OpenMaxFire controller.
 It does not import or depend on the earlier KiCad service-adapter design.

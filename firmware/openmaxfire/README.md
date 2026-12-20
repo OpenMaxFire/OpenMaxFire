@@ -1,5 +1,8 @@
 # OpenMaxFire Bootloader (OMF-BL v1.0)
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../../SAFETY.md) and [release of claims](../../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 **[Why change the bootloader?](../../wiki/OMF1.md#why-change-the-bootloader)** ·
 [Compare it with stock](../../wiki/Bootloaders.md) ·
 [Run the offline demo](#reproduce-offline)
@@ -16,11 +19,6 @@ this file into a controller.** It omits the application, its startup row,
 the validity record, configuration, IDs and EEPROM. Installing this code
 alone over a stock controller would leave it in recovery.
 
-> **Stove modifications are at your own risk.** To the extent permitted by law,
-> OpenMaxFire is not responsible or liable for malfunctions, a bricked controller,
-> stove damage, fire, injury or property damage caused by tampering or
-> modifications. [Safety guidance](../../SAFETY.md).
->
 > **Unsupported firmware?** Some Bixby releases are missing from the archive. Email
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)

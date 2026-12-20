@@ -1,10 +1,12 @@
 # Can OMF-BL v1.0 run custom firmware?
 
+> [!CAUTION]
+> **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../SAFETY.md) and [release of claims](../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
+
 **Yes, in the emulator.** The prototype bootloader for the MaxFire 110/115 has no list of permitted firmware versions. A custom program can pass its checks, start and then hang. A successful update tells you that the program matches the supplied checksum. It cannot tell you who wrote the code or whether it will control the stove correctly.
 
 **OMF-CFW v1.0** is the name reserved for OpenMaxFire’s planned stove control firmware. No release is available. This name excludes third-party programs and [patches to stock firmware](Patches-and-recovery.md).
 
-> **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
 ## What does each layer check?
 

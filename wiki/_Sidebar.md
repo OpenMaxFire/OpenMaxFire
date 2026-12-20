@@ -1,5 +1,8 @@
 **[MaxFire 110 / 115](Home.md)**
 
+> [!CAUTION]
+> [Stove safety](../SAFETY.md) · [Release of claims](../RELEASE_TERMS.md)
+
 - [What plugs in where?](Connector-directory.md)
 - [Flashing lights](Fault-lights.md)
 - [Troubleshooting](Troubleshooting.md)
