@@ -11,6 +11,8 @@
 
 These pairings cover the recovered PIC16F877A [firmware](Firmware.md). Other releases exist. If yours is missing, [report it by email or GitHub issue](Contribute.md#report-unsupported-firmware) before choosing a settings layout.
 
+The [EEPROM guide](../docs/preservation/settings-map.md) accounts for all 293 named entries, including eleven with limited or unobserved effects. Look up a setting [by name](../docs/preservation/field-crosswalk.csv) or [by address](../docs/preservation/address-crosswalk.csv). The 2.06 editor leaves one of its 71 entries read-only.
+
 ## Read a pair of answers
 
 Look for two replies in a saved capture, or try the example below in the [OpenMaxFire simulator](OpenMaxFire.md).

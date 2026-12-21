@@ -37,6 +37,10 @@ Owners do not need J5 for normal operation, cleaning, routine maintenance,
 fault-code review, or J3 serial monitoring. If the task does not specifically
 require PIC firmware preservation or qualified recovery, leave J5 alone.
 
+For J3-only bench checks, leave main-board J5 empty. A PICkit 3 can remain
+electrically connected after its USB cable is unplugged. See
+[J3 opens but the controller stays silent](../hardware/j3-interface.md#j3-opens-but-the-controller-stays-silent).
+
 Before any appliance service, follow the factory manual: shut the stove down,
 disconnect mains power, allow it to cool completely, and do not operate it with
 the side panel removed. The project [safety policy](../../SAFETY.md) summarizes

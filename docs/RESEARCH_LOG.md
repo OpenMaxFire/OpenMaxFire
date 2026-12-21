@@ -13,6 +13,15 @@ the archived trials. They total roughly one stock loader entry and two
 OMF-BL v1.0 entries. No completed J3 application write was reported. Results from
 this one controller do not establish an electrical procedure.
 
+## 20 December 2026 — firmware archive review
+
+The [archive review](preservation/archive-review.md) distinguishes one
+authenticated original 2.02 full read from identical local copies and
+compares three 2.06 failure-labeled files. The [firmware history](preservation/custom-firmware.md)
+separates application patch revisions from loader versions.
+The [newer bench series](app/preview-bench-20261220.md) used a detached
+spare and is independent of the earlier undated report.
+
 ## Correction to the panel ribbon reference
 
 The [two ribbon cables](../wiki/Panel-and-harnesses.md) have different

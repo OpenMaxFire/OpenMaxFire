@@ -13,6 +13,8 @@
 
 No matching BixCheck report format has been verified for firmware 2.02. Keep its JSON backup and compare the [decoded fields](Settings-map.md).
 
+The [preservation guide](../docs/preservation/image-identity.md#what-to-preserve) separates a settings backup, a J3 program export on later OMF loaders and a full programmer read. A downgrade can drop settings. Converting back cannot recreate them without the original.
+
 ## What makes two backups compatible?
 
 1. Record the stove nameplate, board revision and capture date alongside the original file. Stored serial numbers can be placeholders or belong to a replacement board.

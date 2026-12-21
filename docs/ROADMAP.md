@@ -20,9 +20,10 @@
   updates on isolated, load-free spare hardware. Keep the original chip intact.
   Retain the independent stock-loader track and manual recovery.
 
-[OMF-CFW v1.0](../wiki/Custom-firmware.md) is the planned OpenMaxFire
-stove application. It has no release yet. OMF-BL v1.0 handles startup
-and firmware updates independently of the application.
+The [private custom firmware history](preservation/custom-firmware.md)
+now includes OMF-CFW v1.2 on 2.71. Its [two matching programmer checks](app/preview-bench-20261220.md)
+leave cold acceptance open. There is no public application firmware
+release. The host handles settings migration independently of OMF-BL.
 
 The numbered phases below track the longer project history. The software
 milestone does not close any physical qualification gate.
@@ -186,8 +187,9 @@ protocol or controller logic.
 - [x] Implement offline-tested read-only AR00-AFF readback and durable backups.
 - [x] Replay all ten 2.02 and 2.06 EEPROM captures, including the checksum
   repair and its cold-boot readback.
-- [x] Map both fuel banks on 04, 05 and 07. Preserve the unverified 05
-  thermostat byte. Verify edit policy and reject incompatible restores.
+- [x] Map both fuel banks on 04, 05 and 07. Preserve the [05
+  thermostat byte](preservation/settings-map.md#format-05-thermostat-interpretation)
+  as a checksum input. Keep its meaning distinct from 07 during conversion.
 - [x] Check both fuel calculators against the three BixCheck 5.x builds.
   Compare grouped and Monitor reports separately from lossless backups.
 - [x] Save and verify a pre-write backup, test full readback and recover
@@ -217,6 +219,13 @@ protocol or controller logic.
 - [ ] Add raw/debug communication tools for research.
 
 ## Phase 6 - firmware servicing
+
+The [December qualification record](preservation/qualification.md) tracks
+private bench work independently of the public implementation checklist.
+Remaining gaps include original stock preservation through a serial-only
+connection, independent verification after ambiguous replies, cold
+acceptance of the combined custom application and measured panel behavior.
+See the [preview follow-up](app/preview-bench-20261220.md#what-remains-open).
 
 - [x] Decode Downloader/PICkit identify and program-block framing; confirm
   reset-time `EA`/`EB` in emulation.

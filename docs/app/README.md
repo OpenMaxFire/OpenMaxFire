@@ -19,6 +19,11 @@ connecting any equipment.
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
+For later private builds, see [physical qualification by route](../preservation/qualification.md),
+[0.18 bench observations](preview-bench-20261220.md) and the
+[Service history through Preview 12](service-history.md). This guide
+continues to describe the public 0.14.0 application.
+
 ## Get started
 
 ### From a source checkout

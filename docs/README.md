@@ -20,6 +20,14 @@ files remain under `preservation/original/`; raw live evidence remains under
 `research/live/`; generated disassemblies and tables remain under
 `reverse-engineering/`.
 
+## Firmware and bench evidence
+
+The [preservation guide](preservation/README.md#firmware-preservation-guide)
+connects original images, custom applications and loaders, EEPROM lookup
+tables, the physical transfer matrix and the [December 20 preview
+results](app/preview-bench-20261220.md). It distinguishes the public app
+from subsequent private experiments.
+
 ## Start here
 
 - [Use OpenMaxFire](app/README.md) in a native window, local browser or terminal.

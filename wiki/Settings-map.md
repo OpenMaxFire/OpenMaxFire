@@ -20,8 +20,8 @@ Each range includes both ends. The first address in each eight-value row is leve
 ## What changed?
 
 - **04** has 29 settings per bank. PIC instruction traces identify the locations. The safe operating ranges and a matching BixCheck editor remain unknown. Locations A6A–AFF are unassigned in this map.
-- **05** adds igniter timing, ash dump controls and convection temperature points. Of 71 named settings, 70 support simulator edits. The remaining entry, Fuel B thermostat at A9A, reads `FF` on the archived 2.06 controller. Its function is unresolved, so OpenMaxFire preserves it.
-- **07** includes thermostat levels at A6A and A9A, lean-burn values at A6B–A6D and A9B–A9D, and two flags per bank. At A6E and A9E, bit 0 selects trim mode and bit 1 controls the disable-auto-restart option. The other six bits stay intact. Sharing those two bytes lets 82 settings fit in 80 bytes.
+- **05** adds igniter timing, ash dump controls and convection temperature points. Of 71 named settings, 70 support simulator edits. The remaining entry, Fuel B thermostat at A9A, reads `FF` on the archived 2.06 controller. It is the last checksum input. The [firmware study](../docs/preservation/settings-map.md#format-05-thermostat-interpretation) found no operating lookup or requirement that it contain FF. The 07 thermostat at the same address is active.
+- **07** includes thermostat levels at A6A and A9A, lean-burn values at A6B–A6D and A9B–A9D, and two flags per bank. At A6E and A9E, bit 0 selects trim mode and bit 1 stores the disable-auto-restart option. **Do not rely on it to prevent restart.** It had no effect at the two tested restart decisions. The other six bits stay intact. Sharing those two bytes lets 82 settings fit in 80 bytes.
 
 ## What else is in a backup?
 

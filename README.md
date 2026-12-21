@@ -76,9 +76,10 @@ after writing it and checks the whole program again at startup.
 OMF-BL v1.0 responded after **all 95,648 simulated interruptions**. At **588** of
 those points, the tests also retried the full transfer. **All 588 succeeded.**
 
-**Prototype status.** A complete update through J3 and a successful restart
-still need verification on a real board. The app has no flasher. Keep
-the factory bootloader for everyday use.
+**Bench status.** Private builds completed stock and OMF-BL transfers on a
+detached spare. [Compare the results by route](docs/preservation/qualification.md)
+and [identify an archived firmware image](docs/preservation/README.md#firmware-preservation-guide).
+The public 0.14.0 app has no flasher. Keep the factory bootloader for everyday use.
 
 **[See how recovery works](https://github.com/OpenMaxFire/OpenMaxFire/wiki/OMF1)** ·
 [Try the offline demo](wiki/OMF1.md#try-it-without-a-stove) ·
@@ -99,12 +100,12 @@ the same library.
 | Service app | [Desktop, browser and CLI](docs/app/README.md) share a session API. The [review archive](docs/reviews/README.md) tracks BixCheck comparisons and evidence. |
 | Python API | Profile-specific telemetry, control verification, factory Checkout, backup, settings, calibration, recording and replay. The separate `maxfirectl` CLI exposes low-level research tools. |
 | OMF-BL v1.0 | [How the bootloader recovers](wiki/OMF1.md) · [Interruption and corruption tests](research/bootloader/README.md). The partial HEX is unsuitable for installation. |
-| OMF-CFW v1.0 | Planned [OpenMaxFire custom firmware](wiki/Custom-firmware.md) to run the stove. No firmware image is available yet. |
+| OMF-CFW | [Custom application history](docs/preservation/custom-firmware.md) and [v1.2 preview readbacks](docs/app/preview-bench-20261220.md). No public firmware release. |
 | Compatibility | Only exact preserved identity profiles are accepted by typed or state-changing workflows. Unknown identities fail closed with project contact guidance. Firmware 2.73 is documented but not preserved or supported. |
 | Physical validation | Earlier firmware-2.02 work validated 9,600-baud reads, input polarity, selected telemetry, EEPROM backups, and the OFF/ON/UP/DOWN command bytes. The assembled isolated P0 cable subsequently completed stable 2.06/format-05/build-21 identity, monitoring, and two matching checksum-valid EEPROM backups. High-level physical control remains blocked until outcomes can be verified automatically. |
 | J3 firmware loader | The generic path is simulator/planning-only. The [stock J3 bench writer](docs/guides/manual-reset-j3-flashing.md) runs one verified zero-write rehearsal internally. No earlier sessions are required. Physical recovery via J3 remains disabled. |
 | Disposable spare write test | The separate [J3 diagnostic](docs/guides/disposable-spare-write-test.md) needs no rehearsal or working application. It writes an idle loop and disables normal startup. Tested in emulation only. |
-| Minimal J3 cable | **Electrical qualification is pending.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked. The RTS/diode MCLR experiment is retired. No successful physical write has been verified. |
+| Minimal J3 cable | **Electrical qualification is pending.** P0 is assembled around the external FTDI and one ADuM1201 breakout. J3-3 measured 4.95 VDC, and isolated identity/monitor/EEPROM communication passed on 2.06. FTDI RTS#/CTS# are parked. The RTS/diode MCLR experiment is retired. The September P0 log covers reads. Later [bench transfers](docs/preservation/qualification.md) have separate evidence. |
 | Combined service adapter | Preserved as the protected J3/J5/PICkit option if P0 partial-power or logic-margin tests fail. It remains design-only. |
 | Full replacement controller | A substantial tscircuit Rev A engineering source exists, but its last near-complete route is obsolete after safety corrections. The design is paused reference work and is not fabrication-ready. |
 | ESP32/Home Assistant | Architecture and safety boundaries are documented; implementation follows reliable service hardware and verified command outcomes. |
