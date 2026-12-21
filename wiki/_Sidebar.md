@@ -25,6 +25,10 @@
 
 - [Use the app](Getting-started.md)
 - [Terminal](Command-line.md) · [Python](Python-API.md)
+- [What has been tested?](Test-results.md)
+- [Update messages](Update-results.md) · [Backups](Firmware-files.md)
+- [Settings conversion](Settings-conversion.md)
+- [Versions](Development-versions.md) · [Simulator](Using-the-simulator.md)
 - [Bench results](Bench-results.md)
 - [Manuals and downloads](Archive.md)
 - [Report unsupported firmware](Contribute.md#report-unsupported-firmware)

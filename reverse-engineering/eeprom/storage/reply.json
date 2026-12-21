@@ -1,0 +1,31 @@
+{
+  "stock_resident": {
+    "ordinary_trials": 256,
+    "held_cell_trials": 256,
+    "ordinary_attempts": 1,
+    "held_attempts": 2,
+    "program_writes": 0
+  },
+  "application": [
+    {
+      "version": "2.02",
+      "held_cell_trials": 9,
+      "returned_value": "request"
+    },
+    {
+      "version": "2.06",
+      "held_cell_trials": 9,
+      "returned_value": "stored"
+    },
+    {
+      "version": "2.70",
+      "held_cell_trials": 9,
+      "returned_value": "stored"
+    },
+    {
+      "version": "2.71",
+      "held_cell_trials": 9,
+      "returned_value": "stored"
+    }
+  ]
+}

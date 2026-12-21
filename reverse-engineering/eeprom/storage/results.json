@@ -1,0 +1,85 @@
+[
+  {
+    "version": "2.02",
+    "format": "04",
+    "checksum_end": "A69",
+    "write_sites": [
+      "10BD",
+      "10DD",
+      "124D",
+      "1274"
+    ],
+    "read_after_write": [],
+    "isolated_byte_writes": 256,
+    "isolated_checksum_commits": 256,
+    "checksummed_addresses": 104,
+    "tail_bytes": 150,
+    "stale_checksum_after_byte_write": 106,
+    "fresh_checksum_after_byte_write": 150,
+    "recalculated_pair_changed": 104,
+    "recalculated_pair_same": 152
+  },
+  {
+    "version": "2.06",
+    "format": "05",
+    "checksum_end": "A9A",
+    "write_sites": [
+      "104F",
+      "106E",
+      "122F"
+    ],
+    "read_after_write": [
+      "123E"
+    ],
+    "isolated_byte_writes": 256,
+    "isolated_checksum_commits": 256,
+    "checksummed_addresses": 153,
+    "tail_bytes": 101,
+    "stale_checksum_after_byte_write": 155,
+    "fresh_checksum_after_byte_write": 101,
+    "recalculated_pair_changed": 153,
+    "recalculated_pair_same": 103
+  },
+  {
+    "version": "2.70",
+    "format": "07",
+    "checksum_end": "AFF",
+    "write_sites": [
+      "1159",
+      "1178",
+      "131C"
+    ],
+    "read_after_write": [
+      "132B"
+    ],
+    "isolated_byte_writes": 256,
+    "isolated_checksum_commits": 256,
+    "checksummed_addresses": 254,
+    "tail_bytes": 0,
+    "stale_checksum_after_byte_write": 256,
+    "fresh_checksum_after_byte_write": 0,
+    "recalculated_pair_changed": 254,
+    "recalculated_pair_same": 2
+  },
+  {
+    "version": "2.71",
+    "format": "07",
+    "checksum_end": "AFF",
+    "write_sites": [
+      "112F",
+      "114E",
+      "12F9"
+    ],
+    "read_after_write": [
+      "1308"
+    ],
+    "isolated_byte_writes": 256,
+    "isolated_checksum_commits": 256,
+    "checksummed_addresses": 254,
+    "tail_bytes": 0,
+    "stale_checksum_after_byte_write": 256,
+    "fresh_checksum_after_byte_write": 0,
+    "recalculated_pair_changed": 254,
+    "recalculated_pair_same": 2
+  }
+]

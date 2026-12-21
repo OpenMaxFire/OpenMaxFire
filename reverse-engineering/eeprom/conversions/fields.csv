@@ -1,0 +1,1260 @@
+source,target,field,action,from,to,reason,origin,source_slot_after
+2.02,2.02,fuel_a.ash_dump_fan,copied,A4A,A4A,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_dump_feed,copied,A4B,A4B,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.02,2.02,fuel_a.ash_increment.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_1,copied,A30,A30,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_2,copied,A31,A31,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_3,copied,A32,A32,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_4,copied,A33,A33,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_5,copied,A34,A34,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_6,copied,A35,A35,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_7,copied,A36,A36,same location,source field,same slot preserved
+2.02,2.02,fuel_a.fan.level_8,copied,A37,A37,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_1,copied,A38,A38,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_2,copied,A39,A39,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_3,copied,A3A,A3A,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_4,copied,A3B,A3B,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_5,copied,A3C,A3C,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_6,copied,A3D,A3D,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_7,copied,A3E,A3E,same location,source field,same slot preserved
+2.02,2.02,fuel_a.feed.level_8,copied,A3F,A3F,same location,source field,same slot preserved
+2.02,2.02,fuel_a.startup_fan,copied,A48,A48,same location,source field,same slot preserved
+2.02,2.02,fuel_a.startup_feed,copied,A49,A49,same location,source field,same slot preserved
+2.02,2.02,fuel_a.startup_time_percent,copied,A4C,A4C,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_dump_fan,copied,A67,A67,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_dump_feed,copied,A68,A68,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_1,copied,A5D,A5D,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_2,copied,A5E,A5E,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_3,copied,A5F,A5F,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_4,copied,A60,A60,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_5,copied,A61,A61,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_6,copied,A62,A62,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_7,copied,A63,A63,same location,source field,same slot preserved
+2.02,2.02,fuel_b.ash_increment.level_8,copied,A64,A64,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_1,copied,A4D,A4D,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_2,copied,A4E,A4E,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_3,copied,A4F,A4F,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_4,copied,A50,A50,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_5,copied,A51,A51,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_6,copied,A52,A52,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_7,copied,A53,A53,same location,source field,same slot preserved
+2.02,2.02,fuel_b.fan.level_8,copied,A54,A54,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_1,copied,A55,A55,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_2,copied,A56,A56,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_3,copied,A57,A57,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_4,copied,A58,A58,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_5,copied,A59,A59,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_6,copied,A5A,A5A,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_7,copied,A5B,A5B,same location,source field,same slot preserved
+2.02,2.02,fuel_b.feed.level_8,copied,A5C,A5C,same location,source field,same slot preserved
+2.02,2.02,fuel_b.startup_fan,copied,A65,A65,same location,source field,same slot preserved
+2.02,2.02,fuel_b.startup_feed,copied,A66,A66,same location,source field,same slot preserved
+2.02,2.02,fuel_b.startup_time_percent,copied,A69,A69,same location,source field,same slot preserved
+2.02,2.06,fuel_a.ash_dump_fan,copied,A4A,A60,move from immutable source,source field,address assigned to fuel_a.feed.level_3
+2.02,2.06,fuel_a.ash_dump_feed,copied,A4B,A61,move from immutable source,source field,address assigned to fuel_a.feed.level_4
+2.02,2.06,fuel_a.ash_increment.level_1,copied,A40,A50,move from immutable source,source field,address assigned to fuel_a.fan.level_1
+2.02,2.06,fuel_a.ash_increment.level_2,copied,A41,A51,move from immutable source,source field,address assigned to fuel_a.fan.level_2
+2.02,2.06,fuel_a.ash_increment.level_3,copied,A42,A52,move from immutable source,source field,address assigned to fuel_a.fan.level_3
+2.02,2.06,fuel_a.ash_increment.level_4,copied,A43,A53,move from immutable source,source field,address assigned to fuel_a.fan.level_4
+2.02,2.06,fuel_a.ash_increment.level_5,copied,A44,A54,move from immutable source,source field,address assigned to fuel_a.fan.level_5
+2.02,2.06,fuel_a.ash_increment.level_6,copied,A45,A55,move from immutable source,source field,address assigned to fuel_a.fan.level_6
+2.02,2.06,fuel_a.ash_increment.level_7,copied,A46,A56,move from immutable source,source field,address assigned to fuel_a.fan.level_7
+2.02,2.06,fuel_a.ash_increment.level_8,copied,A47,A57,move from immutable source,source field,address assigned to fuel_a.fan.level_8
+2.02,2.06,fuel_a.fan.level_1,copied,A30,A40,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_2,copied,A31,A41,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_3,copied,A32,A42,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_4,copied,A33,A43,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_5,copied,A34,A44,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_6,copied,A35,A45,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_7,copied,A36,A46,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.fan.level_8,copied,A37,A47,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_1,copied,A38,A48,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_2,copied,A39,A49,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_3,copied,A3A,A4A,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_4,copied,A3B,A4B,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_5,copied,A3C,A4C,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_6,copied,A3D,A4D,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_7,copied,A3E,A4E,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.feed.level_8,copied,A3F,A4F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_a.startup_fan,copied,A48,A58,move from immutable source,source field,address assigned to fuel_a.feed.level_1
+2.02,2.06,fuel_a.startup_feed,copied,A49,A59,move from immutable source,source field,address assigned to fuel_a.feed.level_2
+2.02,2.06,fuel_a.startup_time_percent,copied,A4C,A5A,move from immutable source,source field,address assigned to fuel_a.feed.level_5
+2.02,2.06,fuel_b.ash_dump_fan,copied,A67,A90,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.ash_dump_feed,copied,A68,A91,move from immutable source,source field,address assigned to fuel_a.convection_tc_25_percent
+2.02,2.06,fuel_b.ash_increment.level_1,copied,A5D,A80,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.ash_increment.level_2,copied,A5E,A81,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.ash_increment.level_3,copied,A5F,A82,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.ash_increment.level_4,copied,A60,A83,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.02,2.06,fuel_b.ash_increment.level_5,copied,A61,A84,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.02,2.06,fuel_b.ash_increment.level_6,copied,A62,A85,move from immutable source,source field,address assigned to fuel_a.ash_dump_time_percent
+2.02,2.06,fuel_b.ash_increment.level_7,copied,A63,A86,move from immutable source,source field,address assigned to fuel_a.ash_dump_heat_level
+2.02,2.06,fuel_b.ash_increment.level_8,copied,A64,A87,move from immutable source,source field,address assigned to fuel_a.ash_dump_target_percent
+2.02,2.06,fuel_b.fan.level_1,copied,A4D,A70,move from immutable source,source field,address assigned to fuel_a.feed.level_6
+2.02,2.06,fuel_b.fan.level_2,copied,A4E,A71,move from immutable source,source field,address assigned to fuel_a.feed.level_7
+2.02,2.06,fuel_b.fan.level_3,copied,A4F,A72,move from immutable source,source field,address assigned to fuel_a.feed.level_8
+2.02,2.06,fuel_b.fan.level_4,copied,A50,A73,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.02,2.06,fuel_b.fan.level_5,copied,A51,A74,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.02,2.06,fuel_b.fan.level_6,copied,A52,A75,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.02,2.06,fuel_b.fan.level_7,copied,A53,A76,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.02,2.06,fuel_b.fan.level_8,copied,A54,A77,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.02,2.06,fuel_b.feed.level_1,copied,A55,A78,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.02,2.06,fuel_b.feed.level_2,copied,A56,A79,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.02,2.06,fuel_b.feed.level_3,copied,A57,A7A,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.02,2.06,fuel_b.feed.level_4,copied,A58,A7B,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.02,2.06,fuel_b.feed.level_5,copied,A59,A7C,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.02,2.06,fuel_b.feed.level_6,copied,A5A,A7D,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.02,2.06,fuel_b.feed.level_7,copied,A5B,A7E,move from immutable source,source field,address assigned to fuel_a.igniter_time_percent
+2.02,2.06,fuel_b.feed.level_8,copied,A5C,A7F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.startup_fan,copied,A65,A88,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.startup_feed,copied,A66,A89,move from immutable source,source field,retained bytes outside target fields
+2.02,2.06,fuel_b.startup_time_percent,copied,A69,A8A,move from immutable source,source field,address assigned to fuel_a.convection_tc_100_percent
+2.02,2.06,fuel_a.ash_dump_heat_level,defaulted,,A63,no source field,2.06 archive,
+2.02,2.06,fuel_a.ash_dump_target_percent,defaulted,,A64,no source field,2.06 archive,
+2.02,2.06,fuel_a.ash_dump_time_percent,defaulted,,A62,no source field,2.06 archive,
+2.02,2.06,fuel_a.convection_tc_100_percent,defaulted,,A69,no source field,2.06 archive,
+2.02,2.06,fuel_a.convection_tc_25_percent,defaulted,,A68,no source field,2.06 archive,
+2.02,2.06,fuel_a.igniter_time_percent,defaulted,,A5B,no source field,2.06 archive,
+2.02,2.06,fuel_b.ash_dump_heat_level,defaulted,,A93,no source field,2.06 archive,
+2.02,2.06,fuel_b.ash_dump_target_percent,defaulted,,A94,no source field,2.06 archive,
+2.02,2.06,fuel_b.ash_dump_time_percent,defaulted,,A92,no source field,2.06 archive,
+2.02,2.06,fuel_b.convection_tc_100_percent,defaulted,,A99,no source field,2.06 archive,
+2.02,2.06,fuel_b.convection_tc_25_percent,defaulted,,A98,no source field,2.06 archive,
+2.02,2.06,fuel_b.igniter_time_percent,defaulted,,A8B,no source field,2.06 archive,
+2.02,2.06,fuel_b.thermostat_heat_level,defaulted,,A9A,no source field,2.06 archived marker,
+2.02,2.70,fuel_a.ash_dump_fan,copied,A4A,A60,move from immutable source,source field,address assigned to fuel_a.feed.level_3
+2.02,2.70,fuel_a.ash_dump_feed,copied,A4B,A61,move from immutable source,source field,address assigned to fuel_a.feed.level_4
+2.02,2.70,fuel_a.ash_increment.level_1,copied,A40,A50,move from immutable source,source field,address assigned to fuel_a.fan.level_1
+2.02,2.70,fuel_a.ash_increment.level_2,copied,A41,A51,move from immutable source,source field,address assigned to fuel_a.fan.level_2
+2.02,2.70,fuel_a.ash_increment.level_3,copied,A42,A52,move from immutable source,source field,address assigned to fuel_a.fan.level_3
+2.02,2.70,fuel_a.ash_increment.level_4,copied,A43,A53,move from immutable source,source field,address assigned to fuel_a.fan.level_4
+2.02,2.70,fuel_a.ash_increment.level_5,copied,A44,A54,move from immutable source,source field,address assigned to fuel_a.fan.level_5
+2.02,2.70,fuel_a.ash_increment.level_6,copied,A45,A55,move from immutable source,source field,address assigned to fuel_a.fan.level_6
+2.02,2.70,fuel_a.ash_increment.level_7,copied,A46,A56,move from immutable source,source field,address assigned to fuel_a.fan.level_7
+2.02,2.70,fuel_a.ash_increment.level_8,copied,A47,A57,move from immutable source,source field,address assigned to fuel_a.fan.level_8
+2.02,2.70,fuel_a.fan.level_1,copied,A30,A40,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_2,copied,A31,A41,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_3,copied,A32,A42,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_4,copied,A33,A43,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_5,copied,A34,A44,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_6,copied,A35,A45,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_7,copied,A36,A46,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.fan.level_8,copied,A37,A47,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_1,copied,A38,A48,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_2,copied,A39,A49,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_3,copied,A3A,A4A,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_4,copied,A3B,A4B,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_5,copied,A3C,A4C,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_6,copied,A3D,A4D,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_7,copied,A3E,A4E,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.feed.level_8,copied,A3F,A4F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_a.startup_fan,copied,A48,A58,move from immutable source,source field,address assigned to fuel_a.feed.level_1
+2.02,2.70,fuel_a.startup_feed,copied,A49,A59,move from immutable source,source field,address assigned to fuel_a.feed.level_2
+2.02,2.70,fuel_a.startup_time_percent,copied,A4C,A5A,move from immutable source,source field,address assigned to fuel_a.feed.level_5
+2.02,2.70,fuel_b.ash_dump_fan,copied,A67,A90,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.ash_dump_feed,copied,A68,A91,move from immutable source,source field,address assigned to fuel_a.convection_tc_25_percent
+2.02,2.70,fuel_b.ash_increment.level_1,copied,A5D,A80,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.ash_increment.level_2,copied,A5E,A81,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.ash_increment.level_3,copied,A5F,A82,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.ash_increment.level_4,copied,A60,A83,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.02,2.70,fuel_b.ash_increment.level_5,copied,A61,A84,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.02,2.70,fuel_b.ash_increment.level_6,copied,A62,A85,move from immutable source,source field,address assigned to fuel_a.ash_dump_time_percent
+2.02,2.70,fuel_b.ash_increment.level_7,copied,A63,A86,move from immutable source,source field,address assigned to fuel_a.ash_dump_heat_level
+2.02,2.70,fuel_b.ash_increment.level_8,copied,A64,A87,move from immutable source,source field,address assigned to fuel_a.ash_dump_target_percent
+2.02,2.70,fuel_b.fan.level_1,copied,A4D,A70,move from immutable source,source field,address assigned to fuel_a.feed.level_6
+2.02,2.70,fuel_b.fan.level_2,copied,A4E,A71,move from immutable source,source field,address assigned to fuel_a.feed.level_7
+2.02,2.70,fuel_b.fan.level_3,copied,A4F,A72,move from immutable source,source field,address assigned to fuel_a.feed.level_8
+2.02,2.70,fuel_b.fan.level_4,copied,A50,A73,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.02,2.70,fuel_b.fan.level_5,copied,A51,A74,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.02,2.70,fuel_b.fan.level_6,copied,A52,A75,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.02,2.70,fuel_b.fan.level_7,copied,A53,A76,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.02,2.70,fuel_b.fan.level_8,copied,A54,A77,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.02,2.70,fuel_b.feed.level_1,copied,A55,A78,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.02,2.70,fuel_b.feed.level_2,copied,A56,A79,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.02,2.70,fuel_b.feed.level_3,copied,A57,A7A,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.02,2.70,fuel_b.feed.level_4,copied,A58,A7B,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.02,2.70,fuel_b.feed.level_5,copied,A59,A7C,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.02,2.70,fuel_b.feed.level_6,copied,A5A,A7D,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.02,2.70,fuel_b.feed.level_7,copied,A5B,A7E,move from immutable source,source field,address assigned to fuel_a.igniter_time_percent
+2.02,2.70,fuel_b.feed.level_8,copied,A5C,A7F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.startup_fan,copied,A65,A88,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.startup_feed,copied,A66,A89,move from immutable source,source field,retained bytes outside target fields
+2.02,2.70,fuel_b.startup_time_percent,copied,A69,A8A,move from immutable source,source field,address assigned to fuel_a.convection_tc_100_percent
+2.02,2.70,fuel_a.ash_dump_heat_level,defaulted,,A63,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.ash_dump_target_percent,defaulted,,A64,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.ash_dump_time_percent,defaulted,,A62,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.convection_tc_100_percent,defaulted,,A69,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.convection_tc_25_percent,defaulted,,A68,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.disable_auto_restart,defaulted,,A6E.1,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.igniter_time_percent,defaulted,,A5B,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.lean_burn_fan_percent,defaulted,,A6C,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.lean_burn_feed_percent,defaulted,,A6D,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.lean_burn_threshold_percent,defaulted,,A6B,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.ratio_ash_trimpot_mode,defaulted,,A6E.0,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_a.thermostat_heat_level,defaulted,,A6A,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.ash_dump_heat_level,defaulted,,A93,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.ash_dump_target_percent,defaulted,,A94,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.ash_dump_time_percent,defaulted,,A92,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.convection_tc_100_percent,defaulted,,A99,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.convection_tc_25_percent,defaulted,,A98,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.disable_auto_restart,defaulted,,A9E.1,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.igniter_time_percent,defaulted,,A8B,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.lean_burn_fan_percent,defaulted,,A9C,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.lean_burn_feed_percent,defaulted,,A9D,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.lean_burn_threshold_percent,defaulted,,A9B,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.ratio_ash_trimpot_mode,defaulted,,A9E.0,no source field,BixCheck 5.5.00 calculator,
+2.02,2.70,fuel_b.thermostat_heat_level,defaulted,,A9A,no source field,BixCheck 5.5.00 calculator,
+2.02,2.71,fuel_a.ash_dump_fan,copied,A4A,A60,move from immutable source,source field,address assigned to fuel_a.feed.level_3
+2.02,2.71,fuel_a.ash_dump_feed,copied,A4B,A61,move from immutable source,source field,address assigned to fuel_a.feed.level_4
+2.02,2.71,fuel_a.ash_increment.level_1,copied,A40,A50,move from immutable source,source field,address assigned to fuel_a.fan.level_1
+2.02,2.71,fuel_a.ash_increment.level_2,copied,A41,A51,move from immutable source,source field,address assigned to fuel_a.fan.level_2
+2.02,2.71,fuel_a.ash_increment.level_3,copied,A42,A52,move from immutable source,source field,address assigned to fuel_a.fan.level_3
+2.02,2.71,fuel_a.ash_increment.level_4,copied,A43,A53,move from immutable source,source field,address assigned to fuel_a.fan.level_4
+2.02,2.71,fuel_a.ash_increment.level_5,copied,A44,A54,move from immutable source,source field,address assigned to fuel_a.fan.level_5
+2.02,2.71,fuel_a.ash_increment.level_6,copied,A45,A55,move from immutable source,source field,address assigned to fuel_a.fan.level_6
+2.02,2.71,fuel_a.ash_increment.level_7,copied,A46,A56,move from immutable source,source field,address assigned to fuel_a.fan.level_7
+2.02,2.71,fuel_a.ash_increment.level_8,copied,A47,A57,move from immutable source,source field,address assigned to fuel_a.fan.level_8
+2.02,2.71,fuel_a.fan.level_1,copied,A30,A40,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_2,copied,A31,A41,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_3,copied,A32,A42,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_4,copied,A33,A43,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_5,copied,A34,A44,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_6,copied,A35,A45,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_7,copied,A36,A46,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.fan.level_8,copied,A37,A47,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_1,copied,A38,A48,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_2,copied,A39,A49,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_3,copied,A3A,A4A,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_4,copied,A3B,A4B,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_5,copied,A3C,A4C,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_6,copied,A3D,A4D,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_7,copied,A3E,A4E,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.feed.level_8,copied,A3F,A4F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_a.startup_fan,copied,A48,A58,move from immutable source,source field,address assigned to fuel_a.feed.level_1
+2.02,2.71,fuel_a.startup_feed,copied,A49,A59,move from immutable source,source field,address assigned to fuel_a.feed.level_2
+2.02,2.71,fuel_a.startup_time_percent,copied,A4C,A5A,move from immutable source,source field,address assigned to fuel_a.feed.level_5
+2.02,2.71,fuel_b.ash_dump_fan,copied,A67,A90,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.ash_dump_feed,copied,A68,A91,move from immutable source,source field,address assigned to fuel_a.convection_tc_25_percent
+2.02,2.71,fuel_b.ash_increment.level_1,copied,A5D,A80,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.ash_increment.level_2,copied,A5E,A81,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.ash_increment.level_3,copied,A5F,A82,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.ash_increment.level_4,copied,A60,A83,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.02,2.71,fuel_b.ash_increment.level_5,copied,A61,A84,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.02,2.71,fuel_b.ash_increment.level_6,copied,A62,A85,move from immutable source,source field,address assigned to fuel_a.ash_dump_time_percent
+2.02,2.71,fuel_b.ash_increment.level_7,copied,A63,A86,move from immutable source,source field,address assigned to fuel_a.ash_dump_heat_level
+2.02,2.71,fuel_b.ash_increment.level_8,copied,A64,A87,move from immutable source,source field,address assigned to fuel_a.ash_dump_target_percent
+2.02,2.71,fuel_b.fan.level_1,copied,A4D,A70,move from immutable source,source field,address assigned to fuel_a.feed.level_6
+2.02,2.71,fuel_b.fan.level_2,copied,A4E,A71,move from immutable source,source field,address assigned to fuel_a.feed.level_7
+2.02,2.71,fuel_b.fan.level_3,copied,A4F,A72,move from immutable source,source field,address assigned to fuel_a.feed.level_8
+2.02,2.71,fuel_b.fan.level_4,copied,A50,A73,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.02,2.71,fuel_b.fan.level_5,copied,A51,A74,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.02,2.71,fuel_b.fan.level_6,copied,A52,A75,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.02,2.71,fuel_b.fan.level_7,copied,A53,A76,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.02,2.71,fuel_b.fan.level_8,copied,A54,A77,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.02,2.71,fuel_b.feed.level_1,copied,A55,A78,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.02,2.71,fuel_b.feed.level_2,copied,A56,A79,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.02,2.71,fuel_b.feed.level_3,copied,A57,A7A,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.02,2.71,fuel_b.feed.level_4,copied,A58,A7B,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.02,2.71,fuel_b.feed.level_5,copied,A59,A7C,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.02,2.71,fuel_b.feed.level_6,copied,A5A,A7D,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.02,2.71,fuel_b.feed.level_7,copied,A5B,A7E,move from immutable source,source field,address assigned to fuel_a.igniter_time_percent
+2.02,2.71,fuel_b.feed.level_8,copied,A5C,A7F,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.startup_fan,copied,A65,A88,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.startup_feed,copied,A66,A89,move from immutable source,source field,retained bytes outside target fields
+2.02,2.71,fuel_b.startup_time_percent,copied,A69,A8A,move from immutable source,source field,address assigned to fuel_a.convection_tc_100_percent
+2.02,2.71,fuel_a.ash_dump_heat_level,defaulted,,A63,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.ash_dump_target_percent,defaulted,,A64,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.ash_dump_time_percent,defaulted,,A62,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.convection_tc_100_percent,defaulted,,A69,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.convection_tc_25_percent,defaulted,,A68,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.disable_auto_restart,defaulted,,A6E.1,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.igniter_time_percent,defaulted,,A5B,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.lean_burn_fan_percent,defaulted,,A6C,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.lean_burn_feed_percent,defaulted,,A6D,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.lean_burn_threshold_percent,defaulted,,A6B,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.ratio_ash_trimpot_mode,defaulted,,A6E.0,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_a.thermostat_heat_level,defaulted,,A6A,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.ash_dump_heat_level,defaulted,,A93,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.ash_dump_target_percent,defaulted,,A94,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.ash_dump_time_percent,defaulted,,A92,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.convection_tc_100_percent,defaulted,,A99,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.convection_tc_25_percent,defaulted,,A98,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.disable_auto_restart,defaulted,,A9E.1,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.igniter_time_percent,defaulted,,A8B,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.lean_burn_fan_percent,defaulted,,A9C,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.lean_burn_feed_percent,defaulted,,A9D,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.lean_burn_threshold_percent,defaulted,,A9B,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.ratio_ash_trimpot_mode,defaulted,,A9E.0,no source field,BixCheck 5.5.01 calculator,
+2.02,2.71,fuel_b.thermostat_heat_level,defaulted,,A9A,no source field,BixCheck 5.5.01 calculator,
+2.06,2.02,fuel_a.ash_dump_fan,copied,A60,A4A,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_4
+2.06,2.02,fuel_a.ash_dump_feed,copied,A61,A4B,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_5
+2.06,2.02,fuel_a.ash_increment.level_1,copied,A50,A40,move from immutable source,source field,address assigned to fuel_b.fan.level_4
+2.06,2.02,fuel_a.ash_increment.level_2,copied,A51,A41,move from immutable source,source field,address assigned to fuel_b.fan.level_5
+2.06,2.02,fuel_a.ash_increment.level_3,copied,A52,A42,move from immutable source,source field,address assigned to fuel_b.fan.level_6
+2.06,2.02,fuel_a.ash_increment.level_4,copied,A53,A43,move from immutable source,source field,address assigned to fuel_b.fan.level_7
+2.06,2.02,fuel_a.ash_increment.level_5,copied,A54,A44,move from immutable source,source field,address assigned to fuel_b.fan.level_8
+2.06,2.02,fuel_a.ash_increment.level_6,copied,A55,A45,move from immutable source,source field,address assigned to fuel_b.feed.level_1
+2.06,2.02,fuel_a.ash_increment.level_7,copied,A56,A46,move from immutable source,source field,address assigned to fuel_b.feed.level_2
+2.06,2.02,fuel_a.ash_increment.level_8,copied,A57,A47,move from immutable source,source field,address assigned to fuel_b.feed.level_3
+2.06,2.02,fuel_a.fan.level_1,copied,A40,A30,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.06,2.02,fuel_a.fan.level_2,copied,A41,A31,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.06,2.02,fuel_a.fan.level_3,copied,A42,A32,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.06,2.02,fuel_a.fan.level_4,copied,A43,A33,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.06,2.02,fuel_a.fan.level_5,copied,A44,A34,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.06,2.02,fuel_a.fan.level_6,copied,A45,A35,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.06,2.02,fuel_a.fan.level_7,copied,A46,A36,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.06,2.02,fuel_a.fan.level_8,copied,A47,A37,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.06,2.02,fuel_a.feed.level_1,copied,A48,A38,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.06,2.02,fuel_a.feed.level_2,copied,A49,A39,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.06,2.02,fuel_a.feed.level_3,copied,A4A,A3A,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.06,2.02,fuel_a.feed.level_4,copied,A4B,A3B,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.06,2.02,fuel_a.feed.level_5,copied,A4C,A3C,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.06,2.02,fuel_a.feed.level_6,copied,A4D,A3D,move from immutable source,source field,address assigned to fuel_b.fan.level_1
+2.06,2.02,fuel_a.feed.level_7,copied,A4E,A3E,move from immutable source,source field,address assigned to fuel_b.fan.level_2
+2.06,2.02,fuel_a.feed.level_8,copied,A4F,A3F,move from immutable source,source field,address assigned to fuel_b.fan.level_3
+2.06,2.02,fuel_a.startup_fan,copied,A58,A48,move from immutable source,source field,address assigned to fuel_b.feed.level_4
+2.06,2.02,fuel_a.startup_feed,copied,A59,A49,move from immutable source,source field,address assigned to fuel_b.feed.level_5
+2.06,2.02,fuel_a.startup_time_percent,copied,A5A,A4C,move from immutable source,source field,address assigned to fuel_b.feed.level_6
+2.06,2.02,fuel_b.ash_dump_fan,copied,A90,A67,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_dump_feed,copied,A91,A68,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_1,copied,A80,A5D,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_2,copied,A81,A5E,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_3,copied,A82,A5F,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_4,copied,A83,A60,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_5,copied,A84,A61,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_6,copied,A85,A62,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_7,copied,A86,A63,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_increment.level_8,copied,A87,A64,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_1,copied,A70,A4D,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_2,copied,A71,A4E,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_3,copied,A72,A4F,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_4,copied,A73,A50,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_5,copied,A74,A51,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_6,copied,A75,A52,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_7,copied,A76,A53,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.fan.level_8,copied,A77,A54,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_1,copied,A78,A55,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_2,copied,A79,A56,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_3,copied,A7A,A57,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_4,copied,A7B,A58,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_5,copied,A7C,A59,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_6,copied,A7D,A5A,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_7,copied,A7E,A5B,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.feed.level_8,copied,A7F,A5C,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.startup_fan,copied,A88,A65,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.startup_feed,copied,A89,A66,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_b.startup_time_percent,copied,A8A,A69,move from immutable source,source field,retained bytes outside target fields
+2.06,2.02,fuel_a.ash_dump_heat_level,dropped,A63,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_7
+2.06,2.02,fuel_a.ash_dump_target_percent,dropped,A64,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_8
+2.06,2.02,fuel_a.ash_dump_time_percent,dropped,A62,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_6
+2.06,2.02,fuel_a.convection_tc_100_percent,dropped,A69,,no target field,unmapped,address assigned to fuel_b.startup_time_percent
+2.06,2.02,fuel_a.convection_tc_25_percent,dropped,A68,,no target field,unmapped,address assigned to fuel_b.ash_dump_feed
+2.06,2.02,fuel_a.igniter_time_percent,dropped,A5B,,no target field,unmapped,address assigned to fuel_b.feed.level_7
+2.06,2.02,fuel_b.ash_dump_heat_level,dropped,A93,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_dump_target_percent,dropped,A94,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.ash_dump_time_percent,dropped,A92,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.convection_tc_100_percent,dropped,A99,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.convection_tc_25_percent,dropped,A98,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.igniter_time_percent,dropped,A8B,,no target field,unmapped,retained bytes outside target fields
+2.06,2.02,fuel_b.thermostat_heat_level,dropped,A9A,,no target field,unmapped,retained bytes outside target fields
+2.06,2.06,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.06,2.06,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.06,2.06,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.06,2.06,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.06,2.06,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.06,2.06,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.06,2.06,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.06,2.06,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.06,2.06,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.06,2.06,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.06,2.06,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.06,2.06,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.06,2.06,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.06,2.06,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.06,2.06,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.06,2.06,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.06,2.06,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.06,2.06,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.06,2.06,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.06,2.06,fuel_b.thermostat_heat_level,copied,A9A,A9A,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.06,2.70,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.06,2.70,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.06,2.70,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.06,2.70,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.06,2.70,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.06,2.70,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.06,2.70,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.06,2.70,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.06,2.70,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.06,2.70,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.06,2.70,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.06,2.70,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.06,2.70,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.06,2.70,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.06,2.70,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.06,2.70,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.06,2.70,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.06,2.70,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.06,2.70,fuel_a.disable_auto_restart,defaulted,,A6E.1,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_a.lean_burn_fan_percent,defaulted,,A6C,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_a.lean_burn_feed_percent,defaulted,,A6D,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_a.lean_burn_threshold_percent,defaulted,,A6B,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_a.ratio_ash_trimpot_mode,defaulted,,A6E.0,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_a.thermostat_heat_level,defaulted,,A6A,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.disable_auto_restart,defaulted,,A9E.1,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.lean_burn_fan_percent,defaulted,,A9C,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.lean_burn_feed_percent,defaulted,,A9D,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.lean_burn_threshold_percent,defaulted,,A9B,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.ratio_ash_trimpot_mode,defaulted,,A9E.0,no source field,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.thermostat_heat_level,defaulted,,A9A,05 / 07 meaning unresolved,BixCheck 5.5.00 calculator,
+2.06,2.70,fuel_b.thermostat_heat_level,dropped,A9A,,05 / 07 meaning unresolved,unmapped,replaced by destination default
+2.06,2.71,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.06,2.71,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.06,2.71,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.06,2.71,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.06,2.71,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.06,2.71,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.06,2.71,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.06,2.71,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.06,2.71,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.06,2.71,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.06,2.71,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.06,2.71,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.06,2.71,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.06,2.71,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.06,2.71,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.06,2.71,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.06,2.71,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.06,2.71,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.06,2.71,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.06,2.71,fuel_a.disable_auto_restart,defaulted,,A6E.1,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_a.lean_burn_fan_percent,defaulted,,A6C,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_a.lean_burn_feed_percent,defaulted,,A6D,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_a.lean_burn_threshold_percent,defaulted,,A6B,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_a.ratio_ash_trimpot_mode,defaulted,,A6E.0,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_a.thermostat_heat_level,defaulted,,A6A,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.disable_auto_restart,defaulted,,A9E.1,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.lean_burn_fan_percent,defaulted,,A9C,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.lean_burn_feed_percent,defaulted,,A9D,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.lean_burn_threshold_percent,defaulted,,A9B,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.ratio_ash_trimpot_mode,defaulted,,A9E.0,no source field,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.thermostat_heat_level,defaulted,,A9A,05 / 07 meaning unresolved,BixCheck 5.5.01 calculator,
+2.06,2.71,fuel_b.thermostat_heat_level,dropped,A9A,,05 / 07 meaning unresolved,unmapped,replaced by destination default
+2.70,2.02,fuel_a.ash_dump_fan,copied,A60,A4A,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_4
+2.70,2.02,fuel_a.ash_dump_feed,copied,A61,A4B,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_5
+2.70,2.02,fuel_a.ash_increment.level_1,copied,A50,A40,move from immutable source,source field,address assigned to fuel_b.fan.level_4
+2.70,2.02,fuel_a.ash_increment.level_2,copied,A51,A41,move from immutable source,source field,address assigned to fuel_b.fan.level_5
+2.70,2.02,fuel_a.ash_increment.level_3,copied,A52,A42,move from immutable source,source field,address assigned to fuel_b.fan.level_6
+2.70,2.02,fuel_a.ash_increment.level_4,copied,A53,A43,move from immutable source,source field,address assigned to fuel_b.fan.level_7
+2.70,2.02,fuel_a.ash_increment.level_5,copied,A54,A44,move from immutable source,source field,address assigned to fuel_b.fan.level_8
+2.70,2.02,fuel_a.ash_increment.level_6,copied,A55,A45,move from immutable source,source field,address assigned to fuel_b.feed.level_1
+2.70,2.02,fuel_a.ash_increment.level_7,copied,A56,A46,move from immutable source,source field,address assigned to fuel_b.feed.level_2
+2.70,2.02,fuel_a.ash_increment.level_8,copied,A57,A47,move from immutable source,source field,address assigned to fuel_b.feed.level_3
+2.70,2.02,fuel_a.fan.level_1,copied,A40,A30,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.70,2.02,fuel_a.fan.level_2,copied,A41,A31,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.70,2.02,fuel_a.fan.level_3,copied,A42,A32,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.70,2.02,fuel_a.fan.level_4,copied,A43,A33,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.70,2.02,fuel_a.fan.level_5,copied,A44,A34,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.70,2.02,fuel_a.fan.level_6,copied,A45,A35,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.70,2.02,fuel_a.fan.level_7,copied,A46,A36,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.70,2.02,fuel_a.fan.level_8,copied,A47,A37,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.70,2.02,fuel_a.feed.level_1,copied,A48,A38,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.70,2.02,fuel_a.feed.level_2,copied,A49,A39,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.70,2.02,fuel_a.feed.level_3,copied,A4A,A3A,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.70,2.02,fuel_a.feed.level_4,copied,A4B,A3B,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.70,2.02,fuel_a.feed.level_5,copied,A4C,A3C,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.70,2.02,fuel_a.feed.level_6,copied,A4D,A3D,move from immutable source,source field,address assigned to fuel_b.fan.level_1
+2.70,2.02,fuel_a.feed.level_7,copied,A4E,A3E,move from immutable source,source field,address assigned to fuel_b.fan.level_2
+2.70,2.02,fuel_a.feed.level_8,copied,A4F,A3F,move from immutable source,source field,address assigned to fuel_b.fan.level_3
+2.70,2.02,fuel_a.startup_fan,copied,A58,A48,move from immutable source,source field,address assigned to fuel_b.feed.level_4
+2.70,2.02,fuel_a.startup_feed,copied,A59,A49,move from immutable source,source field,address assigned to fuel_b.feed.level_5
+2.70,2.02,fuel_a.startup_time_percent,copied,A5A,A4C,move from immutable source,source field,address assigned to fuel_b.feed.level_6
+2.70,2.02,fuel_b.ash_dump_fan,copied,A90,A67,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_dump_feed,copied,A91,A68,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_1,copied,A80,A5D,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_2,copied,A81,A5E,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_3,copied,A82,A5F,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_4,copied,A83,A60,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_5,copied,A84,A61,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_6,copied,A85,A62,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_7,copied,A86,A63,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_increment.level_8,copied,A87,A64,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_1,copied,A70,A4D,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_2,copied,A71,A4E,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_3,copied,A72,A4F,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_4,copied,A73,A50,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_5,copied,A74,A51,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_6,copied,A75,A52,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_7,copied,A76,A53,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.fan.level_8,copied,A77,A54,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_1,copied,A78,A55,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_2,copied,A79,A56,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_3,copied,A7A,A57,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_4,copied,A7B,A58,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_5,copied,A7C,A59,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_6,copied,A7D,A5A,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_7,copied,A7E,A5B,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.feed.level_8,copied,A7F,A5C,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.startup_fan,copied,A88,A65,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.startup_feed,copied,A89,A66,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_b.startup_time_percent,copied,A8A,A69,move from immutable source,source field,retained bytes outside target fields
+2.70,2.02,fuel_a.ash_dump_heat_level,dropped,A63,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_7
+2.70,2.02,fuel_a.ash_dump_target_percent,dropped,A64,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_8
+2.70,2.02,fuel_a.ash_dump_time_percent,dropped,A62,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_6
+2.70,2.02,fuel_a.convection_tc_100_percent,dropped,A69,,no target field,unmapped,address assigned to fuel_b.startup_time_percent
+2.70,2.02,fuel_a.convection_tc_25_percent,dropped,A68,,no target field,unmapped,address assigned to fuel_b.ash_dump_feed
+2.70,2.02,fuel_a.disable_auto_restart,dropped,A6E.1,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_a.igniter_time_percent,dropped,A5B,,no target field,unmapped,address assigned to fuel_b.feed.level_7
+2.70,2.02,fuel_a.lean_burn_fan_percent,dropped,A6C,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_a.lean_burn_feed_percent,dropped,A6D,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_a.lean_burn_threshold_percent,dropped,A6B,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_a.ratio_ash_trimpot_mode,dropped,A6E.0,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_a.thermostat_heat_level,dropped,A6A,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_dump_heat_level,dropped,A93,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_dump_target_percent,dropped,A94,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.ash_dump_time_percent,dropped,A92,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.convection_tc_100_percent,dropped,A99,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.convection_tc_25_percent,dropped,A98,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.disable_auto_restart,dropped,A9E.1,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.igniter_time_percent,dropped,A8B,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.lean_burn_fan_percent,dropped,A9C,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.lean_burn_feed_percent,dropped,A9D,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.lean_burn_threshold_percent,dropped,A9B,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.ratio_ash_trimpot_mode,dropped,A9E.0,,no target field,unmapped,retained bytes outside target fields
+2.70,2.02,fuel_b.thermostat_heat_level,dropped,A9A,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.70,2.06,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.70,2.06,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.70,2.06,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.70,2.06,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.70,2.06,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.70,2.06,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.70,2.06,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.70,2.06,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.70,2.06,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.70,2.06,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.70,2.06,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.70,2.06,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.70,2.06,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.70,2.06,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.70,2.06,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.70,2.06,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.70,2.06,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.70,2.06,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.70,2.06,fuel_b.thermostat_heat_level,defaulted,,A9A,05 / 07 meaning unresolved,2.06 archived marker,
+2.70,2.06,fuel_a.disable_auto_restart,dropped,A6E.1,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.lean_burn_fan_percent,dropped,A6C,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.lean_burn_feed_percent,dropped,A6D,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.lean_burn_threshold_percent,dropped,A6B,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.ratio_ash_trimpot_mode,dropped,A6E.0,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_a.thermostat_heat_level,dropped,A6A,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.disable_auto_restart,dropped,A9E.1,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.lean_burn_fan_percent,dropped,A9C,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.lean_burn_feed_percent,dropped,A9D,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.lean_burn_threshold_percent,dropped,A9B,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.ratio_ash_trimpot_mode,dropped,A9E.0,,no target field,unmapped,retained bytes outside target fields
+2.70,2.06,fuel_b.thermostat_heat_level,dropped,A9A,,05 / 07 meaning unresolved,unmapped,replaced by destination default
+2.70,2.70,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.70,2.70,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.70,2.70,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.70,2.70,fuel_a.disable_auto_restart,copied,A6E.1,A6E.1,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.70,2.70,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.70,2.70,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.70,2.70,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.70,2.70,fuel_a.lean_burn_fan_percent,copied,A6C,A6C,same location,source field,same slot preserved
+2.70,2.70,fuel_a.lean_burn_feed_percent,copied,A6D,A6D,same location,source field,same slot preserved
+2.70,2.70,fuel_a.lean_burn_threshold_percent,copied,A6B,A6B,same location,source field,same slot preserved
+2.70,2.70,fuel_a.ratio_ash_trimpot_mode,copied,A6E.0,A6E.0,same location,source field,same slot preserved
+2.70,2.70,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.70,2.70,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.70,2.70,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.70,2.70,fuel_a.thermostat_heat_level,copied,A6A,A6A,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.70,2.70,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.70,2.70,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.70,2.70,fuel_b.disable_auto_restart,copied,A9E.1,A9E.1,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.70,2.70,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.70,2.70,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.70,2.70,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.70,2.70,fuel_b.lean_burn_fan_percent,copied,A9C,A9C,same location,source field,same slot preserved
+2.70,2.70,fuel_b.lean_burn_feed_percent,copied,A9D,A9D,same location,source field,same slot preserved
+2.70,2.70,fuel_b.lean_burn_threshold_percent,copied,A9B,A9B,same location,source field,same slot preserved
+2.70,2.70,fuel_b.ratio_ash_trimpot_mode,copied,A9E.0,A9E.0,same location,source field,same slot preserved
+2.70,2.70,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.70,2.70,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.70,2.70,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.70,2.70,fuel_b.thermostat_heat_level,copied,A9A,A9A,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.70,2.71,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.70,2.71,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.70,2.71,fuel_a.disable_auto_restart,copied,A6E.1,A6E.1,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.70,2.71,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.70,2.71,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.70,2.71,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.70,2.71,fuel_a.lean_burn_fan_percent,copied,A6C,A6C,same location,source field,same slot preserved
+2.70,2.71,fuel_a.lean_burn_feed_percent,copied,A6D,A6D,same location,source field,same slot preserved
+2.70,2.71,fuel_a.lean_burn_threshold_percent,copied,A6B,A6B,same location,source field,same slot preserved
+2.70,2.71,fuel_a.ratio_ash_trimpot_mode,copied,A6E.0,A6E.0,same location,source field,same slot preserved
+2.70,2.71,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.70,2.71,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.70,2.71,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.70,2.71,fuel_a.thermostat_heat_level,copied,A6A,A6A,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.70,2.71,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.70,2.71,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.70,2.71,fuel_b.disable_auto_restart,copied,A9E.1,A9E.1,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.70,2.71,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.70,2.71,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.70,2.71,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.70,2.71,fuel_b.lean_burn_fan_percent,copied,A9C,A9C,same location,source field,same slot preserved
+2.70,2.71,fuel_b.lean_burn_feed_percent,copied,A9D,A9D,same location,source field,same slot preserved
+2.70,2.71,fuel_b.lean_burn_threshold_percent,copied,A9B,A9B,same location,source field,same slot preserved
+2.70,2.71,fuel_b.ratio_ash_trimpot_mode,copied,A9E.0,A9E.0,same location,source field,same slot preserved
+2.70,2.71,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.70,2.71,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.70,2.71,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.70,2.71,fuel_b.thermostat_heat_level,copied,A9A,A9A,same location,source field,same slot preserved
+2.71,2.02,fuel_a.ash_dump_fan,copied,A60,A4A,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_4
+2.71,2.02,fuel_a.ash_dump_feed,copied,A61,A4B,move from immutable source,source field,address assigned to fuel_b.ash_increment.level_5
+2.71,2.02,fuel_a.ash_increment.level_1,copied,A50,A40,move from immutable source,source field,address assigned to fuel_b.fan.level_4
+2.71,2.02,fuel_a.ash_increment.level_2,copied,A51,A41,move from immutable source,source field,address assigned to fuel_b.fan.level_5
+2.71,2.02,fuel_a.ash_increment.level_3,copied,A52,A42,move from immutable source,source field,address assigned to fuel_b.fan.level_6
+2.71,2.02,fuel_a.ash_increment.level_4,copied,A53,A43,move from immutable source,source field,address assigned to fuel_b.fan.level_7
+2.71,2.02,fuel_a.ash_increment.level_5,copied,A54,A44,move from immutable source,source field,address assigned to fuel_b.fan.level_8
+2.71,2.02,fuel_a.ash_increment.level_6,copied,A55,A45,move from immutable source,source field,address assigned to fuel_b.feed.level_1
+2.71,2.02,fuel_a.ash_increment.level_7,copied,A56,A46,move from immutable source,source field,address assigned to fuel_b.feed.level_2
+2.71,2.02,fuel_a.ash_increment.level_8,copied,A57,A47,move from immutable source,source field,address assigned to fuel_b.feed.level_3
+2.71,2.02,fuel_a.fan.level_1,copied,A40,A30,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_1
+2.71,2.02,fuel_a.fan.level_2,copied,A41,A31,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_2
+2.71,2.02,fuel_a.fan.level_3,copied,A42,A32,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_3
+2.71,2.02,fuel_a.fan.level_4,copied,A43,A33,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_4
+2.71,2.02,fuel_a.fan.level_5,copied,A44,A34,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_5
+2.71,2.02,fuel_a.fan.level_6,copied,A45,A35,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_6
+2.71,2.02,fuel_a.fan.level_7,copied,A46,A36,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_7
+2.71,2.02,fuel_a.fan.level_8,copied,A47,A37,move from immutable source,source field,address assigned to fuel_a.ash_increment.level_8
+2.71,2.02,fuel_a.feed.level_1,copied,A48,A38,move from immutable source,source field,address assigned to fuel_a.startup_fan
+2.71,2.02,fuel_a.feed.level_2,copied,A49,A39,move from immutable source,source field,address assigned to fuel_a.startup_feed
+2.71,2.02,fuel_a.feed.level_3,copied,A4A,A3A,move from immutable source,source field,address assigned to fuel_a.ash_dump_fan
+2.71,2.02,fuel_a.feed.level_4,copied,A4B,A3B,move from immutable source,source field,address assigned to fuel_a.ash_dump_feed
+2.71,2.02,fuel_a.feed.level_5,copied,A4C,A3C,move from immutable source,source field,address assigned to fuel_a.startup_time_percent
+2.71,2.02,fuel_a.feed.level_6,copied,A4D,A3D,move from immutable source,source field,address assigned to fuel_b.fan.level_1
+2.71,2.02,fuel_a.feed.level_7,copied,A4E,A3E,move from immutable source,source field,address assigned to fuel_b.fan.level_2
+2.71,2.02,fuel_a.feed.level_8,copied,A4F,A3F,move from immutable source,source field,address assigned to fuel_b.fan.level_3
+2.71,2.02,fuel_a.startup_fan,copied,A58,A48,move from immutable source,source field,address assigned to fuel_b.feed.level_4
+2.71,2.02,fuel_a.startup_feed,copied,A59,A49,move from immutable source,source field,address assigned to fuel_b.feed.level_5
+2.71,2.02,fuel_a.startup_time_percent,copied,A5A,A4C,move from immutable source,source field,address assigned to fuel_b.feed.level_6
+2.71,2.02,fuel_b.ash_dump_fan,copied,A90,A67,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_dump_feed,copied,A91,A68,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_1,copied,A80,A5D,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_2,copied,A81,A5E,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_3,copied,A82,A5F,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_4,copied,A83,A60,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_5,copied,A84,A61,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_6,copied,A85,A62,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_7,copied,A86,A63,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_increment.level_8,copied,A87,A64,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_1,copied,A70,A4D,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_2,copied,A71,A4E,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_3,copied,A72,A4F,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_4,copied,A73,A50,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_5,copied,A74,A51,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_6,copied,A75,A52,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_7,copied,A76,A53,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.fan.level_8,copied,A77,A54,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_1,copied,A78,A55,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_2,copied,A79,A56,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_3,copied,A7A,A57,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_4,copied,A7B,A58,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_5,copied,A7C,A59,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_6,copied,A7D,A5A,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_7,copied,A7E,A5B,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.feed.level_8,copied,A7F,A5C,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.startup_fan,copied,A88,A65,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.startup_feed,copied,A89,A66,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_b.startup_time_percent,copied,A8A,A69,move from immutable source,source field,retained bytes outside target fields
+2.71,2.02,fuel_a.ash_dump_heat_level,dropped,A63,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_7
+2.71,2.02,fuel_a.ash_dump_target_percent,dropped,A64,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_8
+2.71,2.02,fuel_a.ash_dump_time_percent,dropped,A62,,no target field,unmapped,address assigned to fuel_b.ash_increment.level_6
+2.71,2.02,fuel_a.convection_tc_100_percent,dropped,A69,,no target field,unmapped,address assigned to fuel_b.startup_time_percent
+2.71,2.02,fuel_a.convection_tc_25_percent,dropped,A68,,no target field,unmapped,address assigned to fuel_b.ash_dump_feed
+2.71,2.02,fuel_a.disable_auto_restart,dropped,A6E.1,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_a.igniter_time_percent,dropped,A5B,,no target field,unmapped,address assigned to fuel_b.feed.level_7
+2.71,2.02,fuel_a.lean_burn_fan_percent,dropped,A6C,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_a.lean_burn_feed_percent,dropped,A6D,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_a.lean_burn_threshold_percent,dropped,A6B,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_a.ratio_ash_trimpot_mode,dropped,A6E.0,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_a.thermostat_heat_level,dropped,A6A,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_dump_heat_level,dropped,A93,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_dump_target_percent,dropped,A94,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.ash_dump_time_percent,dropped,A92,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.convection_tc_100_percent,dropped,A99,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.convection_tc_25_percent,dropped,A98,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.disable_auto_restart,dropped,A9E.1,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.igniter_time_percent,dropped,A8B,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.lean_burn_fan_percent,dropped,A9C,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.lean_burn_feed_percent,dropped,A9D,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.lean_burn_threshold_percent,dropped,A9B,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.ratio_ash_trimpot_mode,dropped,A9E.0,,no target field,unmapped,retained bytes outside target fields
+2.71,2.02,fuel_b.thermostat_heat_level,dropped,A9A,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.71,2.06,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.71,2.06,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.71,2.06,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.71,2.06,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.71,2.06,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.71,2.06,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.71,2.06,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.71,2.06,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.71,2.06,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.71,2.06,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.71,2.06,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.71,2.06,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.71,2.06,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.71,2.06,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.71,2.06,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.71,2.06,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.71,2.06,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.71,2.06,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.71,2.06,fuel_b.thermostat_heat_level,defaulted,,A9A,05 / 07 meaning unresolved,2.06 archived marker,
+2.71,2.06,fuel_a.disable_auto_restart,dropped,A6E.1,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.lean_burn_fan_percent,dropped,A6C,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.lean_burn_feed_percent,dropped,A6D,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.lean_burn_threshold_percent,dropped,A6B,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.ratio_ash_trimpot_mode,dropped,A6E.0,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_a.thermostat_heat_level,dropped,A6A,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.disable_auto_restart,dropped,A9E.1,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.lean_burn_fan_percent,dropped,A9C,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.lean_burn_feed_percent,dropped,A9D,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.lean_burn_threshold_percent,dropped,A9B,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.ratio_ash_trimpot_mode,dropped,A9E.0,,no target field,unmapped,retained bytes outside target fields
+2.71,2.06,fuel_b.thermostat_heat_level,dropped,A9A,,05 / 07 meaning unresolved,unmapped,replaced by destination default
+2.71,2.70,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.71,2.70,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.71,2.70,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.71,2.70,fuel_a.disable_auto_restart,copied,A6E.1,A6E.1,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.71,2.70,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.71,2.70,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.71,2.70,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.71,2.70,fuel_a.lean_burn_fan_percent,copied,A6C,A6C,same location,source field,same slot preserved
+2.71,2.70,fuel_a.lean_burn_feed_percent,copied,A6D,A6D,same location,source field,same slot preserved
+2.71,2.70,fuel_a.lean_burn_threshold_percent,copied,A6B,A6B,same location,source field,same slot preserved
+2.71,2.70,fuel_a.ratio_ash_trimpot_mode,copied,A6E.0,A6E.0,same location,source field,same slot preserved
+2.71,2.70,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.71,2.70,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.71,2.70,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.71,2.70,fuel_a.thermostat_heat_level,copied,A6A,A6A,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.71,2.70,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.71,2.70,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.71,2.70,fuel_b.disable_auto_restart,copied,A9E.1,A9E.1,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.71,2.70,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.71,2.70,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.71,2.70,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.71,2.70,fuel_b.lean_burn_fan_percent,copied,A9C,A9C,same location,source field,same slot preserved
+2.71,2.70,fuel_b.lean_burn_feed_percent,copied,A9D,A9D,same location,source field,same slot preserved
+2.71,2.70,fuel_b.lean_burn_threshold_percent,copied,A9B,A9B,same location,source field,same slot preserved
+2.71,2.70,fuel_b.ratio_ash_trimpot_mode,copied,A9E.0,A9E.0,same location,source field,same slot preserved
+2.71,2.70,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.71,2.70,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.71,2.70,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.71,2.70,fuel_b.thermostat_heat_level,copied,A9A,A9A,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_dump_fan,copied,A60,A60,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_dump_feed,copied,A61,A61,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_dump_heat_level,copied,A63,A63,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_dump_target_percent,copied,A64,A64,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_dump_time_percent,copied,A62,A62,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_1,copied,A50,A50,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_2,copied,A51,A51,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_3,copied,A52,A52,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_4,copied,A53,A53,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_5,copied,A54,A54,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_6,copied,A55,A55,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_7,copied,A56,A56,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ash_increment.level_8,copied,A57,A57,same location,source field,same slot preserved
+2.71,2.71,fuel_a.convection_tc_100_percent,copied,A69,A69,same location,source field,same slot preserved
+2.71,2.71,fuel_a.convection_tc_25_percent,copied,A68,A68,same location,source field,same slot preserved
+2.71,2.71,fuel_a.disable_auto_restart,copied,A6E.1,A6E.1,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_1,copied,A40,A40,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_2,copied,A41,A41,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_3,copied,A42,A42,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_4,copied,A43,A43,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_5,copied,A44,A44,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_6,copied,A45,A45,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_7,copied,A46,A46,same location,source field,same slot preserved
+2.71,2.71,fuel_a.fan.level_8,copied,A47,A47,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_1,copied,A48,A48,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_2,copied,A49,A49,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_3,copied,A4A,A4A,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_4,copied,A4B,A4B,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_5,copied,A4C,A4C,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_6,copied,A4D,A4D,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_7,copied,A4E,A4E,same location,source field,same slot preserved
+2.71,2.71,fuel_a.feed.level_8,copied,A4F,A4F,same location,source field,same slot preserved
+2.71,2.71,fuel_a.igniter_time_percent,copied,A5B,A5B,same location,source field,same slot preserved
+2.71,2.71,fuel_a.lean_burn_fan_percent,copied,A6C,A6C,same location,source field,same slot preserved
+2.71,2.71,fuel_a.lean_burn_feed_percent,copied,A6D,A6D,same location,source field,same slot preserved
+2.71,2.71,fuel_a.lean_burn_threshold_percent,copied,A6B,A6B,same location,source field,same slot preserved
+2.71,2.71,fuel_a.ratio_ash_trimpot_mode,copied,A6E.0,A6E.0,same location,source field,same slot preserved
+2.71,2.71,fuel_a.startup_fan,copied,A58,A58,same location,source field,same slot preserved
+2.71,2.71,fuel_a.startup_feed,copied,A59,A59,same location,source field,same slot preserved
+2.71,2.71,fuel_a.startup_time_percent,copied,A5A,A5A,same location,source field,same slot preserved
+2.71,2.71,fuel_a.thermostat_heat_level,copied,A6A,A6A,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_dump_fan,copied,A90,A90,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_dump_feed,copied,A91,A91,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_dump_heat_level,copied,A93,A93,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_dump_target_percent,copied,A94,A94,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_dump_time_percent,copied,A92,A92,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_1,copied,A80,A80,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_2,copied,A81,A81,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_3,copied,A82,A82,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_4,copied,A83,A83,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_5,copied,A84,A84,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_6,copied,A85,A85,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_7,copied,A86,A86,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ash_increment.level_8,copied,A87,A87,same location,source field,same slot preserved
+2.71,2.71,fuel_b.convection_tc_100_percent,copied,A99,A99,same location,source field,same slot preserved
+2.71,2.71,fuel_b.convection_tc_25_percent,copied,A98,A98,same location,source field,same slot preserved
+2.71,2.71,fuel_b.disable_auto_restart,copied,A9E.1,A9E.1,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_1,copied,A70,A70,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_2,copied,A71,A71,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_3,copied,A72,A72,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_4,copied,A73,A73,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_5,copied,A74,A74,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_6,copied,A75,A75,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_7,copied,A76,A76,same location,source field,same slot preserved
+2.71,2.71,fuel_b.fan.level_8,copied,A77,A77,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_1,copied,A78,A78,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_2,copied,A79,A79,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_3,copied,A7A,A7A,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_4,copied,A7B,A7B,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_5,copied,A7C,A7C,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_6,copied,A7D,A7D,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_7,copied,A7E,A7E,same location,source field,same slot preserved
+2.71,2.71,fuel_b.feed.level_8,copied,A7F,A7F,same location,source field,same slot preserved
+2.71,2.71,fuel_b.igniter_time_percent,copied,A8B,A8B,same location,source field,same slot preserved
+2.71,2.71,fuel_b.lean_burn_fan_percent,copied,A9C,A9C,same location,source field,same slot preserved
+2.71,2.71,fuel_b.lean_burn_feed_percent,copied,A9D,A9D,same location,source field,same slot preserved
+2.71,2.71,fuel_b.lean_burn_threshold_percent,copied,A9B,A9B,same location,source field,same slot preserved
+2.71,2.71,fuel_b.ratio_ash_trimpot_mode,copied,A9E.0,A9E.0,same location,source field,same slot preserved
+2.71,2.71,fuel_b.startup_fan,copied,A88,A88,same location,source field,same slot preserved
+2.71,2.71,fuel_b.startup_feed,copied,A89,A89,same location,source field,same slot preserved
+2.71,2.71,fuel_b.startup_time_percent,copied,A8A,A8A,same location,source field,same slot preserved
+2.71,2.71,fuel_b.thermostat_heat_level,copied,A9A,A9A,same location,source field,same slot preserved

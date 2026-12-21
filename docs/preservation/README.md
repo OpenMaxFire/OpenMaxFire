@@ -22,6 +22,50 @@ records how each copy was obtained.
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
+## Firmware preservation guide
+
+**20 December 2026.** The public software checkpoint and later private
+bench builds have different capabilities. The records below describe
+what was observed on each. No new program, controller dump or flashing
+permission accompanies these notes.
+
+| Question | Start here |
+| --- | --- |
+| Which image do I have and what is missing? | [Image types, physical addresses and seven logical application fingerprints](image-identity.md) · [Stock fingerprints CSV](stock-applications.csv) |
+| Which originals and reconstructions survive? | [2.02 and 2.06 provenance, reconstructed Downloader, reader experiment and adapter studies](archive-review.md) |
+| What changed in the bootloader and the custom application? | [OMF1, H1, OMF-BL v1.0–1.2 and OMF-CFW revisions 1–5](custom-firmware.md) |
+| Which settings will change between releases? | [Layouts, bit fields, exceptions and conversion matrix](settings-map.md) · [By field](field-crosswalk.csv) · [By address](address-crosswalk.csv) |
+| What does a missed reply mean? | [Stock protocol, checksum failure, receiver evidence and reconnect diagnosis](serial-evidence.md) |
+| Which private build produced this file or screen? | [Service history, backup and verification records, Preview 12 software checks](../app/service-history.md) |
+| What worked on a physical controller? | [Stock, custom, recovery and FTDI-only results](qualification.md) · [Preview 3–11 operations and independent comparisons](../app/preview-bench-20261220.md) |
+
+For original analysis by application, see [2.02](../reverse-engineering/firmware-2.02-recovery.md),
+[2.06](../reverse-engineering/firmware-2.06.md),
+[2.70](../reverse-engineering/firmware-2.70.md) and
+[2.71](../reverse-engineering/firmware-2.71.md).
+The [BixCheck comparison](../reverse-engineering/bixcheck-comparison.md),
+[configuration study](../reverse-engineering/configuration-reports.md) and
+[control-flow research](../reverse-engineering/control-firmware.md)
+describe the differences behind the version numbers.
+
+### Source and evidence boundaries
+
+The review compared the public archive at `86fb7a9` with the original
+analysis folders, later research snapshots, reconstructed packages,
+validation reports, maintenance notes, bench journals and retained
+programmer exports. Duplicate packages and copied reports count once.
+Plans and screenshots are leads. Model trials are labeled separately
+from operator observations, service receipts and independent comparisons.
+Conflicting evidence and missing stages remain visible.
+
+The earlier reviews preserve [initial stock transfers](https://github.com/OpenMaxFire/OpenMaxFire/pull/5),
+[programming and recovery](https://github.com/OpenMaxFire/OpenMaxFire/pull/6),
+[EEPROM research](https://github.com/OpenMaxFire/OpenMaxFire/pull/7),
+[format 05 qualification](https://github.com/OpenMaxFire/OpenMaxFire/pull/8)
+and [Pass Two](https://github.com/OpenMaxFire/OpenMaxFire/pull/9).
+These records overlap. A report, a matching backup, a repeat comparison
+and a later package containing the same report can all refer to one write.
+
 ## Factory service documents
 
 The [MaxFire repair-kit archive entry](../manuals/maxfire-repair-kit-instructions.md)

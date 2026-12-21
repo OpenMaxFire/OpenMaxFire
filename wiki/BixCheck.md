@@ -5,11 +5,15 @@ BixCheck is Bixby’s Windows service program. **Match the program to the contro
 | BixCheck | Application | What to know |
 | --- | --- | --- |
 | No verified pairing | 2.02 | Format 04 has a different telemetry map. Use the recovered firmware and recordings as references. |
-| 5.0.21 | 2.06 | Format 05, 9,600 baud, 71 named fuel settings. The vendor package includes a separate Downloader image. |
+| 5.0.21 | 2.06 | Format 05, 9,600 baud, 71 named fuel settings, 70 in the normal editor. The vendor package includes a separate Downloader image. |
 | 5.5.00 | 2.70 | Format 07, 82 settings. Selectable host speed. The application normally uses 19,200 baud. Includes the 2.70 payload. |
 | 5.5.01 | 2.71 | Same format number, four additional PC telemetry records and a Wheat choice in place of the 2% ash Biomass preset. Includes the 2.71 payload. |
 
 **Why four additional records but only one more T field?** BixCheck can log derived values and data from auxiliary messages. Its table sizes of 30, 30 and 34 include entries that have no matching T number. See [flue history](Flue-monitor.md).
+
+## Can I trust a printed report for Fuel B?
+
+**Check the original settings backup for the two Fuel B convection points.** All three Factory Checkout reports request Fuel A’s values again on the Fuel B fan-speed line. This finding is specific to that report. The [report comparison](../reverse-engineering/eeprom/references/bixcheck/README.md) explains what each type of file contains.
 
 ## Where did that BixCheck function go?
 

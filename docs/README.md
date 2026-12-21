@@ -20,6 +20,22 @@ files remain under `preservation/original/`; raw live evidence remains under
 `research/live/`; generated disassemblies and tables remain under
 `reverse-engineering/`.
 
+## Testing and simulation
+
+[Start with the results by task](../wiki/Test-results.md) or
+[open the complete testing record](research-record/README.md).
+The [run index](research-record/test-records.md) separates
+failed attempts, skipped tests and earlier releases from the final
+[Preview 12 comparison](research-record/preview-12.md).
+
+## Firmware and bench evidence
+
+The [preservation guide](preservation/README.md#firmware-preservation-guide)
+connects original images, custom applications and loaders, EEPROM lookup
+tables, the physical transfer matrix and the [December 20 preview
+results](app/preview-bench-20261220.md). It distinguishes the public app
+from subsequent private experiments.
+
 ## Start here
 
 - [Use OpenMaxFire](app/README.md) in a native window, local browser or terminal.
@@ -37,7 +53,13 @@ files remain under `preservation/original/`; raw live evidence remains under
 | [Research status](STATUS.md) | Established facts, evidence levels, unresolved questions, and current safety boundary |
 | [Project roadmap](ROADMAP.md) | Preservation, software, minimal/combined service hardware, and paused full-controller work |
 | [Research log](RESEARCH_LOG.md) | Chronological record of findings and implementation milestones |
-| [Latest isolated-cable evidence](../research/live/2026-09-09-isolated-cable/README.md) | Live 2.06 identity/monitor/EEPROM result, rejected RTS/diode reset branch, raw hashes, and evidence limits |
+| [Pass Two bench results](app/pass-two-20261220.md) | Stock FTDI upgrade and downgrade, OMF-BL program readback, host settings checks and J5 recovery |
+| [December 20 stock qualification](app/stock-qualification-20261220.md) | Format 05 crossings and completion of the 16-pair stock matrix on one spare |
+| [December 19–20 programming report](app/programming-20261219.md) | Stock and custom J3 transfers, independent J5 comparisons and recovery |
+| [December 19 preliminary qualification](app/qualification-20261219.md) | Read-only checks and previews before programming |
+| [December 19 stock loader results](app/stock-j3-20261219.md) | Three J3 transfers, full J5 comparisons, cold starts and intermittent 2.70 settings reads |
+| [Earlier December 19 bench results](app/validation-20261219.md) | OMF-BL v1.1 transfer, settings checksum failure and receiver investigation |
+| [September isolated-cable evidence](../research/live/2026-09-09-isolated-cable/README.md) | Live 2.06 identity/monitor/EEPROM result, rejected RTS/diode reset branch, raw hashes, and evidence limits |
 | [Minimal J3 service/loader cable](../hardware/openmaxfire-j3-service-cable/README.md) | Selected P0 prototype: target-powered ADuM1201 UART isolation, no J5 lead, and manual target reset |
 | [Combined service-adapter package](../hardware/openmaxfire-service-adapter/README.md) | Larger protected J3 plus direct J5/PICkit option |
 | [Full-controller hardware checkpoint](../hardware/openmaxfire-controller/CURRENT_STATUS.md) | Rev A scope, corrected routing metrics, export safeguards, and remaining fabrication gates |
@@ -92,6 +114,15 @@ and safety rules belong in the API. Home Assistant remains a separate future cli
 | Faults and flashing indicators | [Fault protocol](protocol/faults.md) |
 | Firmware 2.02 live session | [Live format-04 report](reverse-engineering/live-fw202-format04.md) |
 | Guided physical validation | [Live-validation session](research/live-validation-session.md) |
+
+## EEPROM and firmware differences
+
+| Question | Reference |
+| --- | --- |
+| What does each fuel setting change? | [Findings by firmware](reverse-engineering/eeprom.md) · [293 setting entries](../reverse-engineering/eeprom/settings.csv) |
+| Why did fields disappear on downgrade? | [Conversion rules for 16 pairs](../reverse-engineering/eeprom/conversions/README.md) |
+| Does the controller use a BixCheck field? | [Editor evidence](../reverse-engineering/eeprom/bixcheck/README.md) · [11 exceptions](../reverse-engineering/eeprom/exceptions.csv) |
+| What is included in the checksum? | [All addresses](../reverse-engineering/eeprom/addresses.csv) · [Storage and verification](../reverse-engineering/eeprom/storage/README.md) |
 
 ## Static analysis and hardware
 

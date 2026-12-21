@@ -2,6 +2,8 @@
 
 **If the OpenMaxFire loader remains intact, the emulated controller can recover from an interrupted application transfer.** The strongest counterexample is a damaged loader. A PC can receive plausible replies while the stove still fails to start.
 
+For the warming and cooling display, see [how the app simulator works](Using-the-simulator.md). The early loader experiments below used a PIC instruction model. [Later studies](../docs/research-record/loader-lab.md) also examined v1.1 readback, v1.2 startup and lamps, and the combined custom application.
+
 ## What was tested
 
 The code ran against seven starting layouts. Two came from full images, original 2.02 and factory 2.06. The other five reconstruct later updates over those two histories. The same release number can hide different old words in gaps.
@@ -24,6 +26,8 @@ The diagnostic sent its actual planned packets to emulated chips. Stock 2.02 and
 ## The 2.02 asterisk
 
 The program reached the application entry point. For later application queries, the Python test had to set the state to Off after reaching the first state dispatcher because its timer model could not reproduce the whole startup. That limits conclusions about an unattended boot. The intervention was outside the loader handoff.
+
+The later [continuous 2.02 study](../docs/research-record/stock-lab.md#what-changed-the-202-emulator-result) completed three scans without seeding Off. It supplied two synthetic timing inputs. Earlier seeded runs retain their original limitation.
 
 ## What remains unknown
 

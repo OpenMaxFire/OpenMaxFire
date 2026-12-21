@@ -2,6 +2,8 @@
 
 **Look for the exact board, program version and observation behind a claim.** “The motor was commanded on,” “the motor turned” and “the controller saw feedback” describe three different events.
 
+[Browse the testing record](Test-results.md) · [Check a saved test result](../docs/research-record/test-records.md)
+
 | Evidence | What it can establish | What it leaves open |
 | --- | --- | --- |
 | Factory manual or release note | The manufacturer’s instructions for that model and revision | A later board or firmware can behave differently. |

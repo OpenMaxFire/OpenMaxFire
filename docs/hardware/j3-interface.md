@@ -113,6 +113,27 @@ checksum-valid EEPROM backups. See the
 [preserved session report](../../research/live/2026-09-09-isolated-cable/README.md).
 No physical loader byte was sent; this proves application communication only.
 
+## J3 opens but the controller stays silent
+
+**For J3-only bench work, leave the main-board J5 header empty.** A PICkit 3
+left attached to J5 without USB power can interfere with J3 communication.
+Unplugging its USB cable leaves the programmer connected to the PIC's reset
+line. Disabling programmer-supplied target power is a separate setting.
+
+On a detached, isolated, unloaded bench, finish any active operation and
+disconnect all power and USB sources before changing connections. Once the
+board is safely de-energized, remove the programmer lead from
+[main-board J5](../guides/j5-service-safety.md). Start the controller normally
+with only the isolated J3 interface attached and retry read-only identification.
+
+**Bench observation, 20 December 2026.** On one MaxFire 115, the FTDI port
+opened but returned no bytes at 9,600 or 19,200 baud. The operator reported
+that the PICkit 3 was still attached to J5 without USB power. After removing
+the J5 lead and power cycling, OpenMaxFire `0.18.0+preview.5` logged a
+successful serial connection followed by repeated successful status reads.
+No firmware or settings write was needed. Both conditions changed together.
+The reset line was not measured, so the electrical cause remains unconfirmed.
+
 ## Remaining electrical limits
 
 - J3-3 measures 4.95 V on the present target and powers only the P0 ADuM target

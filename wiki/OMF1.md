@@ -34,7 +34,7 @@ In a [simulated update from 2.02 to 2.06](../docs/reverse-engineering/bootloader
 
 ## Can I install it today?
 
-**Keep the factory loader for everyday use.** The [bench notes](Bench-results.md) report successful entry into OMF-BL v1.0 on one board. A complete J3 update, independent readback and successful restart still need verification on hardware. The current OpenMaxFire app has no firmware installer.
+**Keep the factory loader for everyday use.** In the [later v1.0 series](../docs/preservation/qualification.md#custom-loader-and-programmer-evidence), all five J3 operations stored the intended program. Three passed complete image and cold checks. The public 0.14.0 app has no firmware installer.
 
 - **First installation or repair** requires an external programmer such as a PICkit. The [published HEX file](../firmware/openmaxfire/README.md) contains just part of the chip. **Do not program it as a complete image.**
 - **Later updates** depend on a working bootloader already on the chip. OMF-BL v1.0 listens through [J3](J3-and-J5.md) at startup. It cannot take over while the stove is running. Never interrupt operation or cooldown to attempt an update.

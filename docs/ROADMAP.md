@@ -8,6 +8,19 @@
 - [x] Preserve the [original bootloader](preservation/README.md#maxfire-110115-stock-bootloader).
 - [x] Rebuild the [384-word OMF-BL v1.0 prototype](../firmware/openmaxfire/README.md)
   and compare both builds in [offline interruption tests](../research/bootloader/README.md).
+- [x] Verify all 16 ordered [stock J3 pairs](preservation/qualification.md#stock-j3-with-a-full-j5-prerequisite)
+  on one unloaded spare using the J5-backed workflow. Later [Pass Two trials](app/pass-two-20261220.md)
+  completed the two directions between 2.06 and 2.70 without a J5 file supplied
+  to Service. Independent J5 checks and recovery remained available.
+- [ ] Repeat acceptance on independent fixtures. Investigate intermittent
+  application reads and missing loader acknowledgements separately. Preserve
+  the stock 2.06 reference and verify target calibration on each setup.
+  Track [custom transfers and recovery](app/qualification-matrix-20261219.md)
+  separately.
+- [ ] Resolve the earlier [OMF-BL v1.1 settings checksum failure](app/validation-20261219.md).
+  The replay reproduced the stored result when the checksum handler was
+  skipped. A hardware capture still needs to distinguish delivery from
+  execution. Keep program and settings verification separate.
 - [ ] Resolve shared startup memory and version the recovery response.
   Recheck all handoffs and serial error paths after integrating any change.
 - [ ] Reject incomplete or duplicated programmer reads before accepting a
@@ -20,9 +33,10 @@
   updates on isolated, load-free spare hardware. Keep the original chip intact.
   Retain the independent stock-loader track and manual recovery.
 
-[OMF-CFW v1.0](../wiki/Custom-firmware.md) is the planned OpenMaxFire
-stove application. It has no release yet. OMF-BL v1.0 handles startup
-and firmware updates independently of the application.
+The [private custom firmware history](preservation/custom-firmware.md)
+now includes OMF-CFW v1.2 on 2.71. Its [two matching programmer checks](app/preview-bench-20261220.md)
+leave cold acceptance open. There is no public application firmware
+release. The host handles settings migration independently of OMF-BL.
 
 The numbered phases below track the longer project history. The software
 milestone does not close any physical qualification gate.
@@ -186,8 +200,9 @@ protocol or controller logic.
 - [x] Implement offline-tested read-only AR00-AFF readback and durable backups.
 - [x] Replay all ten 2.02 and 2.06 EEPROM captures, including the checksum
   repair and its cold-boot readback.
-- [x] Map both fuel banks on 04, 05 and 07. Preserve the unverified 05
-  thermostat byte. Verify edit policy and reject incompatible restores.
+- [x] Map both fuel banks on 04, 05 and 07. Preserve the [05
+  thermostat byte](preservation/settings-map.md#format-05-thermostat-interpretation)
+  as a checksum input. Keep its meaning distinct from 07 during conversion.
 - [x] Check both fuel calculators against the three BixCheck 5.x builds.
   Compare grouped and Monitor reports separately from lossless backups.
 - [x] Save and verify a pre-write backup, test full readback and recover
@@ -217,6 +232,13 @@ protocol or controller logic.
 - [ ] Add raw/debug communication tools for research.
 
 ## Phase 6 - firmware servicing
+
+The [December qualification record](preservation/qualification.md) tracks
+private bench work independently of the public implementation checklist.
+Remaining gaps include original stock preservation through a serial-only
+connection, independent verification after ambiguous replies, cold
+acceptance of the combined custom application and measured panel behavior.
+See the [preview follow-up](app/preview-bench-20261220.md#what-remains-open).
 
 - [x] Decode Downloader/PICkit identify and program-block framing; confirm
   reset-time `EA`/`EB` in emulation.
@@ -282,7 +304,7 @@ protocol or controller logic.
   backups are preserved in the September 9 evidence set.
 - [x] Exercise [disposable spare writes](guides/disposable-spare-write-test.md)
   on both stock loaders and OMF-BL v1.0 in the instruction emulator.
-- [ ] Capture an independently verified physical write on an isolated spare.
+- [ ] Capture an independently verified physical write using the minimal P0 cable alone.
 - [ ] Inspect one manual-reset `EA/EB -> ED/E4` session before extended cycling.
 - [ ] Study entry reliability across repeated cycles as an independent
   hardware study. The bench writer needs no previous sessions.

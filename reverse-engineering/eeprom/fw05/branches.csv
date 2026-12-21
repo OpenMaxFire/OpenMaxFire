@@ -1,0 +1,141 @@
+field,altered,branch,entry,stop_before,read,expected,raw_probes,distinct_outputs,observed_min,observed_max
+fuel_a.convection_tc_25_percent,A68,normal control dispatcher,1884,0CEF,A68 A69,convection dispatch,8,5,25,79
+fuel_a.startup_fan,A58,7D = 0,14C5,14D3,A58,fan scaling,8,8,0,6116
+fuel_a.startup_fan,A58,7D = 1,14C5,14D3,A58,fan scaling,8,8,0,6856
+fuel_a.startup_feed,A59,7E = 0,19FD,14B7,A59,inverse,8,7,564,65535
+fuel_a.startup_feed,A59,"4F = 41h, 7E = 0",156B,1598,A59,inverse,8,7,564,65535
+fuel_a.startup_feed,A59,7E = 1,19FD,14B7,A59,inverse,8,6,1129,65535
+fuel_a.startup_feed,A59,"4F = 41h, 7E = 1",156B,1598,A59,inverse,8,6,1129,65535
+fuel_a.startup_feed,A59,7E = 2,19FD,14B7,A59,inverse,8,6,1505,65535
+fuel_a.startup_feed,A59,"4F = 41h, 7E = 2",156B,1598,A59,inverse,8,6,1505,65535
+fuel_a.startup_feed,A59,7E = 3,19FD,14B7,A59,inverse,8,6,1694,65535
+fuel_a.startup_feed,A59,"4F = 41h, 7E = 3",156B,1598,A59,inverse,8,6,1694,65535
+fuel_a.feed.level_2,A49,4F = 43h,156B,1598,A49,inverse,8,5,2823,65535
+fuel_a.ash_dump_feed,A61,7E = 0,1D5A,14B7,A61,inverse,8,6,1411,65535
+fuel_a.ash_dump_feed,A61,7E = 1,1D5A,14B7,A61,inverse,8,6,1254,65535
+fuel_a.ash_dump_feed,A61,7E = 2,1D5A,14B7,A61,inverse,8,6,1411,65535
+fuel_a.ash_dump_time_percent,A62,7E = 0,1D15,1D45,A62,ash time,8,6,0,360
+fuel_a.ash_dump_time_percent,A62,7E = 1,1D15,1D45,A62,ash time,8,6,0,720
+fuel_a.ash_dump_time_percent,A62,ash time 1320,1DF7,1E0C,A62,ash time,8,6,0,1320
+fuel_a.ash_dump_target_percent,A64,after ash addition,0BA8,0BAA,A64,threshold,8,6,0,16000
+fuel_a.ash_dump_heat_level,A63,"4C = 50h, override",1C2E,1C4B,A63 A63,indexed fallback,8,3,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 51h, override",1C2E,1C4B,A63 A63,indexed fallback,8,4,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 52h, override",1C2E,1C4B,A63 A63,indexed fallback,8,4,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 53h, override",1C2E,1C4B,A63 A63,indexed fallback,8,3,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 54h, override",1C2E,1C4B,A63 A63,indexed fallback,8,4,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 55h, override",1C2E,1C4B,A63 A63,indexed fallback,8,4,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 56h, override",1C2E,1C4B,A63 A63,indexed fallback,8,4,0,7
+fuel_a.ash_dump_heat_level,A63,"4C = 57h, override",1C2E,1C4B,A63 A63,indexed fallback,8,3,0,7
+fuel_a.startup_time_percent,A5A,2D = 0,1A3B,1A56,A5B,unchanged,8,1,1260,1260
+fuel_a.igniter_time_percent,A5B,2D = 0,1A3B,1A56,A5B,time scaling,8,8,0,3210
+fuel_a.startup_time_percent,A5A,"2D = 0, RAM 59 = 0",150B,155D,A5B,unchanged,8,1,3868,3868
+fuel_a.igniter_time_percent,A5B,"2D = 0, RAM 59 = 0",150B,155D,A5B,time scaling,8,8,0,9864
+fuel_a.startup_time_percent,A5A,"2D = 0, RAM 59 = 9",150B,155D,A5B,unchanged,8,1,3466,3466
+fuel_a.igniter_time_percent,A5B,"2D = 0, RAM 59 = 9",150B,155D,A5B,time scaling,8,8,0,8832
+fuel_a.startup_time_percent,A5A,"2D = 0, RAM 59 = 10",150B,155D,A5B,unchanged,8,1,3418,3418
+fuel_a.igniter_time_percent,A5B,"2D = 0, RAM 59 = 10",150B,155D,A5B,time scaling,8,8,0,8720
+fuel_a.startup_time_percent,A5A,"2D = 0, RAM 59 = 200",150B,155D,A5B,unchanged,8,1,3418,3418
+fuel_a.igniter_time_percent,A5B,"2D = 0, RAM 59 = 200",150B,155D,A5B,time scaling,8,8,0,8720
+fuel_a.startup_time_percent,A5A,2D = 4,1A3B,1A56,A5B,unchanged,8,1,720,720
+fuel_a.igniter_time_percent,A5B,2D = 4,1A3B,1A56,A5B,time scaling,8,8,0,1835
+fuel_a.startup_time_percent,A5A,"2D = 4, RAM 59 = 0",150B,155D,A5B,unchanged,8,1,3330,3330
+fuel_a.igniter_time_percent,A5B,"2D = 4, RAM 59 = 0",150B,155D,A5B,time scaling,8,8,0,8488
+fuel_a.startup_time_percent,A5A,"2D = 4, RAM 59 = 9",150B,155D,A5B,unchanged,8,1,2922,2922
+fuel_a.igniter_time_percent,A5B,"2D = 4, RAM 59 = 9",150B,155D,A5B,time scaling,8,8,0,7452
+fuel_a.startup_time_percent,A5A,"2D = 4, RAM 59 = 10",150B,155D,A5B,unchanged,8,1,2882,2882
+fuel_a.igniter_time_percent,A5B,"2D = 4, RAM 59 = 10",150B,155D,A5B,time scaling,8,8,0,7348
+fuel_a.startup_time_percent,A5A,"2D = 4, RAM 59 = 200",150B,155D,A5B,unchanged,8,1,2882,2882
+fuel_a.igniter_time_percent,A5B,"2D = 4, RAM 59 = 200",150B,155D,A5B,time scaling,8,8,0,7348
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 0",0C41,0CEF,A68 A69,convection limits,8,1,37,37
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 19",0C41,0CEF,A68 A69,convection limits,8,1,37,37
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 20",0C41,0CEF,A68 A69,convection limits,8,4,25,33
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 90",0C41,0CEF,A68 A69,convection limits,8,5,25,64
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 91",0C41,0CEF,A68 A69,convection limits,8,5,25,65
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 123",0C41,0CEF,A68 A69,convection limits,8,5,25,79
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 169",0C41,0CEF,A68 A69,convection limits,8,2,98,99
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 170",0C41,0CEF,A68 A69,convection limits,8,1,100,100
+fuel_a.convection_tc_25_percent,A68,"4C = 43h, RAM 57 = 255",0C41,0CEF,A68 A69,convection limits,8,1,100,100
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 0",0C41,0CEF,A68 A69,convection limits,8,1,0,0
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 19",0C41,0CEF,A68 A69,convection limits,8,1,0,0
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 20",0C41,0CEF,A68 A69,convection limits,8,4,25,33
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 90",0C41,0CEF,A68 A69,convection limits,8,5,25,64
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 91",0C41,0CEF,A68 A69,convection limits,8,5,25,65
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 123",0C41,0CEF,A68 A69,convection limits,8,5,25,79
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 169",0C41,0CEF,A68 A69,convection limits,8,2,98,99
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 170",0C41,0CEF,A68 A69,convection limits,8,1,100,100
+fuel_a.convection_tc_25_percent,A68,"4C = 23h, RAM 57 = 255",0C41,0CEF,A68 A69,convection limits,8,1,100,100
+fuel_a.ash_increment.level_4,A53,initial 0,0B90,0BA8,A53,accumulator wrap,8,8,0,255
+fuel_a.ash_increment.level_4,A53,initial 100,0B90,0BA8,A53,accumulator wrap,8,8,100,355
+fuel_a.ash_increment.level_4,A53,initial 65530,0B90,0BA8,A53,accumulator wrap,8,8,2,65534
+fuel_b.convection_tc_25_percent,A98,normal control dispatcher,1884,0CEF,A98 A99,convection dispatch,8,5,25,79
+fuel_b.startup_fan,A88,7D = 0,14C5,14D3,A88,fan scaling,8,8,0,6116
+fuel_b.startup_fan,A88,7D = 1,14C5,14D3,A88,fan scaling,8,8,0,6856
+fuel_b.startup_feed,A89,7E = 0,19FD,14B7,A89,inverse,8,7,564,65535
+fuel_b.startup_feed,A89,"4F = 41h, 7E = 0",156B,1598,A89,inverse,8,7,564,65535
+fuel_b.startup_feed,A89,7E = 1,19FD,14B7,A89,inverse,8,6,1129,65535
+fuel_b.startup_feed,A89,"4F = 41h, 7E = 1",156B,1598,A89,inverse,8,6,1129,65535
+fuel_b.startup_feed,A89,7E = 2,19FD,14B7,A89,inverse,8,6,1505,65535
+fuel_b.startup_feed,A89,"4F = 41h, 7E = 2",156B,1598,A89,inverse,8,6,1505,65535
+fuel_b.startup_feed,A89,7E = 3,19FD,14B7,A89,inverse,8,6,1694,65535
+fuel_b.startup_feed,A89,"4F = 41h, 7E = 3",156B,1598,A89,inverse,8,6,1694,65535
+fuel_b.feed.level_2,A79,4F = 43h,156B,1598,A79,inverse,8,5,2823,65535
+fuel_b.ash_dump_feed,A91,7E = 0,1D5A,14B7,A91,inverse,8,6,1411,65535
+fuel_b.ash_dump_feed,A91,7E = 1,1D5A,14B7,A91,inverse,8,6,1254,65535
+fuel_b.ash_dump_feed,A91,7E = 2,1D5A,14B7,A91,inverse,8,6,1411,65535
+fuel_b.ash_dump_time_percent,A92,7E = 0,1D15,1D45,A92,ash time,8,6,0,360
+fuel_b.ash_dump_time_percent,A92,7E = 1,1D15,1D45,A92,ash time,8,6,0,720
+fuel_b.ash_dump_time_percent,A92,ash time 1320,1DF7,1E0C,A92,ash time,8,6,0,1320
+fuel_b.ash_dump_target_percent,A94,after ash addition,0BA8,0BAA,A94,threshold,8,6,0,16000
+fuel_b.ash_dump_heat_level,A93,"4C = 50h, override",1C2E,1C4B,A93 A93,indexed fallback,8,3,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 51h, override",1C2E,1C4B,A93 A93,indexed fallback,8,4,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 52h, override",1C2E,1C4B,A93 A93,indexed fallback,8,4,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 53h, override",1C2E,1C4B,A93 A93,indexed fallback,8,3,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 54h, override",1C2E,1C4B,A93 A93,indexed fallback,8,4,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 55h, override",1C2E,1C4B,A93 A93,indexed fallback,8,4,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 56h, override",1C2E,1C4B,A93 A93,indexed fallback,8,4,0,7
+fuel_b.ash_dump_heat_level,A93,"4C = 57h, override",1C2E,1C4B,A93 A93,indexed fallback,8,3,0,7
+fuel_b.startup_time_percent,A8A,2D = 0,1A3B,1A56,A8B,unchanged,8,1,1260,1260
+fuel_b.igniter_time_percent,A8B,2D = 0,1A3B,1A56,A8B,time scaling,8,8,0,3210
+fuel_b.startup_time_percent,A8A,"2D = 0, RAM 59 = 0",150B,155D,A8B,unchanged,8,1,3868,3868
+fuel_b.igniter_time_percent,A8B,"2D = 0, RAM 59 = 0",150B,155D,A8B,time scaling,8,8,0,9864
+fuel_b.startup_time_percent,A8A,"2D = 0, RAM 59 = 9",150B,155D,A8B,unchanged,8,1,3466,3466
+fuel_b.igniter_time_percent,A8B,"2D = 0, RAM 59 = 9",150B,155D,A8B,time scaling,8,8,0,8832
+fuel_b.startup_time_percent,A8A,"2D = 0, RAM 59 = 10",150B,155D,A8B,unchanged,8,1,3418,3418
+fuel_b.igniter_time_percent,A8B,"2D = 0, RAM 59 = 10",150B,155D,A8B,time scaling,8,8,0,8720
+fuel_b.startup_time_percent,A8A,"2D = 0, RAM 59 = 200",150B,155D,A8B,unchanged,8,1,3418,3418
+fuel_b.igniter_time_percent,A8B,"2D = 0, RAM 59 = 200",150B,155D,A8B,time scaling,8,8,0,8720
+fuel_b.startup_time_percent,A8A,2D = 4,1A3B,1A56,A8B,unchanged,8,1,720,720
+fuel_b.igniter_time_percent,A8B,2D = 4,1A3B,1A56,A8B,time scaling,8,8,0,1835
+fuel_b.startup_time_percent,A8A,"2D = 4, RAM 59 = 0",150B,155D,A8B,unchanged,8,1,3330,3330
+fuel_b.igniter_time_percent,A8B,"2D = 4, RAM 59 = 0",150B,155D,A8B,time scaling,8,8,0,8488
+fuel_b.startup_time_percent,A8A,"2D = 4, RAM 59 = 9",150B,155D,A8B,unchanged,8,1,2922,2922
+fuel_b.igniter_time_percent,A8B,"2D = 4, RAM 59 = 9",150B,155D,A8B,time scaling,8,8,0,7452
+fuel_b.startup_time_percent,A8A,"2D = 4, RAM 59 = 10",150B,155D,A8B,unchanged,8,1,2882,2882
+fuel_b.igniter_time_percent,A8B,"2D = 4, RAM 59 = 10",150B,155D,A8B,time scaling,8,8,0,7348
+fuel_b.startup_time_percent,A8A,"2D = 4, RAM 59 = 200",150B,155D,A8B,unchanged,8,1,2882,2882
+fuel_b.igniter_time_percent,A8B,"2D = 4, RAM 59 = 200",150B,155D,A8B,time scaling,8,8,0,7348
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 0",0C41,0CEF,A98 A99,convection limits,8,1,37,37
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 19",0C41,0CEF,A98 A99,convection limits,8,1,37,37
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 20",0C41,0CEF,A98 A99,convection limits,8,4,25,33
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 90",0C41,0CEF,A98 A99,convection limits,8,5,25,64
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 91",0C41,0CEF,A98 A99,convection limits,8,5,25,65
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 123",0C41,0CEF,A98 A99,convection limits,8,5,25,79
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 169",0C41,0CEF,A98 A99,convection limits,8,2,98,99
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 170",0C41,0CEF,A98 A99,convection limits,8,1,100,100
+fuel_b.convection_tc_25_percent,A98,"4C = 43h, RAM 57 = 255",0C41,0CEF,A98 A99,convection limits,8,1,100,100
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 0",0C41,0CEF,A98 A99,convection limits,8,1,0,0
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 19",0C41,0CEF,A98 A99,convection limits,8,1,0,0
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 20",0C41,0CEF,A98 A99,convection limits,8,4,25,33
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 90",0C41,0CEF,A98 A99,convection limits,8,5,25,64
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 91",0C41,0CEF,A98 A99,convection limits,8,5,25,65
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 123",0C41,0CEF,A98 A99,convection limits,8,5,25,79
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 169",0C41,0CEF,A98 A99,convection limits,8,2,98,99
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 170",0C41,0CEF,A98 A99,convection limits,8,1,100,100
+fuel_b.convection_tc_25_percent,A98,"4C = 23h, RAM 57 = 255",0C41,0CEF,A98 A99,convection limits,8,1,100,100
+fuel_b.ash_increment.level_4,A83,initial 0,0B90,0BA8,A83,accumulator wrap,8,8,0,255
+fuel_b.ash_increment.level_4,A83,initial 100,0B90,0BA8,A83,accumulator wrap,8,8,100,355
+fuel_b.ash_increment.level_4,A83,initial 65530,0B90,0BA8,A83,accumulator wrap,8,8,2,65534
+fuel_b.thermostat_heat_level,A9A,"4C.3 = False, 50.1 = False",1C2E,1C4B,none,thermostat,256,1,7,7
+fuel_b.thermostat_heat_level,A9A,"4C.3 = False, 50.1 = True",1C2E,1C4B,A93 A93,thermostat,256,1,5,5
+fuel_b.thermostat_heat_level,A9A,"4C.3 = True, 50.1 = False",1C2E,1C4B,none,thermostat,256,1,0,0
+fuel_b.thermostat_heat_level,A9A,"4C.3 = True, 50.1 = True",1C2E,1C4B,A93 A93,thermostat,256,1,5,5

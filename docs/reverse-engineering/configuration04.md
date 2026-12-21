@@ -76,6 +76,13 @@ Other paths remain possible. The meaning of `FF` is unresolved. Format 05
 exposes the original byte as read-only, accepts an exact no-op and preserves
 it during unrelated edits.
 
+The broader [target selection study](../../reverse-engineering/eeprom/core/README.md)
+covered both banks, current levels 1–8, both request states, both ash
+override states and every A9A value. Record 70 is also absent from the
+[normal 5.0.21 form](../../reverse-engineering/eeprom/bixcheck/README.md).
+See the [2.02 scaling and trim tests](../../reverse-engineering/eeprom/fw04/README.md)
+for the additional fixed settings and branch conditions.
+
 Reproduce offline from the repository root.
 
 ```sh

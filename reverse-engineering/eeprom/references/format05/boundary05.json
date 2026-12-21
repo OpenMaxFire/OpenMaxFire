@@ -1,0 +1,269 @@
+{
+  "source_sha256": "2adb6dca20a0318662aa73d96b700d5f83a76b36779596fa0e9db8a26db357d4",
+  "factory_explicit_bytes": 256,
+  "factory_ff_tail_length": 102,
+  "factory_last_non_ff": "A99",
+  "downloader_explicit_bytes": 0,
+  "equal_startup_and_igniter_per_bank": true,
+  "sweep": {
+    "A5A": {
+      "trials": 256,
+      "distinct_checksums": 256
+    },
+    "A8A": {
+      "trials": 256,
+      "distinct_checksums": 256
+    },
+    "A9A": {
+      "trials": 256,
+      "distinct_checksums": 256
+    },
+    "A9B": {
+      "trials": 256,
+      "distinct_checksums": 1
+    }
+  },
+  "boot": [
+    {
+      "case": "control",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A5A=0",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A5A=1",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A5A=8",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A5A=255",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A8A=0",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A8A=1",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A8A=8",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A8A=255",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9A=0",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9A=1",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9A=8",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9B=0",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9B=1",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "A9B=8",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    },
+    {
+      "case": "stale-A5A",
+      "accepted": false,
+      "dispatches": 95,
+      "checksum_passes": 2,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "case": "stale-A8A",
+      "accepted": false,
+      "dispatches": 95,
+      "checksum_passes": 2,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "case": "stale-A9A",
+      "accepted": false,
+      "dispatches": 95,
+      "checksum_passes": 2,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02"
+      ]
+    },
+    {
+      "case": "stale-A9B",
+      "accepted": true,
+      "dispatches": 95,
+      "checksum_passes": 1,
+      "other_data_reads": [
+        "A00",
+        "A01",
+        "A02",
+        "A98",
+        "A99"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "2.06": {
+    "input_sha256": "2adb6dca20a0318662aa73d96b700d5f83a76b36779596fa0e9db8a26db357d4",
+    "target_cases": {
+      "selection retained": 4096,
+      "ash priority": 8192,
+      "fixed level 1": 4096
+    }
+  },
+  "2.70": {
+    "input_sha256": "c6decc8173cadd13f59743df416d783c6de22e55cc9636f5f79dd22dec3e7bca",
+    "target_cases": {
+      "selection retained": 4096,
+      "zero at lowest level sets flag": 2,
+      "operand observed before comparison": 4094
+    }
+  },
+  "2.71": {
+    "input_sha256": "dc4dcf7aeb83c95525053018e010194c55498796b0b65c0ff26a11eb695e556b",
+    "target_cases": {
+      "selection retained": 4096,
+      "zero at lowest level sets flag": 2,
+      "operand observed before comparison": 4094
+    }
+  }
+}

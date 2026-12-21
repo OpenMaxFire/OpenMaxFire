@@ -16,8 +16,8 @@
 
 ## What has actually worked?
 
-- **Main J3.** The computer and stove exchanged data at 9,600 baud on 2.02. The [isolated cable](Project-hardware.md) also read identity, monitoring data and settings from 2.06. A [bootloader](Bootloaders.md) reply confirms entry. A complete J3 update, independent readback and restart still need hardware evidence.
-- **Main J5.** Earlier records document continuity checks. A later bench report describes a successful **read, write and verification** with a PICkit 3 on one board. No programmer logs or independent repeat are available for that session. The **unused gray lead** has no confirmed function. Do not assign it a contact by color.
+- **Main J3.** The computer and stove exchanged data at 9,600 baud on 2.02. The [isolated cable](Project-hardware.md) also read identity, monitoring data and settings from 2.06. A [bootloader](Bootloaders.md) reply confirms entry. A [December study](Bench-results.md) verified three stock J3 transfers with independent J5 readback and restart on one unloaded spare.
+- **Main J5.** Earlier records document continuity checks. An undated bench report describes a successful **read, write and verification** with a PICkit 3 on one board. No programmer logs or independent repeat are available for that session. The **unused gray lead** has no confirmed function. Do not assign it a contact by color.
 
 See [bench results](Bench-results.md) for the saved captures and the limits of the later report.
 

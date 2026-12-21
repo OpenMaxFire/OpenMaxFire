@@ -16,6 +16,12 @@ discard essential parts of the controller. The
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
 
+Later [physical results](../preservation/qualification.md) and
+[serial failure analysis](../preservation/serial-evidence.md) distinguish
+stock transfers from custom loader updates. The
+[application and loader history](../preservation/custom-firmware.md)
+includes later private builds.
+
 ## What was recovered
 
 The [extraction tool](../../tools/extract_stock_bootloader.py) checks the

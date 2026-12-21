@@ -15,6 +15,8 @@ The loader listens at 9,600 even when the application runs at 19,200. [Identify 
 
 **Where does [OMF-BL v1.0](OMF1.md) fit?** This bootloader starts before any of these four programs. The version you see in a stove report identifies the main program. It cannot tell you which bootloader started it. [Compare bootloaders](Bootloaders.md).
 
+For a full programmer file, compare the [application and loader regions](../docs/preservation/image-identity.md) separately. Two programs with the same version can differ because earlier updates left different data in unused positions. The [archive review](../docs/preservation/archive-review.md) also explains the reconstructed 2.02 Downloader.
+
 ## Read a saved exchange
 
 | Example reply | Meaning |
