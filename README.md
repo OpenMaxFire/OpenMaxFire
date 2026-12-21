@@ -87,6 +87,13 @@ The public 0.14.0 app has no flasher. Keep the factory bootloader for everyday u
 
 ## Where the project stands
 
+[What worked on the spare controller](wiki/Test-results.md) ·
+[Settings conversion and backup](wiki/Settings-conversion.md) ·
+[Testing and simulation record](docs/research-record/README.md)
+
+The testing record includes later private previews. The public download
+remains at 0.14.0.
+
 The [verification guide](docs/api/verification.md) explains what replay,
 simulation and hardware observations establish. The
 [diagnostic example](examples/simulate_diagnostics.py) collects a report,

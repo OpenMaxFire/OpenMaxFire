@@ -2,6 +2,8 @@
 
 **Private builds completed all 16 ordered stock firmware pairs on one detached spare with a J5 backup.** The [physical qualification record](../docs/preservation/qualification.md) separates those trials from the smaller set of stock updates that used only J3 as input. It also covers independent readback, settings failures and recovery.
 
+[Results by task](Test-results.md) · [Interpreting an incomplete update](Update-results.md) · [Development test library](../docs/research-record/README.md)
+
 The [December 20 preview report](../docs/app/preview-bench-20261220.md) adds two matching OMF-CFW v1.2 programmer readbacks. Automatic reconnection failed after both. The public app remains read-only on live controllers.
 
 ## Earlier undated bench report

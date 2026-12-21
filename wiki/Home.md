@@ -9,7 +9,7 @@ Find a connector, identify a fault light or see how the controller works. These 
 
 **[Get OpenMaxFire](Getting-started.md)** · [Explore the app](OpenMaxFire.md) · [Find a BixCheck feature](BixCheck.md) · [Record and replay](Logging.md)
 
-OpenMaxFire is an open-source alternative to BixCheck for **Windows, macOS and Linux**. Monitor temperatures and fan speeds, check fault lights and replay saved sessions from the desktop app, browser dashboard or terminal. Real stove connections are read-only. Try the heat and power controls in the simulator without connecting a stove.
+OpenMaxFire is an open-source alternative to BixCheck for **Windows, macOS and Linux**. Monitor temperatures and fan speeds, check fault lights and replay saved sessions from the desktop app, browser dashboard or terminal. The public 0.14.0 app uses read-only stove connections. Try the heat and power controls in the simulator without connecting a stove.
 
 | I want to… | Start here |
 | --- | --- |
@@ -17,6 +17,8 @@ OpenMaxFire is an open-source alternative to BixCheck for **Windows, macOS and L
 | Decode flashing lights | **[All 13 light patterns](Fault-lights.md)** · [The fan turns but light 6 flashes](Unexpected-shutdown.md#airflow-and-the-exhaust-fan) |
 | Find out why it stopped | [Troubleshoot by symptom](Troubleshooting.md) · [No ignition](Starting-problems.md) · [Normal cooldown](Normal-cycle.md) |
 | Check a firmware change | [Identify firmware](Firmware.md) · [Compare data formats](Data-formats.md) · [Settings after an update](Upgrades-and-migration.md) |
+| Interpret an update message | **[Did anything get written?](Update-results.md)** · [Which file do I have?](Firmware-files.md) · [Where did 24 settings go?](Settings-conversion.md) |
+| Compare releases and tests | **[What has actually been tested?](Test-results.md)** · [Software, loader and patch versions](Development-versions.md) · [Preview menus](Preview-workflows.md) · [How the simulator works](Using-the-simulator.md) |
 | Try OpenMaxFire without a stove | [Install and run the simulator](Getting-started.md) · [Find a BixCheck feature](BixCheck.md) |
 | Find the original instructions | [Model 115 manual](../preservation/original/manuals/7346103.pdf) · [Wiring diagram, Figure 37](../preservation/original/manuals/7346103.pdf#page=33) |
 
@@ -40,10 +42,10 @@ Flashing replaces the program that runs the stove. The factory bootloader gives 
 | **Bixby software** | [Firmware versions](Firmware.md) · [Memory and startup](Memory-and-startup.md) · [Operating states](Operating-states.md) · [BixCheck versions](BixCheck.md) |
 | **Settings and backups** | [Formats 04, 05 and 07](Data-formats.md) · [EEPROM map](Settings-map.md) · [Will my settings carry over?](Upgrades-and-migration.md) · [Calibration](Calibration.md) · [Backup and restore](Backups-and-restore.md) |
 | **Signals and diagnostics** | [Read a recording](Signals.md) · [Telemetry fields](Telemetry-fields.md) · [Serial messages](Serial-protocol.md) · [Control examples](Commands.md) · [Factory Checkout](Checkout.md) · [Flue monitor](Flue-monitor.md) |
-| **Bootloaders** | [OMF-BL v1.0](OMF1.md) · [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [Custom firmware and the planned OMF-CFW v1.0](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
+| **Bootloaders** | [OMF-BL v1.0](OMF1.md) · [Compare loaders](Bootloaders.md) · [Stock loader](Stock-loader.md) · [Custom firmware and OMF-CFW](Custom-firmware.md) · [Patches and recovery](Patches-and-recovery.md) |
 | **OpenMaxFire** | [Choose an interface](OpenMaxFire.md) · [Install the app](Getting-started.md) · [Terminal guide](Command-line.md) · [Python API](Python-API.md) · [Logs and replay](Logging.md) · [Hardware projects](Project-hardware.md) |
 | **Research and records** | [Bench results](Bench-results.md) · [Simulator results](Simulator-results.md) · [Evidence guide](Evidence.md) · [Manuals and downloads](Archive.md) · [Help fill gaps](Contribute.md) · [Glossary](Glossary.md) |
 
 ## About these guides
 
-OpenMaxFire is an independent project. The [evidence guide](Evidence.md) explains how to distinguish factory instructions, recorded observations, owner reports and simulations. The [technical library](../docs/README.md) contains detailed analyses. The [preservation manifest](../preservation/MANIFEST.md) lists the original files and their hashes.
+OpenMaxFire is an independent project. The [evidence guide](Evidence.md) explains how to distinguish factory instructions, recorded observations, owner reports and simulations. The [testing library](../docs/research-record/README.md) covers application tests, emulated PIC instructions, bench comparisons and open questions. The [technical library](../docs/README.md) contains detailed analyses. The [preservation manifest](../preservation/MANIFEST.md) lists the original files and their hashes.

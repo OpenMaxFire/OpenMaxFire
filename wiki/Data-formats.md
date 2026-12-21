@@ -2,6 +2,8 @@
 
 **Compare the format the firmware expects with the format stored on the controller.** The MaxFire 110 and 115 store settings in 256 bytes of memory called EEPROM. The *data format* tells the firmware [where each setting lives](Settings-map.md). The saved bytes survive a power cycle.
 
+[Where did my 24 settings go?](Settings-conversion.md) · [Which tool performs conversion?](Upgrades-and-migration.md#where-conversion-happens)
+
 | Firmware | Expected format | Paired BixCheck | Named fuel settings | Checksum covers |
 | --- | --- | --- | ---: | --- |
 | 2.02 | 04 | No confirmed match | 58 | A02–A69 |

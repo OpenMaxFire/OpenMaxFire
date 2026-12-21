@@ -20,6 +20,14 @@ files remain under `preservation/original/`; raw live evidence remains under
 `research/live/`; generated disassemblies and tables remain under
 `reverse-engineering/`.
 
+## Testing and simulation
+
+[Start with the results by task](../wiki/Test-results.md) or
+[open the complete testing record](research-record/README.md).
+The [run index](research-record/test-records.md) separates
+failed attempts, skipped tests and earlier releases from the final
+[Preview 12 comparison](research-record/preview-12.md).
+
 ## Firmware and bench evidence
 
 The [preservation guide](preservation/README.md#firmware-preservation-guide)

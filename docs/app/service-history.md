@@ -36,11 +36,11 @@ and [the recovery decisions](../preservation/qualification.md#backup-and-recover
 | Preview 6 | The guided entry sequence distinguishes buffered input, a displayed power cue and the loader window. A later failed application scan can follow an acknowledged transfer. |
 | Preview 7 | Separate missing, invalid, incompatible and healthy settings. Added a read-only follow-up for acknowledged operations. |
 | Previews 8–9 | J5 image review and settings recovery, receiver-only RX application, adapter selection and return to J3. A matching loader and a matching application are separate decisions. |
+| Preview 10 | The recovered [offline study](../research-record/preview-history.md#preview-10--the-missing-identification-experiment) tested a fixed loader sample in a 2.71 receiver prototype across eight application and loader combinations. No new install option or physical result. |
 | Preview 11 | Combined OMF-CFW v1.2 on 2.71 paired with OMF-BL v1.2. Two [recorded J5 comparisons](preview-bench-20261220.md) matched every location. Both automatic reconnections failed. |
 | Preview 12 | Continued desktop and local browser work. The table below covers offline validation only. |
 
-The available preview set skips number 10. No behavior is assigned to
-that number by interpolation. The [serial investigation](../preservation/serial-evidence.md)
+The original bench review lacked Preview 10. The separate development archive retained its source-only experiment, validation report and passing index. The [test inventory](../research-record/test-records.md) covers Previews 7–12. The [Preview 12 comparison](../research-record/preview-12.md) adds the application screens and packaged rerun counts. The [serial investigation](../preservation/serial-evidence.md)
 describes the timing controls and the difference between a recoverable
 read interruption and an uncertain write.
 

@@ -2,6 +2,8 @@
 
 **An acceptance reply alone leaves the outcome unknown.** On the MaxFire 110/115, the stock loader answers once when a block passes its checksum and again after it writes and reads the block back. Only the second reply confirms that local check.
 
+[Why a matching reply can still leave uncertainty](../docs/research-record/stock-lab.md#what-an-acknowledgement-can-miss) · [Reading update results](Update-results.md)
+
 ## Which firmware versions share the same bootloader?
 
 The PICkit reads for **2.02 and factory 2.06** match across the four reset words and the full 384-word reserved region. The numbers refer to the stove applications. Bixby's own loader version is unknown.

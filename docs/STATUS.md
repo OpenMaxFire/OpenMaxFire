@@ -1,7 +1,7 @@
 # Research status
 
-Software checkpoint **0.14.0**. The latest archived cable logs are from
-September 2026. A [later bench report](../wiki/Bench-results.md) describes
+Software checkpoint **0.14.0**. The public cable log collection runs through
+September 2026. An [undated owner report](../wiki/Bench-results.md#earlier-undated-bench-report) describes
 a PICkit 3 read, write and verification through main J5 and entry into both
 bootloaders through J3. The board used 120 V AC wall power. No date or raw
 logs are available for this session. The report does not establish safe
@@ -32,6 +32,16 @@ The [December 20 preview record](app/preview-bench-20261220.md) documents
 two OMF-CFW v1.2 installations with matching J5 readbacks and failed
 automatic reconnections. Cold acceptance remains open for both.
 The undated mains-powered report above is a separate observation.
+
+## Development records through Preview 12
+
+The [test record](research-record/README.md) covers the private host,
+custom loader, combined 2.71 application and EEPROM conversion trials.
+The [result index](research-record/test-records.md) identifies passes,
+skips and earlier failures. The 1,810 Preview 12 passing cases describe
+software tests. The 99 repeated portable checks are included in that count.
+See [outstanding physical evidence](research-record/review-boundaries.md#what-still-needs-evidence)
+before comparing this record with a new session.
 
 ## Bootloader evidence
 

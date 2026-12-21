@@ -1,5 +1,17 @@
 # Research log
 
+## 21 December 2026 — development archive reconciliation
+
+The [testing record](research-record/README.md) connects the BixCheck and
+API studies with the later Service builds and all twelve private previews.
+The separate workspace contained the previously missing Preview 10 loader
+identification experiment. Its eight combinations were emulated.
+The [settings study](research-record/settings-lab.md) distinguishes
+reversing a conversion from restoring a saved original. The [software
+inventory](research-record/test-records.md) preserves development failures
+and the scope of the packaged reruns. No additional physical trial was
+performed in this review.
+
 ## J5 and J3 bench results
 
 The undated [bench report](../wiki/Bench-results.md) records a PICkit 3

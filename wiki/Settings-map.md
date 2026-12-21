@@ -2,6 +2,8 @@
 
 **Read the [data format](Data-formats.md) before interpreting an address.** On MaxFire 110/115 firmware 2.02, `A40` holds the level 1 ash increment for Fuel A. On 2.06, 2.70 and 2.71 it holds the level 1 fan setting for Fuel A. Copying a number to the same address can change its meaning.
 
+[Why some entries have no measured effect](../docs/research-record/settings-lab.md#the-eleven-exceptions) · [What a downgrade can lose](Settings-conversion.md)
+
 ## How to read the map
 
 The first `A` means an EEPROM location. The next two characters are a hexadecimal address from `00` through `FF`. Fuel A and Fuel B are two separate groups of settings called banks. They have their own values for all eight heat levels. Choosing a bank to inspect leaves the fuel switch alone.
