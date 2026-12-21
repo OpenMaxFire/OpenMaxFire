@@ -2,6 +2,8 @@
 
 **An acceptance reply alone leaves the outcome unknown.** On the MaxFire 110/115, the stock loader answers once when a block passes its checksum and again after it writes and reads the block back. Only the second reply confirms that local check.
 
+[Why a matching reply can still leave uncertainty](../docs/research-record/stock-lab.md#what-an-acknowledgement-can-miss) · [Reading update results](Update-results.md)
+
 ## Which firmware versions share the same bootloader?
 
 The PICkit reads for **2.02 and factory 2.06** match across the four reset words and the full 384-word reserved region. The numbers refer to the stove applications. Bixby's own loader version is unknown.
@@ -24,7 +26,7 @@ The stock loader listens at **9,600 baud** for about **0.2 seconds** after reset
 
 The old computer tool reversed the two bytes of each word. Adding the bytes gives the same sum in either order. The archived 2.02 logs contain 12 first-block attempts, three `E7` replies and **no block completion**. An independent PICkit read found three changed startup words. The resident loader and EEPROM were intact.
 
-The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The archived physical sessions never tested the corrected frames. The ten recorded exits without a write are separate [bench results](Bench-results.md).
+The corrected byte order worked in five simulated transfers covering upgrades to 2.06, 2.70 and 2.71. Each matched all 8,192 program words and left all 256 EEPROM bytes unchanged. The August physical sessions never tested the corrected frames. Later [stock transfers](../docs/preservation/qualification.md#stock-j3-with-a-full-j5-prerequisite) used the corrected ordering and verified settings separately. The ten recorded exits without a write are separate [bench results](Bench-results.md).
 
 **[OMF-BL v1.0](OMF1.md)** addresses two problems from early testing. It allows more time to connect at startup and supports a fresh transfer after an interruption, even if the main stove program can no longer start.
 

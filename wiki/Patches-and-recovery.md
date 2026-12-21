@@ -10,9 +10,9 @@
 | --- | --- | --- |
 | [OMF-BL v1.0](OMF1.md) | Assembly and partial HEX in the repository | Checks the application at reset. Uses 376 instructions, four validity words and four relocated startup words. All 384 positions are occupied. |
 | Smaller test build | Temporary emulator experiment | Uses 375 instructions, leaving one spare word. Clears three shared RAM bytes before handoff and changes the identification reply to distinguish recovery. The OMF-BL v1.0 tools expect the original reply. |
-| Off-and-cool request | Proposal only | Would let a running application request recovery once shutdown and cooling are complete. Neither loader includes this patch. |
+| Off-and-cool request | Modeled in a later private application | The v1.2 application needs an independent cold reference available only in the instrumented simulator. Physical software entry remains unavailable. |
 
-Both builds keep the four physical reset instructions separate. Neither has a documented recovery light pattern.
+Both early builds keep the four physical reset instructions separate. The [later OMF-BL v1.2 study](../docs/preservation/custom-firmware.md#panel-indications-and-simulator-boundaries) models panel patterns. The detached fixture had no panel to confirm them.
 
 ## Doesn't BixCheck already request a reset?
 

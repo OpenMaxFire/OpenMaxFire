@@ -1,0 +1,294 @@
+version,field,address,editor,format,mask,codec,schema_min,schema_max,schema_edit,recode_changes,table_index,table_label,table_min,table_max,form_control,initialization,preset_115,grouped,monitor
+2.02,fuel_a.fan.level_1,A30,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_2,A31,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_3,A32,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_4,A33,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_5,A34,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_6,A35,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_7,A36,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.fan.level_8,A37,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_1,A38,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_2,A39,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_3,A3A,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_4,A3B,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_5,A3C,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_6,A3D,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_7,A3E,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.feed.level_8,A3F,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_1,A40,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_2,A41,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_3,A42,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_4,A43,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_5,A44,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_6,A45,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_7,A46,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_increment.level_8,A47,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.startup_fan,A48,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.startup_feed,A49,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_dump_fan,A4A,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.ash_dump_feed,A4B,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_a.startup_time_percent,A4C,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_1,A4D,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_2,A4E,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_3,A4F,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_4,A50,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_5,A51,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_6,A52,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_7,A53,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.fan.level_8,A54,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_1,A55,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_2,A56,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_3,A57,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_4,A58,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_5,A59,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_6,A5A,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_7,A5B,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.feed.level_8,A5C,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_1,A5D,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_2,A5E,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_3,A5F,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_4,A60,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_5,A61,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_6,A62,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_7,A63,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_increment.level_8,A64,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.startup_fan,A65,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.startup_feed,A66,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_dump_fan,A67,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.ash_dump_feed,A68,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.02,fuel_b.startup_time_percent,A69,unpaired,04,,uint8,0,255,yes,,,,,,,,,,
+2.06,fuel_a.fan.level_1,A40,5.0.21,05,,uint8,0,255,yes,,0,L1,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_2,A41,5.0.21,05,,uint8,0,255,yes,,1,L2,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_3,A42,5.0.21,05,,uint8,0,255,yes,,2,L3,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_4,A43,5.0.21,05,,uint8,0,255,yes,,3,L4,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_5,A44,5.0.21,05,,uint8,0,255,yes,,4,L5,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_6,A45,5.0.21,05,,uint8,0,255,yes,,5,L6,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_7,A46,5.0.21,05,,uint8,0,255,yes,,6,L7,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.fan.level_8,A47,5.0.21,05,,uint8,0,255,yes,,7,L8,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.feed.level_1,A48,5.0.21,05,,uint8,0,255,yes,,8,L1,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.feed.level_2,A49,5.0.21,05,,uint8,0,255,yes,,9,L2,0,0,numeric,yes,103,yes,unconfirmed
+2.06,fuel_a.feed.level_3,A4A,5.0.21,05,,uint8,0,255,yes,,10,L3,0,0,numeric,yes,106,yes,unconfirmed
+2.06,fuel_a.feed.level_4,A4B,5.0.21,05,,uint8,0,255,yes,,11,L4,0,0,numeric,yes,109,yes,unconfirmed
+2.06,fuel_a.feed.level_5,A4C,5.0.21,05,,uint8,0,255,yes,,12,L5,0,0,numeric,yes,112,yes,unconfirmed
+2.06,fuel_a.feed.level_6,A4D,5.0.21,05,,uint8,0,255,yes,,13,L6,0,0,numeric,yes,115,yes,unconfirmed
+2.06,fuel_a.feed.level_7,A4E,5.0.21,05,,uint8,0,255,yes,,14,L7,0,0,numeric,yes,118,yes,unconfirmed
+2.06,fuel_a.feed.level_8,A4F,5.0.21,05,,uint8,0,255,yes,,15,L8,0,0,numeric,yes,121,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_1,A50,5.0.21,05,,uint8,0,255,yes,,16,L1,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_2,A51,5.0.21,05,,uint8,0,255,yes,,17,L2,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_3,A52,5.0.21,05,,uint8,0,255,yes,,18,L3,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_4,A53,5.0.21,05,,uint8,0,255,yes,,19,L4,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_5,A54,5.0.21,05,,uint8,0,255,yes,,20,L5,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_6,A55,5.0.21,05,,uint8,0,255,yes,,21,L6,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_7,A56,5.0.21,05,,uint8,0,255,yes,,22,L7,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.ash_increment.level_8,A57,5.0.21,05,,uint8,0,255,yes,,23,L8,0,0,numeric,yes,14,yes,unconfirmed
+2.06,fuel_a.startup_fan,A58,5.0.21,05,,uint8,0,255,yes,,24,Startup fan,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.startup_feed,A59,5.0.21,05,,uint8,0,255,yes,,25,Startup feed,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.startup_time_percent,A5A,5.0.21,05,,uint8,0,255,yes,,26,Startup time %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.igniter_time_percent,A5B,5.0.21,05,,uint8,0,255,yes,,27,Igniter time %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.ash_dump_fan,A60,5.0.21,05,,uint8,0,255,yes,,28,Ash dump fan,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_a.ash_dump_feed,A61,5.0.21,05,,uint8,0,255,yes,,29,Ash dump feed,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.ash_dump_time_percent,A62,5.0.21,05,,uint8,0,255,yes,,30,Ash dump time %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.ash_dump_heat_level,A63,5.0.21,05,,uint8,0,8,yes,,31,Ash dump heat level,0,0,numeric,yes,4,yes,unconfirmed
+2.06,fuel_a.ash_dump_target_percent,A64,5.0.21,05,,uint8,0,255,yes,,32,Ash dump target %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_a.convection_tc_25_percent,A68,5.0.21,05,,uint8,0,255,yes,,33,TC for 25% fan,0,0,numeric,yes,50,yes,unconfirmed
+2.06,fuel_a.convection_tc_100_percent,A69,5.0.21,05,,uint8,0,255,yes,,34,TC for 100% fan,0,0,numeric,yes,170,yes,unconfirmed
+2.06,fuel_b.fan.level_1,A70,5.0.21,05,,uint8,0,255,yes,,35,L1,0,0,numeric,yes,91,yes,unconfirmed
+2.06,fuel_b.fan.level_2,A71,5.0.21,05,,uint8,0,255,yes,,36,L2,0,0,numeric,yes,88,yes,unconfirmed
+2.06,fuel_b.fan.level_3,A72,5.0.21,05,,uint8,0,255,yes,,37,L3,0,0,numeric,yes,85,yes,unconfirmed
+2.06,fuel_b.fan.level_4,A73,5.0.21,05,,uint8,0,255,yes,,38,L4,0,0,numeric,yes,82,yes,unconfirmed
+2.06,fuel_b.fan.level_5,A74,5.0.21,05,,uint8,0,255,yes,,39,L5,0,0,numeric,yes,79,yes,unconfirmed
+2.06,fuel_b.fan.level_6,A75,5.0.21,05,,uint8,0,255,yes,,40,L6,0,0,numeric,yes,76,yes,unconfirmed
+2.06,fuel_b.fan.level_7,A76,5.0.21,05,,uint8,0,255,yes,,41,L7,0,0,numeric,yes,73,yes,unconfirmed
+2.06,fuel_b.fan.level_8,A77,5.0.21,05,,uint8,0,255,yes,,42,L8,0,0,numeric,yes,70,yes,unconfirmed
+2.06,fuel_b.feed.level_1,A78,5.0.21,05,,uint8,0,255,yes,,43,L1,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_2,A79,5.0.21,05,,uint8,0,255,yes,,44,L2,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_3,A7A,5.0.21,05,,uint8,0,255,yes,,45,L3,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_4,A7B,5.0.21,05,,uint8,0,255,yes,,46,L4,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_5,A7C,5.0.21,05,,uint8,0,255,yes,,47,L5,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_6,A7D,5.0.21,05,,uint8,0,255,yes,,48,L6,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_7,A7E,5.0.21,05,,uint8,0,255,yes,,49,L7,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.feed.level_8,A7F,5.0.21,05,,uint8,0,255,yes,,50,L8,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_1,A80,5.0.21,05,,uint8,0,255,yes,,51,L1,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_2,A81,5.0.21,05,,uint8,0,255,yes,,52,L2,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_3,A82,5.0.21,05,,uint8,0,255,yes,,53,L3,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_4,A83,5.0.21,05,,uint8,0,255,yes,,54,L4,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_5,A84,5.0.21,05,,uint8,0,255,yes,,55,L5,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_6,A85,5.0.21,05,,uint8,0,255,yes,,56,L6,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_7,A86,5.0.21,05,,uint8,0,255,yes,,57,L7,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.ash_increment.level_8,A87,5.0.21,05,,uint8,0,255,yes,,58,L8,0,0,numeric,yes,9,yes,unconfirmed
+2.06,fuel_b.startup_fan,A88,5.0.21,05,,uint8,0,255,yes,,59,Startup fan,0,0,numeric,yes,80,yes,unconfirmed
+2.06,fuel_b.startup_feed,A89,5.0.21,05,,uint8,0,255,yes,,60,Startup feed,0,0,numeric,yes,150,yes,unconfirmed
+2.06,fuel_b.startup_time_percent,A8A,5.0.21,05,,uint8,0,255,yes,,61,Startup time %,0,0,numeric,yes,75,yes,unconfirmed
+2.06,fuel_b.igniter_time_percent,A8B,5.0.21,05,,uint8,0,255,yes,,62,Igniter time %,0,0,numeric,yes,75,yes,unconfirmed
+2.06,fuel_b.ash_dump_fan,A90,5.0.21,05,,uint8,0,255,yes,,63,Ash dump fan,0,0,numeric,yes,80,yes,unconfirmed
+2.06,fuel_b.ash_dump_feed,A91,5.0.21,05,,uint8,0,255,yes,,64,Ash dump feed,0,0,numeric,yes,85,yes,unconfirmed
+2.06,fuel_b.ash_dump_time_percent,A92,5.0.21,05,,uint8,0,255,yes,,65,Ash dump time %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.ash_dump_heat_level,A93,5.0.21,05,,uint8,0,8,yes,,66,Ash dump heat level,0,0,numeric,yes,4,yes,unconfirmed
+2.06,fuel_b.ash_dump_target_percent,A94,5.0.21,05,,uint8,0,255,yes,,67,Ash dump target %,0,0,numeric,yes,100,yes,unconfirmed
+2.06,fuel_b.convection_tc_25_percent,A98,5.0.21,05,,uint8,0,255,yes,,68,TC for 25% fan,0,0,numeric,yes,50,yes,unconfirmed
+2.06,fuel_b.convection_tc_100_percent,A99,5.0.21,05,,uint8,0,255,yes,,69,TC for 100% fan,0,0,numeric,yes,170,yes,unconfirmed
+2.06,fuel_b.thermostat_heat_level,A9A,5.0.21,05,,uint8,0,8,no,,70,Thermostat heat level,0,0,absent,no,,no,unconfirmed
+2.70,fuel_a.fan.level_1,A40,5.5.00,07,,uint8,0,255,yes,,0,L1,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_2,A41,5.5.00,07,,uint8,0,255,yes,,1,L2,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_3,A42,5.5.00,07,,uint8,0,255,yes,,2,L3,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_4,A43,5.5.00,07,,uint8,0,255,yes,,3,L4,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_5,A44,5.5.00,07,,uint8,0,255,yes,,4,L5,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_6,A45,5.5.00,07,,uint8,0,255,yes,,5,L6,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_7,A46,5.5.00,07,,uint8,0,255,yes,,6,L7,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.fan.level_8,A47,5.5.00,07,,uint8,0,255,yes,,7,L8,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.feed.level_1,A48,5.5.00,07,,uint8,0,255,yes,,8,L1,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.feed.level_2,A49,5.5.00,07,,uint8,0,255,yes,,9,L2,0,255,numeric,yes,103,yes,yes
+2.70,fuel_a.feed.level_3,A4A,5.5.00,07,,uint8,0,255,yes,,10,L3,0,255,numeric,yes,106,yes,yes
+2.70,fuel_a.feed.level_4,A4B,5.5.00,07,,uint8,0,255,yes,,11,L4,0,255,numeric,yes,109,yes,yes
+2.70,fuel_a.feed.level_5,A4C,5.5.00,07,,uint8,0,255,yes,,12,L5,0,255,numeric,yes,112,yes,yes
+2.70,fuel_a.feed.level_6,A4D,5.5.00,07,,uint8,0,255,yes,,13,L6,0,255,numeric,yes,115,yes,yes
+2.70,fuel_a.feed.level_7,A4E,5.5.00,07,,uint8,0,255,yes,,14,L7,0,255,numeric,yes,118,yes,yes
+2.70,fuel_a.feed.level_8,A4F,5.5.00,07,,uint8,0,255,yes,,15,L8,0,255,numeric,yes,121,yes,yes
+2.70,fuel_a.ash_increment.level_1,A50,5.5.00,07,,uint8,0,255,yes,,16,L1,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_2,A51,5.5.00,07,,uint8,0,255,yes,,17,L2,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_3,A52,5.5.00,07,,uint8,0,255,yes,,18,L3,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_4,A53,5.5.00,07,,uint8,0,255,yes,,19,L4,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_5,A54,5.5.00,07,,uint8,0,255,yes,,20,L5,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_6,A55,5.5.00,07,,uint8,0,255,yes,,21,L6,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_7,A56,5.5.00,07,,uint8,0,255,yes,,22,L7,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.ash_increment.level_8,A57,5.5.00,07,,uint8,0,255,yes,,23,L8,0,255,numeric,yes,14,yes,yes
+2.70,fuel_a.startup_fan,A58,5.5.00,07,,uint8,0,255,yes,,24,Startup fan,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.startup_feed,A59,5.5.00,07,,uint8,0,255,yes,,25,Startup feed,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.startup_time_percent,A5A,5.5.00,07,,uint8,0,255,yes,,26,Startup time %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.igniter_time_percent,A5B,5.5.00,07,,uint8,0,255,yes,,27,Igniter time %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.ash_dump_fan,A60,5.5.00,07,,uint8,0,255,yes,,28,Ash dump fan,0,255,numeric,yes,70,yes,yes
+2.70,fuel_a.ash_dump_feed,A61,5.5.00,07,,uint8,0,255,yes,,29,Ash dump feed,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.ash_dump_time_percent,A62,5.5.00,07,,uint8,0,255,yes,,30,Ash dump time %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.ash_dump_heat_level,A63,5.5.00,07,,uint8,0,8,yes,,31,Ash dump heat level,0,8,numeric,yes,4,yes,yes
+2.70,fuel_a.ash_dump_target_percent,A64,5.5.00,07,,uint8,0,255,yes,,32,Ash dump target %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_a.convection_tc_25_percent,A68,5.5.00,07,,uint8,0,255,yes,,33,TC for 25% fan,0,255,numeric,yes,50,yes,yes
+2.70,fuel_a.convection_tc_100_percent,A69,5.5.00,07,,uint8,0,255,yes,,34,TC for 100% fan,0,255,numeric,yes,170,yes,yes
+2.70,fuel_a.thermostat_heat_level,A6A,5.5.00,07,,uint8,0,8,yes,,35,Thermostat heat level,0,8,numeric,yes,1,no,yes
+2.70,fuel_a.lean_burn_threshold_percent,A6B,5.5.00,07,,lean_threshold,0,100,yes,28,36,LB threshold %,0,100,numeric,yes,25,no,yes
+2.70,fuel_a.lean_burn_fan_percent,A6C,5.5.00,07,,lean_fan,-30,30,yes,18,37,LB fan adjustment,-30,30,numeric,yes,-10,no,yes
+2.70,fuel_a.lean_burn_feed_percent,A6D,5.5.00,07,,lean_feed,-30,30,yes,18,38,LB feed adjustment,-30,30,numeric,yes,20,no,yes
+2.70,fuel_a.ratio_ash_trimpot_mode,A6E,5.5.00,07,01,bit,,,yes,,39,Ratio / Ash trimpot mode,0,0,checkbox,yes,0,no,yes
+2.70,fuel_a.disable_auto_restart,A6E,5.5.00,07,02,bit,,,yes,,40,Disable auto restart,0,0,checkbox,yes,0,no,yes
+2.70,fuel_b.fan.level_1,A70,5.5.00,07,,uint8,0,255,yes,,41,L1,0,255,numeric,yes,91,yes,yes
+2.70,fuel_b.fan.level_2,A71,5.5.00,07,,uint8,0,255,yes,,42,L2,0,255,numeric,yes,88,yes,yes
+2.70,fuel_b.fan.level_3,A72,5.5.00,07,,uint8,0,255,yes,,43,L3,0,255,numeric,yes,85,yes,yes
+2.70,fuel_b.fan.level_4,A73,5.5.00,07,,uint8,0,255,yes,,44,L4,0,255,numeric,yes,82,yes,yes
+2.70,fuel_b.fan.level_5,A74,5.5.00,07,,uint8,0,255,yes,,45,L5,0,255,numeric,yes,79,yes,yes
+2.70,fuel_b.fan.level_6,A75,5.5.00,07,,uint8,0,255,yes,,46,L6,0,255,numeric,yes,76,yes,yes
+2.70,fuel_b.fan.level_7,A76,5.5.00,07,,uint8,0,255,yes,,47,L7,0,255,numeric,yes,73,yes,yes
+2.70,fuel_b.fan.level_8,A77,5.5.00,07,,uint8,0,255,yes,,48,L8,0,255,numeric,yes,70,yes,yes
+2.70,fuel_b.feed.level_1,A78,5.5.00,07,,uint8,0,255,yes,,49,L1,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_2,A79,5.5.00,07,,uint8,0,255,yes,,50,L2,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_3,A7A,5.5.00,07,,uint8,0,255,yes,,51,L3,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_4,A7B,5.5.00,07,,uint8,0,255,yes,,52,L4,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_5,A7C,5.5.00,07,,uint8,0,255,yes,,53,L5,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_6,A7D,5.5.00,07,,uint8,0,255,yes,,54,L6,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_7,A7E,5.5.00,07,,uint8,0,255,yes,,55,L7,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.feed.level_8,A7F,5.5.00,07,,uint8,0,255,yes,,56,L8,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.ash_increment.level_1,A80,5.5.00,07,,uint8,0,255,yes,,57,L1,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_2,A81,5.5.00,07,,uint8,0,255,yes,,58,L2,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_3,A82,5.5.00,07,,uint8,0,255,yes,,59,L3,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_4,A83,5.5.00,07,,uint8,0,255,yes,,60,L4,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_5,A84,5.5.00,07,,uint8,0,255,yes,,61,L5,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_6,A85,5.5.00,07,,uint8,0,255,yes,,62,L6,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_7,A86,5.5.00,07,,uint8,0,255,yes,,63,L7,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.ash_increment.level_8,A87,5.5.00,07,,uint8,0,255,yes,,64,L8,0,255,numeric,yes,9,yes,yes
+2.70,fuel_b.startup_fan,A88,5.5.00,07,,uint8,0,255,yes,,65,Startup fan,0,255,numeric,yes,80,yes,yes
+2.70,fuel_b.startup_feed,A89,5.5.00,07,,uint8,0,255,yes,,66,Startup feed,0,255,numeric,yes,150,yes,yes
+2.70,fuel_b.startup_time_percent,A8A,5.5.00,07,,uint8,0,255,yes,,67,Startup time %,0,255,numeric,yes,75,yes,yes
+2.70,fuel_b.igniter_time_percent,A8B,5.5.00,07,,uint8,0,255,yes,,68,Igniter time %,0,255,numeric,yes,75,yes,yes
+2.70,fuel_b.ash_dump_fan,A90,5.5.00,07,,uint8,0,255,yes,,69,Ash dump fan,0,255,numeric,yes,80,yes,yes
+2.70,fuel_b.ash_dump_feed,A91,5.5.00,07,,uint8,0,255,yes,,70,Ash dump feed,0,255,numeric,yes,85,yes,yes
+2.70,fuel_b.ash_dump_time_percent,A92,5.5.00,07,,uint8,0,255,yes,,71,Ash dump time %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.ash_dump_heat_level,A93,5.5.00,07,,uint8,0,8,yes,,72,Ash dump heat level,0,8,numeric,yes,4,yes,yes
+2.70,fuel_b.ash_dump_target_percent,A94,5.5.00,07,,uint8,0,255,yes,,73,Ash dump target %,0,255,numeric,yes,100,yes,yes
+2.70,fuel_b.convection_tc_25_percent,A98,5.5.00,07,,uint8,0,255,yes,,74,TC for 25% fan,0,255,numeric,yes,50,yes,yes
+2.70,fuel_b.convection_tc_100_percent,A99,5.5.00,07,,uint8,0,255,yes,,75,TC for 100% fan,0,255,numeric,yes,170,yes,yes
+2.70,fuel_b.thermostat_heat_level,A9A,5.5.00,07,,uint8,0,8,yes,,76,Thermostat heat level,0,8,numeric,yes,1,no,yes
+2.70,fuel_b.lean_burn_threshold_percent,A9B,5.5.00,07,,lean_threshold,0,100,yes,28,77,LB threshold %,0,100,numeric,yes,25,no,yes
+2.70,fuel_b.lean_burn_fan_percent,A9C,5.5.00,07,,lean_fan,-30,30,yes,18,78,LB fan adjustment,-30,30,numeric,yes,-10,no,yes
+2.70,fuel_b.lean_burn_feed_percent,A9D,5.5.00,07,,lean_feed,-30,30,yes,18,79,LB feed adjustment,-30,30,numeric,yes,20,no,yes
+2.70,fuel_b.ratio_ash_trimpot_mode,A9E,5.5.00,07,01,bit,,,yes,,80,Ratio / Ash trimpot mode,0,0,checkbox,yes,0,no,yes
+2.70,fuel_b.disable_auto_restart,A9E,5.5.00,07,02,bit,,,yes,,81,Disable auto restart,0,0,checkbox,yes,0,no,yes
+2.71,fuel_a.fan.level_1,A40,5.5.01,07,,uint8,0,255,yes,,0,L1,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_2,A41,5.5.01,07,,uint8,0,255,yes,,1,L2,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_3,A42,5.5.01,07,,uint8,0,255,yes,,2,L3,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_4,A43,5.5.01,07,,uint8,0,255,yes,,3,L4,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_5,A44,5.5.01,07,,uint8,0,255,yes,,4,L5,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_6,A45,5.5.01,07,,uint8,0,255,yes,,5,L6,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_7,A46,5.5.01,07,,uint8,0,255,yes,,6,L7,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.fan.level_8,A47,5.5.01,07,,uint8,0,255,yes,,7,L8,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.feed.level_1,A48,5.5.01,07,,uint8,0,255,yes,,8,L1,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.feed.level_2,A49,5.5.01,07,,uint8,0,255,yes,,9,L2,0,255,numeric,yes,103,yes,yes
+2.71,fuel_a.feed.level_3,A4A,5.5.01,07,,uint8,0,255,yes,,10,L3,0,255,numeric,yes,106,yes,yes
+2.71,fuel_a.feed.level_4,A4B,5.5.01,07,,uint8,0,255,yes,,11,L4,0,255,numeric,yes,109,yes,yes
+2.71,fuel_a.feed.level_5,A4C,5.5.01,07,,uint8,0,255,yes,,12,L5,0,255,numeric,yes,112,yes,yes
+2.71,fuel_a.feed.level_6,A4D,5.5.01,07,,uint8,0,255,yes,,13,L6,0,255,numeric,yes,115,yes,yes
+2.71,fuel_a.feed.level_7,A4E,5.5.01,07,,uint8,0,255,yes,,14,L7,0,255,numeric,yes,118,yes,yes
+2.71,fuel_a.feed.level_8,A4F,5.5.01,07,,uint8,0,255,yes,,15,L8,0,255,numeric,yes,121,yes,yes
+2.71,fuel_a.ash_increment.level_1,A50,5.5.01,07,,uint8,0,255,yes,,16,L1,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_2,A51,5.5.01,07,,uint8,0,255,yes,,17,L2,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_3,A52,5.5.01,07,,uint8,0,255,yes,,18,L3,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_4,A53,5.5.01,07,,uint8,0,255,yes,,19,L4,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_5,A54,5.5.01,07,,uint8,0,255,yes,,20,L5,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_6,A55,5.5.01,07,,uint8,0,255,yes,,21,L6,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_7,A56,5.5.01,07,,uint8,0,255,yes,,22,L7,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.ash_increment.level_8,A57,5.5.01,07,,uint8,0,255,yes,,23,L8,0,255,numeric,yes,14,yes,yes
+2.71,fuel_a.startup_fan,A58,5.5.01,07,,uint8,0,255,yes,,24,Startup fan,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.startup_feed,A59,5.5.01,07,,uint8,0,255,yes,,25,Startup feed,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.startup_time_percent,A5A,5.5.01,07,,uint8,0,255,yes,,26,Startup time %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.igniter_time_percent,A5B,5.5.01,07,,uint8,0,255,yes,,27,Igniter time %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.ash_dump_fan,A60,5.5.01,07,,uint8,0,255,yes,,28,Ash dump fan,0,255,numeric,yes,70,yes,yes
+2.71,fuel_a.ash_dump_feed,A61,5.5.01,07,,uint8,0,255,yes,,29,Ash dump feed,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.ash_dump_time_percent,A62,5.5.01,07,,uint8,0,255,yes,,30,Ash dump time %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.ash_dump_heat_level,A63,5.5.01,07,,uint8,0,8,yes,,31,Ash dump heat level,0,8,numeric,yes,4,yes,yes
+2.71,fuel_a.ash_dump_target_percent,A64,5.5.01,07,,uint8,0,255,yes,,32,Ash dump target %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_a.convection_tc_25_percent,A68,5.5.01,07,,uint8,0,255,yes,,33,TC for 25% fan,0,255,numeric,yes,50,yes,yes
+2.71,fuel_a.convection_tc_100_percent,A69,5.5.01,07,,uint8,0,255,yes,,34,TC for 100% fan,0,255,numeric,yes,170,yes,yes
+2.71,fuel_a.thermostat_heat_level,A6A,5.5.01,07,,uint8,0,8,yes,,35,Thermostat heat level,0,8,numeric,yes,1,no,yes
+2.71,fuel_a.lean_burn_threshold_percent,A6B,5.5.01,07,,lean_threshold,0,100,yes,28,36,LB threshold %,0,100,numeric,yes,35,no,yes
+2.71,fuel_a.lean_burn_fan_percent,A6C,5.5.01,07,,lean_fan,-30,30,yes,18,37,LB fan adjustment,-30,30,numeric,yes,0,no,yes
+2.71,fuel_a.lean_burn_feed_percent,A6D,5.5.01,07,,lean_feed,-30,30,yes,18,38,LB feed adjustment,-30,30,numeric,yes,20,no,yes
+2.71,fuel_a.ratio_ash_trimpot_mode,A6E,5.5.01,07,01,bit,,,yes,,39,Ratio / Ash trimpot mode,0,0,checkbox,yes,0,no,yes
+2.71,fuel_a.disable_auto_restart,A6E,5.5.01,07,02,bit,,,yes,,40,Disable auto restart,0,0,checkbox,yes,0,no,yes
+2.71,fuel_b.fan.level_1,A70,5.5.01,07,,uint8,0,255,yes,,41,L1,0,255,numeric,yes,91,yes,yes
+2.71,fuel_b.fan.level_2,A71,5.5.01,07,,uint8,0,255,yes,,42,L2,0,255,numeric,yes,88,yes,yes
+2.71,fuel_b.fan.level_3,A72,5.5.01,07,,uint8,0,255,yes,,43,L3,0,255,numeric,yes,85,yes,yes
+2.71,fuel_b.fan.level_4,A73,5.5.01,07,,uint8,0,255,yes,,44,L4,0,255,numeric,yes,82,yes,yes
+2.71,fuel_b.fan.level_5,A74,5.5.01,07,,uint8,0,255,yes,,45,L5,0,255,numeric,yes,79,yes,yes
+2.71,fuel_b.fan.level_6,A75,5.5.01,07,,uint8,0,255,yes,,46,L6,0,255,numeric,yes,76,yes,yes
+2.71,fuel_b.fan.level_7,A76,5.5.01,07,,uint8,0,255,yes,,47,L7,0,255,numeric,yes,73,yes,yes
+2.71,fuel_b.fan.level_8,A77,5.5.01,07,,uint8,0,255,yes,,48,L8,0,255,numeric,yes,70,yes,yes
+2.71,fuel_b.feed.level_1,A78,5.5.01,07,,uint8,0,255,yes,,49,L1,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_2,A79,5.5.01,07,,uint8,0,255,yes,,50,L2,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_3,A7A,5.5.01,07,,uint8,0,255,yes,,51,L3,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_4,A7B,5.5.01,07,,uint8,0,255,yes,,52,L4,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_5,A7C,5.5.01,07,,uint8,0,255,yes,,53,L5,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_6,A7D,5.5.01,07,,uint8,0,255,yes,,54,L6,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_7,A7E,5.5.01,07,,uint8,0,255,yes,,55,L7,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.feed.level_8,A7F,5.5.01,07,,uint8,0,255,yes,,56,L8,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.ash_increment.level_1,A80,5.5.01,07,,uint8,0,255,yes,,57,L1,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_2,A81,5.5.01,07,,uint8,0,255,yes,,58,L2,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_3,A82,5.5.01,07,,uint8,0,255,yes,,59,L3,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_4,A83,5.5.01,07,,uint8,0,255,yes,,60,L4,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_5,A84,5.5.01,07,,uint8,0,255,yes,,61,L5,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_6,A85,5.5.01,07,,uint8,0,255,yes,,62,L6,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_7,A86,5.5.01,07,,uint8,0,255,yes,,63,L7,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.ash_increment.level_8,A87,5.5.01,07,,uint8,0,255,yes,,64,L8,0,255,numeric,yes,9,yes,yes
+2.71,fuel_b.startup_fan,A88,5.5.01,07,,uint8,0,255,yes,,65,Startup fan,0,255,numeric,yes,80,yes,yes
+2.71,fuel_b.startup_feed,A89,5.5.01,07,,uint8,0,255,yes,,66,Startup feed,0,255,numeric,yes,150,yes,yes
+2.71,fuel_b.startup_time_percent,A8A,5.5.01,07,,uint8,0,255,yes,,67,Startup time %,0,255,numeric,yes,75,yes,yes
+2.71,fuel_b.igniter_time_percent,A8B,5.5.01,07,,uint8,0,255,yes,,68,Igniter time %,0,255,numeric,yes,75,yes,yes
+2.71,fuel_b.ash_dump_fan,A90,5.5.01,07,,uint8,0,255,yes,,69,Ash dump fan,0,255,numeric,yes,80,yes,yes
+2.71,fuel_b.ash_dump_feed,A91,5.5.01,07,,uint8,0,255,yes,,70,Ash dump feed,0,255,numeric,yes,85,yes,yes
+2.71,fuel_b.ash_dump_time_percent,A92,5.5.01,07,,uint8,0,255,yes,,71,Ash dump time %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.ash_dump_heat_level,A93,5.5.01,07,,uint8,0,8,yes,,72,Ash dump heat level,0,8,numeric,yes,4,yes,yes
+2.71,fuel_b.ash_dump_target_percent,A94,5.5.01,07,,uint8,0,255,yes,,73,Ash dump target %,0,255,numeric,yes,100,yes,yes
+2.71,fuel_b.convection_tc_25_percent,A98,5.5.01,07,,uint8,0,255,yes,,74,TC for 25% fan,0,255,numeric,yes,50,yes,yes
+2.71,fuel_b.convection_tc_100_percent,A99,5.5.01,07,,uint8,0,255,yes,,75,TC for 100% fan,0,255,numeric,yes,170,yes,yes
+2.71,fuel_b.thermostat_heat_level,A9A,5.5.01,07,,uint8,0,8,yes,,76,Thermostat heat level,0,8,numeric,yes,1,no,yes
+2.71,fuel_b.lean_burn_threshold_percent,A9B,5.5.01,07,,lean_threshold,0,100,yes,28,77,LB threshold %,0,100,numeric,yes,35,no,yes
+2.71,fuel_b.lean_burn_fan_percent,A9C,5.5.01,07,,lean_fan,-30,30,yes,18,78,LB fan adjustment,-30,30,numeric,yes,0,no,yes
+2.71,fuel_b.lean_burn_feed_percent,A9D,5.5.01,07,,lean_feed,-30,30,yes,18,79,LB feed adjustment,-30,30,numeric,yes,20,no,yes
+2.71,fuel_b.ratio_ash_trimpot_mode,A9E,5.5.01,07,01,bit,,,yes,,80,Ratio / Ash trimpot mode,0,0,checkbox,yes,0,no,yes
+2.71,fuel_b.disable_auto_restart,A9E,5.5.01,07,02,bit,,,yes,,81,Disable auto restart,0,0,checkbox,yes,0,no,yes

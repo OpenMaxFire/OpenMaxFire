@@ -1,0 +1,54 @@
+[
+  {
+    "version": "2.02",
+    "sha256": "272b12f6f1b42a934e8bb6dab79aa4e9c08748124f1a74ba1d5425b84decccab",
+    "application_entry": "1800",
+    "words_examined": 7804,
+    "reached_pcs": 7481,
+    "stack_context_nodes": 196745,
+    "computed_dispatch_pcs": "0048 0054 0063 006F 0078 0084 0090 009B 00AD 00C1 00D3 00E5 00F1 12E8 1301",
+    "eeprom_read_pcs": "04C8 07E1 129A 12AF",
+    "control_bytes": 58,
+    "control_read_pcs": "04C8",
+    "indirect_write_pcs": "0109 02D4 0732 0999 09F7 0A26 1687 16B4 16DE 1C24"
+  },
+  {
+    "version": "2.06",
+    "sha256": "2adb6dca20a0318662aa73d96b700d5f83a76b36779596fa0e9db8a26db357d4",
+    "application_entry": "1800",
+    "words_examined": 7804,
+    "reached_pcs": 7566,
+    "stack_context_nodes": 78768,
+    "computed_dispatch_pcs": "0048 0054 0063 006F 007B 0081 0089 009D 00A7 00B1 00BD 1296 12AA",
+    "eeprom_read_pcs": "040C 070C 072C 073C 074C 07A9 0C54 0C62 123E 125D 160A",
+    "control_bytes": 68,
+    "control_read_pcs": "040C 07A9 0C54 0C62 160A",
+    "indirect_write_pcs": "00D7 028A 05F5 09CE 0A31 0A67 16E9 172A 1754 1BB0"
+  },
+  {
+    "version": "2.70",
+    "sha256": "c6decc8173cadd13f59743df416d783c6de22e55cc9636f5f79dd22dec3e7bca",
+    "application_entry": "1800",
+    "words_examined": 7677,
+    "reached_pcs": 7642,
+    "stack_context_nodes": 89145,
+    "computed_dispatch_pcs": "0048 0057 0063 006F 0075 007D 0091 009B 00A5 1380 1394",
+    "eeprom_read_pcs": "03DD 0706 0726 0736 0746 132B 134A",
+    "control_bytes": 78,
+    "control_read_pcs": "03DD",
+    "indirect_write_pcs": "00BF 0265 05DE 0A70 0ACF 0B01 1723 1764 178E 1BD4"
+  },
+  {
+    "version": "2.71",
+    "sha256": "dc4dcf7aeb83c95525053018e010194c55498796b0b65c0ff26a11eb695e556b",
+    "application_entry": "1825",
+    "words_examined": 7751,
+    "reached_pcs": 7715,
+    "stack_context_nodes": 89273,
+    "computed_dispatch_pcs": "0048 0057 0063 006F 0075 007D 0091 009B 00A5 135D 1371",
+    "eeprom_read_pcs": "03DD 0706 0726 0736 0746 1308 1327",
+    "control_bytes": 78,
+    "control_read_pcs": "03DD",
+    "indirect_write_pcs": "00BF 0265 05DE 0A7E 0AB7 0ACD 0B23 176D 17AE 17D8 1BF9"
+  }
+]

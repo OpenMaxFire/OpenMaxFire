@@ -2,6 +2,8 @@
 
 **First find where the conversation stops.** Seeing a USB port means the computer sees an adapter. A controller identity means the stove answered. A bootloader reply is a third, separate result.
 
+**After a programmer operation?** The storage result and the next serial connection are separate. An earlier programmer could hold reset. Later checks also found failed reconnections after correct writes. See [what the last message means](Update-results.md).
+
 If the board or cable is loose, the electrical arrangement is uncertain or the controller is open and energized, stop. Diagnose saved data or use the simulator. Opening a port can change control signals before any command is sent. [Identify the boards and ports](J3-and-J5.md).
 
 ## Start on the computer

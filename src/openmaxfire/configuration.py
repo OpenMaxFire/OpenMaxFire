@@ -201,7 +201,7 @@ def _fuel_fields(
                 8,
                 writable=lean_burn,
                 evidence=("BixCheck 5.5 table" if lean_burn else
-                          "BixCheck 5.0.21 displays A9A, controller use unproven"),
+                          "BixCheck 5.0.21 omits the A9A control. Final checksum input with no operating lookup in 2.06"),
             )
         )
     if lean_burn:

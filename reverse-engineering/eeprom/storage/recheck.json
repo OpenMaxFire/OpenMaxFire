@@ -1,0 +1,222 @@
+[
+  {
+    "version": "2.02",
+    "trials": 24,
+    "at_F0_scans": 0,
+    "at_F1": {
+      "unchanged": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "stored_high": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "stored_low": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "layout": {
+        "scans": 2,
+        "status_low_nibble": "4"
+      },
+      "layout_with_new_checksum": {
+        "scans": 2,
+        "status_low_nibble": "6"
+      },
+      "identity": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "identity_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "spare": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "table": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "table_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "last_in_span": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "end_of_memory": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      }
+    }
+  },
+  {
+    "version": "2.06",
+    "trials": 24,
+    "at_F0_scans": 0,
+    "at_F1": {
+      "unchanged": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "stored_high": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "stored_low": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "layout": {
+        "scans": 2,
+        "status_low_nibble": "4"
+      },
+      "layout_with_new_checksum": {
+        "scans": 2,
+        "status_low_nibble": "6"
+      },
+      "identity": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "identity_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "spare": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "table": {
+        "scans": 2,
+        "status_low_nibble": "8"
+      },
+      "table_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "last_in_span": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "end_of_memory": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      }
+    }
+  },
+  {
+    "version": "2.70",
+    "trials": 24,
+    "at_F0_scans": 0,
+    "at_F1": {
+      "unchanged": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "stored_high": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "stored_low": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "layout": {
+        "scans": 2,
+        "status_low_nibble": "4"
+      },
+      "layout_with_new_checksum": {
+        "scans": 2,
+        "status_low_nibble": "6"
+      },
+      "identity": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "identity_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "spare": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "table": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "table_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "last_in_span": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "end_of_memory": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      }
+    }
+  },
+  {
+    "version": "2.71",
+    "trials": 24,
+    "at_F0_scans": 0,
+    "at_F1": {
+      "unchanged": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "stored_high": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "stored_low": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "layout": {
+        "scans": 2,
+        "status_low_nibble": "4"
+      },
+      "layout_with_new_checksum": {
+        "scans": 2,
+        "status_low_nibble": "6"
+      },
+      "identity": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "identity_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "spare": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "table": {
+        "scans": 2,
+        "status_low_nibble": "C"
+      },
+      "table_with_new_checksum": {
+        "scans": 1,
+        "status_low_nibble": "F"
+      },
+      "last_in_span": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      },
+      "end_of_memory": {
+        "scans": 2,
+        "status_low_nibble": "A"
+      }
+    }
+  }
+]

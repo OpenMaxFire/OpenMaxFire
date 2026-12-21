@@ -33,6 +33,11 @@ The separate [disposable spare test](../../docs/guides/disposable-spare-write-te
 can send a fixed idle image to an installed copy of OMF-BL v1.0. This
 destructive diagnostic has only been tested in software.
 
+The [firmware history](../../docs/preservation/custom-firmware.md) covers
+later H1, OMF-BL v1.1 and v1.2 experiments, OMF-CFW application markers,
+and the division of responsibilities between the host and the resident.
+The source and test commands here remain specific to v1.0.
+
 ## What passed
 
 The [verification report](verification.json) records the build digests,

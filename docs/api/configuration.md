@@ -20,6 +20,16 @@ need independent hardware verification.
 The counts exclude identity, format and spare fields. Two pairs of format-07
 flags share addresses, so the 82 adjustments occupy 80 bytes.
 
+## Field names and behavior
+
+A field may be editable in an offline image even when a particular
+application ignores it. The [firmware audit](../reverse-engineering/eeprom.md)
+distinguishes a named field, an editor control, a read and a measured effect.
+For example, the normal 5.0.21 Fuel Monitor creates 70 controls. Its final
+table entry is absent from the form. On the two 07 versions the restart
+checkbox changes bit 1 in storage, but the two tested decisions do not
+distinguish that bit. Retain unknown bits during edits.
+
 ## Try the workflows offline
 
 With the package installed, run these from the repository root.
@@ -86,8 +96,11 @@ recompute the checksum and never changes any settings.
   29 fields from PIC address traces. Their 0–255 raw byte range describes
   storage. A matching vendor editor, its limits and calculator remain unknown.
 - In format 05 the archived Fuel B thermostat byte A9A reads FF. The vendor
-  calculator skips it and the checked firmware path ignores it. The API
-  preserves it as read-only. Its meaning is unresolved.
+  calculator skips it. The [reference audit](../../reverse-engineering/eeprom/references/format05/README.md)
+  identifies it as the last checksum input and found no operating lookup.
+  The API preserves it as read-only. The [checksum study](../preservation/settings-map.md#format-05-thermostat-interpretation)
+  found no requirement to store FF. Format 07 uses the same address for an
+  active thermostat setting that needs separate initialization.
 - The [BixCheck manual](../../preservation/original/manuals/1394047.pdf)
   gives a 0–100% ash dump target on page 9. Edits on 05 and 07 use that
   limit even though the 5.5 metadata permits a byte. Existing values survive

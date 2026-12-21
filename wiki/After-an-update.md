@@ -2,6 +2,8 @@
 
 **Keep the stove out of service until the program, saved settings and calibration have been checked.** Preserve the original image, backup, exact last message and session files before attempting another change. Losing communication does not tell you how much was written.
 
+[Read an exact update message](Update-results.md) · [Check the backup type](Firmware-files.md) · [Understand a format change](Upgrades-and-migration.md)
+
 ## Find the last thing that worked
 
 | Last observation | What it establishes | Next question |

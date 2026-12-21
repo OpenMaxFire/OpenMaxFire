@@ -1,6 +1,8 @@
 # Which backup should I keep?
 
-**Keep the full OpenMaxFire JSON backup for each MaxFire 110/115 controller.** It includes all 256 EEPROM bytes and the firmware identity. A printed settings report is useful for comparing values, but cannot restore the complete image. A settings backup alone cannot recover a missing program or [bootloader](Bootloaders.md).
+**Keep the original settings JSON for each MaxFire 110/115 controller and retain any complete programmer backup separately.** The JSON includes all 256 EEPROM bytes and the firmware identity. A printed settings report is useful for comparing values, but cannot restore the complete image. A settings backup alone cannot recover a missing program or [bootloader](Bootloaders.md).
+
+[How to identify a firmware file](Firmware-files.md) · [Why a downgrade is different from a restore](Settings-conversion.md)
 
 ## Choose the right record
 
@@ -13,10 +15,12 @@
 
 No matching BixCheck report format has been verified for firmware 2.02. Keep its JSON backup and compare the [decoded fields](Settings-map.md).
 
+The [preservation guide](../docs/preservation/image-identity.md#what-to-preserve) separates a settings backup, a J3 program export on later OMF loaders and a full programmer read. A downgrade can drop settings. Converting back cannot recreate them without the original.
+
 ## What makes two backups compatible?
 
 1. Record the stove nameplate, board revision and capture date alongside the original file. Stored serial numbers can be placeholders or belong to a replacement board.
-2. Check the exact firmware profile, [saved format and checksum](Data-formats.md). OpenMaxFire rejects a 2.70 backup for a 2.71 restore even though both use format 07. A raw byte dump alone lacks the required profile history.
+2. Check the exact firmware profile, [saved format and checksum](Data-formats.md). The public exact-profile checker rejects a 2.70 backup for a 2.71 restore even though both use format 07. The private previews treat conversion to a new profile as a separate step. A raw byte dump alone lacks the required profile history.
 3. Keep the original file unchanged. A fingerprint helps detect later changes to the saved bytes. The controller checksum separately tests its own covered range. Neither confirms that a file belongs to your stove.
 
 OpenMaxFire checks for missing bytes, duplicate JSON keys and disagreement between the raw bytes and address table. A faithful backup can still contain an invalid controller checksum. Preserve it for diagnosis. Ordinary editing and restore require a valid starting image. The restore planner also protects identity, reserved locations and unknown bits.

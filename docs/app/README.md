@@ -3,6 +3,10 @@
 > [!CAUTION]
 > **Stove safety and release of claims.** Connecting to or changing a pellet stove can cause fire, carbon monoxide poisoning, electric shock, serious injury, death, or property damage. Read the [safety guidance](../../SAFETY.md) and [release of claims](../../RELEASE_TERMS.md) before using OpenMaxFire software, firmware, or bootloaders with a stove.
 
+This guide covers the public app. For the later private maintenance
+workflows, see the [Service history](service-history.md) and
+[Preview 12 comparison](../research-record/preview-12.md).
+
 Try the MaxFire 110 or 115 controls in the simulator with
 **no stove, cable or account**.
 Choose the desktop app, the local browser dashboard or the terminal. All three
@@ -18,6 +22,11 @@ connecting any equipment.
 > [contact@openmaxfire.com](mailto:contact@openmaxfire.com) or
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../../SUPPORT.md#report-unsupported-firmware).
+
+For later private builds, see [physical qualification by route](../preservation/qualification.md),
+[0.18 bench observations](preview-bench-20261220.md) and the
+[Service history through Preview 12](service-history.md). This guide
+continues to describe the public 0.14.0 application.
 
 ## Get started
 

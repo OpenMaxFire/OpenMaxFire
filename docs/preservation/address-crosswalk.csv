@@ -1,0 +1,257 @@
+address,2.02,2.06,2.70,2.71,checksum_input_in
+A00,checksum.high,checksum.high,checksum.high,checksum.high,stored
+A01,checksum.low,checksum.low,checksum.low,checksum.low,stored
+A02,data_format,data_format,data_format,data_format,04 / 05 / 07
+A03,serial_number[0],serial_number[0],serial_number[0],serial_number[0],04 / 05 / 07
+A04,serial_number[1],serial_number[1],serial_number[1],serial_number[1],04 / 05 / 07
+A05,serial_number[2],serial_number[2],serial_number[2],serial_number[2],04 / 05 / 07
+A06,serial_number[3],serial_number[3],serial_number[3],serial_number[3],04 / 05 / 07
+A07,serial_number[4],serial_number[4],serial_number[4],serial_number[4],04 / 05 / 07
+A08,serial_number[5],serial_number[5],serial_number[5],serial_number[5],04 / 05 / 07
+A09,serial_number[6],serial_number[6],serial_number[6],serial_number[6],04 / 05 / 07
+A0A,serial_number[7],serial_number[7],serial_number[7],serial_number[7],04 / 05 / 07
+A0B,production_date[0],production_date[0],production_date[0],production_date[0],04 / 05 / 07
+A0C,production_date[1],production_date[1],production_date[1],production_date[1],04 / 05 / 07
+A0D,production_date[2],production_date[2],production_date[2],production_date[2],04 / 05 / 07
+A0E,production_date[3],production_date[3],production_date[3],production_date[3],04 / 05 / 07
+A0F,production_date[4],production_date[4],production_date[4],production_date[4],04 / 05 / 07
+A10,production_date[5],production_date[5],production_date[5],production_date[5],04 / 05 / 07
+A11,production_date[6],production_date[6],production_date[6],production_date[6],04 / 05 / 07
+A12,production_date[7],production_date[7],production_date[7],production_date[7],04 / 05 / 07
+A13,model_name[0],model_name[0],model_name[0],model_name[0],04 / 05 / 07
+A14,model_name[1],model_name[1],model_name[1],model_name[1],04 / 05 / 07
+A15,model_name[2],model_name[2],model_name[2],model_name[2],04 / 05 / 07
+A16,model_name[3],model_name[3],model_name[3],model_name[3],04 / 05 / 07
+A17,model_name[4],model_name[4],model_name[4],model_name[4],04 / 05 / 07
+A18,model_name[5],model_name[5],model_name[5],model_name[5],04 / 05 / 07
+A19,model_name[6],model_name[6],model_name[6],model_name[6],04 / 05 / 07
+A1A,model_name[7],model_name[7],model_name[7],model_name[7],04 / 05 / 07
+A1B,model_name[8],model_name[8],model_name[8],model_name[8],04 / 05 / 07
+A1C,model_name[9],model_name[9],model_name[9],model_name[9],04 / 05 / 07
+A1D,model_name[10],model_name[10],model_name[10],model_name[10],04 / 05 / 07
+A1E,model_name[11],model_name[11],model_name[11],model_name[11],04 / 05 / 07
+A1F,model_name[12],model_name[12],model_name[12],model_name[12],04 / 05 / 07
+A20,model_name[13],model_name[13],model_name[13],model_name[13],04 / 05 / 07
+A21,model_name[14],model_name[14],model_name[14],model_name[14],04 / 05 / 07
+A22,model_name[15],model_name[15],model_name[15],model_name[15],04 / 05 / 07
+A23,individualization_spare[0],individualization_spare[0],individualization_spare[0],individualization_spare[0],04 / 05 / 07
+A24,individualization_spare[1],individualization_spare[1],individualization_spare[1],individualization_spare[1],04 / 05 / 07
+A25,individualization_spare[2],individualization_spare[2],individualization_spare[2],individualization_spare[2],04 / 05 / 07
+A26,individualization_spare[3],individualization_spare[3],individualization_spare[3],individualization_spare[3],04 / 05 / 07
+A27,individualization_spare[4],individualization_spare[4],individualization_spare[4],individualization_spare[4],04 / 05 / 07
+A28,individualization_spare[5],individualization_spare[5],individualization_spare[5],individualization_spare[5],04 / 05 / 07
+A29,individualization_spare[6],individualization_spare[6],individualization_spare[6],individualization_spare[6],04 / 05 / 07
+A2A,individualization_spare[7],individualization_spare[7],individualization_spare[7],individualization_spare[7],04 / 05 / 07
+A2B,individualization_spare[8],individualization_spare[8],individualization_spare[8],individualization_spare[8],04 / 05 / 07
+A2C,individualization_spare[9],individualization_spare[9],individualization_spare[9],individualization_spare[9],04 / 05 / 07
+A2D,individualization_spare[10],individualization_spare[10],individualization_spare[10],individualization_spare[10],04 / 05 / 07
+A2E,individualization_spare[11],individualization_spare[11],individualization_spare[11],individualization_spare[11],04 / 05 / 07
+A2F,individualization_spare[12],individualization_spare[12],individualization_spare[12],individualization_spare[12],04 / 05 / 07
+A30,fuel_a.fan.level_1,unassigned,unassigned,unassigned,04 / 05 / 07
+A31,fuel_a.fan.level_2,unassigned,unassigned,unassigned,04 / 05 / 07
+A32,fuel_a.fan.level_3,unassigned,unassigned,unassigned,04 / 05 / 07
+A33,fuel_a.fan.level_4,unassigned,unassigned,unassigned,04 / 05 / 07
+A34,fuel_a.fan.level_5,unassigned,unassigned,unassigned,04 / 05 / 07
+A35,fuel_a.fan.level_6,unassigned,unassigned,unassigned,04 / 05 / 07
+A36,fuel_a.fan.level_7,unassigned,unassigned,unassigned,04 / 05 / 07
+A37,fuel_a.fan.level_8,unassigned,unassigned,unassigned,04 / 05 / 07
+A38,fuel_a.feed.level_1,unassigned,unassigned,unassigned,04 / 05 / 07
+A39,fuel_a.feed.level_2,unassigned,unassigned,unassigned,04 / 05 / 07
+A3A,fuel_a.feed.level_3,unassigned,unassigned,unassigned,04 / 05 / 07
+A3B,fuel_a.feed.level_4,unassigned,unassigned,unassigned,04 / 05 / 07
+A3C,fuel_a.feed.level_5,unassigned,unassigned,unassigned,04 / 05 / 07
+A3D,fuel_a.feed.level_6,unassigned,unassigned,unassigned,04 / 05 / 07
+A3E,fuel_a.feed.level_7,unassigned,unassigned,unassigned,04 / 05 / 07
+A3F,fuel_a.feed.level_8,unassigned,unassigned,unassigned,04 / 05 / 07
+A40,fuel_a.ash_increment.level_1,fuel_a.fan.level_1,fuel_a.fan.level_1,fuel_a.fan.level_1,04 / 05 / 07
+A41,fuel_a.ash_increment.level_2,fuel_a.fan.level_2,fuel_a.fan.level_2,fuel_a.fan.level_2,04 / 05 / 07
+A42,fuel_a.ash_increment.level_3,fuel_a.fan.level_3,fuel_a.fan.level_3,fuel_a.fan.level_3,04 / 05 / 07
+A43,fuel_a.ash_increment.level_4,fuel_a.fan.level_4,fuel_a.fan.level_4,fuel_a.fan.level_4,04 / 05 / 07
+A44,fuel_a.ash_increment.level_5,fuel_a.fan.level_5,fuel_a.fan.level_5,fuel_a.fan.level_5,04 / 05 / 07
+A45,fuel_a.ash_increment.level_6,fuel_a.fan.level_6,fuel_a.fan.level_6,fuel_a.fan.level_6,04 / 05 / 07
+A46,fuel_a.ash_increment.level_7,fuel_a.fan.level_7,fuel_a.fan.level_7,fuel_a.fan.level_7,04 / 05 / 07
+A47,fuel_a.ash_increment.level_8,fuel_a.fan.level_8,fuel_a.fan.level_8,fuel_a.fan.level_8,04 / 05 / 07
+A48,fuel_a.startup_fan,fuel_a.feed.level_1,fuel_a.feed.level_1,fuel_a.feed.level_1,04 / 05 / 07
+A49,fuel_a.startup_feed,fuel_a.feed.level_2,fuel_a.feed.level_2,fuel_a.feed.level_2,04 / 05 / 07
+A4A,fuel_a.ash_dump_fan,fuel_a.feed.level_3,fuel_a.feed.level_3,fuel_a.feed.level_3,04 / 05 / 07
+A4B,fuel_a.ash_dump_feed,fuel_a.feed.level_4,fuel_a.feed.level_4,fuel_a.feed.level_4,04 / 05 / 07
+A4C,fuel_a.startup_time_percent,fuel_a.feed.level_5,fuel_a.feed.level_5,fuel_a.feed.level_5,04 / 05 / 07
+A4D,fuel_b.fan.level_1,fuel_a.feed.level_6,fuel_a.feed.level_6,fuel_a.feed.level_6,04 / 05 / 07
+A4E,fuel_b.fan.level_2,fuel_a.feed.level_7,fuel_a.feed.level_7,fuel_a.feed.level_7,04 / 05 / 07
+A4F,fuel_b.fan.level_3,fuel_a.feed.level_8,fuel_a.feed.level_8,fuel_a.feed.level_8,04 / 05 / 07
+A50,fuel_b.fan.level_4,fuel_a.ash_increment.level_1,fuel_a.ash_increment.level_1,fuel_a.ash_increment.level_1,04 / 05 / 07
+A51,fuel_b.fan.level_5,fuel_a.ash_increment.level_2,fuel_a.ash_increment.level_2,fuel_a.ash_increment.level_2,04 / 05 / 07
+A52,fuel_b.fan.level_6,fuel_a.ash_increment.level_3,fuel_a.ash_increment.level_3,fuel_a.ash_increment.level_3,04 / 05 / 07
+A53,fuel_b.fan.level_7,fuel_a.ash_increment.level_4,fuel_a.ash_increment.level_4,fuel_a.ash_increment.level_4,04 / 05 / 07
+A54,fuel_b.fan.level_8,fuel_a.ash_increment.level_5,fuel_a.ash_increment.level_5,fuel_a.ash_increment.level_5,04 / 05 / 07
+A55,fuel_b.feed.level_1,fuel_a.ash_increment.level_6,fuel_a.ash_increment.level_6,fuel_a.ash_increment.level_6,04 / 05 / 07
+A56,fuel_b.feed.level_2,fuel_a.ash_increment.level_7,fuel_a.ash_increment.level_7,fuel_a.ash_increment.level_7,04 / 05 / 07
+A57,fuel_b.feed.level_3,fuel_a.ash_increment.level_8,fuel_a.ash_increment.level_8,fuel_a.ash_increment.level_8,04 / 05 / 07
+A58,fuel_b.feed.level_4,fuel_a.startup_fan,fuel_a.startup_fan,fuel_a.startup_fan,04 / 05 / 07
+A59,fuel_b.feed.level_5,fuel_a.startup_feed,fuel_a.startup_feed,fuel_a.startup_feed,04 / 05 / 07
+A5A,fuel_b.feed.level_6,fuel_a.startup_time_percent,fuel_a.startup_time_percent,fuel_a.startup_time_percent,04 / 05 / 07
+A5B,fuel_b.feed.level_7,fuel_a.igniter_time_percent,fuel_a.igniter_time_percent,fuel_a.igniter_time_percent,04 / 05 / 07
+A5C,fuel_b.feed.level_8,unassigned,unassigned,unassigned,04 / 05 / 07
+A5D,fuel_b.ash_increment.level_1,unassigned,unassigned,unassigned,04 / 05 / 07
+A5E,fuel_b.ash_increment.level_2,unassigned,unassigned,unassigned,04 / 05 / 07
+A5F,fuel_b.ash_increment.level_3,unassigned,unassigned,unassigned,04 / 05 / 07
+A60,fuel_b.ash_increment.level_4,fuel_a.ash_dump_fan,fuel_a.ash_dump_fan,fuel_a.ash_dump_fan,04 / 05 / 07
+A61,fuel_b.ash_increment.level_5,fuel_a.ash_dump_feed,fuel_a.ash_dump_feed,fuel_a.ash_dump_feed,04 / 05 / 07
+A62,fuel_b.ash_increment.level_6,fuel_a.ash_dump_time_percent,fuel_a.ash_dump_time_percent,fuel_a.ash_dump_time_percent,04 / 05 / 07
+A63,fuel_b.ash_increment.level_7,fuel_a.ash_dump_heat_level,fuel_a.ash_dump_heat_level,fuel_a.ash_dump_heat_level,04 / 05 / 07
+A64,fuel_b.ash_increment.level_8,fuel_a.ash_dump_target_percent,fuel_a.ash_dump_target_percent,fuel_a.ash_dump_target_percent,04 / 05 / 07
+A65,fuel_b.startup_fan,unassigned,unassigned,unassigned,04 / 05 / 07
+A66,fuel_b.startup_feed,unassigned,unassigned,unassigned,04 / 05 / 07
+A67,fuel_b.ash_dump_fan,unassigned,unassigned,unassigned,04 / 05 / 07
+A68,fuel_b.ash_dump_feed,fuel_a.convection_tc_25_percent,fuel_a.convection_tc_25_percent,fuel_a.convection_tc_25_percent,04 / 05 / 07
+A69,fuel_b.startup_time_percent,fuel_a.convection_tc_100_percent,fuel_a.convection_tc_100_percent,fuel_a.convection_tc_100_percent,04 / 05 / 07
+A6A,tail,unassigned,fuel_a.thermostat_heat_level,fuel_a.thermostat_heat_level,05 / 07
+A6B,tail,unassigned,fuel_a.lean_burn_threshold_percent,fuel_a.lean_burn_threshold_percent,05 / 07
+A6C,tail,unassigned,fuel_a.lean_burn_fan_percent,fuel_a.lean_burn_fan_percent,05 / 07
+A6D,tail,unassigned,fuel_a.lean_burn_feed_percent,fuel_a.lean_burn_feed_percent,05 / 07
+A6E,tail,unassigned,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,fuel_a.ratio_ash_trimpot_mode | fuel_a.disable_auto_restart,05 / 07
+A6F,tail,unassigned,unassigned,unassigned,05 / 07
+A70,tail,fuel_b.fan.level_1,fuel_b.fan.level_1,fuel_b.fan.level_1,05 / 07
+A71,tail,fuel_b.fan.level_2,fuel_b.fan.level_2,fuel_b.fan.level_2,05 / 07
+A72,tail,fuel_b.fan.level_3,fuel_b.fan.level_3,fuel_b.fan.level_3,05 / 07
+A73,tail,fuel_b.fan.level_4,fuel_b.fan.level_4,fuel_b.fan.level_4,05 / 07
+A74,tail,fuel_b.fan.level_5,fuel_b.fan.level_5,fuel_b.fan.level_5,05 / 07
+A75,tail,fuel_b.fan.level_6,fuel_b.fan.level_6,fuel_b.fan.level_6,05 / 07
+A76,tail,fuel_b.fan.level_7,fuel_b.fan.level_7,fuel_b.fan.level_7,05 / 07
+A77,tail,fuel_b.fan.level_8,fuel_b.fan.level_8,fuel_b.fan.level_8,05 / 07
+A78,tail,fuel_b.feed.level_1,fuel_b.feed.level_1,fuel_b.feed.level_1,05 / 07
+A79,tail,fuel_b.feed.level_2,fuel_b.feed.level_2,fuel_b.feed.level_2,05 / 07
+A7A,tail,fuel_b.feed.level_3,fuel_b.feed.level_3,fuel_b.feed.level_3,05 / 07
+A7B,tail,fuel_b.feed.level_4,fuel_b.feed.level_4,fuel_b.feed.level_4,05 / 07
+A7C,tail,fuel_b.feed.level_5,fuel_b.feed.level_5,fuel_b.feed.level_5,05 / 07
+A7D,tail,fuel_b.feed.level_6,fuel_b.feed.level_6,fuel_b.feed.level_6,05 / 07
+A7E,tail,fuel_b.feed.level_7,fuel_b.feed.level_7,fuel_b.feed.level_7,05 / 07
+A7F,tail,fuel_b.feed.level_8,fuel_b.feed.level_8,fuel_b.feed.level_8,05 / 07
+A80,tail,fuel_b.ash_increment.level_1,fuel_b.ash_increment.level_1,fuel_b.ash_increment.level_1,05 / 07
+A81,tail,fuel_b.ash_increment.level_2,fuel_b.ash_increment.level_2,fuel_b.ash_increment.level_2,05 / 07
+A82,tail,fuel_b.ash_increment.level_3,fuel_b.ash_increment.level_3,fuel_b.ash_increment.level_3,05 / 07
+A83,tail,fuel_b.ash_increment.level_4,fuel_b.ash_increment.level_4,fuel_b.ash_increment.level_4,05 / 07
+A84,tail,fuel_b.ash_increment.level_5,fuel_b.ash_increment.level_5,fuel_b.ash_increment.level_5,05 / 07
+A85,tail,fuel_b.ash_increment.level_6,fuel_b.ash_increment.level_6,fuel_b.ash_increment.level_6,05 / 07
+A86,tail,fuel_b.ash_increment.level_7,fuel_b.ash_increment.level_7,fuel_b.ash_increment.level_7,05 / 07
+A87,tail,fuel_b.ash_increment.level_8,fuel_b.ash_increment.level_8,fuel_b.ash_increment.level_8,05 / 07
+A88,tail,fuel_b.startup_fan,fuel_b.startup_fan,fuel_b.startup_fan,05 / 07
+A89,tail,fuel_b.startup_feed,fuel_b.startup_feed,fuel_b.startup_feed,05 / 07
+A8A,tail,fuel_b.startup_time_percent,fuel_b.startup_time_percent,fuel_b.startup_time_percent,05 / 07
+A8B,tail,fuel_b.igniter_time_percent,fuel_b.igniter_time_percent,fuel_b.igniter_time_percent,05 / 07
+A8C,tail,unassigned,unassigned,unassigned,05 / 07
+A8D,tail,unassigned,unassigned,unassigned,05 / 07
+A8E,tail,unassigned,unassigned,unassigned,05 / 07
+A8F,tail,unassigned,unassigned,unassigned,05 / 07
+A90,tail,fuel_b.ash_dump_fan,fuel_b.ash_dump_fan,fuel_b.ash_dump_fan,05 / 07
+A91,tail,fuel_b.ash_dump_feed,fuel_b.ash_dump_feed,fuel_b.ash_dump_feed,05 / 07
+A92,tail,fuel_b.ash_dump_time_percent,fuel_b.ash_dump_time_percent,fuel_b.ash_dump_time_percent,05 / 07
+A93,tail,fuel_b.ash_dump_heat_level,fuel_b.ash_dump_heat_level,fuel_b.ash_dump_heat_level,05 / 07
+A94,tail,fuel_b.ash_dump_target_percent,fuel_b.ash_dump_target_percent,fuel_b.ash_dump_target_percent,05 / 07
+A95,tail,unassigned,unassigned,unassigned,05 / 07
+A96,tail,unassigned,unassigned,unassigned,05 / 07
+A97,tail,unassigned,unassigned,unassigned,05 / 07
+A98,tail,fuel_b.convection_tc_25_percent,fuel_b.convection_tc_25_percent,fuel_b.convection_tc_25_percent,05 / 07
+A99,tail,fuel_b.convection_tc_100_percent,fuel_b.convection_tc_100_percent,fuel_b.convection_tc_100_percent,05 / 07
+A9A,tail,fuel_b.thermostat_heat_level,fuel_b.thermostat_heat_level,fuel_b.thermostat_heat_level,05 / 07
+A9B,tail,tail,fuel_b.lean_burn_threshold_percent,fuel_b.lean_burn_threshold_percent,07
+A9C,tail,tail,fuel_b.lean_burn_fan_percent,fuel_b.lean_burn_fan_percent,07
+A9D,tail,tail,fuel_b.lean_burn_feed_percent,fuel_b.lean_burn_feed_percent,07
+A9E,tail,tail,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,fuel_b.ratio_ash_trimpot_mode | fuel_b.disable_auto_restart,07
+A9F,tail,tail,unassigned,unassigned,07
+AA0,tail,tail,unassigned,unassigned,07
+AA1,tail,tail,unassigned,unassigned,07
+AA2,tail,tail,unassigned,unassigned,07
+AA3,tail,tail,unassigned,unassigned,07
+AA4,tail,tail,unassigned,unassigned,07
+AA5,tail,tail,unassigned,unassigned,07
+AA6,tail,tail,unassigned,unassigned,07
+AA7,tail,tail,unassigned,unassigned,07
+AA8,tail,tail,unassigned,unassigned,07
+AA9,tail,tail,unassigned,unassigned,07
+AAA,tail,tail,unassigned,unassigned,07
+AAB,tail,tail,unassigned,unassigned,07
+AAC,tail,tail,unassigned,unassigned,07
+AAD,tail,tail,unassigned,unassigned,07
+AAE,tail,tail,unassigned,unassigned,07
+AAF,tail,tail,unassigned,unassigned,07
+AB0,tail,tail,unassigned,unassigned,07
+AB1,tail,tail,unassigned,unassigned,07
+AB2,tail,tail,unassigned,unassigned,07
+AB3,tail,tail,unassigned,unassigned,07
+AB4,tail,tail,unassigned,unassigned,07
+AB5,tail,tail,unassigned,unassigned,07
+AB6,tail,tail,unassigned,unassigned,07
+AB7,tail,tail,unassigned,unassigned,07
+AB8,tail,tail,unassigned,unassigned,07
+AB9,tail,tail,unassigned,unassigned,07
+ABA,tail,tail,unassigned,unassigned,07
+ABB,tail,tail,unassigned,unassigned,07
+ABC,tail,tail,unassigned,unassigned,07
+ABD,tail,tail,unassigned,unassigned,07
+ABE,tail,tail,unassigned,unassigned,07
+ABF,tail,tail,unassigned,unassigned,07
+AC0,tail,tail,unassigned,unassigned,07
+AC1,tail,tail,unassigned,unassigned,07
+AC2,tail,tail,unassigned,unassigned,07
+AC3,tail,tail,unassigned,unassigned,07
+AC4,tail,tail,unassigned,unassigned,07
+AC5,tail,tail,unassigned,unassigned,07
+AC6,tail,tail,unassigned,unassigned,07
+AC7,tail,tail,unassigned,unassigned,07
+AC8,tail,tail,unassigned,unassigned,07
+AC9,tail,tail,unassigned,unassigned,07
+ACA,tail,tail,unassigned,unassigned,07
+ACB,tail,tail,unassigned,unassigned,07
+ACC,tail,tail,unassigned,unassigned,07
+ACD,tail,tail,unassigned,unassigned,07
+ACE,tail,tail,unassigned,unassigned,07
+ACF,tail,tail,unassigned,unassigned,07
+AD0,tail,tail,unassigned,unassigned,07
+AD1,tail,tail,unassigned,unassigned,07
+AD2,tail,tail,unassigned,unassigned,07
+AD3,tail,tail,unassigned,unassigned,07
+AD4,tail,tail,unassigned,unassigned,07
+AD5,tail,tail,unassigned,unassigned,07
+AD6,tail,tail,unassigned,unassigned,07
+AD7,tail,tail,unassigned,unassigned,07
+AD8,tail,tail,unassigned,unassigned,07
+AD9,tail,tail,unassigned,unassigned,07
+ADA,tail,tail,unassigned,unassigned,07
+ADB,tail,tail,unassigned,unassigned,07
+ADC,tail,tail,unassigned,unassigned,07
+ADD,tail,tail,unassigned,unassigned,07
+ADE,tail,tail,unassigned,unassigned,07
+ADF,tail,tail,unassigned,unassigned,07
+AE0,tail,tail,unassigned,unassigned,07
+AE1,tail,tail,unassigned,unassigned,07
+AE2,tail,tail,unassigned,unassigned,07
+AE3,tail,tail,unassigned,unassigned,07
+AE4,tail,tail,unassigned,unassigned,07
+AE5,tail,tail,unassigned,unassigned,07
+AE6,tail,tail,unassigned,unassigned,07
+AE7,tail,tail,unassigned,unassigned,07
+AE8,tail,tail,unassigned,unassigned,07
+AE9,tail,tail,unassigned,unassigned,07
+AEA,tail,tail,unassigned,unassigned,07
+AEB,tail,tail,unassigned,unassigned,07
+AEC,tail,tail,unassigned,unassigned,07
+AED,tail,tail,unassigned,unassigned,07
+AEE,tail,tail,unassigned,unassigned,07
+AEF,tail,tail,unassigned,unassigned,07
+AF0,tail,tail,unassigned,unassigned,07
+AF1,tail,tail,unassigned,unassigned,07
+AF2,tail,tail,unassigned,unassigned,07
+AF3,tail,tail,unassigned,unassigned,07
+AF4,tail,tail,unassigned,unassigned,07
+AF5,tail,tail,unassigned,unassigned,07
+AF6,tail,tail,unassigned,unassigned,07
+AF7,tail,tail,unassigned,unassigned,07
+AF8,tail,tail,unassigned,unassigned,07
+AF9,tail,tail,unassigned,unassigned,07
+AFA,tail,tail,unassigned,unassigned,07
+AFB,tail,tail,unassigned,unassigned,07
+AFC,tail,tail,unassigned,unassigned,07
+AFD,tail,tail,unassigned,unassigned,07
+AFE,tail,tail,unassigned,unassigned,07
+AFF,tail,tail,unassigned,unassigned,07

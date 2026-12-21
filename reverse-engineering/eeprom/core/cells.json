@@ -1,0 +1,42 @@
+[
+  {
+    "version": "2.02",
+    "format": "04",
+    "independent_pic_reads": 256,
+    "read_pc": "129A",
+    "host_single_bit_trials": 2048,
+    "input_bits": 832,
+    "stored_bits": 16,
+    "outside_bits": 1200
+  },
+  {
+    "version": "2.06",
+    "format": "05",
+    "independent_pic_reads": 256,
+    "read_pc": "125D",
+    "host_single_bit_trials": 2048,
+    "input_bits": 1224,
+    "stored_bits": 16,
+    "outside_bits": 808
+  },
+  {
+    "version": "2.70",
+    "format": "07",
+    "independent_pic_reads": 256,
+    "read_pc": "134A",
+    "host_single_bit_trials": 2048,
+    "input_bits": 2032,
+    "stored_bits": 16,
+    "outside_bits": 0
+  },
+  {
+    "version": "2.71",
+    "format": "07",
+    "independent_pic_reads": 256,
+    "read_pc": "1327",
+    "host_single_bit_trials": 2048,
+    "input_bits": 2032,
+    "stored_bits": 16,
+    "outside_bits": 0
+  }
+]

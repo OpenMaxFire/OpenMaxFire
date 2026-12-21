@@ -1,17 +1,56 @@
 # Research log
 
-## J5 and J3 bench results
+## 21 December 2026 — development archive reconciliation
 
-The undated [bench report](../wiki/Bench-results.md) records a PICkit 3
-read, write and verification through main J5 using the supplied ribbon. The
-unused gray conductor remains unidentified. The board ran from its normal
-**120 V AC** input. The earlier description of a separate bench supply was
-incorrect.
+The [testing record](research-record/README.md) connects the BixCheck and
+API studies with the later Service builds and all twelve private previews.
+The separate workspace contained the previously missing Preview 10 loader
+identification experiment. Its eight combinations were emulated.
+The [settings study](research-record/settings-lab.md) distinguishes
+reversing a conversion from restoring a saved original. The [software
+inventory](research-record/test-records.md) preserves development failures
+and the scope of the packaged reruns. No additional physical trial was
+performed in this review.
 
-The estimated J3 entry counts are based on recollection, separate from
-the archived trials. They total roughly one stock loader entry and two
-OMF-BL v1.0 entries. No completed J3 application write was reported. Results from
-this one controller do not establish an electrical procedure.
+## 20 December 2026 — firmware archive review
+
+The [archive review](preservation/archive-review.md) distinguishes one
+authenticated original 2.02 full read from identical local copies and
+compares three 2.06 failure-labeled files. The [firmware history](preservation/custom-firmware.md)
+separates application patch revisions from loader versions.
+The [newer bench series](app/preview-bench-20261220.md) used a detached
+spare and is independent of the earlier undated report.
+
+## 19–20 December 2026 — stock transfers and settings
+
+The [first stock series](app/stock-j3-20261219.md) completed three
+transfers between 2.02 and 2.70. The
+[next seven transfers](app/programming-20261219.md) brought coverage to
+nine ordered pairs. The [format 05 study](app/stock-qualification-20261220.md)
+completed the 16-pair matrix on one spare with a full J5 backup. The
+[Pass Two study](app/pass-two-20261220.md) separately verified both stock
+directions between 2.06 and 2.70 with J3-only input to Service and
+independent J5 comparisons.
+
+The [earlier OMF-BL v1.1 report](app/validation-20261219.md) records the
+verified program and stale settings checksum as separate results. The
+[four-firmware audit](reverse-engineering/eeprom.md) ties the settings to
+their firmware use. The [eleven exceptions](../reverse-engineering/eeprom/references/README.md)
+include format 05's final checksum input and the four format 07 restart
+flags. The [BixCheck report replay](../reverse-engineering/eeprom/references/bixcheck/README.md)
+shows why the printed Fuel B convection line needs an independent check.
+
+## Earlier undated J5 and J3 bench results
+
+The [bench report](../wiki/Bench-results.md#earlier-undated-bench-report)
+records a PICkit 3 read, write and verification through main J5 using the
+supplied ribbon. The unused gray conductor remains unidentified. The board
+ran from its normal **120 V AC** input. The earlier description of a
+separate bench supply was incorrect.
+
+The estimated J3 entry counts come from recollection: about one stock
+loader entry and two OMF-BL v1.0 entries. The report records no completed
+J3 application write or independent readback.
 
 ## Correction to the panel ribbon reference
 

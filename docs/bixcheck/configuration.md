@@ -60,7 +60,7 @@ up before any write.
 
 The [format-04 firmware map](../reverse-engineering/configuration04.md)
 covers 2.02 separately. The following table describes formats 05 and 07.
-For 05 the software displays A9A but the calculator skips it. See the
+For 05 the table names A9A. The normal editor, initialization and calculator skip it. See the
 [settings API](../api/configuration.md) for the read-only policy, presets,
 report comparisons, exact-profile backups and recovery.
 
@@ -80,7 +80,10 @@ ranges are:
 | A68-A69 | A98-A99 | convection-fan thermocouple points |
 | A6A | A9A | thermostat heat level (A6A added in 5.5) |
 
-5.0.21/data format 05 stops at A9A and has 71 displayed adjustment records.
+BixCheck 5.0.21 has 71 adjustment records and [70 Fuel Monitor controls](../../reverse-engineering/eeprom/bixcheck/README.md).
+The startup labels at A5A and A8A are present in the editor. Both
+tested timing paths read A5B or A8B on 2.06 and both 07 releases.
+The auto-restart label also needs a [firmware qualification](../../reverse-engineering/eeprom/fw07/README.md).
 5.5.x/data format 07 adds:
 
 | Fuel A | Fuel B | Type/range |
@@ -89,7 +92,7 @@ ranges are:
 | A6C | A9C | LB fan adjustment, signed -30..30 |
 | A6D | A9D | LB feed adjustment, signed -30..30 |
 | A6E mask 01 | A9E mask 01 | ratio/ash trimpot mode |
-| A6E mask 02 | A9E mask 02 | disable automatic restart |
+| A6E mask 02 | A9E mask 02 | Disable automatic restart label. No effect at either tested decision. |
 
 The two bit records share each physical A6E/A9E byte. A replacement editor must
 merge bits rather than writing either record as an independent whole byte.
