@@ -1,5 +1,10 @@
 # Bare controller photographs: serial 5215
 
+The [later 9067-0604 study](9067-0604/README.md) adds component
+identifications and separate tracing records. This page preserves the
+earlier photo set. For the later J3.3 voltage observation, see the
+[service contact record](j3-interface.md#live-validated-pinout).
+
 ## Evidence identity
 
 The second photo set, supplied on 2026-08-22, shows both sides of the

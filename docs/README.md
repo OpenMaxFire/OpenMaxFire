@@ -143,6 +143,7 @@ and safety rules belong in the API. Home Assistant remains a separate future cli
 | PIC emulation | [Exhaustive emulator pass](reverse-engineering/emulator-deep-pass.md) |
 | PIC emulation introduction | [Experimental PIC16F877A emulation](reverse-engineering/pic-emulation.md) |
 | Operating states | [Operating-state machine](reverse-engineering/operating-state-machine.md) |
+| Original controller reconstruction | [9067-0604 board map, parts, measurements and next checks](hardware/9067-0604/README.md) |
 | Bare controller | [Bare-controller photographs](hardware/bare-controller-photographs.md) |
 | Serial-5215 appliance record | [Recovered stove identity and photographs](hardware/stove-5215.md) |
 | Controller-board evidence | [Firmware and installed-board notes](hardware/controller-board.md) |

@@ -1,0 +1,631 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title map-desc" width="1385" height="905" viewBox="0 0 277 181">
+<title id="map-title">Bixby MaxFire 115 · 9067-0604 component locator</title>
+<desc id="map-desc">Component side with J4 on the left and J7 on the right. KiCad pad centers are shown for 54 parts and six mounting holes. J16 and X1 are estimates. No tracks or wire assignments are shown.</desc>
+<rect x="0.0000" y="0.0000" width="277.0000" height="181.0000" rx="0" stroke="none" stroke-width="0.27" fill="#FFFFFF"/>
+<text x="9.000" y="11.975" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="6.5" font-weight="700" fill="#192F40">9067-0604</text>
+<text x="55.000" y="11.625" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="5.5" font-weight="400" fill="#405965">Component locator</text>
+<text x="268.000" y="11.012" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">Bixby MaxFire 115   /   Component side</text>
+<g transform="translate(9 19)">
+<rect x="0.0000" y="0.0000" width="259.0000" height="132.2000" rx="0" stroke="#173445" stroke-width="0.58" fill="#F4F8F8"/>
+<g id="U1"><title>U1 · Optocoupler</title>
+<rect x="107.1750" y="5.0650" width="10.8200" height="7.9800" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="108.1750" y="5.9150" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="108.7750" cy="9.0550" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="108.7750" cy="11.5950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="116.3950" cy="11.5950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="116.3950" cy="9.0550" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="116.3950" cy="6.5150" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="112.585" y="17.340" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.7" font-weight="700" fill="#173445">U1</text>
+</g>
+<g id="U2"><title>U2 · Serial EEPROM</title>
+<rect x="186.8950" y="3.6150" width="10.8200" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="187.8950" y="12.0850" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="191.0350" cy="12.6850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="193.5750" cy="12.6850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="196.1150" cy="12.6850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="196.1150" cy="5.0650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="193.5750" cy="5.0650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="191.0350" cy="5.0650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="188.4950" cy="5.0650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="192.305" y="10.117" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U2</text>
+</g>
+<g id="U3"><title>U3 · Main controller</title>
+<rect x="153.8750" y="16.4150" width="51.4600" height="18.1400" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="154.8750" y="32.5050" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="158.0150" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="160.5550" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="163.0950" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="165.6350" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="168.1750" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="170.7150" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="173.2550" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="175.7950" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="178.3350" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="180.8750" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="183.4150" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="185.9550" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="188.4950" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="191.0350" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="193.5750" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="196.1150" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="198.6550" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="201.1950" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="203.7350" cy="33.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="203.7350" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="201.1950" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="198.6550" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="196.1150" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="193.5750" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="191.0350" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="188.4950" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="185.9550" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="183.4150" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="180.8750" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="178.3350" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="175.7950" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="173.2550" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="170.7150" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="168.1750" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="165.6350" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="163.0950" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="160.5550" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="158.0150" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="155.4750" cy="17.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="179.605" y="27.130" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="4.7" font-weight="700" fill="#FFFFFF">U3</text>
+<text x="179.605" y="30.817" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="2.95" font-weight="400" fill="#C5DCDF">PIC16F877A</text>
+</g>
+<g id="U4"><title>U4 · Sensor interface</title>
+<rect x="208.4350" y="26.4250" width="18.4400" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="209.4350" y="34.8950" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="212.5750" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="215.1150" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="217.6550" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="220.1950" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="222.7350" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="225.2750" cy="35.4950" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="225.2750" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="222.7350" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="220.1950" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="217.6550" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="215.1150" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="212.5750" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="210.0350" cy="27.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="217.655" y="32.928" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U4</text>
+</g>
+<g id="U5"><title>U5 · Optocoupler</title>
+<rect x="100.9150" y="41.7050" width="8.2800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="106.9950" y="42.5550" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="105.0550" cy="43.1550" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="102.5150" cy="43.1550" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="102.5150" cy="50.7750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="105.0550" cy="50.7750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="107.5950" cy="50.7750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="105.055" y="48.207" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U5</text>
+</g>
+<g id="U6"><title>U6 · Addressable latch</title>
+<rect x="112.2800" y="30.2900" width="10.8200" height="20.6800" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="113.2800" y="31.1400" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="113.8800" cy="34.2800" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="36.8200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="39.3600" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="41.9000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="44.4400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="46.9800" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="113.8800" cy="49.5200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="49.5200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="46.9800" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="44.4400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="41.9000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="39.3600" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="36.8200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="34.2800" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5000" cy="31.7400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="117.690" y="28.620" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#173445">U6</text>
+</g>
+<g id="U7"><title>U7 · Addressable latch</title>
+<rect x="208.5350" y="37.8750" width="20.9800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="209.5350" y="46.3450" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="212.6750" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="215.2150" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="217.7550" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="220.2950" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="222.8350" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="225.3750" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="227.9150" cy="46.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="227.9150" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="225.3750" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="222.8350" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="220.2950" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="217.7550" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="215.2150" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="212.6750" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="210.1350" cy="39.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="219.025" y="44.377" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U7</text>
+</g>
+<g id="U8"><title>U8 · Optotriac driver</title>
+<rect x="13.5000" y="56.9200" width="8.2800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="19.5800" y="57.7700" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="17.6400" cy="58.3700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="15.1000" cy="58.3700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="15.1000" cy="65.9900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="17.6400" cy="65.9900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="20.1800" cy="65.9900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="17.640" y="63.422" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U8</text>
+</g>
+<g id="U9"><title>U9 · Optotriac driver</title>
+<rect x="31.3300" y="56.9500" width="8.2800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="37.4100" y="57.8000" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="35.4700" cy="58.4000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="32.9300" cy="58.4000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="32.9300" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="35.4700" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="38.0100" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="35.470" y="63.453" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U9</text>
+</g>
+<g id="U10"><title>U10 · Optotriac driver</title>
+<rect x="48.3400" y="56.9000" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="55.1700" y="57.7500" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="53.2300" cy="58.3500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="50.6900" cy="58.3500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="50.6900" cy="65.9700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="53.2300" cy="65.9700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="55.7700" cy="65.9700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="53.230" y="63.403" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U10</text>
+</g>
+<g id="U11"><title>U11 · Optotriac driver</title>
+<rect x="65.9700" y="56.8700" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="72.8000" y="57.7200" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="70.8600" cy="58.3200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="68.3200" cy="58.3200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="68.3200" cy="65.9400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="70.8600" cy="65.9400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="73.4000" cy="65.9400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="70.860" y="63.373" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U11</text>
+</g>
+<g id="U12"><title>U12 · Optotriac driver</title>
+<rect x="83.8150" y="56.9350" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="90.6450" y="57.7850" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="88.7050" cy="58.3850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="86.1650" cy="58.3850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="86.1650" cy="66.0050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="88.7050" cy="66.0050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="91.2450" cy="66.0050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="88.705" y="63.438" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U12</text>
+</g>
+<g id="U13"><title>U13 · Optotriac driver</title>
+<rect x="101.3800" y="56.8000" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="108.2100" y="57.6500" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="106.2700" cy="58.2500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="103.7300" cy="58.2500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="103.7300" cy="65.8700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="106.2700" cy="65.8700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="108.8100" cy="65.8700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="106.270" y="63.302" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U13</text>
+</g>
+<g id="U14"><title>U14 · Optotriac driver</title>
+<rect x="119.1600" y="57.0000" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="125.9900" y="57.8500" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="124.0500" cy="58.4500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5100" cy="58.4500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="121.5100" cy="66.0700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="124.0500" cy="66.0700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="126.5900" cy="66.0700" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="124.050" y="63.502" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U14</text>
+</g>
+<g id="U15"><title>U15 · Optotriac driver</title>
+<rect x="136.7900" y="56.9800" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="143.6200" y="57.8300" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="141.6800" cy="58.4300" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="139.1400" cy="58.4300" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="139.1400" cy="66.0500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="141.6800" cy="66.0500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="144.2200" cy="66.0500" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="141.680" y="63.483" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U15</text>
+</g>
+<g id="U16"><title>U16 · Optotriac driver</title>
+<rect x="154.4900" y="56.9500" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="161.3200" y="57.8000" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="159.3800" cy="58.4000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="156.8400" cy="58.4000" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="156.8400" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="159.3800" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="161.9200" cy="66.0200" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="159.380" y="63.453" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U16</text>
+</g>
+<g id="U17"><title>U17 · Optotriac driver</title>
+<rect x="172.2600" y="56.8900" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="179.0900" y="57.7400" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="177.1500" cy="58.3400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="174.6100" cy="58.3400" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="174.6100" cy="65.9600" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="177.1500" cy="65.9600" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="179.6900" cy="65.9600" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="177.150" y="63.392" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U17</text>
+</g>
+<g id="U18"><title>U18 · Optocoupler</title>
+<rect x="192.4900" y="56.9400" width="9.7800" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="194.2400" y="65.4100" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="197.3800" cy="66.0100" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="199.9200" cy="66.0100" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="199.9200" cy="58.3900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="197.3800" cy="58.3900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="194.8400" cy="58.3900" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="197.380" y="63.442" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U18</text>
+</g>
+<g id="U19"><title>U19 · 8-input multiplexer</title>
+<rect x="241.8550" y="60.8750" width="10.8200" height="20.6800" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="250.4750" y="79.5050" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="251.0750" cy="77.5650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="75.0250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="72.4850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="69.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="67.4050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="64.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="251.0750" cy="62.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="62.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="64.8650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="67.4050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="69.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="72.4850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="75.0250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="77.5650" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="243.4550" cy="80.1050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="247.265" y="85.885" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#173445">U19</text>
+</g>
+<g id="U20"><title>U20 · Optotriac driver</title>
+<rect x="157.9050" y="106.4250" width="10.8200" height="7.9800" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="166.5250" y="112.3550" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="167.1250" cy="110.4150" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="167.1250" cy="107.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="159.5050" cy="107.8750" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="159.5050" cy="110.4150" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="159.5050" cy="112.9550" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="169.725" y="111.710" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.7" font-weight="700" fill="#173445">U20</text>
+</g>
+<g id="U21"><title>U21 · Dual op-amp</title>
+<rect x="197.3450" y="107.8750" width="10.8200" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="198.3450" y="116.3450" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="201.4850" cy="116.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="204.0250" cy="116.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="206.5650" cy="116.9450" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="206.5650" cy="109.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="204.0250" cy="109.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="201.4850" cy="109.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="198.9450" cy="109.3250" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="202.755" y="114.377" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">U21</text>
+</g>
+<g id="VR3"><title>VR3 · Switching regulator</title>
+<rect x="65.4250" y="7.4350" width="10.8200" height="10.5200" rx="0.8" stroke="#173445" stroke-width="0.3" fill="#173445"/>
+<rect x="74.0450" y="8.2850" width="1.2000" height="1.2000" rx="0.08" stroke="none" stroke-width="0" fill="#FFC171"/>
+<circle cx="72.1050" cy="8.8850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="69.5650" cy="8.8850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="67.0250" cy="8.8850" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="67.0250" cy="16.5050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="69.5650" cy="16.5050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="72.1050" cy="16.5050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<circle cx="74.6450" cy="16.5050" r="0.6000" fill="#FFFFFF" stroke="none" stroke-width="0.34"/>
+<text x="70.835" y="13.938" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.55" font-weight="700" fill="#FFFFFF">VR3</text>
+</g>
+<g id="J1"><title>J1 · Two-pin header</title>
+<rect x="144.4850" y="5.5050" width="4.3000" height="6.7400" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="145.8750" y="9.3850" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="146.6350" cy="7.6050" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="146.635" y="16.557" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J1</text>
+</g>
+<g id="J2"><title>J2 · Ribbon header</title>
+<rect x="153.3850" y="2.9350" width="22.0800" height="6.7400" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="172.5550" y="4.2750" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="173.3150" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="170.7750" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="170.7750" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="168.2350" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="168.2350" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="165.6950" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="165.6950" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="163.1550" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="163.1550" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="160.6150" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="160.6150" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="158.0750" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="158.0750" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="155.5350" cy="5.0350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="155.5350" cy="7.5750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="164.425" y="13.987" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J2</text>
+</g>
+<g id="J3"><title>J3 · Serial service</title>
+<rect x="219.4300" y="6.6500" width="11.9200" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="220.8200" y="7.9900" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="224.1200" cy="8.7500" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="226.6600" cy="8.7500" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="229.2000" cy="8.7500" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="225.390" y="15.162" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J3</text>
+</g>
+<g id="J4"><title>J4 · Power input</title>
+<rect x="6.5500" y="15.5400" width="4.3000" height="16.9000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="7.6800" y="29.3200" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="8.7000" cy="23.9900" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="8.7000" cy="17.6400" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="12.050" y="25.303" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J4</text>
+</g>
+<g id="J5"><title>J5 · In-circuit programming</title>
+<rect x="131.9300" y="14.6600" width="4.3000" height="14.3600" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="133.3200" y="16.0000" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="134.0800" cy="19.3000" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="134.0800" cy="21.8400" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="134.0800" cy="24.3800" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="134.0800" cy="26.9200" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="137.430" y="23.153" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J5</text>
+</g>
+<g id="J6"><title>J6 · External thermostat</title>
+<rect x="101.6250" y="34.1050" width="6.8400" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="103.0150" y="35.4450" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="106.3150" cy="36.2050" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="105.045" y="32.418" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J6</text>
+</g>
+<g id="J7"><title>J7 · Front panel</title>
+<rect x="251.2950" y="18.2550" width="4.3000" height="37.2200" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="252.6850" y="19.5950" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="253.4450" cy="22.8950" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="25.4350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="27.9750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="30.5150" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="33.0550" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="35.5950" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="38.1350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="40.6750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="43.2150" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="45.7550" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="48.2950" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="50.8350" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="253.4450" cy="53.3750" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="250.095" y="38.178" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J7</text>
+</g>
+<g id="J8"><title>J8 · Trim controls</title>
+<rect x="129.9000" y="38.5100" width="4.3000" height="11.8200" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="131.2900" y="39.8500" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="132.0500" cy="43.1500" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="132.0500" cy="45.6900" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="132.0500" cy="48.2300" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="135.400" y="45.732" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J8</text>
+</g>
+<g id="J9"><title>J9 · Feeder sensor site</title>
+<rect x="192.7500" y="48.6600" width="9.3800" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="194.1400" y="50.0000" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="197.4400" cy="50.7600" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="199.9800" cy="50.7600" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="197.440" y="46.972" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J9</text>
+</g>
+<g id="J10"><title>J10 · Fan sensor site</title>
+<rect x="206.6900" y="51.1900" width="9.3800" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="208.0800" y="52.5300" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="211.3800" cy="53.2900" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="213.9200" cy="53.2900" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="217.270" y="54.602" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J10</text>
+</g>
+<g id="J11"><title>J11 · Low-voltage I/O</title>
+<rect x="219.5900" y="69.0300" width="17.0000" height="29.6000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="220.7200" y="95.5100" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="228.0900" cy="96.5300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="234.4400" cy="96.5300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="221.7400" cy="90.1800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="228.0900" cy="90.1800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="234.4400" cy="90.1800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="221.7400" cy="83.8300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="228.0900" cy="83.8300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="234.4400" cy="83.8300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="221.7400" cy="77.4800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="228.0900" cy="77.4800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="234.4400" cy="77.4800" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="221.7400" cy="71.1300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="228.0900" cy="71.1300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="234.4400" cy="71.1300" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="228.090" y="67.343" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J11</text>
+</g>
+<g id="J12"><title>J12 · Circulation fan</title>
+<rect x="13.0300" y="104.6500" width="17.0000" height="10.5500" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="26.8600" y="105.7300" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="21.5300" cy="106.7500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="15.1800" cy="106.7500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="27.8800" cy="113.1000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="21.5300" cy="113.1000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="15.1800" cy="113.1000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="21.530" y="119.512" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J12</text>
+</g>
+<g id="J13"><title>J13 · Exhaust fan</title>
+<rect x="45.9300" y="103.2000" width="4.3000" height="10.5500" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="47.0600" y="110.6300" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="48.0800" cy="105.3000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="48.080" y="118.062" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J13</text>
+</g>
+<g id="J14"><title>J14 · SAC connector</title>
+<rect x="76.4700" y="99.4000" width="4.3000" height="16.9000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="77.6000" y="113.1800" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="78.6200" cy="107.8500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="78.6200" cy="101.5000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="78.620" y="120.612" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J14</text>
+</g>
+<g id="J15"><title>J15 · High-voltage I/O</title>
+<rect x="101.6700" y="96.8500" width="23.3500" height="16.9000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="102.8000" y="97.9300" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="103.8200" cy="105.3000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="103.8200" cy="111.6500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="110.1700" cy="98.9500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="110.1700" cy="105.3000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="110.1700" cy="111.6500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="116.5200" cy="98.9500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="116.5200" cy="105.3000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="116.5200" cy="111.6500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="122.8700" cy="98.9500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="122.8700" cy="105.3000" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<circle cx="122.8700" cy="111.6500" r="1.0200" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="113.345" y="118.062" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J15</text>
+</g>
+<g id="J16"><title>J16 · Unpopulated site</title>
+<rect x="144.4000" y="105.1000" width="11.4000" height="10.8000" rx="1" stroke="#90440B" stroke-width="0.46" fill="#FFF4E1" stroke-dasharray="1.1 .65"/>
+<text x="150.100" y="111.778" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.65" font-weight="700" fill="#90440B">J16</text>
+</g>
+<g id="J17"><title>J17 · Unidentified input site</title>
+<rect x="186.4950" y="109.6100" width="6.8400" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="187.8850" y="110.9500" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="191.1850" cy="111.7100" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="189.915" y="118.123" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J17</text>
+</g>
+<g id="J18"><title>J18 · Flame sensor</title>
+<rect x="230.6000" y="113.6000" width="4.3000" height="6.7400" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
+<rect x="231.9900" y="117.4800" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
+<circle cx="232.7500" cy="115.7000" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
+<text x="236.100" y="118.282" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J18</text>
+</g>
+<g id="Q1"><title>Q1 · Triac</title>
+<rect x="17.6070" y="74.3430" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="24.7150" y="77.9250" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="22.8500" cy="76.0100" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="20.3200" cy="78.6100" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="22.857" y="85.673" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q1</text>
+</g>
+<g id="Q2"><title>Q2 · Triac</title>
+<rect x="35.4270" y="74.4230" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="42.5350" y="78.0050" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="40.6700" cy="76.0900" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="38.1400" cy="78.6900" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="40.677" y="85.753" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q2</text>
+</g>
+<g id="Q3"><title>Q3 · Triac</title>
+<rect x="53.0570" y="74.3130" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="60.1650" y="77.8950" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="58.3000" cy="75.9800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="55.7700" cy="78.5800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="58.307" y="85.643" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q3</text>
+</g>
+<g id="Q4"><title>Q4 · Triac</title>
+<rect x="70.8070" y="74.3630" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="77.9150" y="77.9450" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="76.0500" cy="76.0300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="73.5200" cy="78.6300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="76.057" y="85.693" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q4</text>
+</g>
+<g id="Q5"><title>Q5 · Triac</title>
+<rect x="88.4970" y="74.3630" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="95.6050" y="77.9450" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="93.7400" cy="76.0300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="91.2100" cy="78.6300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="93.747" y="85.693" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q5</text>
+</g>
+<g id="Q6"><title>Q6 · Triac</title>
+<rect x="106.2270" y="74.4130" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="113.3350" y="77.9950" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="111.4700" cy="76.0800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="108.9400" cy="78.6800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="111.477" y="85.743" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q6</text>
+</g>
+<g id="Q7"><title>Q7 · Triac</title>
+<rect x="123.8870" y="74.4630" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="130.9950" y="78.0450" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="129.1300" cy="76.1300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="126.6000" cy="78.7300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="129.137" y="85.793" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q7</text>
+</g>
+<g id="Q8"><title>Q8 · Triac</title>
+<rect x="141.5370" y="74.5230" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="148.6450" y="78.1050" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="146.7800" cy="76.1900" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="144.2500" cy="78.7900" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="146.787" y="85.853" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q8</text>
+</g>
+<g id="Q9"><title>Q9 · Triac</title>
+<rect x="159.1270" y="74.4430" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="166.2350" y="78.0250" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="164.3700" cy="76.1100" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="161.8400" cy="78.7100" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="164.377" y="85.773" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q9</text>
+</g>
+<g id="Q10"><title>Q10 · Triac</title>
+<rect x="176.9370" y="74.4130" width="10.5000" height="6.8000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="184.0450" y="77.9950" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="182.1800" cy="76.0800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="179.6500" cy="78.6800" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="182.187" y="85.743" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">Q10</text>
+</g>
+<g id="C11"><title>C11 · Polarized capacitor</title>
+<circle cx="70.2200" cy="26.0500" r="6.9500" fill="#E6ECEF" stroke="#405965" stroke-width="0.35"/>
+<rect x="65.7850" y="25.3650" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="73.9700" cy="26.0500" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="70.220" y="30.573" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.35" font-weight="700" fill="#405965">C11</text>
+</g>
+<g id="C14"><title>C14 · Polarized capacitor</title>
+<circle cx="69.6200" cy="43.8000" r="6.9500" fill="#E6ECEF" stroke="#405965" stroke-width="0.35"/>
+<rect x="65.1850" y="43.1150" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="73.3700" cy="43.8000" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="69.620" y="48.323" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.35" font-weight="700" fill="#405965">C14</text>
+</g>
+<g id="F1"><title>F1 · Fuse holder</title>
+<rect x="5.5450" y="44.2450" width="23.7000" height="2.9000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="6.4600" y="45.0100" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<rect x="11.6600" y="45.0100" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="22.4450" cy="45.6950" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="27.6450" cy="45.6950" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="17.395" y="51.675" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.8" font-weight="700" fill="#405965">F1</text>
+</g>
+<g id="L1"><title>L1 · Inductor</title>
+<rect x="81.8900" y="21.4400" width="13.3600" height="18.1400" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="92.9650" y="22.2050" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="83.4900" cy="38.1300" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="88.570" y="31.875" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.9" font-weight="700" fill="#405965">L1</text>
+</g>
+<g id="NL1"><title>NL1 · Transformer</title>
+<rect x="25.4400" y="9.9600" width="33.6800" height="21.9500" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
+<rect x="26.0200" y="10.3900" width="2.0400" height="2.0400" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
+<circle cx="27.0400" cy="17.7600" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="27.0400" cy="24.1100" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="27.0400" cy="30.4600" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="57.5200" cy="11.4100" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="57.5200" cy="17.7600" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="57.5200" cy="24.1100" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<circle cx="57.5200" cy="30.4600" r="1.0200" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
+<text x="42.280" y="22.545" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="4.6" font-weight="700" fill="#405965">NL1</text>
+</g>
+<g id="MH1"><title>MH1 · Mounting / earth site</title>
+<circle cx="4.7300" cy="4.9100" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="8.310" y="6.135" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH1</text>
+</g>
+<g id="MH2"><title>MH2 · Mechanical mounting</title>
+<circle cx="131.5500" cy="5.3300" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="127.970" y="6.555" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH2</text>
+</g>
+<g id="MH3"><title>MH3 · Mechanical mounting</title>
+<circle cx="253.7900" cy="5.0100" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="250.210" y="6.235" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH3</text>
+</g>
+<g id="MH4"><title>MH4 · Mechanical mounting</title>
+<circle cx="4.8400" cy="127.1800" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="8.420" y="128.405" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH4</text>
+</g>
+<g id="MH5"><title>MH5 · Mechanical mounting</title>
+<circle cx="103.9400" cy="126.9800" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="107.520" y="128.205" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH5</text>
+</g>
+<g id="MH6"><title>MH6 · Mechanical mounting</title>
+<circle cx="254.0500" cy="127.4200" r="1.8500" fill="#FFFFFF" stroke="#405965" stroke-width="0.48"/>
+<text x="250.470" y="128.645" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.5" font-weight="700" fill="#405965">MH6</text>
+</g>
+<g id="X1"><title>X1 · Clock crystal</title>
+<rect x="178.6000" y="41.2000" width="11.4000" height="10.8000" rx="1" stroke="#90440B" stroke-width="0.46" fill="#FFF4E1" stroke-dasharray="1.1 .65"/>
+<text x="184.300" y="47.877" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.65" font-weight="700" fill="#90440B">X1</text>
+</g>
+</g>
+<rect x="9.0000" y="157.7500" width="3.9000" height="3.9000" rx="0.5" stroke="none" stroke-width="0.27" fill="#173445"/>
+<text x="15.000" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">IC or regulator</text>
+<rect x="58.0000" y="157.7500" width="3.9000" height="3.9000" rx="0.5" stroke="none" stroke-width="0.27" fill="#006F66"/>
+<text x="64.000" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">Connector</text>
+<rect x="98.0000" y="157.7500" width="3.9000" height="3.9000" rx="0.5" stroke="none" stroke-width="0.27" fill="#405965"/>
+<text x="104.000" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">Other component</text>
+<rect x="155.0000" y="157.7500" width="3.9000" height="3.9000" rx="0.5" stroke="none" stroke-width="0.27" fill="#90440B"/>
+<text x="161.000" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">Estimated site</text>
+<rect x="208.0000" y="158.3600" width="2.7000" height="2.7000" rx="0.08" stroke="none" stroke-width="0.27" fill="#006F66"/>
+<text x="213.000" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">Pad 1</text>
+<circle cx="236.0000" cy="159.6800" r="1.4500" fill="#FFFFFF" stroke="#405965" stroke-width="0.46"/>
+<text x="239.400" y="160.926" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.56" font-weight="400" fill="#192F40">Mount</text>
+<rect x="9.0000" y="165.5500" width="259.0000" height="0.2500" rx="0" stroke="none" stroke-width="0.27" fill="#DCE6E8"/>
+<text x="9.000" y="173.376" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.36" font-weight="400" fill="#405965">Pad centers follow KiCad. Symbols show locations only. Use the board markings for orientation.</text>
+<text x="268.000" y="173.407" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.45" font-weight="700" fill="#173445">Not for fabrication</text>
+</svg>

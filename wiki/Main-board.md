@@ -2,7 +2,7 @@
 
 **The large board behind the trim knobs runs the stove.** This is the **9067-0604** from Model 115 serial 5215. Find the part number along the lower right edge. The long black chip at left is U3, a 40-pin PIC16F877A-I/P. The silver component beside it reads 10.000.
 
-[Start from a part](Connector-directory.md) · [Smaller board](Auxiliary-board.md) · [Installed view](../preservation/original/photos/serial-5215-installed-controller/1000000399.jpg) · [Other angle](../preservation/original/photos/serial-5215-bare-controller/component-side-alternate.jpg) · [Back of board](../preservation/original/photos/serial-5215-bare-controller/solder-side-full.jpg)
+[Start from a part](Connector-directory.md) · [Component map and tracing progress](Board-study.md) · [Smaller board](Auxiliary-board.md) · [Installed view](../preservation/original/photos/serial-5215-installed-controller/1000000399.jpg) · [Other angle](../preservation/original/photos/serial-5215-bare-controller/component-side-alternate.jpg) · [Back of board](../preservation/original/photos/serial-5215-bare-controller/solder-side-full.jpg)
 
 > Use the component side shown below. The back view reverses the layout. The board carries 120 V. Let shutdown finish, let the stove cool and unplug it before access. Power connections here are for identification only.
 
@@ -26,7 +26,7 @@ The **Positions** column counts visible housing cavities or board pads. Some cav
 
 | Main | Positions on 0604 | Function and evidence | 0404 drawing |
 | --- | ---: | --- | --- |
-| J1 | — | No clearly identified J1 socket in these photos | Unassigned |
+| J1 | 2 | Small black header beside J2, identified in the [later photo review](../docs/hardware/9067-0604/connectors.md). Purpose unknown | Unassigned |
 | J2 | 16 | Ribbon to auxiliary J3, manual | Communication cable |
 | [J3](J3-and-J5.md) | 4 | Serial service port, confirmed by [photo](../preservation/original/photos/serial-5215-installed-controller/1000000394.jpg) and live traffic | Computer port |
 | J4 | 3 | Power from auxiliary J4, manual | 120 V input |
@@ -42,7 +42,7 @@ The **Positions** column counts visible housing cavities or board pads. Some cav
 | J14 | 3 | Air compressor, manual. Board reads **SAC** | Air compressor |
 | J15 | 12 | Feeder motor, burner motor and hopper temperature switch, manual. Board reads **HV I/O** | Feeder wheel, burn drive and hopper snap |
 | J16 | 2 pads | [Unpopulated footprint](../preservation/original/photos/serial-5215-bare-controller/component-side-alternate.jpg), purpose unknown | Unassigned |
-| J17 | 2 | [Small header above J16](../preservation/original/photos/serial-5215-installed-controller/1000000397.jpg), purpose unknown | Unassigned |
+| J17 | 2 | [Small header above J16](../preservation/original/photos/serial-5215-installed-controller/1000000397.jpg), [possible path to U21](../docs/hardware/9067-0604/signals.md), purpose unknown | Unassigned |
 | J18 | 2 | Exhaust temperature thermocouple, manual. Board reads **Flame Sensor** | Thermocouple |
 
 ## What can be confused?

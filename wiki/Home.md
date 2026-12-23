@@ -37,7 +37,7 @@ Flashing replaces the program that runs the stove. The factory bootloader gives 
 | Section | Topics |
 | --- | --- |
 | **The MaxFire** | [Identify your model](Identify-your-stove.md) · [Parts and airflow](Inside-the-stove.md) · [Panel controls](Using-the-panel.md) · [A normal cycle](Normal-cycle.md) · [Cleaning schedule](Maintenance.md) |
-| **Hardware** | [What plugs in where?](Connector-directory.md) · [Main board](Main-board.md) · [Auxiliary board](Auxiliary-board.md) · [Ribbons and switches](Panel-and-harnesses.md) · [J3 and J5](J3-and-J5.md) |
+| **Hardware** | [What plugs in where?](Connector-directory.md) · [Main board](Main-board.md) · [Inside the 9067-0604](Board-study.md) · [Auxiliary board](Auxiliary-board.md) · [Ribbons and switches](Panel-and-harnesses.md) · [J3 and J5](J3-and-J5.md) |
 | **Troubleshooting** | [Start with a symptom](Troubleshooting.md) · [Fault lights](Fault-lights.md) · [No power, fuel or flame](Starting-problems.md) · [Unexpected stops](Unexpected-shutdown.md) · [Serial problems](Connection-problems.md) · [After an update](After-an-update.md) |
 | **Bixby software** | [Firmware versions](Firmware.md) · [Memory and startup](Memory-and-startup.md) · [Operating states](Operating-states.md) · [BixCheck versions](BixCheck.md) |
 | **Settings and backups** | [Formats 04, 05 and 07](Data-formats.md) · [EEPROM map](Settings-map.md) · [Will my settings carry over?](Upgrades-and-migration.md) · [Calibration](Calibration.md) · [Backup and restore](Backups-and-restore.md) |

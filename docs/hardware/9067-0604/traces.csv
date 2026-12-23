@@ -1,0 +1,27 @@
+id,endpoint_a,endpoint_b,evidence,status,observation,next_check
+PATH-01,J3.1,U3.26,Prior trace and serial session,Functional path,Stove RX,Record passive segments
+PATH-02,J3.2,U3.25,Prior trace and serial session,Functional path,Stove TX,Record passive segments
+PATH-03,J3.3,U3.11 and U3.32,Earlier bench notes,Resistive path,About 100 ohms to VDD and later 4.95 V to J3.4,Identify series part
+PATH-04,J3.4,Signal common,Prior continuity and serial session,Reported common,Return for J3,Keep distinct from protective earth
+PATH-05,J5.1,U3.1,J5 continuity record,Prior trace,MCLR and VPP,Repeat on this revision
+PATH-06,J5.2,U3.11 and U3.32,J5 continuity record,Prior trace,VDD,Record both endpoints separately
+PATH-07,J5.3,U3.12 and U3.31,J5 continuity record,Prior trace,VSS,Record both endpoints separately
+PATH-08,J5.4,U3.40,J5 continuity record,Prior trace,RB7 PGD,Repeat on this revision
+PATH-09,J5.5,U3.39,J5 continuity record,Prior trace,RB6 PGC,Repeat on this revision
+PATH-10,MH1 ring,Earth path,Photo 19,Visual only,Earth symbol and visible branches,Qualified verification of ring and contact construction
+PATH-11,J16 upper round pad,U20.4,Photo 19,Visual only,Apparent short copper track,Verify path with board isolated
+PATH-12,J16 lower square pad,Unknown,Owner observation and photo 19,Open,Reported possible mains path near U20,Reserve for power circuit review
+PATH-13,J17 square pad,Circuit common,Owner meter report,Reported continuity,Reported direct reading to ground,Identify exact reference point
+PATH-14,J17 round pad,R99 outer end,Owner visual trace,Reported path,Physical pad orientation confirmed only by report,Check both ends
+PATH-15,R99 opposite end,U21.2 and R100 junction,Owner visual trace,Reported path,Possible inverting input,Confirm the junction separately
+PATH-16,U21.1,U3.2,Owner meter and visual report,Reported continuity,RA0 AN0,Record repeat resistance and via
+PATH-17,U21.1,U21.2 through R100,Owner trace,Proposed feedback,R100 value unresolved,Check both terminals separately
+PATH-18,U21.3,R101 and R102 area,Owner observation,Open,Possible bias network,Resolve individual nodes
+PATH-19,U21.7,U3.3,Owner meter report,Reported continuity,Zero display to RA1 AN1,Record range and probe baseline
+PATH-20,U21.8,U3.11,Owner meter report,Reported continuity,Zero display to PIC VDD,Check U3.32 separately
+PATH-21,U21.8,U3.3,Owner meter report,Reported open,OL on final reading,Retain as negative evidence
+PATH-22,J18 upper Red,R97 area,Owner observation and photo 01,Open,Path toward amplifier unverified,Identify both resistor ends
+PATH-23,J18 lower Yellow,R98 area,Owner observation and photo 01,Open,Path toward amplifier unverified,Identify both resistor ends
+PATH-24,U3.8,Unknown,Owner socket inspection,Open,No obvious route visible,Check both faces and all operating modes
+PATH-25,X1,U3.13 and U3.14,Photos and oscillator pin functions,Candidate,Crystal marked 10.000,Confirm each leg and case support
+PATH-26,U2.5 and U2.6,Unknown,Photo 34 and CAD symbol,Open,Serial EEPROM data and clock candidates,Trace both lines independently

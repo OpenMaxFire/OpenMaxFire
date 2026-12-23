@@ -1,5 +1,13 @@
 # Research log
 
+## 23 December 2026 — original 9067-0604 placement
+
+The [first board checkpoint](hardware/9067-0604/record.md) records
+54 component footprints, six mounting positions and the differences
+between the physical board and the working symbols. The [signal record](hardware/9067-0604/signals.md)
+includes the reported amplifier tracing and a four-version startup replay.
+The original design and physical board were unchanged.
+
 ## 21 December 2026 — development archive reconciliation
 
 The [testing record](research-record/README.md) connects the BixCheck and

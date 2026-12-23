@@ -15,6 +15,7 @@
 - [Identify your stove](Identify-your-stove.md)
 - [Panel controls](Using-the-panel.md)
 - [Main board](Main-board.md) · [Small board](Auxiliary-board.md)
+- [Inside the 9067-0604](Board-study.md)
 - [J3 and J5](J3-and-J5.md)
 - [Firmware](Firmware.md) · [BixCheck](BixCheck.md)
 - [Settings formats](Data-formats.md)

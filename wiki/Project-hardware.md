@@ -4,7 +4,7 @@
 
 > **Modifications are at your own risk.** To the extent permitted by law, OpenMaxFire is not responsible or liable for stove damage, a bricked controller, malfunctions, fire, injury or property damage caused by tampering or modifications. [Read the safety guidance](../SAFETY.md).
 
-Looking for the existing Bixby parts inside a stove? Start with [What plugs in where?](Connector-directory.md).
+Looking for the existing Bixby parts inside a stove? Start with [What plugs in where?](Connector-directory.md) or [look inside the original 9067-0604 controller](Board-study.md).
 
 | Project | Purpose | Evidence |
 | --- | --- | --- |

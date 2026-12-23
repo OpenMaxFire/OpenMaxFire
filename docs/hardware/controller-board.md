@@ -1,5 +1,11 @@
 # Controller-board notes
 
+## Original PCB reconstruction
+
+The [9067-0604 study](9067-0604/README.md) records the photographed
+components, KiCad placement and owner measurements. The [signal notes](9067-0604/signals.md)
+distinguish PIC behavior from physical connector assignments.
+
 ## Confirmed from firmware
 
 Firmware metadata and valid code disassembly identify the controller as a Microchip PIC16F877A.
@@ -23,13 +29,17 @@ inputs); later versions use bank-1 `0x52`→`0x53` and `0x51`. See the
 
 Two additional sensor paths occur in all four applications:
 
-- RA4/T0CKI counts J10 exhaust-sensor falling edges in TMR0. The firmware
+- RA4/T0CKI counts exhaust-sensor falling edges in TMR0. The firmware
   latches that count to RAM `0x34`, which is returned as `CR05`.
-- RD0 detects a high-then-low J9 feeder-wheel sensor cycle while RB1 is active.
+- RD0 detects a high-then-low feeder-wheel sensor cycle while RB1 is active.
   The elapsed RB0-interrupt count is latched and scaled into `CR07`; 2.02
   shifts once during the latch before the common four-bit protocol scaling,
   while later versions copy the count directly. The instantaneous RD0 state
   is also exposed as `CR02.4`.
+
+Figure 37 assigns exhaust speed feedback to J10. The J9 feeder-wheel
+label comes from the 9067-0404 drawing. End-to-end traces on the 0604
+are still needed for both [physical paths](9067-0604/connectors.md).
 
 The exact instruction PCs and transforms are in the
 [register map](../protocol/register-map.md). The RB0 interrupt is the

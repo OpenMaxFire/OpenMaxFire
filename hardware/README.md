@@ -13,6 +13,13 @@ different problems and should not be collapsed into one expanding board.
 > [open a GitHub issue](https://github.com/OpenMaxFire/OpenMaxFire/issues/new?template=preservation_lead.yml)
 > to [request support](../SUPPORT.md#report-unsupported-firmware).
 
+## Original Bixby controller
+
+The [9067-0604 board study](../docs/hardware/9067-0604/README.md)
+documents the factory MaxFire 115 controller, its component inventory
+and the ongoing reconstruction. The three OpenMaxFire hardware projects
+below have separate design records.
+
 ## Option ladder
 
 | Order | Hardware option | Scope | Current state |
