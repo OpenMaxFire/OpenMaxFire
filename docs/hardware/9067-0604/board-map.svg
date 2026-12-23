@@ -388,7 +388,7 @@
 <circle cx="132.0500" cy="48.2300" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
 <text x="135.400" y="45.732" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.75" font-weight="700" fill="#006F66">J8</text>
 </g>
-<g id="J9"><title>J9 · Feeder sensor site</title>
+<g id="J9"><title>J9 · Three-position header, function unknown</title>
 <rect x="192.7500" y="48.6600" width="9.3800" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
 <rect x="194.1400" y="50.0000" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
 <circle cx="197.4400" cy="50.7600" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
@@ -464,7 +464,7 @@
 <rect x="144.4000" y="105.1000" width="11.4000" height="10.8000" rx="1" stroke="#90440B" stroke-width="0.46" fill="#FFF4E1" stroke-dasharray="1.1 .65"/>
 <text x="150.100" y="111.778" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.65" font-weight="700" fill="#90440B">J16</text>
 </g>
-<g id="J17"><title>J17 · Unidentified input site</title>
+<g id="J17"><title>J17 · Header of unknown purpose</title>
 <rect x="186.4950" y="109.6100" width="6.8400" height="4.2000" rx="0.8" stroke="#006F66" stroke-width="0.3" fill="#D8F1ED"/>
 <rect x="187.8850" y="110.9500" width="1.5200" height="1.5200" rx="0.08" stroke="none" stroke-width="0" fill="#006F66"/>
 <circle cx="191.1850" cy="111.7100" r="0.7600" fill="#FFFFFF" stroke="#006F66" stroke-width="0.34"/>
@@ -558,7 +558,7 @@
 <circle cx="73.3700" cy="43.8000" r="0.6850" fill="#FFFFFF" stroke="#405965" stroke-width="0.34"/>
 <text x="69.620" y="48.323" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="3.35" font-weight="700" fill="#405965">C14</text>
 </g>
-<g id="F1"><title>F1 · Fuse holder</title>
+<g id="F1"><title>F1 · Fuse holder marked F3 on the board</title>
 <rect x="5.5450" y="44.2450" width="23.7000" height="2.9000" rx="0.8" stroke="#405965" stroke-width="0.3" fill="#E6ECEF"/>
 <rect x="6.4600" y="45.0100" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
 <rect x="11.6600" y="45.0100" width="1.3700" height="1.3700" rx="0.08" stroke="none" stroke-width="0" fill="#405965"/>
